@@ -1,4 +1,5 @@
 import { useCallback, type HTMLAttributes } from "react";
+import "./start-content-gate.css";
 
 type Props = HTMLAttributes<HTMLDivElement> & { locked: boolean };
 

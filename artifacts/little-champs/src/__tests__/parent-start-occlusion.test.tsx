@@ -25,16 +25,18 @@ it("hides only the overlap, preserving visible content below the artwork and its
   expect(overlapping.style.getPropertyValue("--lc-start-cover-end")).toBe("350px");
 });
 
-it("tracks nested scrolling, leaves active controls alone, and cleans up when setup ends", () => {
+it.each(["parent", "child"] as const)("tracks %s nested scrolling, leaves active controls alone, and cleans up when setup ends", (surface) => {
   const frames: FrameRequestCallback[] = [];
   vi.spyOn(window, "requestAnimationFrame").mockImplementation(callback => { frames.push(callback); return frames.length; });
   vi.spyOn(window, "cancelAnimationFrame").mockImplementation(() => {});
-  document.body.innerHTML = `<div class="lc-start__artwork"></div><div class="lc-dashboard-start"><div class="lc-start"></div><fieldset class="lc-start-actions--locked"></fieldset><div class="lc-start-content--locked"></div></div><header></header>`;
-  const artwork = document.querySelector<HTMLElement>(".lc-start__artwork")!;
+  const artClass = surface === "child" ? "lc-kh-hero__art" : "lc-start__artwork";
+  const rootClass = surface === "child" ? "lc-kid-start" : "lc-dashboard-start";
+  document.body.innerHTML = `<div class="${artClass}"></div><div class="${rootClass}"><div class="lc-start"></div><fieldset class="lc-start-actions--locked"></fieldset><div class="lc-start-content--locked"></div></div><header></header>`;
+  const artwork = document.querySelector<HTMLElement>(`.${artClass}`)!;
   const section = document.querySelector<HTMLElement>(".lc-start-content--locked")!;
   box(artwork, 100, 400);
   box(section, 600, 800);
-  const { rerender } = renderHook(({ enabled }) => useParentStartOcclusion(enabled), { initialProps: { enabled: true } });
+  const { rerender } = renderHook(({ enabled }) => useParentStartOcclusion(enabled, surface), { initialProps: { enabled: true } });
   act(() => { frames.shift()!(0); });
   expect(section.style.getPropertyValue("--lc-start-cover-end")).toBe("-100px");
   box(section, 200, 800);
@@ -44,5 +46,5 @@ it("tracks nested scrolling, leaves active controls alone, and cleans up when se
   expect(document.querySelector("header")!.getAttribute("style")).toBeNull();
   rerender({ enabled: false });
   expect(section.style.getPropertyValue("--lc-start-cover-end")).toBe("");
-  expect(document.querySelector("fieldset")!.getAttribute("style")).not.toContain("--lc-start-cover");
+  expect(document.querySelector("fieldset")!.style.getPropertyValue("--lc-start-cover-end")).toBe("");
 });

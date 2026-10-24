@@ -101,6 +101,8 @@ import { shouldCelebrateTaskSubmission } from "@shared/task-mode";
 import logoUrl from "@assets/littlechamps_logo_opt.webp";
 import { UpcomingAppointments } from "@/components/upcoming-appointments";
 import { ChildStarterBackdrop, ChildStarterHeroes } from "@/components/child-starter-heroes";
+import { ParentStartContentGate } from "@/components/parent-start-content-gate";
+import { useParentStartOcclusion } from "@/hooks/useParentStartOcclusion";
 import { ChildStarterCelebration, type ChildStarterSelection } from "@/components/child-starter-celebration";
 import { useStartSkin } from "@/hooks/useStartSkin";
 
@@ -1706,6 +1708,7 @@ export default function KidDashboard() {
   else if (kidStarterHeldFor.current && (kidStarterHeldFor.current !== member?.id || kidStart.tourReady)) kidStarterHeldFor.current = null;
   // Held through the image-ready crossfade only for the member who saw the offer.
   const showKidStarter = kidStarterActive || (kidStarterHeldFor.current === member?.id && !kidStart.tourReady && !kidStart.error);
+  useParentStartOcclusion(showKidStarter, "child");
   const memberLoading = memberApiLoading || deviceSessionLoading;
 
   // WebSocket connection for real-time updates
@@ -2336,7 +2339,7 @@ export default function KidDashboard() {
   };
 
   return (
-    <div className="lc-kid-dashboard min-h-dvh">
+    <div className={`lc-kid-dashboard min-h-dvh${showKidStarter ? " lc-kid-start" : ""}`}>
       {/* Header — same structure as parent dashboard: fixed, in root stacking context */}
       <header
         data-app-header
@@ -2507,6 +2510,7 @@ export default function KidDashboard() {
         </>)}
 
         {/* Special Achievement Rewards Section */}
+        <ParentStartContentGate locked={showKidStarter} className="space-y-8" data-testid="kid-start-lower-content">
         {specialRewards.length > 0 && (
           <div className="space-y-4" id="section-bonus-rewards">
             <div className="flex items-center justify-between gap-3">
@@ -3407,10 +3411,11 @@ export default function KidDashboard() {
           </div>
         )}
 
+        </ParentStartContentGate>
       </div>{/* end left column */}
 
       {/* Right column — sticky (desktop only): pinboard + optional leaderboard */}
-      <div className="hidden lg:flex lg:col-span-1 flex-col gap-4 self-start sticky" style={{ top: 'calc(var(--header-h) + var(--sat, env(safe-area-inset-top)) + 1rem)' }}>
+      <ParentStartContentGate locked={showKidStarter} data-testid="kid-start-sidebar-content" className="hidden lg:flex lg:col-span-1 flex-col gap-4 self-start sticky" style={{ top: 'calc(var(--header-h) + var(--sat, env(safe-area-inset-top)) + 1rem)' }}>
         <Pinboard currentMemberId={member?.id ?? null} />
         {familyData?.showLeaderboard && (
           <div className="space-y-4">
@@ -3425,7 +3430,7 @@ export default function KidDashboard() {
             <Leaderboard members={familyMembers} period={leaderboardPeriod} weeklyPrize={familyData?.weeklyPrize} monthlyPrize={familyData?.monthlyPrize} />
           </div>
         )}
-      </div>{/* end right column */}
+      </ParentStartContentGate>{/* end right column */}
 
       </div>{/* end grid */}
       </div>{/* end container */}

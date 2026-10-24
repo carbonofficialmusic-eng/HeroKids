@@ -45,3 +45,23 @@ it("covers both dashboard columns without locking the welcome cards or task dial
   expect(dashboard.indexOf("<Leaderboard", sidebar)).toBeLessThan(dashboard.lastIndexOf("</ParentStartContentGate>"));
   expect(dashboard.indexOf("<TaskDialog")).toBeGreaterThan(dashboard.lastIndexOf("</ParentStartContentGate>"));
 });
+
+it("locks the child board from bonus rewards to the bottom in both layouts, leaving hero choice active", () => {
+  const dashboard = readFileSync(path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)), "../pages/kid-dashboard.tsx",
+  ), "utf8");
+  const mainStart = dashboard.indexOf('<ParentStartContentGate locked={showKidStarter}');
+  const mainEnd = dashboard.indexOf("</ParentStartContentGate>", mainStart);
+  const main = dashboard.slice(mainStart, mainEnd);
+  expect(dashboard.match(/<ParentStartContentGate locked=\{showKidStarter\}/g)).toHaveLength(2);
+  expect(dashboard).toContain('useParentStartOcclusion(showKidStarter, "child")');
+  expect(mainStart).toBeGreaterThan(dashboard.indexOf("<ChildStarterHeroes"));
+  expect(main).toContain('id="section-bonus-rewards"');
+  expect(main).toContain('id="pinboard"');
+  expect(main).toContain("<Leaderboard");
+  expect(mainEnd).toBeLessThan(dashboard.indexOf("{/* end left column */}"));
+  const sidebar = dashboard.slice(dashboard.lastIndexOf('<ParentStartContentGate locked={showKidStarter}'), dashboard.lastIndexOf("</ParentStartContentGate>"));
+  expect(sidebar).toContain("<Pinboard");
+  expect(sidebar).toContain("<Leaderboard");
+  expect(dashboard.indexOf("<ChildStarterCelebration")).toBeGreaterThan(dashboard.lastIndexOf("</ParentStartContentGate>"));
+});

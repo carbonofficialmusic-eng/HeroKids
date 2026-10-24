@@ -11,7 +11,7 @@ export function updateParentStartOcclusion(artwork: HTMLElement, sections: HTMLE
   }
 }
 
-export function useParentStartOcclusion(enabled: boolean) {
+export function useParentStartOcclusion(enabled: boolean, surface: "parent" | "child" = "parent") {
   useEffect(() => {
     if (!enabled) return;
     let frame = 0;
@@ -23,10 +23,12 @@ export function useParentStartOcclusion(enabled: boolean) {
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
     const update = () => {
       frame = 0;
-      const artwork = document.querySelector<HTMLElement>(".lc-start__artwork");
+      const artwork = document.querySelector<HTMLElement>(surface === "child" ? ".lc-kh-hero__art" : ".lc-start__artwork");
       if (!artwork) return;
       const sections = Array.from(document.querySelectorAll<HTMLElement>(
-        ".lc-dashboard-start .lc-start-actions--locked, .lc-dashboard-start .lc-start-content--locked",
+        surface === "child"
+          ? ".lc-kid-start .lc-start-content--locked"
+          : ".lc-dashboard-start .lc-start-actions--locked, .lc-dashboard-start .lc-start-content--locked",
       ));
       updateParentStartOcclusion(artwork, sections);
       for (const element of [artwork, ...sections]) {
@@ -53,5 +55,5 @@ export function useParentStartOcclusion(enabled: boolean) {
         section.style.removeProperty("--lc-start-cover-end");
       });
     };
-  }, [enabled]);
+  }, [enabled, surface]);
 }

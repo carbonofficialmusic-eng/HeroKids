@@ -1,0 +1,7 @@
+.lc-start-actions--locked,.lc-start-content--locked{
+  opacity:.5;filter:grayscale(.65);cursor:not-allowed;
+  /* Follow the fixed artwork's viewport bounds without moving global layers. */
+  -webkit-mask-image:linear-gradient(to bottom,transparent var(--lc-start-cover-start,-1px),#000 var(--lc-start-cover-end,0px));
+  mask-image:linear-gradient(to bottom,transparent var(--lc-start-cover-start,-1px),#000 var(--lc-start-cover-end,0px));
+}
+.lc-start-actions--locked a,.lc-start-actions--locked button{pointer-events:none}

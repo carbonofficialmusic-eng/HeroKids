@@ -50,3 +50,9 @@ Das Kinder-Startmotiv soll auf dem Handy genauso groß wie das Eltern-Startmotiv
 **Why:** Der Nutzer hat den Größenunterschied anhand beider Boards beanstandet und das Elternboard ausdrücklich als richtig platzierte Referenz genannt.
 
 **How to apply:** Den mittigen Bildausschnitt entsprechend vergrößern und den Abstand der darunterliegenden Elemente gemeinsam anpassen. Das Elternboard dabei unverändert lassen.
+
+Während der Kinder-Startauswahl werden sämtliche Inhalte ab „Bonus-Belohnungen“ bis zum unteren Board-Ende blass und gesperrt dargestellt und scrollen wie beim Eltern-Einstieg hinter das feste Startmotiv.
+
+**Why:** Der Nutzer hat denselben Effekt ausdrücklich für das Kinderboard verlangt: „Helden auswählen und dann ist alles schon frei“.
+
+**How to apply:** Mobile Inhalte und Desktop-Seitenleiste einschließen, die Starterhelden-Auswahl und die vorhandene Chatleiste unverändert lassen. Erst nach erfolgreicher Auswahl samt Hintergrundaktivierung freigeben; bei Fehlern gesperrt lassen und Auswahl erneut ermöglichen.
