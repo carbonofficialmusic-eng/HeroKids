@@ -44,3 +44,9 @@ Das gelieferte Kinder-Einstiegsbild mit „Wähle deinen ersten Helden“ und �
 **Why:** Der Nutzer hat nach der allgemeinen Bildschirmvorlage eine eigene fertige Illustration ausdrücklich als Bild für das Kinderboard geliefert.
 
 **How to apply:** Die eigene Illustration statt eines Ausschnitts aus der allgemeinen Bildschirmvorlage verwenden. Eingebettete Schrift vollständig sichtbar lassen und nicht als zweite sichtbare Überschrift duplizieren; Starterhelden-Box und die drei vereinbarten Anzeigen darunter anordnen.
+
+Das Kinder-Startmotiv soll auf dem Handy genauso groß wie das Eltern-Startmotiv erscheinen, nicht als vollständig kleingerechnetes Querformatbild.
+
+**Why:** Der Nutzer hat den Größenunterschied anhand beider Boards beanstandet und das Elternboard ausdrücklich als richtig platzierte Referenz genannt.
+
+**How to apply:** Den mittigen Bildausschnitt entsprechend vergrößern und den Abstand der darunterliegenden Elemente gemeinsam anpassen. Das Elternboard dabei unverändert lassen.

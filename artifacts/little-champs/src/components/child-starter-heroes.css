@@ -1,7 +1,7 @@
 .lc-kh { --kh-gold: 44 100% 58%; --kh-gold-deep: 34 96% 48%; --kh-ink: 230 52% 14%; --kh-glass: 228 52% 18%;
   display: flex; flex-direction: column; gap: 14px; font-family: Fredoka, sans-serif; color: hsl(48 60% 97%); animation: lc-kh-in .5s ease-out both; }
 .lc-kh-star { color: hsl(var(--kh-gold)); fill: hsl(var(--kh-gold)); flex-shrink: 0; }
-/* Fixed shared layer starts 60px above viewport (same as parent start). Artwork at full width, no crop. */
+/* Fixed shared layer starts 60px above viewport (same as parent start). */
 .lc-kh-hero { --kh-w: min(100vw, 1280px); position: absolute; top: calc(60px + var(--header-h) + var(--sat, env(safe-area-inset-top))); inset-inline: 0; bottom: 0;
   pointer-events: none; overflow: hidden; background: linear-gradient(180deg, hsl(228 62% 12%), hsl(232 60% 8%)); }
 .lc-kh-hero__art { display: block; width: var(--kh-w); aspect-ratio: 1024 / 558; height: auto; margin: 0 auto;
@@ -9,6 +9,13 @@
 @media (max-width: 1279px) { .lc-kh-hero__art { -webkit-mask-image: none; } }
 /* Reserve artwork down to just below subtitle baseline (~row 400 of 558); content pt-4 already applied. */
 .lc-kh-spacer { --kh-w: min(100vw, 1280px); height: calc(var(--kh-w) * 400 / 1024 - 1rem); pointer-events: none; }
+/* Match the parent welcome's phone scale: a centered 640px window of the
+   landscape artwork, rather than shrinking all 1024px into the portrait width.
+   Keep the subtitle and the starter box aligned to the same artwork scale. */
+@media (max-width: 640px) {
+  .lc-kh-hero__art { width: 160%; max-width: none; margin-inline: -30%; }
+  .lc-kh-spacer { height: calc(100vw * 400 / 640 - 1rem); }
+}
 .lc-kh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lc-kh-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .lc-kh-link { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 6px 8px 6px 10px; border-radius: 16px;
