@@ -1585,10 +1585,10 @@ export default function Dashboard() {
               </div>}
 
               {/* Action Buttons */}
-              <div className="grid grid-cols-2 gap-3">
+              <fieldset disabled={start.visible} className={`grid min-w-0 grid-cols-2 gap-3 ${start.visible ? "lc-start-actions--locked" : ""}`} data-testid="dashboard-action-buttons">
                 {/* Row 1: Approvals, Rewards Board */}
                 <div className="relative w-full">
-                  <Link href="/approvals" className="w-full block">
+                  <Link href="/approvals" className="w-full block" aria-disabled={start.visible || undefined} tabIndex={start.visible ? -1 : undefined} onClick={(event) => { if (start.visible) event.preventDefault(); }}>
                       <Button variant="card" data-testid="button-approvals" data-tour="tour-approvals" className="lc-action-button lc-action-violet w-full min-h-14 h-auto py-3 justify-start px-4 gap-3">
                        <span className="lc-icon-bubble w-6 flex-shrink-0 flex justify-center">
                         <ClipboardCheck className="h-5 w-5" />
@@ -1603,7 +1603,7 @@ export default function Dashboard() {
                   )}
                 </div>
                 <div className="relative w-full">
-                  <Link href="/rewards-board" className="w-full block">
+                  <Link href="/rewards-board" className="w-full block" aria-disabled={start.visible || undefined} tabIndex={start.visible ? -1 : undefined} onClick={(event) => { if (start.visible) event.preventDefault(); }}>
                     <Button variant="card" data-testid="button-rewards-board" data-tour="tour-rewards-board" className="lc-action-button lc-action-green w-full min-h-14 h-auto py-3 justify-start px-4 gap-3">
                       <span className="lc-icon-bubble w-6 flex-shrink-0 flex justify-center">
                         <Gift className="h-5 w-5" />
@@ -1618,7 +1618,7 @@ export default function Dashboard() {
                   )}
                 </div>
                 {/* Row 2: Family Goals, Send Points */}
-                <Link href="/family-goals" className="w-full">
+                <Link href="/family-goals" className="w-full" aria-disabled={start.visible || undefined} tabIndex={start.visible ? -1 : undefined} onClick={(event) => { if (start.visible) event.preventDefault(); }}>
                    <Button variant="card" data-testid="button-family-goals" data-tour="tour-family-goals" className="lc-action-button lc-action-cyan w-full min-h-14 h-auto py-3 justify-start px-4 gap-3 whitespace-normal">
                     <span className="lc-icon-bubble w-6 flex-shrink-0 flex justify-center">
                       <Target className="h-5 w-5" />
@@ -1671,7 +1671,7 @@ export default function Dashboard() {
                   </span>
                   <span className="text-left flex-1 text-sm leading-snug">{t("dashboard.addReward")}</span>
                 </Button>
-              </div>
+              </fieldset>
 
 
               {/* Task Filter Tabs */}

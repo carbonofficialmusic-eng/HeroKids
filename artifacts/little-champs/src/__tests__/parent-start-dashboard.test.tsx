@@ -51,6 +51,21 @@ it("removes the first-task button and unlocks the same three cards after creatio
   expect(screen.queryByTestId("text-start-points")).toBeNull();
 });
 
+it("keeps all six dashboard actions disabled until the starter flow has finished", () => {
+  const dashboard = readFileSync(path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)), "../pages/dashboard.tsx",
+  ), "utf8");
+  const actions = dashboard.slice(dashboard.indexOf("{/* Action Buttons */}"), dashboard.indexOf("{/* Task Filter Tabs */}"));
+  expect(actions).toContain('<fieldset disabled={start.visible}');
+  expect(actions).toContain("lc-start-actions--locked");
+  expect(actions).toContain("</fieldset>");
+  for (const id of ["approvals", "rewards-board", "family-goals", "send-points", "add-task", "add-reward"]) {
+    expect(actions).toContain(`data-testid="button-${id}"`);
+  }
+  expect(actions.match(/if \(start.visible\) event.preventDefault\(\)/g)).toHaveLength(3);
+  expect(actions.match(/tabIndex=\{start.visible \? -1 : undefined\}/g)).toHaveLength(3);
+});
+
 it("keeps the actual dashboard visible with only the five top elements replaced", () => {
   const dashboard = readFileSync(path.resolve(
     path.dirname(fileURLToPath(import.meta.url)), "../pages/dashboard.tsx",

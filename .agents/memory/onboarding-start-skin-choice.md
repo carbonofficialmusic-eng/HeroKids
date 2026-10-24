@@ -105,6 +105,12 @@ Nach dem erfolgreichen Erstellen der ersten Aufgabe Konfetti und eine feierlich 
 
 **How to apply:** Nur nach erfolgreicher erster Aufgabenerstellung feiern, nicht bei Fehlern, Bearbeitung oder beim erneuten Laden eines bereits freigeschalteten Einstiegs.
 
+Während des Eltern-Einstiegs bleiben die sechs regulären Aktionsbuttons unter den Startkarten sichtbar, aber blass und tatsächlich deaktiviert. Sie werden erst nach erfolgreicher Skin-Auswahl und Aktivierung freigegeben, nicht bereits nach der ersten Aufgabe. Der deutsche Einstiegsbutton lautet „Erstelle eine erste Aufgabe“.
+
+**Why:** Der Nutzer hat diesen geführten Ablauf ausdrücklich verlangt, damit die regulären Aktionen die erste Aufgabe und anschließende Skin-Auswahl nicht umgehen.
+
+**How to apply:** Die Sperre an den noch sichtbaren Eltern-Einstieg binden; auch Link-Navigation und Tastaturaktivierung sperren. Nur der separate Einstiegsbutton darf die erste Aufgabe öffnen.
+
 Kein gelber Erklärungstext über den Startkarten. Die drei Karten stehen unter der eingebetteten Zeile „Euer Familienabenteuer startet hier“, danach folgt zunächst „Erste Aufgabe erstellen“. Nach erfolgreicher Erstellung verschwindet dieser Button vollständig; die Karten zentrieren sich vertikal zwischen Schrift und echten Dashboard-Buttons.
 
 **Why:** Der Nutzer hat am 24. Oktober 2026 die Anordnung an die Dashboard-Integration angepasst und das Zentrieren nach Wegfall des ersten Aufgabenbuttons ausdrücklich verlangt.

@@ -92,7 +92,7 @@ export function ParentStartScreen(p: ParentStartScreenProps) {
         <button type="button" className="lc-start__cta" onClick={p.onCreateTask} data-testid="button-first-task">
           <span className="lc-start__cta-icon"><Plus size={22} /></span>
           <span className="lc-grow">
-            {t("parentStart.createFirstTask", "Erste Aufgabe erstellen")}
+            {t("parentStart.createFirstTask", "Erstelle eine erste Aufgabe")}
           </span>
           <ChevronRight size={20} />
         </button>
