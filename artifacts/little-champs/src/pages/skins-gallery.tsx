@@ -22,6 +22,7 @@ import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import { CachedImage } from "@/lib/image-cache";
 import { StartSkinChoice } from "@/components/start-skin-choice";
+import "./skins-gallery-mobile.css";
 
 // Custom hook for sticky sidebar on desktop
 function useStickyPreview(isDesktop: boolean) {
@@ -623,7 +624,7 @@ export default function SkinsGallery() {
               </Button>
             </Link>
             
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="lc-skin-stats flex flex-wrap items-center gap-2">
                <Badge
                  variant="secondary"
                  className="lc-points-chip text-sm font-bold whitespace-nowrap select-none"
@@ -651,7 +652,7 @@ export default function SkinsGallery() {
           </div>
 
           {/* Tagline */}
-          <div className="mb-4 text-center">
+          <div className="lc-skins-tagline-wrap mb-4 text-center">
              <span className="lc-skins-tagline inline-block px-4 py-1.5 rounded-full bg-black/60 backdrop-blur-sm text-xs font-bold tracking-widest uppercase text-white">
               <span className="text-yellow-400">✦</span>{" "}
               {t('skins.tagline')}{" "}

@@ -83,3 +83,4 @@
 - [Veralteter iOS-Webstand](ios-stale-web-runtime.md) — Online-Adresse und erfolgreiches Publish reichen nicht; geladenen Webstand direkt mit dem Server vergleichen.
 - [Persönlicher Skin zum Einstieg](onboarding-start-skin-choice.md) — drei zufällige Startkarten pro neuem Mitglied; Eltern-Tour erst nach vollständig geschlossenem Startbildschirm.
 - [Einmaliger Kinder-Einstieg](child-starter-scope.md) — Heldenlayout nur bis zur ersten Wahl; transparente Originale und neue Hintergründe ausschließlich für Einstiegskarten.
+- [Kompakte Handy-Skin-Galerie](phone-skin-gallery-layout.md) — kleinere Vorschau und Zähler im Hochformat, damit das Kartenfeld bereits ohne Scrollen beginnt.
