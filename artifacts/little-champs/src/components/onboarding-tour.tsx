@@ -64,7 +64,9 @@ export function OnboardingTour({ onClose }: OnboardingTourProps) {
   const isLast = step === STEPS.length - 1;
 
   const updateRect = useCallback(() => {
-    setRect(getRect(current.key));
+    const next = getRect(current.key);
+    setRect(previous => previous?.top === next?.top && previous?.left === next?.left
+      && previous?.width === next?.width && previous?.height === next?.height ? previous : next);
   }, [current.key]);
 
   const scrollToAndUpdate = useCallback((key: string) => {
@@ -78,23 +80,40 @@ export function OnboardingTour({ onClose }: OnboardingTourProps) {
     const viewH = window.innerHeight;
     const targetScroll = root.scrollTop + elRect.top - viewH / 2 + elRect.height / 2;
     root.scrollTo({ top: Math.max(0, targetScroll), behavior: "smooth" });
-    const tid = window.setTimeout(updateRect, 420);
-    return tid;
+    updateRect();
   }, [updateRect]);
 
   useEffect(() => {
-    let tid: number | undefined;
+    const scheduleUpdate = () => {
+      if (rafRef.current) return;
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = 0;
+        updateRect();
+      });
+    };
+    // Scroll events from #root do not bubble. Capture keeps the spotlight
+    // aligned throughout smooth scrolling, not just at a guessed timeout.
+    window.addEventListener("scroll", scheduleUpdate, { capture: true, passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.visualViewport?.addEventListener("resize", scheduleUpdate);
+    window.visualViewport?.addEventListener("scroll", scheduleUpdate);
+    const target = current.key ? document.querySelector(`[data-tour="${current.key}"]`) : null;
+    const observer = target && typeof ResizeObserver !== "undefined" ? new ResizeObserver(scheduleUpdate) : null;
+    if (target) observer?.observe(target);
     if (current.key) {
-      tid = scrollToAndUpdate(current.key);
+      scrollToAndUpdate(current.key);
     } else {
       updateRect();
     }
 
-    window.addEventListener("resize", updateRect);
     return () => {
-      window.removeEventListener("resize", updateRect);
+      window.removeEventListener("scroll", scheduleUpdate, true);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.visualViewport?.removeEventListener("resize", scheduleUpdate);
+      window.visualViewport?.removeEventListener("scroll", scheduleUpdate);
+      observer?.disconnect();
       cancelAnimationFrame(rafRef.current);
-      if (tid !== undefined) window.clearTimeout(tid);
+      rafRef.current = 0;
     };
   }, [current.key, updateRect, scrollToAndUpdate]);
 
@@ -130,6 +149,7 @@ export function OnboardingTour({ onClose }: OnboardingTourProps) {
       {rect && (
         <div
           className="absolute pointer-events-none"
+          data-testid="tour-spotlight"
           style={{
             top: rect.top - PAD,
             left: rect.left - PAD,
@@ -139,7 +159,6 @@ export function OnboardingTour({ onClose }: OnboardingTourProps) {
             boxShadow: "0 0 0 9999px rgba(0,0,0,0.55)",
             border: "2px solid rgba(91,196,192,0.85)",
             background: "transparent",
-            transition: "top 0.35s cubic-bezier(.4,0,.2,1), left 0.35s cubic-bezier(.4,0,.2,1), width 0.35s cubic-bezier(.4,0,.2,1), height 0.35s cubic-bezier(.4,0,.2,1)",
             zIndex: 1,
           }}
         />
