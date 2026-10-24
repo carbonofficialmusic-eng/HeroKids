@@ -75,6 +75,7 @@ import { ACHIEVEMENT_BADGES } from "@/lib/achievement-badges";
 import { getLocalDateKey, isFixedAppointment, sortFixedAppointments } from "@shared/due-date-policy";
 import { UpcomingAppointments } from "@/components/upcoming-appointments";
 import { ParentStartBackdrop, ParentStartScreen } from "@/components/parent-start-screen";
+import { ParentStartContentGate } from "@/components/parent-start-content-gate";
 import { useStartSkin } from "@/hooks/useStartSkin";
 
 // Custom hook for sticky sidebar on desktop
@@ -1675,6 +1676,7 @@ export default function Dashboard() {
 
 
               {/* Task Filter Tabs */}
+              <ParentStartContentGate locked={start.visible} className="space-y-6" data-testid="parent-start-main-content">
               {activeTasks.length > 0 && (
                 <div className="flex items-center gap-2 mb-4 flex-wrap">
                    <div className="lc-segmented flex bg-muted rounded-lg p-1 gap-1 flex-wrap">
@@ -2108,10 +2110,11 @@ export default function Dashboard() {
                 </div>
               )}
 
+              </ParentStartContentGate>
             </div>
 
             {/* Sidebar - sticky on desktop */}
-            <div className="self-start sticky space-y-6" style={{ top: 'calc(var(--header-h) + var(--sat, env(safe-area-inset-top)) + 1rem)' }}>
+            <ParentStartContentGate locked={start.visible} className="self-start sticky space-y-6" data-testid="parent-start-sidebar-content" style={{ top: 'calc(var(--header-h) + var(--sat, env(safe-area-inset-top)) + 1rem)' }}>
               {/* Family Goals Widget - shown above pinboard like on kid dashboard */}
               {parentGoals.filter(g => g.isActive).length > 0 && (
                 <div className="space-y-3">
@@ -2293,7 +2296,7 @@ export default function Dashboard() {
                 weeklyPrize={familyData?.weeklyPrize}
                 monthlyPrize={familyData?.monthlyPrize}
               />
-            </div>
+            </ParentStartContentGate>
           </div>
         ) : (
           /* Child View */

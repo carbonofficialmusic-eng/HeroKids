@@ -105,11 +105,11 @@ Nach dem erfolgreichen Erstellen der ersten Aufgabe Konfetti und eine feierlich 
 
 **How to apply:** Nur nach erfolgreicher erster Aufgabenerstellung feiern, nicht bei Fehlern, Bearbeitung oder beim erneuten Laden eines bereits freigeschalteten Einstiegs.
 
-Während des Eltern-Einstiegs bleiben die sechs regulären Aktionsbuttons unter den Startkarten sichtbar, aber blass und tatsächlich deaktiviert. Sie werden erst nach erfolgreicher Skin-Auswahl und Aktivierung freigegeben, nicht bereits nach der ersten Aufgabe. Der deutsche Einstiegsbutton lautet „Erstelle eine erste Aufgabe“.
+Während des Eltern-Einstiegs bleiben die sechs regulären Aktionsbuttons unter den Startkarten und sämtliche Dashboard-Inhalte darunter sichtbar, aber blass und tatsächlich deaktiviert. Sie werden erst nach erfolgreicher Skin-Auswahl und Aktivierung freigegeben, nicht bereits nach der ersten Aufgabe. Der deutsche Einstiegsbutton lautet „Erstelle eine erste Aufgabe“.
 
-**Why:** Der Nutzer hat diesen geführten Ablauf ausdrücklich verlangt, damit die regulären Aktionen die erste Aufgabe und anschließende Skin-Auswahl nicht umgehen.
+**Why:** Der Nutzer hat diesen geführten Ablauf ausdrücklich verlangt, damit die regulären Aktionen die erste Aufgabe und anschließende Skin-Auswahl nicht umgehen. Er hat den transparenten Effekt und das Scrollen vor dem festen Startbild ausdrücklich bestätigt und auf alle unteren Elemente ausgeweitet.
 
-**How to apply:** Die Sperre an den noch sichtbaren Eltern-Einstieg binden; auch Link-Navigation und Tastaturaktivierung sperren. Nur der separate Einstiegsbutton darf die erste Aufgabe öffnen. Der Nutzer hat ausdrücklich auch den zusätzlichen „Aufgabe erstellen“-Button in „Noch keine Aufgaben“ in diese Sperre einbezogen.
+**How to apply:** Die Sperre an den noch sichtbaren Eltern-Einstieg binden; auch Link-Navigation und Tastaturaktivierung sperren. Nur der separate Einstiegsbutton darf die erste Aufgabe öffnen. Aufgaben inklusive Leerzustand, Pinnwand, Familienziele, Belohnungen und Rangliste einschließen. Bildhintergrund und Scrollverhalten beibehalten; Dialog zur ersten Aufgabe und Starterkarten nicht mitsperren.
 
 Kein gelber Erklärungstext über den Startkarten. Die drei Karten stehen unter der eingebetteten Zeile „Euer Familienabenteuer startet hier“, danach folgt zunächst „Erste Aufgabe erstellen“. Nach erfolgreicher Erstellung verschwindet dieser Button vollständig; die Karten zentrieren sich vertikal zwischen Schrift und echten Dashboard-Buttons.
 
