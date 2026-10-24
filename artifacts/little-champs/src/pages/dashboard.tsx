@@ -1745,7 +1745,7 @@ export default function Dashboard() {
                   <p className="lc-empty-state-description text-muted-foreground mb-6">
                     {t("dashboard.createFirstTask")}
                   </p>
-                  <Button onClick={() => {
+                  <Button disabled={start.visible} className={start.visible ? "opacity-50 grayscale-[.65] cursor-not-allowed" : undefined} onClick={() => {
                     setSelectedTask(null);
                     setTaskDialogOpen(true);
                   }} data-testid="button-create-first-task">

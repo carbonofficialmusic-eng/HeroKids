@@ -109,7 +109,7 @@ Während des Eltern-Einstiegs bleiben die sechs regulären Aktionsbuttons unter 
 
 **Why:** Der Nutzer hat diesen geführten Ablauf ausdrücklich verlangt, damit die regulären Aktionen die erste Aufgabe und anschließende Skin-Auswahl nicht umgehen.
 
-**How to apply:** Die Sperre an den noch sichtbaren Eltern-Einstieg binden; auch Link-Navigation und Tastaturaktivierung sperren. Nur der separate Einstiegsbutton darf die erste Aufgabe öffnen.
+**How to apply:** Die Sperre an den noch sichtbaren Eltern-Einstieg binden; auch Link-Navigation und Tastaturaktivierung sperren. Nur der separate Einstiegsbutton darf die erste Aufgabe öffnen. Der Nutzer hat ausdrücklich auch den zusätzlichen „Aufgabe erstellen“-Button in „Noch keine Aufgaben“ in diese Sperre einbezogen.
 
 Kein gelber Erklärungstext über den Startkarten. Die drei Karten stehen unter der eingebetteten Zeile „Euer Familienabenteuer startet hier“, danach folgt zunächst „Erste Aufgabe erstellen“. Nach erfolgreicher Erstellung verschwindet dieser Button vollständig; die Karten zentrieren sich vertikal zwischen Schrift und echten Dashboard-Buttons.
 

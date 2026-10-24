@@ -81,3 +81,12 @@ it("keeps the actual dashboard visible with only the five top elements replaced"
   expect(dashboard.indexOf('data-testid="button-approvals"')).toBeGreaterThan(topEnd);
   expect(dashboard.indexOf("<TaskCard", topEnd)).toBeGreaterThan(topEnd);
 });
+
+it("also locks the empty-state create-task button during the starter flow", () => {
+  const dashboard = readFileSync(path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)), "../pages/dashboard.tsx",
+  ), "utf8");
+  const emptyState = dashboard.slice(dashboard.indexOf('{activeTasks.length === 0 ? ('), dashboard.indexOf('data-testid="button-create-first-task"'));
+  expect(emptyState).toContain('<Button disabled={start.visible}');
+  expect(emptyState).toContain('start.visible ? "opacity-50 grayscale-[.65] cursor-not-allowed" : undefined');
+});
