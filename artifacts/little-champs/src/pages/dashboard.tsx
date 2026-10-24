@@ -77,6 +77,7 @@ import { UpcomingAppointments } from "@/components/upcoming-appointments";
 import { ParentStartBackdrop, ParentStartScreen } from "@/components/parent-start-screen";
 import { ParentStartContentGate } from "@/components/parent-start-content-gate";
 import { useStartSkin } from "@/hooks/useStartSkin";
+import { useParentStartOcclusion } from "@/hooks/useParentStartOcclusion";
 
 // Custom hook for sticky sidebar on desktop
 
@@ -337,6 +338,7 @@ export default function Dashboard() {
     staleTime: 5 * 60 * 1000,
   });
   const start = useStartSkin(member);
+  useParentStartOcclusion(start.visible);
   const startBlocksOverlays = !member || start.visible || (!!member.startSkinOptions && !user?.onboardingCompletedAt);
 
   useEffect(() => {

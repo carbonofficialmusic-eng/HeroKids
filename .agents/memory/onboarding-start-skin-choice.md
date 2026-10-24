@@ -111,6 +111,12 @@ Während des Eltern-Einstiegs bleiben die sechs regulären Aktionsbuttons unter 
 
 **How to apply:** Die Sperre an den noch sichtbaren Eltern-Einstieg binden; auch Link-Navigation und Tastaturaktivierung sperren. Nur der separate Einstiegsbutton darf die erste Aufgabe öffnen. Aufgaben inklusive Leerzustand, Pinnwand, Familienziele, Belohnungen und Rangliste einschließen. Bildhintergrund und Scrollverhalten beibehalten; Dialog zur ersten Aufgabe und Starterkarten nicht mitsperren.
 
+Gesperrte Eltern-Einstiegsbereiche sollen beim Hochscrollen hinter dem festen Startmotiv verschwinden. Nur die Motivfläche verdeckt sie, nicht der ganze dunkle Hintergrund.
+
+**Why:** Der Nutzer hat diese begrenzte Abdeckung ausdrücklich bestätigt; die globale Hintergrundebene zu verschieben könnte normale Boards, Chat und Dialoge beeinflussen.
+
+**How to apply:** Nur die inaktiven Bereiche am tatsächlichen sichtbaren Bildrand weich maskieren. Die bestehende feste Hintergrundebene und die aktiven Starterkarten unverändert lassen. Nach der Skin-Aktivierung sämtliche Maskierung entfernen. Echte iPhone-Darstellung bleibt unabhängig von DOM- und Geometrietests zu prüfen.
+
 Kein gelber Erklärungstext über den Startkarten. Die drei Karten stehen unter der eingebetteten Zeile „Euer Familienabenteuer startet hier“, danach folgt zunächst „Erste Aufgabe erstellen“. Nach erfolgreicher Erstellung verschwindet dieser Button vollständig; die Karten zentrieren sich vertikal zwischen Schrift und echten Dashboard-Buttons.
 
 **Why:** Der Nutzer hat am 24. Oktober 2026 die Anordnung an die Dashboard-Integration angepasst und das Zentrieren nach Wegfall des ersten Aufgabenbuttons ausdrücklich verlangt.
