@@ -1,0 +1,11 @@
+/* Only the starter controls are fixed. Empty areas pass gestures through to the
+   original board; no overflow/touch lock is applied to its scroll container. */
+.lc-fixed-starter {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+}
+.lc-fixed-starter button,
+.lc-fixed-starter a {
+  pointer-events: auto;
+}

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { Check, ChevronRight, Gift, Loader2, RefreshCw, Star, Trophy } from "lucide-react";
 import { BackgroundLayerPortal } from "@/components/background-layer";
+import { FixedStarterSurface } from "@/components/fixed-starter-surface";
 import { isStandardSkin } from "@shared/skin-config";
 import {
   getKidStarterHeroUrl,
@@ -101,6 +102,7 @@ export function ChildStarterHeroes(p: ChildStarterHeroesProps) {
   const confirm = () => { if (canConfirm && selected) p.onChoose(selected); };
 
   return (
+    <FixedStarterSurface>
     <section className="lc-kh" aria-labelledby="lc-kh-title" data-testid="child-starter-heroes">
       <h1 id="lc-kh-title" className="lc-kh-sr">{t("kidStart.bannerAlt", "Wähle deinen ersten Helden. Finde die 48 Sterne und schalte die Little Champs Legacy frei.")}</h1>
       <div className="lc-kh-spacer" aria-hidden="true" />
@@ -159,6 +161,7 @@ export function ChildStarterHeroes(p: ChildStarterHeroesProps) {
         </Link>
       </nav>
     </section>
+    </FixedStarterSurface>
   );
 }
 

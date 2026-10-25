@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Plus, ChevronRight, Lock, Loader2 } from "lucide-react";
 import { getSkinBackgroundUrl, getSkinImageUrl } from "@/lib/skins";
 import { BackgroundLayerPortal } from "@/components/background-layer";
+import { FixedStarterSurface } from "@/components/fixed-starter-surface";
 import { getParentStartArtworkUrl } from "@/lib/start-artwork";
 import "./parent-start-screen.css";
 
@@ -78,6 +79,7 @@ export function ParentStartBackdrop() {
 export function ParentStartScreen(p: ParentStartScreenProps) {
   const { t } = useTranslation();
   return (
+    <FixedStarterSurface className="lg:col-span-3" surfaceClassName="lc-dashboard-start">
     <section className={`lc-start lg:col-span-3 ${p.taskCreated ? "lc-start--unlocked" : ""}`} aria-labelledby="lc-start-title" data-testid="parent-start-screen">
       <h1 id="lc-start-title" className="lc-sr">{t("parentStart.srTitle", "Willkommen bei Little Champs. Euer Familienabenteuer startet hier.")}</h1>
       <div className="lc-start__spacer" aria-hidden="true" />
@@ -99,6 +101,7 @@ export function ParentStartScreen(p: ParentStartScreenProps) {
         )}
       </div>
     </section>
+    </FixedStarterSurface>
   );
 }
 
