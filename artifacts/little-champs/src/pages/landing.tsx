@@ -43,7 +43,7 @@ const floatKeyframes = `
 .hk-platform svg { width: 17px; height: 17px; flex-shrink: 0; color: rgb(13, 170, 229); }
 .hk-platform--soon { background: rgb(255, 243, 217); }
 .hk-platform--soon svg { color: rgb(210, 69, 0); }
-@media (min-width: 1024px) {
+@media (min-width: 1440px) {
   .hk-hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; }
   .hk-hero-copy { text-align: left; }
   .hk-hero-subtitle { margin-left: 0; margin-right: 0; }

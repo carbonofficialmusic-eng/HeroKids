@@ -86,3 +86,4 @@
 - [Kompakte Handy-Skin-Galerie](phone-skin-gallery-layout.md) — kleinere Vorschau und Zähler im Hochformat, damit das Kartenfeld bereits ohne Scrollen beginnt.
 - [Scrollbarer Web-Einstieg](web-onboarding-scroll.md) — gleiche Anordnung für beide Boards; Motiv und Auswahl scrollen gemeinsam, inaktive Inhalte verborgen; native App unverändert.
 - [Plattformen auf der Landingpage](landing-platform-positioning.md) — Web, iOS und iPad als verfügbar nennen; LG TV ausdrücklich als bald verfügbar ankündigen.
+- [Landingpage mit Seitenabstand](landing-responsive-spacing.md) — zweispaltig erst mit sichtbarem Freiraum neben dem begrenzten Inhalt, nicht schon bei knapper Desktopbreite.
