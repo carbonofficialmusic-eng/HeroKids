@@ -3,9 +3,9 @@ name: Umfang des Kinder-Einstiegs
 description: Bestätigte zeitliche Begrenzung und Medienregeln für den geplanten Einstieg mit Starterhelden.
 ---
 
-Die Starterauswahl muss nicht die ganze Bildschirmhöhe ausfüllen. Ihre Überschrift lautet „Welcher soll es sein?“; die zusätzliche Zeile „0 Sterne gesammelt“ und der Hinweis „Tippe auf einen Helden“ entfallen. Die Fortschrittskacheln darunter bleiben erhalten.
+Die Starterauswahl muss nicht die ganze Bildschirmhöhe ausfüllen. Ihre Überschrift lautet „Tippe auf deinen Helden.“; die zusätzliche Zeile „0 Sterne gesammelt“ und ein separater Tipp-Hinweis entfallen. Die Fortschrittskacheln darunter bleiben erhalten.
 
-**Why:** Der Nutzer hat den Kinder-Einstieg anhand einer iPhone-Aufnahme als zu seitenfüllend beschrieben und diese konkreten Textkürzungen vorgegeben.
+**Why:** Der Nutzer hat den Kinder-Einstieg anhand einer iPhone-Aufnahme als zu seitenfüllend beschrieben und später ausdrücklich „Welcher soll es sein?“ durch „Tippe auf deinen Helden.“ ersetzt. Die Auswahl soll nur einen kleinen Tick kompakter werden, ohne grundlegenden Umbau.
 
 **How to apply:** Die Auswahl kompakt nach ihrem Inhalt bemessen, nicht künstlich auf Bildschirmhöhe strecken. Karten, kostenloser erster Held und Bestätigung bleiben funktionsfähig; diese Änderung gilt auch für die native Kinderansicht.
 

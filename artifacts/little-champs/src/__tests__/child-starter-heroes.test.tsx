@@ -39,7 +39,7 @@ it("selects one original normal hero locally and confirms only with the CTA", ()
   expect(confirm.disabled).toBe(false);
   expect(screen.queryByTestId("text-starter-stars")).toBeNull();
   expect(screen.queryByText("Tippe auf einen Helden.")).toBeNull();
-  expect(screen.getByRole("heading", { name: "Welcher soll es sein?" })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Tippe auf deinen Helden." })).toBeTruthy();
   expect(screen.getByText("Erster Held kostenlos")).toBeTruthy();
   expect(screen.getByText("Erster Held kostenlos")).toBeTruthy();
   fireEvent.click(confirm);

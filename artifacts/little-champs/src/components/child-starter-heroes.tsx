@@ -113,7 +113,7 @@ export function ChildStarterHeroes(p: ChildStarterHeroesProps) {
       <div className="lc-kh-box">
         <h2 className="lc-kh-boxtitle">
           <Star size={16} className="lc-kh-star" aria-hidden="true" />
-          {t("kidStart.boxTitle", "Welcher soll es sein?")}
+          {t("kidStart.boxTitle", "Tippe auf deinen Helden.")}
           <Star size={16} className="lc-kh-star" aria-hidden="true" />
         </h2>
 
@@ -122,7 +122,7 @@ export function ChildStarterHeroes(p: ChildStarterHeroesProps) {
             {[0, 1, 2].map((i) => <div key={i} className="lc-kh-card lc-kh-card--ph"><span className="lc-kh-skel" /></div>)}
           </div>
         ) : (
-          <div className="lc-kh-cards" role="group" aria-label={t("kidStart.boxTitle", "Welcher soll es sein?")}>
+          <div className="lc-kh-cards" role="group" aria-label={t("kidStart.boxTitle", "Tippe auf deinen Helden.")}>
             {options.map((o) => (
               <HeroCard key={o.id} id={o.id} name={o.name} selected={selected === o.id} disabled={busy}
                 onSelect={setSelected} onReady={handleReady} />
