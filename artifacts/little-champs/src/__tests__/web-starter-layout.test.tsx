@@ -92,3 +92,11 @@ it("overrides the later container and max-w-7xl utilities for full-width browser
   expect(css).toMatch(/\.lc-web-start-artwork\s*\{[^}]*width:\s*100vw;/);
   expect(css).toMatch(/\.lc-web-starter\s+\.lc-kh-links\s*\{[^}]*max-width:\s*720px;/);
 });
+
+it("pulses the web hint without losing centering and respects reduced motion", () => {
+  const dir = path.dirname(fileURLToPath(import.meta.url));
+  const css = readFileSync(path.resolve(dir, "../components/web-starter-artwork.css"), "utf8");
+  expect(css).toContain("animation: lc-web-start-pulse 1.8s ease-in-out infinite");
+  expect(css).toContain("transform: translateX(-50%) scale(1.045)");
+  expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.lc-web-start-scroll-hint,\s*\.lc-web-start-scroll-hint svg\s*\{\s*animation: none/);
+});
