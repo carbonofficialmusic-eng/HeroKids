@@ -81,3 +81,14 @@ it("uses shared web geometry and hides only the inactive normal board sections",
   expect(css).toContain(".lc-web-onboarding .lc-start-actions--locked");
   expect(css).not.toContain("overflow-y: hidden");
 });
+
+it("overrides the later container and max-w-7xl utilities for full-width browser artwork", () => {
+  const dir = path.dirname(fileURLToPath(import.meta.url));
+  const css = readFileSync(path.resolve(dir, "../components/web-starter-artwork.css"), "utf8");
+  // Two classes outrank the single-class Tailwind utility rules even when
+  // Vite emits the utility stylesheet after component styles.
+  expect(css).toMatch(/\.lc-web-onboarding\s+\.lc-web-start-container\s*\{[^}]*width:\s*100%;[^}]*max-width:\s*none;/);
+  // Only the controls are capped; the artwork itself remains viewport-wide.
+  expect(css).toMatch(/\.lc-web-start-artwork\s*\{[^}]*width:\s*100vw;/);
+  expect(css).toMatch(/\.lc-web-starter\s+\.lc-kh-links\s*\{[^}]*max-width:\s*720px;/);
+});

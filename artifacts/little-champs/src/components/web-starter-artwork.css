@@ -5,7 +5,8 @@
   min-width: 0;
   padding-bottom: 2rem;
 }
-.lc-web-start-container {
+.lc-web-onboarding .lc-web-start-container {
+  width: 100%;
   max-width: none;
   padding-left: 0 !important;
   padding-right: 0 !important;
