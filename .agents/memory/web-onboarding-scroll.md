@@ -14,3 +14,9 @@ Das Startmotiv soll auch beim Maximieren des Browserfensters bis zur gesamten Fe
 **Why:** Der Nutzer hat die seitliche Begrenzung anhand mehrerer Fenstergrößen beanstandet und die Beschränkung auf die Phase vor der ersten Skin-Auswahl noch einmal klargestellt.
 
 **How to apply:** Vollbreitenregeln ausschließlich an den aktiven Web-Einstieg binden; keine allgemeinen Container-, Board- oder Skin-Hintergrundregeln verändern.
+
+Der Abwärtshinweis soll gut erkennbar näher am unteren Fensterrand stehen, nicht klein mitten über dem eingebetteten Willkommenstitel. Seine Beschriftung folgt der gewählten App-Sprache.
+
+**Why:** Der Nutzer hat die unauffällige, über der Bildschrift liegende Schaltfläche anhand eines Screenshots beanstandet und einen auffälligeren sprachabhängigen Hinweis verlangt.
+
+**How to apply:** Den Hinweis nur im Web-Einstieg bei noch nicht sichtbarer Auswahl zeigen. Klick weiterhin direkt zur Auswahl führen; Bewegungsreduktion und Platz für die mobile Navigation respektieren.

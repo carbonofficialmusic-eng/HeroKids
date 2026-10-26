@@ -24,6 +24,7 @@
     "rewardsLink": "보물상자 속 보상 {{count}}개"
   },
   "parentStart": {
+    "scrollDown": "아래로 스크롤",
     "chooseSkin": "카드 고르기",
     "cardEarned": "첫 번째 스킨 카드를 획득했어요!",
     "chooseUnlockedCard": "세 카드가 모두 잠금 해제되었어요. 가장 마음에 드는 카드를 골라보세요!",

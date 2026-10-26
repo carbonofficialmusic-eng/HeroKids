@@ -24,6 +24,7 @@
     "rewardsLink": "{{count}} Belohnungen in der Schatzkiste"
   },
   "parentStart": {
+    "scrollDown": "Weiter nach unten",
     "chooseSkin": "Karte aussuchen",
     "cardEarned": "Du hast dir deine erste Skin-Karte verdient!",
     "chooseUnlockedCard": "Die drei Karten sind jetzt freigeschaltet. Such dir deine Lieblingskarte aus!",

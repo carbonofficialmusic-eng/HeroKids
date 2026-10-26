@@ -24,6 +24,7 @@
     "rewardsLink": "{{count}} récompenses dans le coffre"
   },
   "parentStart": {
+    "scrollDown": "Défiler vers le bas",
     "chooseSkin": "Choisir ma carte",
     "cardEarned": "Tu as gagné ta première carte de skin !",
     "chooseUnlockedCard": "Les trois cartes sont débloquées. Choisis ta préférée !",

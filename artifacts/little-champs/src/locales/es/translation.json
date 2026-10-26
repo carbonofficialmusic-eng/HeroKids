@@ -24,6 +24,7 @@
     "rewardsLink": "{{count}} premios en el cofre"
   },
   "parentStart": {
+    "scrollDown": "Desplázate hacia abajo",
     "chooseSkin": "Elegir mi tarjeta",
     "cardEarned": "¡Te has ganado tu primera tarjeta de apariencia!",
     "chooseUnlockedCard": "Las tres tarjetas están desbloqueadas. ¡Elige tu favorita!",

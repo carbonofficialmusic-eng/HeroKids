@@ -7,15 +7,9 @@ import { getParentStartArtworkUrl } from "@/lib/start-artwork";
 import { getKidStarterBannerUrl } from "@/lib/kid-starter-media";
 import "./web-starter-artwork.css";
 
-const scrollLabels: Record<string, string> = {
-  de: "Weiter nach unten", en: "Scroll down", fr: "Faire défiler vers le bas",
-  es: "Desliza hacia abajo", it: "Scorri verso il basso", nl: "Scroll omlaag",
-  pt: "Deslize para baixo", pl: "Przewiń w dół", tr: "Aşağı kaydır",
-};
-
 /** Browser-only artwork in the same scroll flow as the real starter controls. */
 export function WebStarterArtwork({ surface }: { surface: "parent" | "child" }) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const language = i18n?.resolvedLanguage || i18n?.language || "en";
   const native = isNativePlatform();
   const artwork = useRef<HTMLDivElement>(null);
@@ -70,8 +64,8 @@ export function WebStarterArtwork({ surface }: { surface: "parent" | "child" }) 
       </div>
       {showHint && root && createPortal(
         <button type="button" className="lc-web-start-scroll-hint" onClick={scrollToSelection} data-testid="button-starter-scroll-down">
-          <span>{scrollLabels[language.split("-")[0]] || scrollLabels.en}</span>
-          <ChevronDown size={18} aria-hidden="true" />
+          <span>{t("parentStart.scrollDown", { defaultValue: "Scroll down" })}</span>
+          <ChevronDown size={24} aria-hidden="true" />
         </button>, root,
       )}
     </>

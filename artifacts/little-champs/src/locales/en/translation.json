@@ -24,6 +24,7 @@
     "rewardsLink": "{{count}} rewards in the treasure chest"
   },
   "parentStart": {
+    "scrollDown": "Scroll down",
     "chooseSkin": "Choose my card",
     "cardEarned": "You've earned your first skin card!",
     "chooseUnlockedCard": "All three cards are now unlocked. Pick your favorite!",

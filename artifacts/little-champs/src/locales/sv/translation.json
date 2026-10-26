@@ -24,6 +24,7 @@
     "rewardsLink": "{{count}} belöningar i skattkistan"
   },
   "parentStart": {
+    "scrollDown": "Rulla nedåt",
     "chooseSkin": "Välj mitt kort",
     "cardEarned": "Du har förtjänat ditt första skin-kort!",
     "chooseUnlockedCard": "Alla tre kort är upplåsta. Välj din favorit!",

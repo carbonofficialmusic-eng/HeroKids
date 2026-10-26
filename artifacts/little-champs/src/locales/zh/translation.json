@@ -24,6 +24,7 @@
     "rewardsLink": "宝箱里有 {{count}} 个奖励"
   },
   "parentStart": {
+    "scrollDown": "向下滚动",
     "chooseSkin": "挑选卡片",
     "cardEarned": "你赢得了第一张皮肤卡！",
     "chooseUnlockedCard": "三张卡片已解锁。选一张你最喜欢的吧！",

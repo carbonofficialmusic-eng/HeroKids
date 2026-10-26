@@ -24,6 +24,7 @@
     "rewardsLink": "宝箱のごほうび {{count}}個"
   },
   "parentStart": {
+    "scrollDown": "下にスクロール",
     "chooseSkin": "カードを選ぶ",
     "cardEarned": "初めてのスキンカードを獲得しました！",
     "chooseUnlockedCard": "3枚のカードが解放されました。お気に入りを選びましょう！",

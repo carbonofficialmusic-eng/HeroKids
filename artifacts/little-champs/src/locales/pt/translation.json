@@ -24,6 +24,7 @@
     "rewardsLink": "{{count}} recompensas no baú"
   },
   "parentStart": {
+    "scrollDown": "Rola para baixo",
     "chooseSkin": "Escolher o meu cartão",
     "cardEarned": "Ganhaste o teu primeiro cartão de visual!",
     "chooseUnlockedCard": "Os três cartões estão desbloqueados. Escolhe o teu favorito!",

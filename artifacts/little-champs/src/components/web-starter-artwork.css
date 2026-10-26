@@ -48,25 +48,40 @@
 .lc-web-start-scroll-hint {
   position: fixed;
   left: 50%;
-  bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 30;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .5rem;
-  min-height: 44px;
+  gap: .75rem;
+  min-height: 56px;
   max-width: calc(100vw - 2rem);
-  padding: .5rem 1rem;
-  border: 1px solid rgb(255 255 255 / .35);
+  padding: .75rem 1.5rem;
+  border: 2px solid #fff0a8;
   border-radius: 999px;
-  background: rgb(12 23 52 / .92);
-  color: white;
-  font-size: .875rem;
-  box-shadow: 0 4px 18px rgb(0 0 0 / .25);
+  background: linear-gradient(180deg, #ffe581, #f5bf27);
+  color: #152346;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 0 0 5px rgb(12 23 52 / .65), 0 8px 28px rgb(0 0 0 / .45);
 }
 .lc-web-start-scroll-hint:focus-visible { outline: 3px solid #f9cf44; outline-offset: 3px; }
+.lc-web-start-scroll-hint svg {
+  flex-shrink: 0;
+  animation: lc-web-start-arrow 1.6s ease-in-out infinite;
+}
+@keyframes lc-web-start-arrow {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lc-web-start-scroll-hint svg { animation: none; }
+}
 @media (max-width: 640px) {
+  .lc-web-start-scroll-hint { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
   .lc-web-start-artwork { height: calc(100vw * 400 / 640); }
   .lc-web-start-artwork__image { height: calc(100vw * 559 / 640); }
   .lc-web-start-artwork__image img { width: 160%; margin-left: -30%; }
