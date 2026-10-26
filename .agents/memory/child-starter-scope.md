@@ -3,6 +3,12 @@ name: Umfang des Kinder-Einstiegs
 description: Bestätigte zeitliche Begrenzung und Medienregeln für den geplanten Einstieg mit Starterhelden.
 ---
 
+Die Starterauswahl muss nicht die ganze Bildschirmhöhe ausfüllen. Ihre Überschrift lautet „Welcher soll es sein?“; die zusätzliche Zeile „0 Sterne gesammelt“ und der Hinweis „Tippe auf einen Helden“ entfallen. Die Fortschrittskacheln darunter bleiben erhalten.
+
+**Why:** Der Nutzer hat den Kinder-Einstieg anhand einer iPhone-Aufnahme als zu seitenfüllend beschrieben und diese konkreten Textkürzungen vorgegeben.
+
+**How to apply:** Die Auswahl kompakt nach ihrem Inhalt bemessen, nicht künstlich auf Bildschirmhöhe strecken. Karten, kostenloser erster Held und Bestätigung bleiben funktionsfähig; diese Änderung gilt auch für die native Kinderansicht.
+
 Das neue heldenzentrierte Kinderlayout erscheint nur beim ersten Einstieg bis zur erfolgreichen Heldenwahl. Es liegt wie der Eltern-Einstieg direkt auf dem echten Kinderboard und ist keine separate Startseite; die bestehenden Funktionen darunter bleiben erhalten. Nach erfolgreichem Ausrüsten verschwinden Startbild und Starterhelden-Box, und das Dashboard erscheint wieder im gewohnten Look mit Logo, Profilanzeige und regulärem Heldenhintergrund.
 
 **Why:** Der Nutzer hat ausdrücklich „Nur beim ersten Einstieg bis zur Heldenwahl“ gewählt, die Integration ins richtige Kinderboard wie beim Elternboard klargestellt und den vorzeitigen Umbau gestoppt, um zuerst den Plan abzustimmen.

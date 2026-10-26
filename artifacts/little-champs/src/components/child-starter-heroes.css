@@ -65,7 +65,6 @@
 .lc-kh-foot { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 14px 0 12px;
   font-family: "DM Sans", Fredoka, sans-serif; font-size: .92rem; }
 .lc-kh-foot > span { display: inline-flex; align-items: center; gap: 6px; }
-.lc-kh-divider { width: 1px; height: 18px; background: hsl(205 80% 80% / .35); }
 .lc-kh-error { margin-bottom: 10px; padding: 8px 12px; border-radius: 12px; text-align: center; font-size: .88rem;
   background: hsl(4 75% 45% / .25); border: 1px solid hsl(4 85% 65% / .5); }
 .lc-kh-cta { width: 100%; min-height: 58px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 18px;
@@ -77,7 +76,6 @@
 .lc-kh-cta:disabled { opacity: .55; cursor: not-allowed; }
 .lc-kh-cta[aria-busy="true"] { opacity: .9; }
 .lc-kh-cta:focus-visible { outline: 3px solid hsl(48 100% 90%); outline-offset: 3px; }
-.lc-kh-hint { margin-top: 8px; text-align: center; font-size: .82rem; opacity: .75; font-family: "DM Sans", Fredoka, sans-serif; }
 @media (max-width: 380px) { .lc-kh-card__name { font-size: .74rem; } .lc-kh-cards { gap: 7px; } }
 @media (orientation: landscape) and (max-height: 520px) { .lc-kh-cards { max-width: 520px; margin: 0 auto; } }
 @media (min-width: 768px) { .lc-kh-cards { gap: 16px; max-width: 620px; margin: 0 auto; } .lc-kh-cta { max-width: 520px; margin: 0 auto; } }

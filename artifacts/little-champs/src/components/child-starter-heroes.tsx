@@ -113,7 +113,7 @@ export function ChildStarterHeroes(p: ChildStarterHeroesProps) {
       <div className="lc-kh-box">
         <h2 className="lc-kh-boxtitle">
           <Star size={16} className="lc-kh-star" aria-hidden="true" />
-          {t("kidStart.boxTitle", "Deine Starterhelden")}
+          {t("kidStart.boxTitle", "Welcher soll es sein?")}
           <Star size={16} className="lc-kh-star" aria-hidden="true" />
         </h2>
 
@@ -122,7 +122,7 @@ export function ChildStarterHeroes(p: ChildStarterHeroesProps) {
             {[0, 1, 2].map((i) => <div key={i} className="lc-kh-card lc-kh-card--ph"><span className="lc-kh-skel" /></div>)}
           </div>
         ) : (
-          <div className="lc-kh-cards" role="group" aria-label={t("kidStart.boxTitle", "Deine Starterhelden")}>
+          <div className="lc-kh-cards" role="group" aria-label={t("kidStart.boxTitle", "Welcher soll es sein?")}>
             {options.map((o) => (
               <HeroCard key={o.id} id={o.id} name={o.name} selected={selected === o.id} disabled={busy}
                 onSelect={setSelected} onReady={handleReady} />
@@ -131,9 +131,6 @@ export function ChildStarterHeroes(p: ChildStarterHeroesProps) {
         )}
 
         <div className="lc-kh-foot">
-          <span data-testid="text-starter-stars"><Star size={18} className="lc-kh-star" aria-hidden="true" />
-            {t("kidStart.starsCollected", { count: p.starsFound, defaultValue: "{{count}} Sterne gesammelt" })}</span>
-          <span className="lc-kh-divider" aria-hidden="true" />
           <span><Gift size={18} className="lc-kh-gift" aria-hidden="true" />{t("kidStart.firstFree", "Erster Held kostenlos")}</span>
         </div>
 
@@ -144,7 +141,6 @@ export function ChildStarterHeroes(p: ChildStarterHeroesProps) {
           {busy ? <><Loader2 size={20} className="animate-spin" /> {t("kidStart.activating", "Dein Held kommt...")}</>
             : <>{p.error ? t("kidStart.retryChoose", "Nochmal versuchen") : t("kidStart.cta", "Ersten Helden wählen")} <ChevronRight size={22} /></>}
         </button>
-        {!selected && !busy && <p className="lc-kh-hint">{t("kidStart.hint", "Tippe auf einen Helden.")}</p>}
       </div>
 
       <nav className="lc-kh-links" aria-label={t("kidStart.linksLabel", "Dein Fortschritt")}>
