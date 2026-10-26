@@ -9,6 +9,12 @@ Die Starterauswahl muss nicht die ganze Bildschirmhöhe ausfüllen. Ihre Übersc
 
 **How to apply:** Die Auswahl kompakt nach ihrem Inhalt bemessen, nicht künstlich auf Bildschirmhöhe strecken. Karten, kostenloser erster Held und Bestätigung bleiben funktionsfähig; diese Änderung gilt auch für die native Kinderansicht.
 
+In der nativen Telefon-App soll das echte Kinderboard während der Heldenwahl blass und deaktiviert sichtbar sowie scrollbar bleiben. Das Startmotiv blendet nach unten weich in dieses Board über, wie beim Eltern-Einstieg.
+
+**Why:** Der Nutzer hat ausdrücklich die Wiederherstellung dieser Darstellung auf dem Telefon verlangt, nicht das vollständige Verbergen der Kinder-App hinter einer seitenfüllenden Startfläche.
+
+**How to apply:** Native Bilddarstellung und Browserregeln getrennt behandeln. Die gewünschte Ausblendung inaktiver Inhalte im Web bleibt bestehen; die Eingabesperre des nativen Boards endet erst nach abgeschlossener Heldenwahl und geladenem regulärem Hintergrund.
+
 Das neue heldenzentrierte Kinderlayout erscheint nur beim ersten Einstieg bis zur erfolgreichen Heldenwahl. Es liegt wie der Eltern-Einstieg direkt auf dem echten Kinderboard und ist keine separate Startseite; die bestehenden Funktionen darunter bleiben erhalten. Nach erfolgreichem Ausrüsten verschwinden Startbild und Starterhelden-Box, und das Dashboard erscheint wieder im gewohnten Look mit Logo, Profilanzeige und regulärem Heldenhintergrund.
 
 **Why:** Der Nutzer hat ausdrücklich „Nur beim ersten Einstieg bis zur Heldenwahl“ gewählt, die Integration ins richtige Kinderboard wie beim Elternboard klargestellt und den vorzeitigen Umbau gestoppt, um zuerst den Plan abzustimmen.

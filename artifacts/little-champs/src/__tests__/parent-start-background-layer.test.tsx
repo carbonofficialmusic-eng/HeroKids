@@ -6,9 +6,23 @@ import i18n from "@/i18n";
 import { BackgroundLayerContext } from "@/components/background-layer";
 import { ParentStartBackdrop } from "@/components/parent-start-screen";
 import { ChildStarterBackdrop } from "@/components/child-starter-heroes";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 beforeEach(async () => { await i18n.changeLanguage("de"); });
 afterEach(async () => { cleanup(); document.body.innerHTML = ""; await i18n.changeLanguage("en"); });
+
+it("bounds the native child backdrop to its artwork and fades the solid layer into the inert board", () => {
+  const dir = path.dirname(fileURLToPath(import.meta.url));
+  const css = readFileSync(path.resolve(dir, "../components/child-starter-heroes.css"), "utf8");
+  const backdrop = css.match(/\.lc-kh-hero\s*\{([^}]+)\}/)?.[1];
+  expect(backdrop).toContain("height: calc(var(--kh-w) * 558 / 1024)");
+  expect(backdrop).not.toMatch(/bottom\s*:\s*0/);
+  expect(backdrop).toContain("-webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent)");
+  expect(backdrop).toContain("mask-image: linear-gradient(to bottom, #000 78%, transparent)");
+  expect(css).toMatch(/@media \(max-width: 640px\)\s*\{\s*\.lc-kh-hero\s*\{\s*height: calc\(100vw \* 558 \/ 640\)/);
+});
 
 it("paints the welcome artwork in the existing skin background, outside clipped page content", () => {
   const background = document.createElement("div");

@@ -20,6 +20,8 @@ it("dims and blocks buttons and links until the skin transition is finished", ()
   expect(gate.hasAttribute("inert")).toBe(true);
   expect(gate.getAttribute("aria-disabled")).toBe("true");
   expect(gate.className).toContain("lc-start-content--locked");
+  expect(gate.hasAttribute("hidden")).toBe(false);
+  expect(gate.style.display).not.toBe("none");
   fireEvent.click(screen.getByText("Create note"));
   expect(fireEvent.click(screen.getByText("Rewards"))).toBe(false);
   expect(action).not.toHaveBeenCalled();
