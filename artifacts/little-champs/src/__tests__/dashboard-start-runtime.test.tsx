@@ -5,6 +5,7 @@ import Dashboard from "@/pages/dashboard";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const fixture = vi.hoisted(() => ({
+  native: false,
   member: {
     id: "runtime-parent", displayName: "Test Parent", role: "parent", familyName: "Runtime Test",
     color: "#0088cc", totalPoints: 0, totalEarned: 0, starsFound: 0,
@@ -14,6 +15,10 @@ const fixture = vi.hoisted(() => ({
   user: { id: "runtime-user", firstName: "Test", onboardingCompletedAt: "2026-01-01" },
 }));
 
+vi.mock("@/lib/platform", async (importOriginal) => ({
+  ...await importOriginal<Record<string, unknown>>(),
+  isNativePlatform: () => fixture.native,
+}));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: fixture.user, isAuthenticated: true, isLoading: false }) }));
 vi.mock("@/hooks/useWebSocket", () => ({ useWebSocket: () => ({}) }));
 vi.mock("@/hooks/useMidnightRefresh", () => ({ useMidnightRefresh: () => {} }));
@@ -47,6 +52,7 @@ vi.mock("@/components/upcoming-appointments", () => ({ UpcomingAppointments: () 
 afterEach(() => {
   cleanup();
   fixture.member.startCompletedAt = null;
+  fixture.native = false;
   window.history.replaceState(null, "", "/");
 });
 
@@ -63,7 +69,8 @@ it("renders an authenticated parent dashboard while the starter offer is active"
   expect(screen.queryByTestId("img-dashboard-logo")).toBeNull();
 });
 
-it("keeps the original large logo and member avatar after the starter offer is complete", () => {
+it.each([false, true])("keeps the completed dashboard and targets the visible pinboard tour control (native=%s)", (native) => {
+  fixture.native = native;
   fixture.member.startCompletedAt = "2026-10-24T10:00:00.000Z";
   const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false, queryFn: () => [] } } });
   client.setQueryData(["/api/family-members/current"], fixture.member);
@@ -80,6 +87,11 @@ it("keeps the original large logo and member avatar after the starter offer is c
   expect(logo.getAttribute("src")).toContain("/images/little-champs-logo.webp");
   expect(screen.getByTestId("avatar-header-parent")).toBeTruthy();
   expect(screen.queryByTestId("parent-start-screen")).toBeNull();
+  const targets = document.querySelectorAll('[data-tour="tour-pinboard"]');
+  expect(targets).toHaveLength(1);
+  expect(targets[0]).toBe(native
+    ? screen.getByTestId("button-scroll-to-pinboard")
+    : document.getElementById("pinboard"));
 });
 
 it("opens a new task directly when arriving from the gallery and consumes the action", () => {

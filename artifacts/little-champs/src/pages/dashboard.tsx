@@ -1556,7 +1556,7 @@ export default function Dashboard() {
                     </Link>
                     <button
                       data-testid="button-scroll-to-pinboard"
-                      data-tour="tour-pinboard"
+                      data-tour={isNativePlatform() ? "tour-pinboard" : undefined}
                       className={`${isNativePlatform() ? "" : "lg:hidden"} lc-icon-button flex items-center gap-2 bg-muted/60 px-3 py-1.5 rounded-xl border border-border cursor-pointer hover-elevate`}
                       onClick={() => {
                         const el = document.getElementById("pinboard");
@@ -2214,7 +2214,7 @@ export default function Dashboard() {
               )}
 
               {/* Pinboard */}
-              <div id="pinboard" className="space-y-2">
+              <div id="pinboard" data-tour={!isNativePlatform() ? "tour-pinboard" : undefined} className="space-y-2">
                 <div className="flex items-center gap-3">
                   <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
                     <img src="/nav-icons/pinboard.png" alt="" className="w-full h-full object-contain drop-shadow-sm" />
