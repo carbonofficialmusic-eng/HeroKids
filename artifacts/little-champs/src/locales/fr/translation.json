@@ -1059,6 +1059,11 @@
     "joining": "Joining..."
   },
   "landing": {
+    "platforms": {
+      "title": "Sur vos appareils, à la maison",
+      "web": "Appli web",
+      "soon": "Bientôt disponible"
+    },
     "getStarted": "Get Started",
     "heroTitle": "Turn Chores into Adventures!",
     "heroSubtitle": "Little Champs makes household tasks fun for the whole family. Kids earn points, climb leaderboards, and win awesome rewards!",

@@ -1105,6 +1105,11 @@
     "linkExistingDevice": "Link Device"
   },
   "landing": {
+    "platforms": {
+      "title": "At home on your devices",
+      "web": "Web app",
+      "soon": "Coming soon"
+    },
     "getStarted": "Get Started",
     "heroTitle": "Turn Chores into Adventures!",
     "heroSubtitle": "Little Champs makes household tasks fun for the whole family. Kids earn points, climb leaderboards, and win awesome rewards!",

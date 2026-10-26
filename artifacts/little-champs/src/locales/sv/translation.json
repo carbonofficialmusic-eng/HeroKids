@@ -1090,6 +1090,11 @@
     "linkExistingDevice": "Länka enhet"
   },
   "landing": {
+    "platforms": {
+      "title": "På era enheter hemma",
+      "web": "Webbapp",
+      "soon": "Kommer snart"
+    },
     "getStarted": "Kom igång",
     "heroTitle": "Gör sysslor till äventyr!",
     "heroSubtitle": "Little Champs gör hushållsuppgifter roliga för hela familjen. Barn tjänar poäng, klättrar på topplistor och vinner fantastiska belöningar!",

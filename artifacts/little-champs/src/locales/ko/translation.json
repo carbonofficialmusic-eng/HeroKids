@@ -1063,6 +1063,11 @@
     "joining": "참여 중..."
   },
   "landing": {
+    "platforms": {
+      "title": "우리 가족의 기기에서",
+      "web": "웹 앱",
+      "soon": "출시 예정"
+    },
     "getStarted": "시작하기",
     "heroTitle": "집안일을 모험으로 바꾸세요!",
     "heroSubtitle": "Little Champs는 온 가족을 위한 재미있는 가사 관리입니다. 아이들은 포인트를 얻고, 리더보드에 올라가며, 멋진 보상을 받습니다!",

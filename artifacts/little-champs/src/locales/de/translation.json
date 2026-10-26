@@ -1105,6 +1105,11 @@
     "linkExistingDevice": "Gerät verknüpfen"
   },
   "landing": {
+    "platforms": {
+      "title": "Auf euren Geräten zu Hause",
+      "web": "Webapp",
+      "soon": "Bald verfügbar"
+    },
     "getStarted": "Loslegen",
     "heroTitle": "Verwandle Hausarbeiten in Abenteuer!",
     "heroSubtitle": "Little Champs macht Haushaltsaufgaben zum Spaß für die ganze Familie. Kinder sammeln Punkte, klettern in Bestenlisten und gewinnen tolle Belohnungen!",

@@ -1091,6 +1091,11 @@
     "linkExistingDevice": "Vincular Dispositivo"
   },
   "landing": {
+    "platforms": {
+      "title": "Nos vossos dispositivos",
+      "web": "App web",
+      "soon": "Em breve"
+    },
     "getStarted": "Começar",
     "heroTitle": "Transforme Tarefas em Aventuras!",
     "heroSubtitle": "Little Champs torna as tarefas domésticas divertidas para toda a família. As crianças ganham pontos, sobem no ranking e ganham recompensas incríveis!",

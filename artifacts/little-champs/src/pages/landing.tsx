@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Star, CheckCircle2, Shield, Heart, ArrowRight, Play, Gamepad2, Gift, Sparkles, Loader2, Smartphone, Check, Trophy, Users, Crown, Instagram, ExternalLink } from "lucide-react";
+import { Star, CheckCircle2, Shield, Heart, ArrowRight, Play, Gamepad2, Gift, Sparkles, Loader2, Smartphone, Monitor, Tablet, Tv, Check, Trophy, Users, Crown, Instagram, ExternalLink } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { useToast } from "@/hooks/use-toast";
@@ -34,6 +34,21 @@ const floatKeyframes = `
 .hk-float  { animation: hk-float  6s ease-in-out infinite; }
 .hk-float2 { animation: hk-float2 7s ease-in-out infinite 1s; }
 .hk-display { font-family: 'Bricolage Grotesque', 'Nunito', sans-serif; letter-spacing: -0.02em; }
+.hk-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; max-width: 1280px; margin: 0 auto; }
+.hk-hero-copy { min-width: 0; text-align: center; }
+.hk-hero-subtitle { margin: 0 auto 2rem; }
+.hk-hero-actions, .hk-hero-proof, .hk-platforms { justify-content: center; }
+.hk-platforms { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+.hk-platform { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .7rem; border: 1px solid rgb(236, 217, 198); border-radius: .7rem; background: rgb(255, 255, 255); font-size: .8rem; font-weight: 700; }
+.hk-platform svg { width: 17px; height: 17px; flex-shrink: 0; color: rgb(13, 170, 229); }
+.hk-platform--soon { background: rgb(255, 243, 217); }
+.hk-platform--soon svg { color: rgb(210, 69, 0); }
+@media (min-width: 1024px) {
+  .hk-hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; }
+  .hk-hero-copy { text-align: left; }
+  .hk-hero-subtitle { margin-left: 0; margin-right: 0; }
+  .hk-hero-actions, .hk-hero-proof, .hk-platforms { justify-content: flex-start; }
+}
 @media (max-width: 540px) { .hk-nav-pricing { display: none !important; } }
 `;
 
@@ -139,10 +154,10 @@ export default function Landing() {
 
       {/* ── Hero ── */}
       <section style={{ position: "relative", padding: "4rem 1rem 5rem", overflow: "hidden", zIndex: 1 }}>
-        <div style={{ maxWidth: 1152, margin: "0 auto", display: "grid", gap: "3rem", alignItems: "center", gridTemplateColumns: "1fr" }} className="lg:grid-cols-2">
+        <div className="hk-hero-grid" data-testid="landing-hero-grid">
 
           {/* Left: copy */}
-          <div style={{ textAlign: "center" }} className="lg:text-left">
+          <div className="hk-hero-copy">
             <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 16px", borderRadius: 999, background: C.bgCard, border: `1px solid ${C.border}`, marginBottom: 28, color: C.fgMuted, fontSize: "0.875rem", fontWeight: 700 }}>
               <Sparkles style={{ width: 14, height: 14, color: C.yellow }} />
               {t('landing.hero.badge')}
@@ -152,10 +167,10 @@ export default function Landing() {
               <br />
               <span style={{ color: C.orange }}>{t('landing.hero.title2')}</span>
             </h1>
-            <p style={{ fontSize: "1.1rem", color: C.fgMuted, marginBottom: "2rem", maxWidth: 460, lineHeight: 1.7, margin: "0 auto 2rem" }} className="lg:mx-0" data-testid="text-hero-subtitle">
+            <p style={{ fontSize: "1.1rem", color: C.fgMuted, maxWidth: 460, lineHeight: 1.7 }} className="hk-hero-subtitle" data-testid="text-hero-subtitle">
               {t('landing.heroSubtitle')}
             </p>
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }} className="lg:justify-start">
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }} className="hk-hero-actions">
               <button
                 onClick={() => document.getElementById("auth-panel")?.scrollIntoView({ behavior: "smooth" })}
                 style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "0 2rem", height: 52, borderRadius: 999, background: C.orange, color: "#fff", fontWeight: 800, fontSize: "1rem", border: "none", cursor: "pointer", boxShadow: `0 8px 24px -8px ${C.orange}88` }}
@@ -169,7 +184,16 @@ export default function Landing() {
                 <Play style={{ width: 14, height: 14, fill: C.fg }} /> {t('landing.hero.ctaSecondary')}
               </button>
             </div>
-            <div style={{ marginTop: "1.75rem", display: "flex", alignItems: "center", gap: 10, justifyContent: "center", fontSize: "0.875rem", color: C.fgMuted, fontWeight: 600 }} className="lg:justify-start">
+            <div style={{ marginTop: "1.75rem", color: C.fgMuted }} data-testid="landing-platforms">
+              <p style={{ fontSize: ".875rem", fontWeight: 700 }}>{t("landing.platforms.title")}</p>
+              <div className="hk-platforms">
+                <span className="hk-platform"><Monitor aria-hidden="true" />{t("landing.platforms.web")}</span>
+                <span className="hk-platform"><Smartphone aria-hidden="true" />iOS App</span>
+                <span className="hk-platform"><Tablet aria-hidden="true" />iPad App</span>
+                <span className="hk-platform hk-platform--soon"><Tv aria-hidden="true" />LG TV · {t("landing.platforms.soon")}</span>
+              </div>
+            </div>
+            <div style={{ marginTop: "1.75rem", display: "flex", alignItems: "center", gap: 10, fontSize: "0.875rem", color: C.fgMuted, fontWeight: 600 }} className="hk-hero-proof">
               <div style={{ display: "flex" }}>
                 {[1,2,3,4].map(i => (
                   <div key={i} style={{ width: 30, height: 30, borderRadius: "50%", border: `2px solid ${C.bg}`, background: C.bgCard, marginLeft: i > 1 ? -8 : 0, overflow: "hidden" }}>

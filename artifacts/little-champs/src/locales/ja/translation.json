@@ -1059,6 +1059,11 @@
     "joining": "Joining..."
   },
   "landing": {
+    "platforms": {
+      "title": "いつものデバイスで",
+      "web": "Webアプリ",
+      "soon": "近日公開"
+    },
     "getStarted": "Get Started",
     "heroTitle": "Turn Chores into Adventures!",
     "heroSubtitle": "Little Champs makes household tasks fun for the whole family. Kids earn points, climb leaderboards, and win awesome rewards!",
