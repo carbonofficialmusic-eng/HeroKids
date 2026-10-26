@@ -81,11 +81,11 @@ Der Eltern-Einstieg liegt direkt auf dem echten Dashboard und ersetzt nur dessen
 
 **How to apply:** Dashboard unterhalb der ersetzten Kopfinhalte nicht verstecken und Aktionen oder Punktestände nicht im Einstieg duplizieren. Sichtbare Navigation darf die verbindliche Reihenfolge Aufgabenerstellung, Skin-Auswahl und Tourstart nicht überspringen.
 
-Die Startillustration bleibt fest. Im aktuellen Layout-Test bleiben auch die drei Eltern-Startkarten samt Aufgabenbutton sowie die Kinder-Heldenauswahl mit ihren drei Zählern fest. Nur die blassen, deaktivierten Board-Bereiche darunter scrollen weiterhin. Der Familienchat bleibt die originale ein- und ausklappbare Leiste.
+Nur in der nativen App bleibt die Startillustration fest. Dort bleiben im aktuellen Layout-Test auch die drei Eltern-Startkarten samt Aufgabenbutton sowie die Kinder-Heldenauswahl mit ihren drei Zählern fest; die blassen, deaktivierten Bereiche darunter scrollen weiterhin. Für Browser gilt stattdessen die bestätigte Richtung in web-onboarding-scroll.md. Der originale Familienchat bleibt erhalten.
 
 **Why:** Der Nutzer hat am 25. Oktober 2026 die Fixierung der neuen Elemente zum Testen gewünscht und ausdrücklich klargestellt: Der deaktivierte Bereich soll weiterhin scrollen, nur die neuen Elemente nicht.
 
-**How to apply:** Keine globale Scrollsperre und keine separate Scrollfläche einführen. Fixierung auf den sichtbaren Einstieg begrenzen; normale Boards, Dialoge und die originale Chatleiste unverändert lassen. Diese Testrichtung ist noch keine bestätigte dauerhafte Gestaltung.
+**How to apply:** Keine globale Scrollsperre und keine separate Scrollfläche einführen. Die native Fixierung auf den sichtbaren Einstieg begrenzen. Die Browser-Anpassung vom 26. Oktober 2026 nicht auf die native App übertragen.
 
 Das Startmotiv verwendet dieselbe feste Hintergrundebene wie die normalen Skins, keine zusätzliche fixe Bildebene innerhalb des scrollenden Dashboards.
 

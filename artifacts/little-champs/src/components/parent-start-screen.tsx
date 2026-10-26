@@ -4,6 +4,8 @@ import { Plus, ChevronRight, Lock, Loader2 } from "lucide-react";
 import { getSkinBackgroundUrl, getSkinImageUrl } from "@/lib/skins";
 import { BackgroundLayerPortal } from "@/components/background-layer";
 import { FixedStarterSurface } from "@/components/fixed-starter-surface";
+import { WebStarterArtwork } from "@/components/web-starter-artwork";
+import { isNativePlatform } from "@/lib/platform";
 import { getParentStartArtworkUrl } from "@/lib/start-artwork";
 import "./parent-start-screen.css";
 
@@ -63,6 +65,7 @@ export function StartSkinCard({ id, name, enabled, selecting, onChoose }: { id: 
 export function ParentStartBackdrop() {
   const { i18n } = useTranslation();
   const startBg = getParentStartArtworkUrl(i18n.resolvedLanguage || i18n.language || "en");
+  if (!isNativePlatform()) return null;
   return (
     <BackgroundLayerPortal>
     <div className="lc-start__hero" aria-hidden="true">
@@ -83,6 +86,7 @@ export function ParentStartScreen(p: ParentStartScreenProps) {
     <section className={`lc-start lg:col-span-3 ${p.taskCreated ? "lc-start--unlocked" : ""}`} aria-labelledby="lc-start-title" data-testid="parent-start-screen">
       <h1 id="lc-start-title" className="lc-sr">{t("parentStart.srTitle", "Willkommen bei Little Champs. Euer Familienabenteuer startet hier.")}</h1>
       <div className="lc-start__spacer" aria-hidden="true" />
+      <WebStarterArtwork surface="parent" />
       <div className="lc-start__body">
         <div className="lc-start__cards">
           {p.options.map((o) => (

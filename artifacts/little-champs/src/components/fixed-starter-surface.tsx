@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { isNativePlatform } from "@/lib/platform";
 import "./fixed-starter-surface.css";
 
 /** Reserve the original layout space, but keep starter controls above scrolling content. */
@@ -8,9 +9,10 @@ export function FixedStarterSurface({ children, className = "", surfaceClassName
   const surface = useRef<HTMLDivElement>(null);
   const [bounds, setBounds] = useState<{ top: number; left: number; width: number }>();
   const root = document.getElementById("root");
+  const native = isNativePlatform();
 
   useLayoutEffect(() => {
-    if (!root || !anchor.current) return;
+    if (!native || !root || !anchor.current) return;
     const measure = () => {
       const rect = anchor.current!.getBoundingClientRect();
       // Anchor position in the unscrolled board, not its current scroll position.
@@ -28,8 +30,9 @@ export function FixedStarterSurface({ children, className = "", surfaceClassName
       window.removeEventListener("resize", measure);
       window.visualViewport?.removeEventListener("resize", measure);
     };
-  }, [root]);
+  }, [root, native]);
 
+  if (!native) return <div className={`lc-web-starter ${className} ${surfaceClassName}`}>{children}</div>;
   // Standalone component renders have no application scroll root to pin to.
   if (!root) return <div className={className}>{children}</div>;
 

@@ -338,7 +338,7 @@ export default function Dashboard() {
     staleTime: 5 * 60 * 1000,
   });
   const start = useStartSkin(member);
-  useParentStartOcclusion(start.visible);
+  useParentStartOcclusion(start.visible && isNativePlatform());
   const startBlocksOverlays = !member || start.visible || (!!member.startSkinOptions && !user?.onboardingCompletedAt);
 
   useEffect(() => {
@@ -1374,7 +1374,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className={`lc-dashboard min-h-screen overflow-x-clip ${start.visible ? "lc-dashboard-start" : ""}`}>
+    <div className={`lc-dashboard min-h-screen overflow-x-clip ${start.visible ? `lc-dashboard-start${!isNativePlatform() ? " lc-web-onboarding" : ""}` : ""}`}>
       {start.visible && <ParentStartBackdrop />}
       {/* Header — position:fixed so it never scrolls away in WKWebView */}
       <header
@@ -1448,7 +1448,7 @@ export default function Dashboard() {
         onClose={() => setStartCelebrationMemberId(null)}
       />
       <div
-        className={`container mx-auto max-w-7xl py-8 overflow-x-clip ${start.visible ? "relative z-[1]" : ""} ${isParent ? "pb-[calc(4.5rem+env(safe-area-inset-bottom))]" : ""}`}
+        className={`container mx-auto max-w-7xl py-8 overflow-x-clip ${start.visible ? `relative z-[1]${!isNativePlatform() ? " lc-web-start-container" : ""}` : ""} ${isParent ? "pb-[calc(4.5rem+env(safe-area-inset-bottom))]" : ""}`}
         style={{ paddingTop: `calc(var(--header-h) + var(--sat, env(safe-area-inset-top)) + ${start.visible ? "0rem" : "1rem"})`, paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}
       >
         {isParent ? (
@@ -1515,7 +1515,7 @@ export default function Dashboard() {
               </div>
             )}
             {/* Main Content */}
-            <div className="lg:col-span-2 space-y-6 min-w-0">
+            <div hidden={start.visible && !isNativePlatform()} className="lg:col-span-2 space-y-6 min-w-0">
               {/* Logo and Profile Section */}
               {!start.visible && <div>
                 <div className="mb-4 flex justify-center">

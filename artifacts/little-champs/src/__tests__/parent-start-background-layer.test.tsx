@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, expect, it } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+vi.mock("@/lib/platform", () => ({ isNativePlatform: () => true }));
 import i18n from "@/i18n";
 import { BackgroundLayerContext } from "@/components/background-layer";
 import { ParentStartBackdrop } from "@/components/parent-start-screen";

@@ -4,6 +4,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { ChildStarterHeroes, ChildStarterBackdrop } from "@/components/child-starter-heroes";
 import { BackgroundLayerContext } from "@/components/background-layer";
 import { getKidStarterHeroUrl, getKidStarterBannerUrl } from "@/lib/kid-starter-media";
+vi.mock("@/lib/platform", () => ({ isNativePlatform: () => true }));
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({

@@ -4,6 +4,8 @@ import { Link } from "wouter";
 import { Check, ChevronRight, Gift, Loader2, RefreshCw, Star, Trophy } from "lucide-react";
 import { BackgroundLayerPortal } from "@/components/background-layer";
 import { FixedStarterSurface } from "@/components/fixed-starter-surface";
+import { WebStarterArtwork } from "@/components/web-starter-artwork";
+import { isNativePlatform } from "@/lib/platform";
 import { isStandardSkin } from "@shared/skin-config";
 import {
   getKidStarterHeroUrl,
@@ -77,6 +79,7 @@ function HeroCard({ id, name, selected, disabled, onSelect, onReady }: {
 export function ChildStarterBackdrop() {
   const { t, i18n } = useTranslation();
   const bannerUrl = getKidStarterBannerUrl(i18n.resolvedLanguage || i18n.language || "en");
+  if (!isNativePlatform()) return null;
   return (
     <BackgroundLayerPortal>
       <div className="lc-kh-hero">
@@ -106,6 +109,7 @@ export function ChildStarterHeroes(p: ChildStarterHeroesProps) {
     <section className="lc-kh" aria-labelledby="lc-kh-title" data-testid="child-starter-heroes">
       <h1 id="lc-kh-title" className="lc-kh-sr">{t("kidStart.bannerAlt", "Wähle deinen ersten Helden. Finde die 48 Sterne und schalte die Little Champs Legacy frei.")}</h1>
       <div className="lc-kh-spacer" aria-hidden="true" />
+      <WebStarterArtwork surface="child" />
       <div className="lc-kh-box">
         <h2 className="lc-kh-boxtitle">
           <Star size={16} className="lc-kh-star" aria-hidden="true" />

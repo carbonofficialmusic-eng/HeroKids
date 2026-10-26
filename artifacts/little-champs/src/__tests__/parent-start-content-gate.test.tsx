@@ -54,7 +54,7 @@ it("locks the child board from bonus rewards to the bottom in both layouts, leav
   const mainEnd = dashboard.indexOf("</ParentStartContentGate>", mainStart);
   const main = dashboard.slice(mainStart, mainEnd);
   expect(dashboard.match(/<ParentStartContentGate locked=\{showKidStarter\}/g)).toHaveLength(2);
-  expect(dashboard).toContain('useParentStartOcclusion(showKidStarter, "child")');
+  expect(dashboard).toContain('useParentStartOcclusion(showKidStarter && isNativePlatform(), "child")');
   expect(mainStart).toBeGreaterThan(dashboard.indexOf("<ChildStarterHeroes"));
   expect(main).toContain('id="section-bonus-rewards"');
   expect(main).toContain('id="pinboard"');

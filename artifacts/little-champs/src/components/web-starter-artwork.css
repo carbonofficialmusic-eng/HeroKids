@@ -1,0 +1,72 @@
+/* These classes only exist in browser onboarding, never in Capacitor builds. */
+.lc-web-onboarding { background: hsl(222 62% 11%); }
+.lc-web-starter {
+  position: relative;
+  min-width: 0;
+  padding-bottom: 2rem;
+}
+.lc-web-start-container {
+  max-width: none;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.lc-web-starter .lc-start__spacer,
+.lc-web-starter .lc-kh-spacer { display: none; }
+.lc-web-starter .lc-kh { gap: 0; animation: none; }
+.lc-web-start-artwork {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  /* Both roles reserve the same image area, including the embedded subtitle. */
+  height: calc(100vw * 400 / 1024);
+  pointer-events: none;
+}
+.lc-web-start-artwork__image {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100vw * 559 / 1024);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent);
+}
+.lc-web-start-artwork__image img { display: block; width: 100%; max-width: none; height: auto; }
+.lc-web-starter .lc-start__body,
+.lc-web-starter .lc-kh-box,
+.lc-web-starter .lc-kh-links {
+  position: relative;
+  width: calc(100% - 2rem);
+  max-width: 720px;
+  margin-inline: auto;
+}
+.lc-web-starter .lc-start__body { padding-top: .75rem; }
+.lc-web-starter .lc-kh-box { margin-top: .75rem; }
+.lc-web-starter .lc-kh-links { margin-top: 14px; }
+.lc-web-onboarding .lc-start-actions--locked,
+.lc-web-onboarding .lc-start-content--locked { display: none !important; }
+.lc-web-onboarding .lc-dashboard-responsive-layout { gap: 0; }
+.lc-web-start-scroll-hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  max-width: calc(100vw - 2rem);
+  padding: .5rem 1rem;
+  border: 1px solid rgb(255 255 255 / .35);
+  border-radius: 999px;
+  background: rgb(12 23 52 / .92);
+  color: white;
+  font-size: .875rem;
+  box-shadow: 0 4px 18px rgb(0 0 0 / .25);
+}
+.lc-web-start-scroll-hint:focus-visible { outline: 3px solid #f9cf44; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .lc-web-start-artwork { height: calc(100vw * 400 / 640); }
+  .lc-web-start-artwork__image { height: calc(100vw * 559 / 640); }
+  .lc-web-start-artwork__image img { width: 160%; margin-left: -30%; }
+}

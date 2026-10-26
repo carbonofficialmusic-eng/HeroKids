@@ -1708,7 +1708,7 @@ export default function KidDashboard() {
   else if (kidStarterHeldFor.current && (kidStarterHeldFor.current !== member?.id || kidStart.tourReady)) kidStarterHeldFor.current = null;
   // Held through the image-ready crossfade only for the member who saw the offer.
   const showKidStarter = kidStarterActive || (kidStarterHeldFor.current === member?.id && !kidStart.tourReady && !kidStart.error);
-  useParentStartOcclusion(showKidStarter, "child");
+  useParentStartOcclusion(showKidStarter && isNativePlatform(), "child");
   const memberLoading = memberApiLoading || deviceSessionLoading;
 
   // WebSocket connection for real-time updates
@@ -2339,7 +2339,7 @@ export default function KidDashboard() {
   };
 
   return (
-    <div className={`lc-kid-dashboard min-h-dvh${showKidStarter ? " lc-kid-start" : ""}`}>
+    <div className={`lc-kid-dashboard min-h-dvh${showKidStarter ? ` lc-kid-start${!isNativePlatform() ? " lc-web-onboarding" : ""}` : ""}`}>
       {/* Header — same structure as parent dashboard: fixed, in root stacking context */}
       <header
         data-app-header
@@ -2410,7 +2410,7 @@ export default function KidDashboard() {
 
       {/* Content — paddingTop pushes below fixed header, #root handles scrolling like parent dashboard */}
       <div style={{ paddingTop: 'calc(var(--header-h) + var(--sat, env(safe-area-inset-top)))' }}>
-      <div className="container mx-auto max-w-7xl pt-4 pb-[calc(8rem+env(safe-area-inset-bottom))] relative" style={{ paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
+      <div className={`container mx-auto max-w-7xl pt-4 pb-[calc(8rem+env(safe-area-inset-bottom))] relative${showKidStarter && !isNativePlatform() ? " lc-web-start-container" : ""}`} style={{ paddingTop: showKidStarter && !isNativePlatform() ? 0 : undefined, paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
       <div className="lc-dashboard-responsive-layout grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
       <div className={`${showKidStarter ? "lg:col-span-3" : "lg:col-span-2"} space-y-8 min-w-0 overflow-hidden`}>
         {showKidStarter ? (
