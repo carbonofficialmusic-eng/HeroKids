@@ -1107,7 +1107,10 @@
   "landing": {
     "platforms": {
       "title": "Auf euren Geräten zu Hause",
-      "web": "Webapp",
+      "web": "Web-App",
+      "ios": "iOS-App",
+      "ipad": "iPad-App",
+      "tv": "LG-TV-App",
       "soon": "Bald verfügbar"
     },
     "getStarted": "Loslegen",

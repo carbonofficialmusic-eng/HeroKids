@@ -188,9 +188,9 @@ export default function Landing() {
               <p style={{ fontSize: ".875rem", fontWeight: 700 }}>{t("landing.platforms.title")}</p>
               <div className="hk-platforms">
                 <span className="hk-platform"><Monitor aria-hidden="true" />{t("landing.platforms.web")}</span>
-                <span className="hk-platform"><Smartphone aria-hidden="true" />iOS App</span>
-                <span className="hk-platform"><Tablet aria-hidden="true" />iPad App</span>
-                <span className="hk-platform hk-platform--soon"><Tv aria-hidden="true" />LG TV · {t("landing.platforms.soon")}</span>
+                <span className="hk-platform"><Smartphone aria-hidden="true" />{t("landing.platforms.ios", { defaultValue: "iOS App" })}</span>
+                <span className="hk-platform"><Tablet aria-hidden="true" />{t("landing.platforms.ipad", { defaultValue: "iPad App" })}</span>
+                <span className="hk-platform hk-platform--soon"><Tv aria-hidden="true" />{t("landing.platforms.tv", { defaultValue: "LG TV App" })} · {t("landing.platforms.soon")}</span>
               </div>
             </div>
             <div style={{ marginTop: "1.75rem", display: "flex", alignItems: "center", gap: 10, fontSize: "0.875rem", color: C.fgMuted, fontWeight: 600 }} className="hk-hero-proof">
