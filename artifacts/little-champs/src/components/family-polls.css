@@ -1,4 +1,4 @@
-/* Family polls share goal-card surfaces; the black/orange dashed outline distinguishes them. */
+/* Family polls share goal-card surfaces; the black/blue dashed outline distinguishes them. */
 .lc-polls { display: flex; flex-direction: column; gap: 0.75rem; }
 .lc-polls-subhead { display: flex; align-items: center; gap: 0.5rem; min-height: 2.25rem; }
 .lc-polls-subhead h3 { font-family: Fredoka, var(--font-accent, sans-serif); font-weight: 700; font-size: 1.05rem; flex: 1; min-width: 0; }
@@ -36,8 +36,8 @@ html.dark .lc-polls-kid .lc-poll-card { background: linear-gradient(145deg, #142
   fill: none; stroke-width: 2; stroke-dasharray: 10 18;
 }
 .lc-poll-outline-black { stroke: #000; }
-/* Exact orange used by the landing page's primary actions. */
-.lc-poll-outline-orange { stroke: rgb(255, 93, 0); stroke-dashoffset: -14; }
+/* Cyan-blue from the goal creation buttons. */
+.lc-poll-outline-blue { stroke: #19c9ef; stroke-dashoffset: -14; }
 .lc-poll-head { display: flex; align-items: center; gap: 0.5rem; }
 .lc-poll-icon {
   display: inline-flex; width: 2.1rem; height: 2.1rem; align-items: center; justify-content: center;

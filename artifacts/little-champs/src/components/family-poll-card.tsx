@@ -48,7 +48,7 @@ export function FamilyPollCard({ poll, isParent, pendingOptionId, busy, onVote, 
     <article className={`lc-poll-card${closed ? " is-closed" : ""}`} data-testid={`card-poll-${poll.id}`} aria-label={poll.question}>
       <svg className="lc-poll-outline" aria-hidden="true" focusable="false">
         <rect className="lc-poll-outline-black" x="1.5" y="1.5" rx="16" />
-        <rect className="lc-poll-outline-orange" x="1.5" y="1.5" rx="16" />
+        <rect className="lc-poll-outline-blue" x="1.5" y="1.5" rx="16" />
       </svg>
       <header className="lc-poll-head">
         <span className="lc-poll-icon" aria-hidden="true"><Vote className="h-5 w-5" /></span>
