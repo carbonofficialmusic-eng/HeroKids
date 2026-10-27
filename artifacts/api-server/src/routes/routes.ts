@@ -9,6 +9,7 @@ import bcrypt from "bcrypt";
 import Stripe from "stripe";
 import { formatInTimeZone, fromZonedTime, toZonedTime } from "date-fns-tz";
 import { storage } from "../storage";
+import { registerFamilyPollRoutes } from "../family-polls";
 import { chooseStartSkin, createFirstStartTask } from "../start-skin-onboarding";
 import { isStartPending } from "../start-skin-policy";
 import { verifyTvParentPin } from "../tvParentPin";
@@ -792,6 +793,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
   registerGoogleCalendarRoutes(app);
+  registerFamilyPollRoutes(app, isAuthenticated, getCurrentMemberFromRequest);
 
   // TV family pairing uses a short-lived display code and a separate high-entropy
   // polling secret. Neither credential is ever placed in a URL.

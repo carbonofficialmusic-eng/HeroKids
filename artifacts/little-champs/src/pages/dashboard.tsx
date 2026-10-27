@@ -82,6 +82,10 @@ import { useParentStartOcclusion } from "@/hooks/useParentStartOcclusion";
 import { familyGoalPreview } from "@/lib/family-goal-preview";
 import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
 import "@/components/dashboard-family-goals.css";
+import { useFamilyPolls, useFamilyPollMutations } from "@/hooks/use-family-polls";
+import { FamilyPollsSection } from "@/components/family-polls-section";
+import { FamilyPollDialog } from "@/components/family-poll-dialog";
+import { FamilyCreateChoice } from "@/components/family-create-choice";
 
 // Custom hook for sticky sidebar on desktop
 
@@ -575,6 +579,11 @@ export default function Dashboard() {
   });
 
   const parentGoalPreview = familyGoalPreview(parentGoals, dashboardView);
+  const parentPolls = useFamilyPolls(member);
+  const { create: createPollMutation } = useFamilyPollMutations();
+  const [pollDialogOpen, setPollDialogOpen] = useState(false);
+  useEffect(() => { setPollDialogOpen(false); }, [member?.id]);
+  const showPollError = parentPolls.hasAccess && parentPolls.isError;
 
   // Show celebration modal for recently completed goals that haven't been celebrated yet.
   // This catches members who missed the live WS event (e.g. were on a sub-page).
@@ -1617,7 +1626,8 @@ export default function Dashboard() {
                   )}
                 </div>
                 {/* Row 2: Family Goals, Send Points */}
-                <Link href="/family-goals" className="w-full" aria-disabled={start.visible || undefined} tabIndex={start.visible ? -1 : undefined} onClick={(event) => { if (start.visible) event.preventDefault(); }}>
+                <div className="flex items-stretch gap-2 w-full min-w-0">
+                <Link href="/family-goals" className="flex-1 min-w-0" aria-disabled={start.visible || undefined} tabIndex={start.visible ? -1 : undefined} onClick={(event) => { if (start.visible) event.preventDefault(); }}>
                    <Button variant="card" data-testid="button-family-goals" data-tour="tour-family-goals" className="lc-action-button lc-action-cyan w-full min-h-14 h-auto py-3 justify-start px-4 gap-3 whitespace-normal">
                     <span className="lc-icon-bubble w-6 flex-shrink-0 flex justify-center">
                       <Target className="h-5 w-5" />
@@ -1625,6 +1635,16 @@ export default function Dashboard() {
                     <span className="text-left flex-1 text-sm leading-snug">{t("dashboard.familyGoals")}</span>
                   </Button>
                 </Link>
+                {isParent && parentPolls.hasAccess && (
+                  <FamilyCreateChoice
+                    testId="button-family-create-choice-quick"
+                    disabled={start.visible}
+                    className="lc-icon-button h-auto min-h-14 w-12 bg-card border-2 border-border shadow-sm text-foreground flex-shrink-0"
+                    onGoal={() => navigate("/family-goals?create=goal")}
+                    onPoll={() => setPollDialogOpen(true)}
+                  />
+                )}
+                </div>
                 <Button
                   variant="card"
                   data-testid="button-send-points"
@@ -2114,7 +2134,7 @@ export default function Dashboard() {
             {/* Sidebar - sticky on desktop */}
             <ParentStartContentGate locked={start.visible} className="self-start sticky space-y-6" data-testid="parent-start-sidebar-content" style={{ top: 'calc(var(--header-h) + var(--sat, env(safe-area-inset-top)) + 1rem)' }}>
               {/* Family Goals Widget - shown above pinboard like on kid dashboard */}
-              {parentGoalPreview.visible.length > 0 && (
+              {(parentGoalPreview.visible.length > 0 || parentPolls.polls.length > 0 || showPollError) && (
                 <div id="section-family-goals" className="space-y-3">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
@@ -2123,8 +2143,14 @@ export default function Dashboard() {
                     </div>
                     <h2 className="lc-parent-section-heading text-lg font-bold font-accent">{t("familyGoals.title")}</h2>
                     </div>
-                    <FamilyGoalsViewAll hasMore={parentGoalPreview.hasMore} />
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      {member?.role === "parent" && parentPolls.hasAccess && (
+                        <FamilyCreateChoice testId="button-family-create-choice-section" onGoal={() => navigate("/family-goals?create=goal")} onPoll={() => setPollDialogOpen(true)} />
+                      )}
+                      <FamilyGoalsViewAll hasMore={parentGoalPreview.hasMore} />
+                    </div>
                   </div>
+                  {parentGoalPreview.visible.length > 0 && (
                   <div className={dashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-3"} data-testid="parent-family-goals-grid">
                   {parentGoalPreview.visible.map((goal) => {
                     const progress = Math.min((goal.currentPoints / goal.targetPoints) * 100, 100);
@@ -2211,7 +2237,20 @@ export default function Dashboard() {
                     );
                   })}
                   </div>
+                  )}
+                  {member && (
+                    <FamilyPollsSection key={member.id} member={member} polls={parentPolls.polls} variant="parent" isError={parentPolls.isError} onRetry={() => parentPolls.refetch()} />
+                  )}
                 </div>
+              )}
+              {member?.role === "parent" && (
+                <FamilyPollDialog
+                  key={member.id}
+                  open={pollDialogOpen}
+                  onOpenChange={setPollDialogOpen}
+                  isSubmitting={createPollMutation.isPending}
+                  onSubmit={(input) => createPollMutation.mutate({ memberId: member.id, input }, { onSuccess: () => setPollDialogOpen(false) })}
+                />
               )}
 
               {/* Pinboard */}

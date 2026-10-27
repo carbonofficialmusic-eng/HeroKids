@@ -11,6 +11,78 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /family-polls:
+    parameters:
+      - $ref: "#/components/parameters/PollMember"
+    get:
+      operationId: listFamilyPolls
+      summary: List polls for the authenticated active member
+      responses:
+        "200":
+          description: Polls with server-filtered results
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/FamilyPollView" }
+    post:
+      operationId: createFamilyPoll
+      summary: Create a poll as a parent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/FamilyPollInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FamilyPollIdentity" }
+  /family-polls/{id}/vote:
+    parameters:
+      - $ref: "#/components/parameters/PollMember"
+      - $ref: "#/components/parameters/PollId"
+    post:
+      operationId: voteFamilyPoll
+      summary: Submit or change the active member's vote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/FamilyPollVoteInput" }
+      responses:
+        "200":
+          description: Vote saved
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FamilyPollActionResult" }
+  /family-polls/{id}/close:
+    parameters:
+      - $ref: "#/components/parameters/PollMember"
+      - $ref: "#/components/parameters/PollId"
+    post:
+      operationId: closeFamilyPoll
+      summary: End a poll as a parent
+      responses:
+        "200":
+          description: Poll closed
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FamilyPollActionResult" }
+  /family-polls/{id}:
+    parameters:
+      - $ref: "#/components/parameters/PollMember"
+      - $ref: "#/components/parameters/PollId"
+    delete:
+      operationId: deleteFamilyPoll
+      summary: Delete a poll and its votes as a parent
+      responses:
+        "200":
+          description: Poll deleted
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FamilyPollActionResult" }
   /healthz:
     get:
       operationId: healthCheck
@@ -25,7 +97,82 @@ paths:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
 components:
+  parameters:
+    PollMember:
+      name: X-Poll-Member-Id
+      in: header
+      required: true
+      description: Expected active member; verified against session, never an identity override
+      schema: { type: string }
+    PollId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string }
   schemas:
+    FamilyPollInput:
+      type: object
+      additionalProperties: false
+      required: [question, kind, resultsVisibility, parentsParticipate]
+      properties:
+        question: { type: string, minLength: 1, maxLength: 300 }
+        kind: { type: string, enum: [yes_no, custom] }
+        options:
+          type: array
+          minItems: 2
+          maxItems: 10
+          description: Required only for custom polls; yes/no uses fixed server answers
+          items: { type: string, minLength: 1, maxLength: 120 }
+        resultsVisibility: { type: string, enum: [immediate, after_close] }
+        parentsParticipate: { type: boolean }
+    FamilyPollVoteInput:
+      type: object
+      additionalProperties: false
+      required: [optionId]
+      properties:
+        optionId: { type: string, minLength: 1, maxLength: 64 }
+    FamilyPollIdentity:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string }
+    FamilyPollActionResult:
+      type: object
+      required: [ok]
+      properties:
+        ok: { type: boolean }
+    FamilyPollOption:
+      type: object
+      required: [id, label]
+      properties:
+        id: { type: string }
+        label: { type: string }
+    FamilyPollResults:
+      type: [object, "null"]
+      required: [totalVotes, counts]
+      properties:
+        totalVotes: { type: integer }
+        counts:
+          type: object
+          additionalProperties: { type: integer }
+    FamilyPollView:
+      type: object
+      required: [id, question, kind, options, resultsVisibility, parentsParticipate, createdAt, closedAt, ownOptionId, canVote, eligibleCount, results]
+      properties:
+        id: { type: string }
+        question: { type: string }
+        kind: { type: string, enum: [yes_no, custom] }
+        options:
+          type: array
+          items: { $ref: "#/components/schemas/FamilyPollOption" }
+        resultsVisibility: { type: string, enum: [immediate, after_close] }
+        parentsParticipate: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        closedAt: { type: [string, "null"], format: date-time }
+        ownOptionId: { type: [string, "null"] }
+        canVote: { type: boolean }
+        eligibleCount: { type: integer }
+        results: { $ref: "#/components/schemas/FamilyPollResults" }
     HealthStatus:
       type: object
       properties:

@@ -155,6 +155,12 @@ export function useWebSocket(familyName: string | null, mobileToken?: string, op
               queryClient.invalidateQueries({ queryKey: ["/api/family-members/current"] });
               break;
 
+            case "family-poll-changed":
+            case "family_poll_changed":
+              // Prefix match covers every member-scoped poll cache.
+              queryClient.invalidateQueries({ queryKey: ["/api/family-polls"] });
+              break;
+
             case "chat_message":
               // Invalidate chat messages and unread count for instant badge update
               queryClient.invalidateQueries({ queryKey: ["/api/chat"] });

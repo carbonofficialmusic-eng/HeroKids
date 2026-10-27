@@ -141,42 +141,19 @@ export default function MyAchievements() {
   return (
     <div className="lc-achievements-page min-h-screen p-4 pb-20" style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top))', paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
       <div className="max-w-2xl mx-auto space-y-6">
-        <div className="flex items-center gap-3">
-          <Link href={member?.role === "parent" ? "/" : "/kid-dashboard"}>
+        <div className="relative flex min-h-16 items-center justify-center" data-testid="bonus-rewards-header">
+          <Link href={member?.role === "parent" ? "/" : "/kid-dashboard"} className="absolute left-0">
             <button className="p-2 rounded-full bg-card/80 backdrop-blur-md" data-testid="button-back">
               <ArrowLeft className="h-6 w-6" />
             </button>
           </Link>
           <div className="h-16 w-16 flex items-center justify-center flex-shrink-0">
-            <img src="/nav-icons/bonus.png" alt="" className="w-full h-full object-contain drop-shadow-lg" />
+            <img src="/nav-icons/bonus.png" alt={t("myAchievements.title")} className="w-full h-full object-contain drop-shadow-lg" />
           </div>
-          <h1 className="text-2xl font-bold font-accent" style={{ fontFamily: "Fredoka, sans-serif" }}>
+          <h1 className="sr-only">
             {t("myAchievements.title")}
           </h1>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-        >
-           <Card className="lc-achievements-hero p-6 bg-gradient-to-br from-purple-500/10 to-pink-500/10 border border-purple-500/20 rounded-2xl">
-            <div className="flex items-center gap-4">
-              <div className="h-16 w-16 flex items-center justify-center flex-shrink-0">
-                <img src="/nav-icons/bonus.png" alt="" className="w-full h-full object-contain drop-shadow-lg" />
-              </div>
-              <div>
-                <h2 className="text-xl font-bold" style={{ fontFamily: "Fredoka, sans-serif" }}>
-                  {t("myAchievements.allAchievements")}
-                </h2>
-                <p className="text-muted-foreground">
-                  {t("myAchievements.achievementsCount", { count: activeAchievements.length })}
-                </p>
-              </div>
-              <Sparkles className="h-6 w-6 text-purple-500 ml-auto animate-pulse" />
-            </div>
-          </Card>
-        </motion.div>
 
         <div className="space-y-4">
           {activeAchievements.length === 0 ? (

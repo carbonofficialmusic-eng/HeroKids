@@ -7,4 +7,8 @@ Nur Eltern dürfen Familienabstimmungen erstellen. Sie wählen zwischen Ja/Nein 
 
 **Why:** Der Nutzer hat diese Berechtigungen, Abstimmungsarten und Sichtbarkeitseinstellungen ausdrücklich festgelegt.
 
-**How to apply:** Oben zwischen Ziel- und Abstimmungserstellung wählen lassen. Auf dem Dashboard gehören Abstimmungen zum Bereich Familienziele, müssen sich aber deutlich von Familienzielkarten unterscheiden. Weitere Regeln wie manuelles Ende, Stimmenänderung und Tarifzugang sind bislang nur Vorschläge, keine bestätigten Vorgaben.
+Abstimmungen gehören zu den Familienzielen und sind ab dem Paket Family benutzbar. Auf der Pakete-Seite heißt der gemeinsame Eintrag „Familienziele & Abstimmungen“.
+
+**Why:** Der Nutzer hat den gemeinsamen Tarifzugang ab Family und die Bezeichnung auf der Pakete-Seite ausdrücklich bestätigt.
+
+**How to apply:** Den bestehenden Familienziele-Zugang für Abstimmungen beibehalten. Oben zwischen Ziel- und Abstimmungserstellung wählen lassen. Auf dem Dashboard gehören Abstimmungen zum Bereich Familienziele, müssen sich aber deutlich von Familienzielkarten unterscheiden. Weitere Regeln wie manuelles Ende und Stimmenänderung sind keine ausdrücklich bestätigten Vorgaben.

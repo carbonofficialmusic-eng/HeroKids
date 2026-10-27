@@ -49,6 +49,7 @@ import {
   type AchievementAward,
   type InsertAchievementAward,
   familyGoals,
+  familyPolls,
   goalContributions,
   type FamilyGoal,
   type InsertFamilyGoal,
@@ -4037,6 +4038,11 @@ export class DatabaseStorage implements IStorage {
     // Wrap entire operation in a transaction to ensure atomicity
     return await db.transaction(async (tx) => {
       // Get all family members first (we need their IDs)
+      // Same family-first lock as poll writes: no creation or vote can survive
+      // by racing the reset's deletion.
+      await tx.select({ familyName: families.familyName }).from(families)
+        .where(eq(families.familyName, familyName)).for("update");
+      await tx.delete(familyPolls).where(eq(familyPolls.familyName, familyName));
       const members = await tx
         .select()
         .from(familyMembers)

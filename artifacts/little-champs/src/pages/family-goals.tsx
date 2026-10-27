@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -39,9 +39,13 @@ import {
   ChevronRight,
   BarChart3,
   Lock,
+  Vote,
 } from "lucide-react";
 import { isNativePlatform } from "@/lib/platform";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
+import { useFamilyPolls, useFamilyPollMutations } from "@/hooks/use-family-polls";
+import { FamilyPollsSection } from "@/components/family-polls-section";
+import { FamilyPollDialog } from "@/components/family-poll-dialog";
 import familyGoalsIcon from "@assets/family-goals-icon.png";
 import type { FamilyGoal, GoalContribution, FamilyMember, Family } from "@shared/schema";
 import { FamilyGoalDialog } from "@/components/family-goal-dialog";
@@ -92,6 +96,17 @@ export default function FamilyGoals() {
     enabled: !!member && hasGoalsFeature,
     staleTime: 5 * 60 * 1000,
   });
+
+  const familyPolls = useFamilyPolls(member);
+  const { create: createPollMutation } = useFamilyPollMutations();
+  const [pollDialogOpen, setPollDialogOpen] = useState(false);
+  const search = useSearch();
+  useEffect(() => {
+    if (member?.role !== "parent" || !hasGoalsFeature) return;
+    const create = new URLSearchParams(search).get("create");
+    if (create === "goal") setCreateDialogOpen(true);
+    if (create === "poll") setPollDialogOpen(true);
+  }, [search, member?.role, hasGoalsFeature]);
 
   // Fetch full contribution history for each active goal
   const activeGoalIds = goals.filter(g => g.isActive).map(g => g.id);
@@ -315,16 +330,22 @@ export default function FamilyGoals() {
                 <p className="text-sm text-muted-foreground mb-4">
                   {t("familyGoals.createNewGoalDesc")}
                 </p>
-                <Button onClick={() => setCreateDialogOpen(true)} data-testid="button-create-goal">
-                  <Plus className="h-4 w-4 mr-2" />
-                  {t("familyGoals.createGoal")}
-                </Button>
+                <div className="flex flex-wrap gap-2" role="group" aria-label={t("familyPolls.createChoice")}>
+                  <Button onClick={() => setCreateDialogOpen(true)} data-testid="button-create-goal">
+                    <Plus className="h-4 w-4 mr-2" />
+                    {t("familyGoals.createGoal")}
+                  </Button>
+                  <Button variant="outline" onClick={() => setPollDialogOpen(true)} data-testid="button-create-poll">
+                    <Vote className="h-4 w-4 mr-2" />
+                    {t("familyPolls.createPoll")}
+                  </Button>
+                </div>
               </div>
             </div>
           </Card>
         )}
 
-        {activeGoals.length === 0 && (
+        {activeGoals.length === 0 && familyPolls.polls.length === 0 && (
           <Card className="lc-empty-state p-12 text-center">
             <img src={familyGoalsIcon} alt="" className="lc-empty-state-icon h-24 w-24 mx-auto object-contain mb-4 drop-shadow-md" />
             <h3 className="lc-empty-state-title text-xl font-semibold mb-2">{t("familyGoals.noGoalsYet")}</h3>
@@ -581,6 +602,20 @@ export default function FamilyGoals() {
           })}
         </div>
 
+        {member && familyPolls.hasAccess && (
+          <div className="mt-10">
+            <FamilyPollsSection
+              key={member.id}
+              member={member}
+              polls={familyPolls.polls}
+              variant="overview"
+              isLoading={familyPolls.isLoading}
+              isError={familyPolls.isError}
+              onRetry={() => familyPolls.refetch()}
+            />
+          </div>
+        )}
+
         {completedGoals.length > 0 && (
           <div className="mt-12">
             <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
@@ -617,6 +652,16 @@ export default function FamilyGoals() {
           onSubmit={(data) => createGoalMutation.mutate(data)}
           isSubmitting={createGoalMutation.isPending}
           familyName={member.familyName}
+        />
+      )}
+
+      {member?.role === "parent" && (
+        <FamilyPollDialog
+          key={member.id}
+          open={pollDialogOpen}
+          onOpenChange={setPollDialogOpen}
+          isSubmitting={createPollMutation.isPending}
+          onSubmit={(input) => createPollMutation.mutate({ memberId: member.id, input }, { onSuccess: () => setPollDialogOpen(false) })}
         />
       )}
 

@@ -1,0 +1,74 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createElement } from "react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { FamilyPollsSection } from "../components/family-polls-section";
+import { FamilyPollDialog } from "../components/family-poll-dialog";
+import type { FamilyPollView } from "@shared/family-polls";
+
+vi.mock("react-i18next", () => ({
+  useTranslation: () => ({ t: (k: string, o?: Record<string, unknown>) => (o ? `${k}:${JSON.stringify(o)}` : k) }),
+}));
+
+globalThis.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} } as any;
+
+const poll: FamilyPollView = {
+  id: "p1", question: "Zoo?", kind: "yes_no", options: [{ id: "yes", label: "yes" }, { id: "no", label: "no" }],
+  resultsVisibility: "immediate", parentsParticipate: false, createdAt: "2026-01-01T00:00:00Z", closedAt: null,
+  ownOptionId: null, canVote: false, eligibleCount: 2, results: { totalVotes: 0, counts: {} },
+};
+const wrap = (el: any) => render(createElement(QueryClientProvider, { client: new QueryClient() }, el));
+const parent = { id: "m1", role: "parent" as const };
+
+describe("family polls UI", () => {
+  afterEach(cleanup);
+
+  it("shows an error with retry instead of vanishing when there are no polls", () => {
+    const onRetry = vi.fn();
+    wrap(createElement(FamilyPollsSection, { member: parent, polls: [], variant: "parent", isError: true, onRetry }));
+    expect(screen.getByTestId("error-family-polls-parent")).toBeTruthy();
+    fireEvent.click(screen.getByTestId("button-retry-polls"));
+    expect(onRetry).toHaveBeenCalled();
+  });
+
+  it("keeps the overview link when only closed polls exist", () => {
+    wrap(createElement(FamilyPollsSection, { member: parent, polls: [{ ...poll, closedAt: "2026-01-02T00:00:00Z" }], variant: "kid" }));
+    expect(screen.getByTestId("link-all-polls-kid")).toBeTruthy();
+    expect(screen.getByTestId("text-no-open-polls-kid")).toBeTruthy();
+  });
+
+  it("excluded parent sees the poll without a vote action", () => {
+    wrap(createElement(FamilyPollsSection, { member: parent, polls: [poll], variant: "parent" }));
+    expect((screen.getByTestId("button-vote-p1-yes") as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getByTestId("text-poll-own-status-p1").textContent).toBe("familyPolls.parentsNotVoting");
+    expect(screen.getByTestId("button-close-poll-p1")).toBeTruthy();
+  });
+
+  it("resets the create form after a successful (programmatic) close", () => {
+    const onSubmit = vi.fn();
+    const props = { onOpenChange: vi.fn(), onSubmit };
+    const { rerender } = render(createElement(FamilyPollDialog, { ...props, open: true }));
+    fireEvent.change(screen.getByTestId("input-poll-question"), { target: { value: "Kino?" } });
+    fireEvent.click(screen.getByTestId("button-submit-poll"));
+    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ question: "Kino?", kind: "yes_no" }));
+    rerender(createElement(FamilyPollDialog, { ...props, open: true, isSubmitting: true }));
+    expect((screen.getByTestId("fieldset-create-poll") as HTMLFieldSetElement).disabled).toBe(true);
+    fireEvent.click(screen.getByTestId("button-cancel-poll"));
+    expect(props.onOpenChange).not.toHaveBeenCalled();
+    rerender(createElement(FamilyPollDialog, { ...props, open: false }));
+    rerender(createElement(FamilyPollDialog, { ...props, open: true }));
+    expect((screen.getByTestId("input-poll-question") as HTMLInputElement).value).toBe("");
+  });
+
+  it("blocks custom polls with fewer than two answers", () => {
+    const onSubmit = vi.fn();
+    render(createElement(FamilyPollDialog, { open: true, onOpenChange: vi.fn(), onSubmit }));
+    fireEvent.change(screen.getByTestId("input-poll-question"), { target: { value: "Essen?" } });
+    fireEvent.click(screen.getByTestId("button-poll-kind-custom"));
+    fireEvent.change(screen.getByTestId("input-poll-option-0"), { target: { value: "Pizza" } });
+    fireEvent.click(screen.getByTestId("button-submit-poll"));
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(screen.getByTestId("text-poll-form-error").textContent).toBe("familyPolls.formError.tooFewOptions");
+  });
+});

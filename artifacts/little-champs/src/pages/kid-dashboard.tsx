@@ -107,6 +107,8 @@ import { useStartSkin } from "@/hooks/useStartSkin";
 import { familyGoalPreview } from "@/lib/family-goal-preview";
 import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
 import "@/components/dashboard-family-goals.css";
+import { useFamilyPolls } from "@/hooks/use-family-polls";
+import { FamilyPollsSection } from "@/components/family-polls-section";
 import { getJoinableRewards } from "@/lib/joinable-rewards";
 import { JoinableRewardsGrid, JoinableRewardsIcon } from "@/components/joinable-rewards-grid";
 import { KidDashboardViewToggle, KidRewardGrid } from "@/components/kid-dashboard-layout";
@@ -1770,6 +1772,7 @@ export default function KidDashboard() {
   });
 
   const goalPreview = familyGoalPreview(goals, kidDashboardView);
+  const kidPolls = useFamilyPolls(member);
 
   // Show celebration modal for recently completed goals that haven't been celebrated yet.
   // This catches members who missed the live WS event (e.g. were on a sub-page).
@@ -3190,7 +3193,7 @@ export default function KidDashboard() {
         </div>
 
         {/* Family Goals Section */}
-        {goalPreview.visible.length > 0 && (
+        {(goalPreview.visible.length > 0 || kidPolls.polls.length > 0 || (kidPolls.hasAccess && kidPolls.isError)) && (
           <div id="section-family-goals" className="lc-kid-goals space-y-6">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
@@ -3204,6 +3207,7 @@ export default function KidDashboard() {
               <FamilyGoalsViewAll hasMore={goalPreview.hasMore} />
             </div>
 
+            {goalPreview.visible.length > 0 && (
             <div className={kidDashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-6"} data-testid="kid-family-goals-grid">
             {goalPreview.visible.map((goal) => {
               const progress = calculateProgress(goal);
@@ -3309,6 +3313,10 @@ export default function KidDashboard() {
               );
             })}
             </div>
+            )}
+            {member && (
+              <FamilyPollsSection key={member.id} member={member} polls={kidPolls.polls} variant="kid" isError={kidPolls.isError} onRetry={() => kidPolls.refetch()} />
+            )}
           </div>
         )}
 
