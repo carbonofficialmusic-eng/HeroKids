@@ -17,7 +17,7 @@ export function FamilyOverviewSection({ title, testId, count, children }: Props)
           className="group flex min-h-11 w-full items-center justify-between gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid={`toggle-${testId}`}
         >
-          <span>{title}</span>
+          <span className="text-white">{title}</span>
           <span className="flex shrink-0 items-center gap-2">
           <span className="inline-flex min-w-7 items-center justify-center rounded-full border border-border bg-card px-2 py-0.5 font-sans text-sm font-semibold tabular-nums" data-testid={`count-${testId}`}>
             {count}
