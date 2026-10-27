@@ -63,11 +63,11 @@ Die normalen Kategorienamen auf beiden Dashboards erhalten im hellen Modus diese
 
 **How to apply:** Nur die Titelhinterlegung angleichen; Kategorie-Icons, Zähler, Pfeile und Dark Mode nicht zusätzlich verändern.
 
-Die Ergebnisbalken beendeter Abstimmungen verwenden Landingpage-Orange (#ff5d00), auch im dunklen Modus.
+Die Ergebniszeile „Ergebnis: Ja“ unter den Antwortoptionen beendeter Abstimmungen verwendet Landingpage-Orange (#ff5d00), auch im dunklen Modus.
 
-**Why:** Der Nutzer hat diese Farbänderung anhand einer beendeten Abstimmung im dunklen Modus angefordert.
+**Why:** Der Nutzer hat ausdrücklich klargestellt: Mit „Ergebnisbalken“ meint er die Zeile „Ergebnis: Ja“, nicht die prozentualen Stimmenbalken. Eine vorherige Umfärbung der Stimmenbalken war ein Missverständnis.
 
-**How to apply:** Nur Balken abgeschlossener Abstimmungen umfärben; offene Abstimmungen, Auswahlrahmen und übrige Kartengestaltung unverändert lassen.
+**How to apply:** Nur den Hintergrund der Ergebniszeile orange darstellen, mit kontrastreichem dunklem Text. Stimmenbalken, offene Abstimmungen, Auswahlrahmen und übrige Kartengestaltung unverändert lassen.
 
 Die Kategorien-Zähler auf beiden Dashboards sowie die Bereichszähler „Abstimmungen“ und „Ziele“ behalten im hellen Modus ihre gelbe Standardfarbe.
 

@@ -90,7 +90,6 @@ html.dark .lc-polls-kid .lc-poll-card { background: linear-gradient(145deg, #142
   position: absolute; inset: 0; z-index: -1; transform-origin: left center;
   background: hsl(var(--primary) / 0.16); transition: transform .5s cubic-bezier(.2,.8,.2,1);
 }
-.lc-poll-card.is-closed .lc-poll-bar { background: rgba(255, 93, 0, 0.35); }
 .lc-poll-mark {
   flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
   width: 1.6rem; height: 1.6rem; border-radius: 0.45rem; font-size: 0.8rem; font-weight: 800;
@@ -100,7 +99,7 @@ html.dark .lc-polls-kid .lc-poll-card { background: linear-gradient(145deg, #142
 .lc-poll-label { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
 .lc-poll-count { font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; color: hsl(var(--muted-foreground)); white-space: nowrap; }
 .lc-poll-saving { font-size: 0.72rem; color: hsl(var(--muted-foreground)); }
-.lc-poll-outcome { font-weight: 700; font-size: 0.9rem; padding: 0.4rem 0.7rem; border-radius: 0.6rem; background: hsl(var(--muted) / 0.6); }
+.lc-poll-outcome { font-weight: 700; font-size: 0.9rem; padding: 0.4rem 0.7rem; border-radius: 0.6rem; background: #ff5d00; color: #172033; }
 .lc-poll-foot {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem 0.75rem;
   padding-top: 0.6rem; border-top: 1.5px dashed hsl(var(--border)); font-size: 0.8rem; color: hsl(var(--muted-foreground));
