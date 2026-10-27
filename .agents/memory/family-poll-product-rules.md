@@ -35,7 +35,9 @@ Auf der Familienziele-Seite lassen sich Abstimmungen und Ziele unabhängig über
 
 **Why:** Der Nutzer hat diese Interaktion ausdrücklich nur für die Familienziele-Seite angefordert.
 
-**How to apply:** Beide Überschriften ausdrücklich in Weiß als tastaturbedienbare Schalter mit Zustandspfeil und Anzahl direkt daneben gestalten; Zählerfarben davon unabhängig lassen. Pfeilschaltflächen nur im hellen Modus im Landingpage-Orange; Dark Mode unverändert. Dashboard-Darstellung nicht damit verändern.
+**How to apply:** Beide Überschriften ausdrücklich in Weiß als tastaturbedienbare Schalter gestalten. Wie Dashboard-Kategorien: umrahmte Zeile, hinterlegter Titel, Anzahl direkt neben dem Titel und Pfeil rechts; gleiche Pfeilrichtung. Landingpage-orange Pfeilschaltflächen im hellen Modus gelten auch für Kategorien auf beiden Dashboards. Dunkle Dashboard-Pfeile bleiben unverändert.
+
+**Why for styling:** Der Nutzer hat die Kategoriezeilen als direkte Designvorlage bestätigt und die orangenen Pfeile ausdrücklich auf das helle Dashboard ausgeweitet.
 
 Sind nur beendete Abstimmungen vorhanden, ersetzt ein kompakter Link „Abstimmungsergebnisse anzeigen“ die gesamte Abstimmungs-Kopfzeile im Dashboard. Kein zusätzlicher Hinweis auf fehlende offene Abstimmungen.
 

@@ -3049,7 +3049,7 @@ export default function KidDashboard() {
                       </span>
                       <Badge variant="secondary" className="rounded-full">{importantMyTasks.length}</Badge>
                     </div>
-                    <div className="p-1 bg-card border border-border rounded-lg flex-shrink-0">
+                    <div className="lc-category-arrow p-1 bg-card border border-border rounded-lg flex-shrink-0">
                       <ChevronDown className={`h-4 w-4 transition-transform ${!collapsedCategories.has("__important__") ? "rotate-180" : ""}`} />
                     </div>
                   </div>
@@ -3092,7 +3092,7 @@ export default function KidDashboard() {
                       </span>
                       <Badge variant="secondary" className="rounded-full">{fixedAppointmentTasks.length}</Badge>
                     </div>
-                    <div className="p-1 bg-card border border-border rounded-lg flex-shrink-0">
+                    <div className="lc-category-arrow p-1 bg-card border border-border rounded-lg flex-shrink-0">
                       <ChevronDown className={`h-4 w-4 transition-transform ${!collapsedCategories.has("__appointments__") ? "rotate-180" : ""}`} />
                     </div>
                   </div>
@@ -3164,7 +3164,7 @@ export default function KidDashboard() {
                             {categoryTasks.length}
                           </Badge>
                         </div>
-                        <div className="p-1 bg-card border border-border rounded-lg flex-shrink-0">
+                        <div className="lc-category-arrow p-1 bg-card border border-border rounded-lg flex-shrink-0">
                           <ChevronDown className={`h-4 w-4 transition-transform ${!collapsedCategories.has(category) ? "rotate-180" : ""}`} />
                         </div>
                       </div>

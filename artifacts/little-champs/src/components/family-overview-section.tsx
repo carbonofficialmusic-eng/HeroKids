@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 interface Props {
@@ -14,17 +15,17 @@ export function FamilyOverviewSection({ title, testId, count, children }: Props)
     <Collapsible defaultOpen className="space-y-3">
       <h2 className="font-accent text-lg font-bold">
         <CollapsibleTrigger
-          className="group flex min-h-11 w-full items-center justify-between gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-left hover-elevate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid={`toggle-${testId}`}
         >
-          <span className="text-white">{title}</span>
-          <span className="flex shrink-0 items-center gap-2">
-          <span className="inline-flex min-w-7 items-center justify-center rounded-full border border-border bg-card px-2 py-0.5 font-sans text-sm font-semibold tabular-nums" data-testid={`count-${testId}`}>
-            {count}
+          <span className="flex min-w-0 items-center gap-3">
+            <span className="rounded-md bg-black/30 px-2.5 py-0.5 text-base font-bold text-white">{title}</span>
+            <Badge variant="secondary" className="shrink-0 rounded-full font-sans tabular-nums" data-testid={`count-${testId}`}>
+              {count}
+            </Badge>
           </span>
           <span className="lc-family-section-arrow flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card">
-            <ChevronDown className="h-4 w-4 transition-transform group-data-[state=closed]:-rotate-90 motion-reduce:transition-none" aria-hidden="true" />
-          </span>
+            <ChevronDown className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
           </span>
         </CollapsibleTrigger>
       </h2>
