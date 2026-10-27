@@ -2440,14 +2440,6 @@ export default function KidDashboard() {
             rewardCount={new Set([...myRedemptions, ...joinedSharedRewards].map(reward => String(reward.id))).size}
           /></>
         ) : (<>
-        <div className="flex justify-end" data-testid="kid-dashboard-layout-toolbar">
-          <KidDashboardViewToggle
-            view={kidDashboardView}
-            onChange={setKidDashboardView}
-            gridLabel={t("kidDashboard.gridView")}
-            listLabel={t("kidDashboard.listView")}
-          />
-        </div>
         {/* Little Champs Logo */}
         <div className="flex justify-center">
           <img 
@@ -2462,7 +2454,7 @@ export default function KidDashboard() {
         <div>
           <div className="py-4">
             <div className="flex items-center justify-between flex-wrap gap-5">
-              <div className="flex items-center gap-5">
+              <div className="flex items-center gap-3 flex-wrap w-full min-w-0">
                 <button
                   onClick={() => { setMemberToEdit(member); setEditMemberDialogOpen(true); }}
                   className="flex-shrink-0 rounded-full cursor-pointer hover-elevate"
@@ -2481,6 +2473,7 @@ export default function KidDashboard() {
                     <span className="text-base font-bold">{t("kidDashboard.dayStreak", { count: streak })}</span>
                   </div>
                 )}
+                <div className="flex items-center gap-2 flex-1 min-w-[16rem]" data-testid="kid-dashboard-layout-toolbar">
                 {/* Star Counter - Links to Skins Gallery */}
                 <Link href="/skins">
                   <div className="flex items-center gap-2 bg-gradient-to-r from-yellow-500/60 to-orange-500/60 px-4 py-2 rounded-xl border border-yellow-500/70 cursor-pointer hover:from-yellow-500/75 hover:to-orange-500/75 transition-colors" data-testid="link-stars-to-skins">
@@ -2500,6 +2493,15 @@ export default function KidDashboard() {
                 >
                   <MessageSquare className="h-5 w-5" />
                 </button>
+                <div className="ml-auto flex-shrink-0">
+                  <KidDashboardViewToggle
+                    view={kidDashboardView}
+                    onChange={setKidDashboardView}
+                    gridLabel={t("kidDashboard.gridView")}
+                    listLabel={t("kidDashboard.listView")}
+                  />
+                </div>
+                </div>
               </div>
               <div className="lc-kid-points-card bg-card p-4 rounded-2xl border min-w-[220px]">
                 <p className="text-xs text-muted-foreground mb-2 font-medium text-center">{t("kidDashboard.yourPoints")}</p>
@@ -3035,7 +3037,7 @@ export default function KidDashboard() {
 
         {/* Tasks Section */}
         <div className="space-y-6">
-          {/* Layout toggle is shared by the whole board, above the hero. */}
+          {/* Layout toggle is shared by the whole board, beside the star counter. */}
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">

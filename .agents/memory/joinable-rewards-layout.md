@@ -9,4 +9,4 @@ Auf dem Kinderboard steuert inzwischen der gemeinsame Raster-/Listen-Schalter ob
 
 **Why:** Nach dem zunächst gewünschten automatischen Wechsel und der Umbenennung hat der Nutzer ausdrücklich ein kompaktes Raster für die ganze Kinderboard-Seite mit einem gemeinsamen Schalter oben gewünscht. Ein Schalter muss alle betroffenen Bereiche verlässlich ein- und ausschalten.
 
-**How to apply:** Keine Mitmachen-Karten abschneiden. Der Bereich bekommt eine passende illustrierte Grafik im Stil der anderen Navigationsmotive, nicht nur ein generisches Linien-Icon; Theme-Farben und Teilnahmebedingungen bleiben erhalten. Die anderen Bereiche behalten ihre bestehenden Vorschaugrenzen und Aktionen.
+**How to apply:** Den gemeinsamen Schalter auf Höhe des Sternenzählers neben dem Pinnwand-Link platzieren, nicht oberhalb des Logos; sein rechter Seitenabstand soll erhalten bleiben. Keine Mitmachen-Karten abschneiden. Der Bereich bekommt eine passende illustrierte Grafik im Stil der anderen Navigationsmotive, nicht nur ein generisches Linien-Icon; Theme-Farben und Teilnahmebedingungen bleiben erhalten. Die anderen Bereiche behalten ihre bestehenden Vorschaugrenzen und Aktionen.

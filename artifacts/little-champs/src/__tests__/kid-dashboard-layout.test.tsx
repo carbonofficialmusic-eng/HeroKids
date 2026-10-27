@@ -50,11 +50,15 @@ it("grid can be selected even with fewer than four invitations", () => {
   expect(screen.getByRole("button", { name: "Join" })).toBeTruthy();
 });
 
-it("the real board places its single switch above the logo and wires all sections to its existing persisted state", () => {
+it("the real board places its single switch beside the star counter and pinboard link, aligned right", () => {
   const dir = path.dirname(fileURLToPath(import.meta.url));
   const source = readFileSync(path.resolve(dir, "../pages/kid-dashboard.tsx"), "utf8");
   expect(source.match(/<KidDashboardViewToggle/g)).toHaveLength(1);
-  expect(source.indexOf("<KidDashboardViewToggle")).toBeLessThan(source.indexOf('data-testid="img-kid-dashboard-logo"'));
+  const toolbar = source.slice(source.indexOf('data-testid="kid-dashboard-layout-toolbar"'), source.indexOf('className="lc-kid-points-card'));
+  expect(toolbar).toContain('data-testid="link-stars-to-skins"');
+  expect(toolbar).toContain('data-testid="button-scroll-to-pinboard-kid"');
+  expect(toolbar).toContain('<div className="ml-auto flex-shrink-0">');
+  expect(toolbar).toContain("<KidDashboardViewToggle");
   for (const section of ["bonus", "rewards", "treasure"]) {
     expect(source).toContain(`compact={kidDashboardView === "grid"} section="${section}"`);
   }
