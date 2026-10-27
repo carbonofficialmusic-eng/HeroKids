@@ -270,24 +270,6 @@ export default function FamilyGoals() {
   return (
     <div className="lc-family-goals-page min-h-screen p-6" style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))', paddingLeft: 'max(1.5rem, env(safe-area-inset-left))', paddingRight: 'max(1.5rem, env(safe-area-inset-right))' }}>
       <div className="lc-family-goals-container max-w-4xl mx-auto space-y-6">
-        <div className="lc-family-goals-legacy-header mb-8">
-          <Link href={member?.role === "parent" ? "/dashboard" : "/kid-dashboard"}>
-            <Button 
-              variant="outline" 
-              size="sm"
-              className="mb-4 bg-background/30 backdrop-blur-sm border-border/40 hover:bg-background/60"
-              data-testid="button-back-dashboard"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              {t("familyGoals.backToDashboard")}
-            </Button>
-          </Link>
-          <h1 className="text-4xl font-black font-accent flex items-center gap-3">
-            <img src={familyGoalsIcon} alt="" className="h-24 w-24 object-contain drop-shadow-sm" />
-            {t("familyGoals.title")}
-          </h1>
-        </div>
-
         <div className="lc-family-goals-overview-header">
           <Button variant="outline" size="sm" asChild className="gap-2 bg-background/30 backdrop-blur-sm border-border/40" data-testid="button-back-family-goals">
             <Link href={member?.role === "parent" ? "/dashboard" : "/kid-dashboard"}>
