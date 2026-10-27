@@ -90,6 +90,7 @@ html.dark .lc-polls-kid .lc-poll-card { background: linear-gradient(145deg, #142
   position: absolute; inset: 0; z-index: -1; transform-origin: left center;
   background: hsl(var(--primary) / 0.16); transition: transform .5s cubic-bezier(.2,.8,.2,1);
 }
+.lc-poll-card.is-closed .lc-poll-bar { background: rgba(255, 93, 0, 0.35); }
 .lc-poll-mark {
   flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
   width: 1.6rem; height: 1.6rem; border-radius: 0.45rem; font-size: 0.8rem; font-weight: 800;

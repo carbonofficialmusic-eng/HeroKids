@@ -63,6 +63,12 @@ Die normalen Kategorienamen auf beiden Dashboards erhalten im hellen Modus diese
 
 **How to apply:** Nur die Titelhinterlegung angleichen; Kategorie-Icons, Zähler, Pfeile und Dark Mode nicht zusätzlich verändern.
 
+Die Ergebnisbalken beendeter Abstimmungen verwenden Landingpage-Orange (#ff5d00), auch im dunklen Modus.
+
+**Why:** Der Nutzer hat diese Farbänderung anhand einer beendeten Abstimmung im dunklen Modus angefordert.
+
+**How to apply:** Nur Balken abgeschlossener Abstimmungen umfärben; offene Abstimmungen, Auswahlrahmen und übrige Kartengestaltung unverändert lassen.
+
 Die Kategorien-Zähler auf beiden Dashboards sowie die Bereichszähler „Abstimmungen“ und „Ziele“ behalten im hellen Modus ihre gelbe Standardfarbe.
 
 **Why:** Der Nutzer hat den Versuch mit Landingpage-Orange ausdrücklich zurückgenommen: „Die Counter Farbe wieder rückgängig machen“.
