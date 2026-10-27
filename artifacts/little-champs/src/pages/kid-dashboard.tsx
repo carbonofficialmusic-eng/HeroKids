@@ -111,6 +111,7 @@ import "@/components/dashboard-family-goals.css";
 import { getJoinableRewards } from "@/lib/joinable-rewards";
 import { JoinableRewardsGrid, JoinableRewardsIcon } from "@/components/joinable-rewards-grid";
 import { KidDashboardViewToggle, KidRewardGrid } from "@/components/kid-dashboard-layout";
+import { useMemberDashboardView } from "@/hooks/use-member-dashboard-view";
 
 // Extended Task type with metadata from API
 interface TaskWithMeta extends Task {
@@ -1439,10 +1440,6 @@ export default function KidDashboard() {
   }, [chatBarCollapsed]);
 
   const [kidTaskFilter, setKidTaskFilter] = useState<"daily" | "weekly" | "monthly" | "onetime" | "all">("all");
-  const [kidDashboardView, setKidDashboardView] = useState<"list" | "grid">(() => {
-    const saved = localStorage.getItem("herokids_kid_dashboard_view");
-    return saved === "grid" ? "grid" : "list";
-  });
   const [collapsedCategories, setCollapsedCategories] = useState<Set<string>>(() => {
     try {
       const saved = localStorage.getItem("herokids_kid_collapsed_categories");
@@ -1451,11 +1448,6 @@ export default function KidDashboard() {
       return new Set<string>();
     }
   });
-
-  // Persist kid dashboard view preference
-  useEffect(() => {
-    localStorage.setItem("herokids_kid_dashboard_view", kidDashboardView);
-  }, [kidDashboardView]);
 
   // Auto-refresh tasks at midnight when daily tasks reset
   useMidnightRefresh();
@@ -1705,6 +1697,7 @@ export default function KidDashboard() {
 
   // Use API member (fresh data) with fallback to device session data
   const member = memberFromApi || memberFromDeviceSession;
+  const [kidDashboardView, setKidDashboardView] = useMemberDashboardView(member?.id);
   const kidStart = useStartSkin(member);
   const [kidStarterSelection, setKidStarterSelection] = useState<ChildStarterSelection | null>(null);
   // Child-only starter: shown while pending, held through the image-ready transition.

@@ -6,6 +6,7 @@ import { filterTasksByDate as filterTasksByDateUtil } from "@/lib/task-filters";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/hooks/useAuth";
+import { useMemberDashboardView } from "@/hooks/use-member-dashboard-view";
 import { useWebSocket } from "@/hooks/useWebSocket";
 import { useMidnightRefresh } from "@/hooks/useMidnightRefresh";
 import { FamilySetup } from "@/components/family-setup";
@@ -248,13 +249,6 @@ export default function Dashboard() {
     }
     return "all";
   });
-  const [dashboardView, setDashboardView] = useState<"list" | "grid">(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("herokids_dashboard_view");
-      if (saved === "list" || saved === "grid") return saved;
-    }
-    return "list";
-  });
   const [collapsedCategories, setCollapsedCategories] = useState<Set<string>>(() => {
     try {
       const saved = localStorage.getItem("herokids_parent_collapsed_categories");
@@ -341,6 +335,7 @@ export default function Dashboard() {
     staleTime: 5 * 60 * 1000,
   });
   const start = useStartSkin(member);
+  const [dashboardView, setDashboardView] = useMemberDashboardView(member?.id);
   useParentStartOcclusion(start.visible && isNativePlatform());
   const startBlocksOverlays = !member || start.visible || (!!member.startSkinOptions && !user?.onboardingCompletedAt);
 
@@ -645,10 +640,6 @@ export default function Dashboard() {
   useEffect(() => {
     localStorage.setItem("herokids_task_filter", taskFilter);
   }, [taskFilter]);
-
-  useEffect(() => {
-    localStorage.setItem("herokids_dashboard_view", dashboardView);
-  }, [dashboardView]);
 
   useEffect(() => {
     localStorage.setItem("herokids_chatbar_collapsed", String(chatBarCollapsed));

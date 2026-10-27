@@ -62,7 +62,7 @@ it("the real board places its single switch beside the star counter and pinboard
   for (const section of ["bonus", "rewards", "treasure"]) {
     expect(source).toContain(`compact={kidDashboardView === "grid"} section="${section}"`);
   }
-  expect(source).toContain('localStorage.setItem("herokids_kid_dashboard_view", kidDashboardView)');
+  expect(source).toContain("useMemberDashboardView(member?.id)");
   expect(source).toContain('<JoinableRewardsGrid count={joinableRewards.length} compact={kidDashboardView === "grid"}>');
   expect(source).toContain('const goalPreview = familyGoalPreview(goals, kidDashboardView)');
 });
