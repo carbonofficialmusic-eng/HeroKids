@@ -108,6 +108,8 @@ import { useStartSkin } from "@/hooks/useStartSkin";
 import { familyGoalPreview } from "@/lib/family-goal-preview";
 import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
 import "@/components/dashboard-family-goals.css";
+import { getJoinableRewards } from "@/lib/joinable-rewards";
+import { JoinableRewardsGrid, JoinableRewardsIcon } from "@/components/joinable-rewards-grid";
 
 // Extended Task type with metadata from API
 interface TaskWithMeta extends Task {
@@ -1811,6 +1813,8 @@ export default function KidDashboard() {
     staleTime: 5 * 60 * 1000,
   });
 
+  const joinableRewards = getJoinableRewards(sharedRewards, member?.id, dismissedSharedIds);
+
   // Fetch unread chat message count
   const { data: unreadChatData } = useQuery<{ count: number }>({
     queryKey: ["/api/chat/unread-count"],
@@ -2583,19 +2587,16 @@ export default function KidDashboard() {
         )}
 
         {/* Active Shared Rewards Section - From other family members */}
-        {sharedRewards.filter(sr => sr.memberId !== member?.id && !dismissedSharedIds.has(String(sr.id)) && !sr.participants.some(p => p.memberId === member?.id)).length > 0 && (
+        {joinableRewards.length > 0 && (
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-2xl bg-blue-500/20">
-                <Users className="h-7 w-7 text-blue-500" />
-              </div>
+              <JoinableRewardsIcon />
               <h2 className="text-2xl font-bold text-white" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 2px 4px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6), 0 0 20px rgba(0,0,0,0.4)" }}>
                 {t("kidDashboard.joinableRewards")}
               </h2>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {sharedRewards
-                .filter(sr => sr.memberId !== member?.id && !dismissedSharedIds.has(String(sr.id)) && !sr.participants.some(p => p.memberId === member?.id))
+            <JoinableRewardsGrid count={joinableRewards.length}>
+              {joinableRewards
                 .map((shared, index) => {
                   const hasJoined = shared.participants.some(p => p.memberId === member?.id) || justJoinedIds.has(String(shared.id));
                   const initiatorMember = familyMembers.find(m => m.id === shared.memberId);
@@ -2612,7 +2613,7 @@ export default function KidDashboard() {
                     <div key={shared.id} className="lc-kid-joinable-reward-card" style={{ borderRadius: "20px", background: jrc.cardBg, border: `2px solid ${jrc.border}`, boxShadow: `0 0 18px ${jrc.glow}, 0 6px 20px rgba(0,0,0,0.6), 0 2px 6px rgba(0,0,0,0.4)`, overflow: "hidden" }}>
                       <div style={{ padding: "14px 14px 16px" }}>
                         {/* Icon zone */}
-                        <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}>
+                        <div className="lc-joinable-icon-zone" style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}>
                           <div className="lc-kid-joinable-reward-icon" style={{ width: 70, height: 70, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "50%", background: jrc.iconBg, border: `2px solid ${jrc.border}`, boxShadow: `0 0 20px ${jrc.glow}` }}>
                             <JoinIcon style={{ width: 32, height: 32, color: jrc.icon }} />
                           </div>
@@ -2624,7 +2625,7 @@ export default function KidDashboard() {
                         </h3>
 
                         {/* Stat chips */}
-                        <div style={{ display: "flex", gap: 6, justifyContent: "center", flexWrap: "wrap", marginBottom: 10 }}>
+                        <div className="lc-joinable-stats" style={{ display: "flex", gap: 6, justifyContent: "center", flexWrap: "wrap", marginBottom: 10 }}>
                           <div className="lc-kid-joinable-reward-chip" style={{ background: jrc.chip, border: `1px solid ${jrc.border}`, borderRadius: 20, padding: "3px 10px" }}>
                             <span className="lc-kid-joinable-reward-chip-text" style={{ fontSize: 13, color: jrc.chipText, fontWeight: 700 }}>★ {shared.originalPointsSpent}</span>
                           </div>
@@ -2637,7 +2638,7 @@ export default function KidDashboard() {
 
                         {/* Initiator */}
                         {initiatorMember && (
-                          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, marginBottom: shared.participants.length > 0 ? 8 : 0 }}>
+                          <div className="lc-joinable-people" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, marginBottom: shared.participants.length > 0 ? 8 : 0 }}>
                             <span className="lc-kid-joinable-reward-label" style={{ fontSize: 11, color: "#94a3b8" }}>{t("kidDashboard.with")}</span>
                             <div className="lc-kid-joinable-reward-person" style={{ display: "flex", alignItems: "center", gap: 4, background: "rgba(255,255,255,0.08)", borderRadius: 20, padding: "2px 8px 2px 3px" }}>
                               <Avatar className="h-4 w-4">
@@ -2651,7 +2652,7 @@ export default function KidDashboard() {
 
                         {/* Participants */}
                         {shared.participants.length > 0 && (
-                          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
+                          <div className="lc-joinable-people" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
                             {shared.participants.map(p => (
                               <div key={p.id} className="lc-kid-joinable-reward-person" style={{ display: "flex", alignItems: "center", gap: 4, background: "rgba(255,255,255,0.08)", borderRadius: 20, padding: "2px 8px 2px 3px" }}>
                                 <Avatar className="h-4 w-4">
@@ -2671,7 +2672,7 @@ export default function KidDashboard() {
                           const myPoints = member?.totalPoints ?? 0;
                           const canAfford = myPoints >= pointsPerPerson;
                           return (
-                            <div className="space-y-1.5">
+                            <div className="lc-joinable-action space-y-1.5">
                               {!canAfford && (
                                 <p style={{ fontSize: 11, color: "#f87171", textAlign: "center", fontWeight: 600 }}>
                                   {`Nicht genug Punkte — du brauchst ${pointsPerPerson}, hast ${myPoints}.`}
@@ -2703,7 +2704,7 @@ export default function KidDashboard() {
                     </div>
                   );
                 })}
-            </div>
+            </JoinableRewardsGrid>
           </div>
         )}
 

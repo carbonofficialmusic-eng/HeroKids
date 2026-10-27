@@ -854,3 +854,17 @@ mtime_ms = 1791634260428
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/ad5b043f-75ac-421a-aff7-7c82824a18fe/beb07adf-1e74-4fd3-9c54-14046696bebc"
 storage_version_token = "1791634320471752"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "KhBcu2urwH2Bizhs6qMKm"
+uri = "file://artifacts/little-champs/public/nav-icons/join-rewards.png"
+type = "image"
+title = "Icon: Belohnungen zum Mitmachen"
+description = "Illustriertes Motiv mit gemeinsamem Geschenk, passend zu den anderen Bereichs-Icons."
+logical_id = "95f25b32-135a-42ad-9e6f-e1fde01673c5"
+content_hash = "sha256:bab6adc27d7ade08dc71e19559f33fa910b846d164366d16ecd6b7594a225046"
+size = 183584
+mtime_ms = 1793065998599
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/95f25b32-135a-42ad-9e6f-e1fde01673c5/2a8613c7-98dc-4976-b238-20a8bbebd1d7"
+storage_version_token = "1793066095677431"
+content_type = "image/png"

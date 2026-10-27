@@ -1,0 +1,45 @@
+/* Automatic section-only layout: never changes the dashboard's selected mode. */
+.lc-joinable-rewards-grid--compact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  align-items: stretch;
+}
+.lc-joinable-rewards-grid--compact > * { min-width: 0; }
+.lc-joinable-rewards-grid--compact .lc-kid-joinable-reward-card { border-radius: 1rem !important; }
+.lc-joinable-rewards-grid--compact .lc-kid-joinable-reward-card > div { padding: .625rem !important; }
+.lc-joinable-rewards-grid--compact .lc-joinable-icon-zone { margin-bottom: .375rem !important; }
+.lc-joinable-rewards-grid--compact .lc-kid-joinable-reward-icon { width: 36px !important; height: 36px !important; }
+.lc-joinable-rewards-grid--compact .lc-kid-joinable-reward-icon > svg { width: 20px !important; height: 20px !important; }
+.lc-joinable-rewards-grid--compact .lc-kid-joinable-reward-title {
+  font-size: .8rem !important;
+  margin-bottom: .375rem !important;
+  overflow-wrap: anywhere;
+}
+.lc-joinable-rewards-grid--compact .lc-joinable-stats { gap: .25rem !important; margin-bottom: .375rem !important; }
+.lc-joinable-rewards-grid--compact .lc-kid-joinable-reward-chip { padding: .125rem .375rem !important; }
+.lc-joinable-rewards-grid--compact .lc-kid-joinable-reward-chip-text { font-size: .65rem !important; }
+.lc-joinable-rewards-grid--compact .lc-joinable-people { flex-wrap: wrap; gap: .25rem !important; }
+.lc-joinable-rewards-grid--compact .lc-kid-joinable-reward-person {
+  max-width: 100%;
+  min-width: 0;
+  padding-right: .375rem !important;
+}
+.lc-joinable-rewards-grid--compact .lc-kid-joinable-reward-person-name {
+  font-size: .65rem !important;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.lc-joinable-rewards-grid--compact .lc-joinable-action { margin-top: .5rem !important; }
+.lc-joinable-rewards-grid--compact .lc-joinable-action p { font-size: .65rem !important; overflow-wrap: anywhere; }
+.lc-joinable-rewards-grid--compact .lc-joinable-action button {
+  min-height: 44px;
+  height: auto;
+  min-width: 0;
+  padding: .375rem;
+  font-size: .7rem !important;
+  line-height: 1.2;
+  white-space: normal;
+  gap: .25rem;
+}
+.lc-joinable-rewards-grid--compact .lc-joinable-action button svg { flex-shrink: 0; width: .875rem; height: .875rem; }
