@@ -16,3 +16,9 @@ Für App-Review-Anleitungen ist ein Factory Reset der vom Nutzer gewünschte ein
 **Why:** Am 24. Oktober 2026 hat der Nutzer ausdrücklich festgelegt, dass ein Factory Reset wieder zum neuen Startbildschirm führt. Diese Anweisung ersetzt die vorherige Beibehaltung des historischen Starter-Skins. Abos und bereits genutzte Trials werden dadurch nicht erneuert.
 
 **How to apply:** Alle profilabhängigen Abfragen müssen die Mitglieds-ID im Cache-Schlüssel tragen und beim Profilwechsel invalidiert werden. Factory Reset löscht Client-Caches auf allen verbundenen Geräten. Die ausdrücklich gewünschte versteckte 7-Klick-Funktion schaltet nur das aktive Profil frei und muss Sternpositionen, Zähler, Karten und Legacy-Skins atomar synchron halten.
+
+**Rule:** Beim Factory Reset werden auch alle eigenen Kategorienamen entfernt; anschließend gelten wieder die Standardnamen der jeweiligen App-Sprache.
+
+**Why:** Der Nutzer hat ausdrücklich verlangt, dass eigene Kategorienamen ebenfalls zurückgesetzt werden.
+
+**How to apply:** Kategorienamen zusammen mit den übrigen Familiendaten atomar zurücksetzen, ohne die Sprachwahl oder andere Familien zu verändern.

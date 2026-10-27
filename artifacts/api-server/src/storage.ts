@@ -4048,6 +4048,11 @@ export class DatabaseStorage implements IStorage {
         return { profilePhotoPaths: [], googleRefreshTokenEncrypted: null }; // No members, nothing to reset
       }
 
+      // Null restores translated default labels for every task category.
+      await tx.update(families)
+        .set({ categoryNames: null, updatedAt: new Date() })
+        .where(eq(families.familyName, familyName));
+
       // Get all family tasks (we'll need task IDs for assignments)
       const familyTasks = await tx
         .select()
