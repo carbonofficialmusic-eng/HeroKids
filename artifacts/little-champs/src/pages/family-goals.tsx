@@ -45,6 +45,7 @@ import { isNativePlatform } from "@/lib/platform";
 import { Link, useSearch } from "wouter";
 import { useFamilyPolls, useFamilyPollMutations } from "@/hooks/use-family-polls";
 import { FamilyPollsSection } from "@/components/family-polls-section";
+import { FamilyOverviewSection } from "@/components/family-overview-section";
 import { FamilyPollDialog } from "@/components/family-poll-dialog";
 import familyGoalsIcon from "@assets/family-goals-icon.png";
 import type { FamilyGoal, GoalContribution, FamilyMember, Family } from "@shared/schema";
@@ -356,23 +357,23 @@ export default function FamilyGoals() {
 
         {member && familyPolls.hasAccess && (
           <div className="mt-10">
+            <FamilyOverviewSection key={member.id} title={t("familyPolls.sectionTitle")} testId="family-polls">
             <FamilyPollsSection
               key={member.id}
               member={member}
               polls={familyPolls.polls}
               variant="overview"
+              hideHeading
               isLoading={familyPolls.isLoading}
               isError={familyPolls.isError}
               onRetry={() => familyPolls.refetch()}
             />
+            </FamilyOverviewSection>
           </div>
         )}
 
-        {activeGoals.length > 0 && (
-          <h2 className="text-lg font-bold font-accent" data-testid="heading-family-goals">
-            {t("familyPolls.goalsSectionTitle")}
-          </h2>
-        )}
+        {goals.length > 0 && (
+        <FamilyOverviewSection title={t("familyPolls.goalsSectionTitle")} testId="family-goals">
         <div className="lc-family-goals-grid space-y-8" data-testid="family-goals-active-list">
           {activeGoals.map((goal) => {
             const progress = calculateProgress(goal);
@@ -644,6 +645,8 @@ export default function FamilyGoals() {
               ))}
             </div>
           </div>
+        )}
+        </FamilyOverviewSection>
         )}
       </div>
 

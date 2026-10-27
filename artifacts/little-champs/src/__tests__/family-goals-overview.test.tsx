@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import i18n from "@/i18n";
 import { readFileSync } from "node:fs";
@@ -66,6 +66,29 @@ it("continues to show progress, current-period contributions and point restricti
   expect((screen.getByTestId("button-contribute-2") as HTMLButtonElement).disabled).toBe(true);
   expect((screen.getByTestId("button-contribute-3") as HTMLButtonElement).disabled).toBe(false);
   expect(screen.getAllByRole("progressbar")).toHaveLength(4);
+});
+
+it("collapses polls and all goals independently through their heading buttons", () => {
+  render(<FamilyGoals />);
+  const polls = screen.getByTestId("toggle-family-polls");
+  const goals = screen.getByTestId("toggle-family-goals");
+  expect(polls.getAttribute("aria-expanded")).toBe("true");
+  expect(goals.getAttribute("aria-expanded")).toBe("true");
+  fireEvent.click(polls);
+  expect(polls.getAttribute("aria-expanded")).toBe("false");
+  expect(goals.getAttribute("aria-expanded")).toBe("true");
+  expect(screen.queryByTestId("section-family-polls-overview")).toBeNull();
+  expect(screen.getByTestId("card-goal-1")).toBeTruthy();
+  fireEvent.click(goals);
+  expect(goals.getAttribute("aria-expanded")).toBe("false");
+  expect(screen.queryByTestId("card-goal-1")).toBeNull();
+  expect(screen.queryByTestId("card-completed-goal-completed")).toBeNull();
+  fireEvent.click(polls);
+  expect(screen.getByTestId("section-family-polls-overview")).toBeTruthy();
+  expect(goals.getAttribute("aria-expanded")).toBe("false");
+  fireEvent.click(goals);
+  expect(screen.getByTestId("card-goal-1")).toBeTruthy();
+  expect(screen.getByTestId("card-completed-goal-completed")).toBeTruthy();
 });
 
 it("uses an icon-only centered header in both themes, keeping card-layout styling light-only", () => {

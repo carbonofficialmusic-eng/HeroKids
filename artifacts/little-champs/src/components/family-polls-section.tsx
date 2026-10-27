@@ -18,10 +18,11 @@ interface Props {
   isLoading?: boolean;
   isError?: boolean;
   onRetry?: () => void;
+  hideHeading?: boolean;
 }
 
 /** Polls appear above family goals. Dashboard variants show open polls only. */
-export function FamilyPollsSection({ member, polls, variant, isLoading, isError, onRetry }: Props) {
+export function FamilyPollsSection({ member, polls, variant, isLoading, isError, onRetry, hideHeading }: Props) {
   const { t } = useTranslation();
   const { vote, close, remove } = useFamilyPollMutations();
   const [pending, setPending] = useState<{ pollId: string; optionId: string } | null>(null);
@@ -53,8 +54,8 @@ export function FamilyPollsSection({ member, polls, variant, isLoading, isError,
   }
 
   return (
-    <section className={`lc-polls lc-polls-${variant}`} aria-labelledby={`polls-heading-${variant}`} data-testid={`section-family-polls-${variant}`}>
-      <div className="lc-polls-subhead">
+    <section className={`lc-polls lc-polls-${variant}`} aria-labelledby={hideHeading ? undefined : `polls-heading-${variant}`} aria-label={hideHeading ? t("familyPolls.sectionTitle") : undefined} data-testid={`section-family-polls-${variant}`}>
+      {!hideHeading && <div className="lc-polls-subhead">
         {variant !== "overview" && (
           <span className="lc-polls-subhead-icon" aria-hidden="true"><Vote className="h-4 w-4" /></span>
         )}
@@ -67,7 +68,7 @@ export function FamilyPollsSection({ member, polls, variant, isLoading, isError,
             </Link>
           </Button>
         )}
-      </div>
+      </div>}
 
       {isLoading ? (
         <div className="lc-polls-list"><Skeleton className="h-40 rounded-2xl" /></div>
