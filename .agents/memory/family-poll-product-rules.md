@@ -45,6 +45,12 @@ Die Kategorie-Pfeile auf dem Elternboard haben im hellen Modus exakt dieselbe Ge
 
 **How to apply:** Auf dem hellen Elternboard nur die SVG-Farbe ändern, keine farbige Hintergrundfläche, keinen Rahmen, kein zusätzliches Padding und keine abweichenden Maße. Kinderboard und dunkle Variante nicht verändern.
 
+Auch auf der Familienziele-Seite verwenden beide Themen dieselben schlichten Klapppfeile wie das Elternboard: ohne Hintergrundfläche oder Rahmen, hell orange und dunkel weiß.
+
+**Why:** Der Nutzer hat diese Pfeilgestaltung anschließend ausdrücklich auf die Familienziele-Seite in beiden Modi ausgeweitet.
+
+**How to apply:** Nur die Pfeile der Bereiche „Abstimmungen“ und „Ziele“ angleichen; Kopfzeilen, Zähler und Dashboard-Pfeile unverändert lassen.
+
 Die normalen Kategorienamen auf beiden Dashboards erhalten im hellen Modus dieselbe graue Hinterlegung und weiße Schrift wie die Titel auf der Familienziele-Seite.
 
 **Why:** Der Nutzer hat nach dem Seitenvergleich ausdrücklich die „gleiche graue Umrandung der Wörter bei den Kategorien“ auf dem Dashboard verlangt.

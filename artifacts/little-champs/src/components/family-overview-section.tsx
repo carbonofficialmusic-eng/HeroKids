@@ -24,9 +24,10 @@ export function FamilyOverviewSection({ title, testId, count, children }: Props)
               {count}
             </Badge>
           </span>
-          <span className="lc-family-section-arrow flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card">
-            <ChevronDown className="h-4 w-4 transition-transform group-data-[state=open]:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
-          </span>
+          <ChevronDown
+            className="lc-family-section-arrow h-4 w-4 shrink-0 transition-transform group-data-[state=closed]:-rotate-90 motion-reduce:transition-none"
+            aria-hidden="true"
+          />
         </CollapsibleTrigger>
       </h2>
       <CollapsibleContent data-testid={`content-${testId}`}>

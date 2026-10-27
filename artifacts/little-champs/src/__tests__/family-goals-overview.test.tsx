@@ -79,7 +79,10 @@ it("collapses polls and all goals independently through their heading buttons", 
   expect(screen.getByTestId("count-family-polls").parentElement?.textContent).toContain("Abstimmungen");
   expect(screen.getByTestId("count-family-goals").parentElement?.textContent).toContain("Ziele");
   expect(goals.className).toContain("border-white/10");
-  expect(goals.querySelector(".lc-family-section-arrow svg")?.getAttribute("class")).toContain("group-data-[state=open]:rotate-180");
+  const arrow = goals.querySelector(".lc-family-section-arrow")!;
+  expect(arrow.tagName.toLowerCase()).toBe("svg");
+  expect(arrow.getAttribute("class")).toContain("group-data-[state=closed]:-rotate-90");
+  expect(arrow.getAttribute("class")).not.toMatch(/bg-card|border-border|rounded-lg/);
   fireEvent.click(polls);
   expect(polls.getAttribute("aria-expanded")).toBe("false");
   expect(goals.getAttribute("aria-expanded")).toBe("true");

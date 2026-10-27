@@ -1,8 +1,7 @@
 /* Card layout remains theme-scoped; the requested icon-only header is shared. */
+.lc-family-section-arrow { color: #fff; }
 html:not(.dark) .lc-family-section-arrow {
-  background: #ff5d00;
-  border-color: #ff5d00;
-  color: #fff;
+  color: #ff5d00;
 }
 html:not(.dark) .lc-family-goals-page {
   padding: calc(1rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 5rem max(1rem, env(safe-area-inset-left)) !important;
