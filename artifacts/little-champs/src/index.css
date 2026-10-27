@@ -9,11 +9,8 @@ html:not(.dark) .lc-category-label {
 }
 
 /* Light-mode category toggles use the landing page accent, just like the goals overview. */
+.lc-category-arrow { color: #fff; }
 html:not(.dark) .lc-category-arrow {
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
   color: #ff5d00;
 }
 html:not(.dark) [data-testid^="button-category-"] > svg:last-child {

@@ -45,11 +45,11 @@ Die Kategorie-Pfeile auf dem Elternboard haben im hellen Modus exakt dieselbe Ge
 
 **How to apply:** Auf dem hellen Elternboard nur die SVG-Farbe ändern, keine farbige Hintergrundfläche, keinen Rahmen, kein zusätzliches Padding und keine abweichenden Maße. Dunkle Variante nicht verändern.
 
-Das helle Kinderboard verwendet ebenfalls schlichte orange Kategorie-Pfeile ohne Hintergrund, Rahmen oder Zusatzpadding.
+Das Kinderboard verwendet in beiden Modi schlichte Kategorie-Pfeile ohne Hintergrund, Rahmen oder Zusatzpadding: hell orange, dunkel weiß wie auf dem Elternboard.
 
-**Why:** Der Nutzer hat ausdrücklich darauf hingewiesen, dass die Kategorie-Pfeile auf der hellen Kinderseite noch falsch gestaltet waren.
+**Why:** Der Nutzer hat die Korrektur zunächst für die helle Kinderseite verlangt und anschließend ausdrücklich auch den grauen Kasten im dunklen Kinderboard abgelehnt.
 
-**How to apply:** Alle Kinder-Kategorien einschließlich Wichtig und Termine angleichen; die bisherige dunkle Gestaltung beibehalten.
+**How to apply:** Alle Kinder-Kategorien einschließlich Wichtig und Termine in beiden Modi angleichen. Die übrige Dark-Mode-Gestaltung bleibt unverändert.
 
 Auch auf der Familienziele-Seite verwenden beide Themen dieselben schlichten Klapppfeile wie das Elternboard: ohne Hintergrundfläche oder Rahmen, hell orange und dunkel weiß.
 
