@@ -48,6 +48,13 @@ describe("family polls UI", () => {
     expect(screen.queryByTestId("link-poll-results-parent")).toBeNull();
   });
 
+  it.each(["overview", "parent", "kid"] as const)("shows the heading icon only on dashboards, not in %s overview", (variant) => {
+    const { container } = wrap(createElement(FamilyPollsSection, { member: parent, polls: [poll], variant }));
+    expect(!!container.querySelector(".lc-polls-subhead-icon")).toBe(variant !== "overview");
+    expect(screen.getByText("familyPolls.sectionTitle")).toBeTruthy();
+    expect(screen.getByTestId("card-poll-p1")).toBeTruthy();
+  });
+
   it("excluded parent sees the poll without a vote action", () => {
     wrap(createElement(FamilyPollsSection, { member: parent, polls: [poll], variant: "parent" }));
     expect((screen.getByTestId("button-vote-p1-yes") as HTMLButtonElement).disabled).toBe(true);

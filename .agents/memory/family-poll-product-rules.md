@@ -25,9 +25,9 @@ Der Familienziele-Schnellbutton auf dem Dashboard bleibt unverändert in voller 
 
 **How to apply:** Neue Erstellaktionen auf der Familienziele-Seite oder im zugehörigen Inhaltsabschnitt anbieten, nicht durch Verkleinern des bestehenden Schnellbuttons.
 
-Abstimmungen stehen im Bereich Familienziele immer oberhalb der Zielkarten, sowohl auf beiden Dashboards als auch in der Übersicht. Direkt vor der ersten Zielkarte steht die Zwischenüberschrift „Ziele“.
+Abstimmungen stehen im Bereich Familienziele immer oberhalb der Zielkarten, sowohl auf beiden Dashboards als auch in der Übersicht. Nur auf der Familienziele-Seite steht vor der ersten Zielkarte „Ziele“; auf beiden Dashboards entfällt diese Zwischenüberschrift. Auf der Familienziele-Seite hat die Überschrift „Abstimmungen“ kein vorangestelltes Icon; die Karten-Icons bleiben bestehen.
 
-**Why:** Der Nutzer hat ausdrücklich festgelegt: „Abstimmungen werden unter Familienzielen immer oben dargestellt“ und die Trennung durch „Ziele“ anhand der Übersichtsseite präzisiert.
+**Why:** Der Nutzer hat die Reihenfolge festgelegt und anschließend präzisiert: „Auf der Familienziele Seite kann vor Abstimmung das Icon weg. Auf dem Dashboards kann das Wort Ziele wieder weg“.
 
 **How to apply:** Bei künftigen Layoutänderungen die Reihenfolge Abstimmungen vor Familienzielen beibehalten.
 

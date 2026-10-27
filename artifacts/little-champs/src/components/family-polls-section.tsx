@@ -55,7 +55,9 @@ export function FamilyPollsSection({ member, polls, variant, isLoading, isError,
   return (
     <section className={`lc-polls lc-polls-${variant}`} aria-labelledby={`polls-heading-${variant}`} data-testid={`section-family-polls-${variant}`}>
       <div className="lc-polls-subhead">
-        <span className="lc-polls-subhead-icon" aria-hidden="true"><Vote className="h-4 w-4" /></span>
+        {variant !== "overview" && (
+          <span className="lc-polls-subhead-icon" aria-hidden="true"><Vote className="h-4 w-4" /></span>
+        )}
         <h3 id={`polls-heading-${variant}`}>{t("familyPolls.sectionTitle")}</h3>
         {variant !== "overview" && (
           <Button variant="ghost" size="sm" asChild className="lc-polls-all h-8 gap-1 px-2" data-testid={`link-all-polls-${variant}`}>
