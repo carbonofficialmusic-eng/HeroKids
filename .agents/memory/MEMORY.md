@@ -89,3 +89,4 @@
 - [Scrollbarer Web-Einstieg](web-onboarding-scroll.md) — gleiche Anordnung für beide Boards; Motiv und Auswahl scrollen gemeinsam, inaktive Inhalte verborgen; native App unverändert.
 - [Plattformen auf der Landingpage](landing-platform-positioning.md) — Web, iOS und iPad als verfügbar nennen; LG TV ausdrücklich als bald verfügbar ankündigen.
 - [Landingpage mit Seitenabstand](landing-responsive-spacing.md) — zweispaltig erst mit sichtbarem Freiraum neben dem begrenzten Inhalt, nicht schon bei knapper Desktopbreite.
+- [Familienabstimmungen](family-poll-product-rules.md) — Eltern erstellen Ja/Nein oder eigene Antworten und wählen sofortige oder abschließende Stimmensichtbarkeit.
