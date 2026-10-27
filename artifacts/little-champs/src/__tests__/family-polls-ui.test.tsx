@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { FamilyPollsSection } from "../components/family-polls-section";
 import { FamilyPollDialog } from "../components/family-poll-dialog";
@@ -22,7 +22,11 @@ const wrap = (el: any) => render(createElement(QueryClientProvider, { client: ne
 const parent = { id: "m1", role: "parent" as const };
 
 describe("family polls UI", () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+    localStorage.clear();
+  });
 
   it("shows an error with retry instead of vanishing when there are no polls", () => {
     const onRetry = vi.fn();
@@ -46,6 +50,22 @@ describe("family polls UI", () => {
     expect(screen.getByText("familyPolls.sectionTitle")).toBeTruthy();
     expect(screen.getByTestId("card-poll-p1")).toBeTruthy();
     expect(screen.queryByTestId("link-poll-results-parent")).toBeNull();
+  });
+
+  it.each(["parent", "kid"] as const)("hides the %s results link the day after clicking, then restores it for new results", (variant) => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 9, 27, 13));
+    const closedPoll = { ...poll, closedAt: "2026-10-27T09:00:00Z" };
+    const client = new QueryClient();
+    const view = (polls: FamilyPollView[]) => createElement(QueryClientProvider, { client },
+      createElement(FamilyPollsSection, { member: parent, polls, variant }));
+    const { rerender } = render(view([closedPoll]));
+    fireEvent.click(screen.getByTestId(`link-poll-results-${variant}`));
+    expect(screen.getByTestId(`link-poll-results-${variant}`)).toBeTruthy();
+    act(() => vi.advanceTimersByTime(11 * 60 * 60 * 1000 + 100));
+    expect(screen.queryByTestId(`link-poll-results-${variant}`)).toBeNull();
+    rerender(view([closedPoll, { ...closedPoll, id: "new-result", closedAt: "2026-10-28T00:00:00Z" }]));
+    expect(screen.getByTestId(`link-poll-results-${variant}`)).toBeTruthy();
   });
 
   it.each(["overview", "parent", "kid"] as const)("shows the heading icon only on dashboards, not in %s overview", (variant) => {

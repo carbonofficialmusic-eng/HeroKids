@@ -8,6 +8,7 @@ import type { FamilyMember } from "@shared/schema";
 import type { FamilyPollView } from "@shared/family-polls";
 import { FamilyPollCard } from "@/components/family-poll-card";
 import { useFamilyPollMutations } from "@/hooks/use-family-polls";
+import { usePollResultsNotice } from "@/hooks/use-poll-results-notice";
 import { sortPolls } from "@/lib/family-polls";
 import "./family-polls.css";
 
@@ -29,6 +30,7 @@ export function FamilyPollsSection({ member, polls, variant, isLoading, isError,
   const isParent = member.role === "parent";
   const list = sortPolls(variant === "overview" ? polls : polls.filter(p => !p.closedAt));
   const closedCount = polls.length - polls.filter(p => !p.closedAt).length;
+  const resultsNotice = usePollResultsNotice(member.id, polls, variant !== "overview");
 
   if (variant !== "overview" && !isLoading && !isError && polls.length === 0) return null;
 
@@ -37,12 +39,16 @@ export function FamilyPollsSection({ member, polls, variant, isLoading, isError,
     (close.isPending && close.variables?.pollId === id) || (remove.isPending && remove.variables?.pollId === id);
 
   if (variant !== "overview" && !isLoading && !isError && list.length === 0 && closedCount > 0) {
+    if (!resultsNotice.visible) return null;
     return (
       <section className={`lc-polls lc-polls-${variant}`} data-testid={`section-family-polls-${variant}`}>
         <Link
           href="/family-goals"
           className="lc-polls-results-link"
-          onClick={() => sessionStorage.setItem("dashboardScrollTarget", "section-family-goals")}
+          onClick={() => {
+            resultsNotice.markViewed();
+            sessionStorage.setItem("dashboardScrollTarget", "section-family-goals");
+          }}
           data-testid={`link-poll-results-${variant}`}
         >
           <span className="lc-polls-results-icon" aria-hidden="true"><BarChart3 className="h-4 w-4" /></span>

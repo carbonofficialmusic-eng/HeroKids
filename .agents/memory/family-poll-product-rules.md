@@ -75,6 +75,12 @@ Sind nur beendete Abstimmungen vorhanden, ersetzt ein kompakter Link „Abstimmu
 
 **How to apply:** Ergebnisse bleiben auf der Familienziele-Seite; offene Abstimmungskarten weiterhin direkt auf dem Dashboard anzeigen.
 
+Nach dem ersten Anklicken bleibt der Ergebnislink nur bis zum Ende dieses Kalendertags sichtbar. Ab dem Folgetag ist er verborgen, bis eine weitere Abstimmung endet. Ungelesene Ergebnisse verfallen nicht automatisch.
+
+**Why:** Der Nutzer hat ausdrücklich bestätigt, dass der Button am Folgetag verschwinden und erst beim nächsten Abstimmungsergebnis wieder erscheinen soll.
+
+**How to apply:** Den ersten Aufruftag je abgeschlossenem Ergebnis und aktivem Profil speichern, bei erneutem Anklicken nicht verlängern. Die aktuelle Umsetzung ist eine lokale Geräte-Einstellung pro Profil; die Ergebnisse selbst bleiben serverseitig erhalten und jederzeit über die Familienziele-Seite verfügbar.
+
 Der Ergebnislink soll dezent zu den Karten passen, nicht als große leuchtend türkise Fläche erscheinen.
 
 **Why:** Der Nutzer lehnte die kräftige Cyan-Version anhand eines Dark-Mode-Screenshots als zu auffällig ab und bat um ein dezenteres Design.
