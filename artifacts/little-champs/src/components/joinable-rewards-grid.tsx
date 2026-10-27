@@ -4,7 +4,7 @@ import "./joinable-rewards-grid.css";
 export function JoinableRewardsIcon() {
   return (
     <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
-      <img src="/nav-icons/join-rewards.png" alt="" className="w-full h-full object-contain drop-shadow-sm" />
+      <img src="/nav-icons/join-rewards.png" alt="" className="w-16 h-16 object-contain drop-shadow-sm" />
     </div>
   );
 }
