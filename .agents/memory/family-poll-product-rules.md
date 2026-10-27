@@ -25,8 +25,14 @@ Abstimmungen stehen im Bereich Familienziele immer oberhalb der Zielkarten, sowo
 
 **How to apply:** Bei künftigen Layoutänderungen die Reihenfolge Abstimmungen vor Familienzielen beibehalten.
 
-Sind nur beendete Abstimmungen vorhanden, ersetzt ein auffälliger Link „Abstimmungsergebnisse anzeigen“ die gesamte Abstimmungs-Kopfzeile im Dashboard. Kein zusätzlicher Hinweis auf fehlende offene Abstimmungen.
+Sind nur beendete Abstimmungen vorhanden, ersetzt ein kompakter Link „Abstimmungsergebnisse anzeigen“ die gesamte Abstimmungs-Kopfzeile im Dashboard. Kein zusätzlicher Hinweis auf fehlende offene Abstimmungen.
 
 **Why:** Der Nutzer möchte abgeschlossene Abstimmungen kompakt über einen deutlich sichtbaren Seitenlink aufrufen.
 
 **How to apply:** Ergebnisse bleiben auf der Familienziele-Seite; offene Abstimmungskarten weiterhin direkt auf dem Dashboard anzeigen.
+
+Der Ergebnislink soll dezent zu den Karten passen, nicht als große leuchtend türkise Fläche erscheinen.
+
+**Why:** Der Nutzer lehnte die kräftige Cyan-Version anhand eines Dark-Mode-Screenshots als zu auffällig ab und bat um ein dezenteres Design.
+
+**How to apply:** Kompakte Höhe, kleinere Schrift und Symbol, ruhige Themenfläche und zurückhaltender blauer Akzent; keine dominante Werbe-/Banneroptik.

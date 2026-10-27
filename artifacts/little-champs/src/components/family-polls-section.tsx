@@ -44,7 +44,7 @@ export function FamilyPollsSection({ member, polls, variant, isLoading, isError,
           onClick={() => sessionStorage.setItem("dashboardScrollTarget", "section-family-goals")}
           data-testid={`link-poll-results-${variant}`}
         >
-          <span className="lc-polls-results-icon" aria-hidden="true"><BarChart3 className="h-6 w-6" /></span>
+          <span className="lc-polls-results-icon" aria-hidden="true"><BarChart3 className="h-4 w-4" /></span>
           <span>{t("familyPolls.showResults")}</span>
           <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
         </Link>
