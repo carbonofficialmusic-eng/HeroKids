@@ -2,13 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Only section counters use the landing orange; other badges and Dark Mode stay unchanged. */
-html:not(.dark) .lc-section-counter {
-  background-color: #ff5d00;
-  border-color: #ff5d00;
-  color: #0d1c34;
-}
-
 /* Match the gray title backing used by the family goals overview. */
 html:not(.dark) .lc-category-label {
   background-color: rgba(0, 0, 0, 0.3);

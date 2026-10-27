@@ -3047,7 +3047,7 @@ export default function KidDashboard() {
                       <span className="font-bold text-base px-2.5 py-0.5 rounded-md text-amber-300" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 1px 3px rgba(0,0,0,0.8)" }}>
                         {t("dashboard.importantTasks", { defaultValue: "Wichtig" })}
                       </span>
-                      <Badge variant="secondary" className="lc-section-counter rounded-full">{importantMyTasks.length}</Badge>
+                      <Badge variant="secondary" className="rounded-full">{importantMyTasks.length}</Badge>
                     </div>
                     <div className="lc-category-arrow p-1 bg-card border border-border rounded-lg flex-shrink-0">
                       <ChevronDown className={`h-4 w-4 transition-transform ${!collapsedCategories.has("__important__") ? "rotate-180" : ""}`} />
@@ -3090,7 +3090,7 @@ export default function KidDashboard() {
                       <span className="font-bold text-base px-2.5 py-0.5 rounded-md text-cyan-200" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 1px 3px rgba(0,0,0,0.8)" }}>
                         {t("dashboard.appointmentTasks")}
                       </span>
-                      <Badge variant="secondary" className="lc-section-counter rounded-full">{fixedAppointmentTasks.length}</Badge>
+                      <Badge variant="secondary" className="rounded-full">{fixedAppointmentTasks.length}</Badge>
                     </div>
                     <div className="lc-category-arrow p-1 bg-card border border-border rounded-lg flex-shrink-0">
                       <ChevronDown className={`h-4 w-4 transition-transform ${!collapsedCategories.has("__appointments__") ? "rotate-180" : ""}`} />
@@ -3160,7 +3160,7 @@ export default function KidDashboard() {
                           <span className="lc-category-label font-bold text-base bg-muted/80 px-2.5 py-0.5 rounded-md" style={{ fontFamily: "Fredoka, sans-serif" }}>
                             {getCategoryLabel(category)}
                           </span>
-                          <Badge variant="secondary" className="lc-section-counter rounded-full">
+                          <Badge variant="secondary" className="rounded-full">
                             {categoryTasks.length}
                           </Badge>
                         </div>
