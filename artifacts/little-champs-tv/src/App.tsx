@@ -181,8 +181,10 @@ function TvApp() {
   };
 
   const activeBackground = member?.activeSkinId ? skinAssetUrl(member.activeSkinId,'backgrounds') : undefined;
-  return <div className={`tv dark ${activeBackground ? 'has-skin-background' : ''}`}>
-    {activeBackground && page!=='pair' && <img className="tv-skin-background" src={activeBackground} alt="" aria-hidden="true"/>}
+  const isPairing = page === 'pair' || session.data?.authenticated === false;
+  return <div className={`tv dark ${activeBackground ? 'has-skin-background' : ''}${isPairing ? ' is-pairing' : ''}`}>
+    {isPairing && <img className="tv-skin-background" src="./brand/tv-login-background.jpg" alt="" aria-hidden="true"/>}
+    {activeBackground && !isPairing && <img className="tv-skin-background" src={activeBackground} alt="" aria-hidden="true"/>}
     <header className={`topbar ${member && !['pair','member'].includes(page) ? 'dashboard-topbar' : ''}`}>
       <div className="brand"><img src="./brand/littlechamps_logo.png" alt="Little Champs"/><div><strong>Little Champs</strong><small>Familien-TV</small></div></div>
       {session.data?.authenticated && <div className="top-actions">
