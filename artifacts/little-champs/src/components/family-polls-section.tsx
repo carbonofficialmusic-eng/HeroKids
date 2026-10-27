@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
-import { ChevronRight, Vote } from "lucide-react";
+import { BarChart3, ChevronRight, Vote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { FamilyMember } from "@shared/schema";
@@ -34,6 +34,23 @@ export function FamilyPollsSection({ member, polls, variant, isLoading, isError,
   const memberId = member.id;
   const busyPoll = (id: string) =>
     (close.isPending && close.variables?.pollId === id) || (remove.isPending && remove.variables?.pollId === id);
+
+  if (variant !== "overview" && !isLoading && !isError && list.length === 0 && closedCount > 0) {
+    return (
+      <section className={`lc-polls lc-polls-${variant}`} data-testid={`section-family-polls-${variant}`}>
+        <Link
+          href="/family-goals"
+          className="lc-polls-results-link"
+          onClick={() => sessionStorage.setItem("dashboardScrollTarget", "section-family-goals")}
+          data-testid={`link-poll-results-${variant}`}
+        >
+          <span className="lc-polls-results-icon" aria-hidden="true"><BarChart3 className="h-6 w-6" /></span>
+          <span>{t("familyPolls.showResults")}</span>
+          <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+        </Link>
+      </section>
+    );
+  }
 
   return (
     <section className={`lc-polls lc-polls-${variant}`} aria-labelledby={`polls-heading-${variant}`} data-testid={`section-family-polls-${variant}`}>

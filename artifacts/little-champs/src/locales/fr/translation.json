@@ -1957,6 +1957,7 @@
     "chooseGoal": "Créer un objectif",
     "choosePoll": "Créer un sondage",
     "sectionTitle": "Sondages",
+    "showResults": "Voir les résultats des sondages",
     "allPolls": "Tous les sondages",
     "allPollsWithClosed": "Tous ({{count}} terminés)",
     "loadError": "Impossible de charger les sondages.",

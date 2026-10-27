@@ -32,10 +32,20 @@ describe("family polls UI", () => {
     expect(onRetry).toHaveBeenCalled();
   });
 
-  it.each(["kid", "parent"] as const)("keeps the %s overview link without a no-open-polls hint", (variant) => {
+  it.each(["kid", "parent"] as const)("replaces the %s heading row with a results link when all polls are closed", (variant) => {
     wrap(createElement(FamilyPollsSection, { member: parent, polls: [{ ...poll, closedAt: "2026-01-02T00:00:00Z" }], variant }));
-    expect(screen.getByTestId(`link-all-polls-${variant}`)).toBeTruthy();
+    expect(screen.getByTestId(`link-poll-results-${variant}`).getAttribute("href")).toBe("/family-goals");
+    expect(screen.getByText("familyPolls.showResults")).toBeTruthy();
+    expect(screen.queryByText("familyPolls.sectionTitle")).toBeNull();
+    expect(screen.queryByTestId(`link-all-polls-${variant}`)).toBeNull();
     expect(screen.queryByText("familyPolls.noOpenPolls")).toBeNull();
+  });
+
+  it("retains the heading and voting cards while another poll is still open", () => {
+    wrap(createElement(FamilyPollsSection, { member: parent, polls: [poll, { ...poll, id: "closed", closedAt: "2026-01-02T00:00:00Z" }], variant: "parent" }));
+    expect(screen.getByText("familyPolls.sectionTitle")).toBeTruthy();
+    expect(screen.getByTestId("card-poll-p1")).toBeTruthy();
+    expect(screen.queryByTestId("link-poll-results-parent")).toBeNull();
   });
 
   it("excluded parent sees the poll without a vote action", () => {

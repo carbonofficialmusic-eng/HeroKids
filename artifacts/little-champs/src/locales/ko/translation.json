@@ -1972,6 +1972,7 @@
     "chooseGoal": "목표 만들기",
     "choosePoll": "투표 만들기",
     "sectionTitle": "투표",
+    "showResults": "투표 결과 보기",
     "allPolls": "모든 투표",
     "allPollsWithClosed": "전체 (종료 {{count}}개)",
     "loadError": "투표를 불러오지 못했어요.",

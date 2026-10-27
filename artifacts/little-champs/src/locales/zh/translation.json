@@ -1957,6 +1957,7 @@
     "chooseGoal": "创建目标",
     "choosePoll": "创建投票",
     "sectionTitle": "投票",
+    "showResults": "查看投票结果",
     "allPolls": "全部投票",
     "allPollsWithClosed": "全部（{{count}} 个已结束）",
     "loadError": "无法加载投票。",

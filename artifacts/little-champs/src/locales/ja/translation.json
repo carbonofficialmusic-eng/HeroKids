@@ -1957,6 +1957,7 @@
     "chooseGoal": "目標を作成",
     "choosePoll": "投票を作成",
     "sectionTitle": "投票",
+    "showResults": "投票結果を表示",
     "allPolls": "すべての投票",
     "allPollsWithClosed": "すべて（終了 {{count}}件）",
     "loadError": "投票を読み込めませんでした。",

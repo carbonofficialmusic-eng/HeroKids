@@ -10,6 +10,21 @@
 .lc-polls-kid .lc-polls-subhead h3 { color: #fff; font-size: 1.35rem; text-shadow: 0 2px 4px rgba(0,0,0,.8), 0 4px 12px rgba(0,0,0,.6); }
 .lc-polls-kid .lc-polls-all, .lc-polls-parent .lc-polls-all { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); }
 .lc-polls-list { display: grid; gap: 0.85rem; }
+.lc-polls-results-link {
+  display: flex; align-items: center; gap: 0.75rem; min-height: 4.5rem; padding: 0.9rem 1rem;
+  border-radius: 1.1rem; border: 2px solid #19c9ef;
+  background: linear-gradient(120deg, #19c9ef, #85eaff); color: #0d1c34;
+  font-family: Fredoka, var(--font-accent, sans-serif); font-weight: 700; font-size: 1.05rem;
+  box-shadow: 0 4px 14px rgba(25, 201, 239, 0.25); text-decoration: none;
+  transition: box-shadow .15s ease;
+}
+.lc-polls-results-link > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.lc-polls-results-icon {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 2.75rem; height: 2.75rem; border-radius: 0.8rem; background: rgba(255,255,255,.55);
+}
+.lc-polls-results-link:hover { box-shadow: 0 6px 20px rgba(25, 201, 239, 0.45); }
+.lc-polls-results-link:focus-visible { outline: 3px solid hsl(var(--ring)); outline-offset: 3px; }
 @media (min-width: 768px) { .lc-polls-overview .lc-polls-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .lc-poll-card {

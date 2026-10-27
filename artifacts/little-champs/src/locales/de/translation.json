@@ -2019,6 +2019,7 @@
     "chooseGoal": "Ziel erstellen",
     "choosePoll": "Abstimmung erstellen",
     "sectionTitle": "Abstimmungen",
+    "showResults": "Abstimmungsergebnisse anzeigen",
     "allPolls": "Alle Abstimmungen",
     "allPollsWithClosed": "Alle ({{count}} beendet)",
     "loadError": "Abstimmungen konnten nicht geladen werden.",
