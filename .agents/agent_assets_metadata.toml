@@ -868,3 +868,17 @@ mtime_ms = 1793065998599
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/95f25b32-135a-42ad-9e6f-e1fde01673c5/2a8613c7-98dc-4976-b238-20a8bbebd1d7"
 storage_version_token = "1793066095677431"
 content_type = "image/png"
+
+[[outputs]]
+id = "91b3QOM-WxNd3kA0cNnZr"
+uri = "file://artifacts/little-champs-tv/dist/net.littlechamps.app.tv_1.0.62_all.zip"
+type = "unspecified"
+title = "Little Champs TV 1.0.62"
+description = "LG-webOS-Installationspaket mit dem neuen Startbild. ZIP entpacken, um die fertige IPK zu erhalten."
+logical_id = "ec68bccf-5f6b-4bbf-af43-074b0f128b30"
+content_hash = "sha256:d8e4e2a05d90177aa55cee778a47d5099e3d8971bb5ec964ecfd14b7aeeeab0a"
+size = 28372811
+mtime_ms = 1793145538032
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/ec68bccf-5f6b-4bbf-af43-074b0f128b30/b70a7868-56d3-42e7-95e2-824b767466c4"
+storage_version_token = "1793145562500121"
+content_type = "application/octet-stream"

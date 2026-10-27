@@ -3,6 +3,9 @@
 
 # No need to store the pnpm store twice.
 /generated-artifacts/
+/artifacts/little-champs-tv/dist/*.ipk
+/artifacts/little-champs-tv/dist/*.zip
+/artifacts/little-champs-tv/dist/webos-stage/
 .local
 
 # Local reference screenshot, not an application resource.
