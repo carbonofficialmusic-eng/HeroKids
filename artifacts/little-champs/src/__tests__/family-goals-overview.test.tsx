@@ -112,7 +112,7 @@ it("uses an icon-only centered header in both themes, keeping card-layout stylin
   const css = readFileSync(path.resolve(dir, "../pages/family-goals-overview.css"), "utf8");
   expect(css).toMatch(/(?:^|\n)\.lc-family-goals-overview-header \{/);
   expect(css).toContain("grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)");
-  expect(css).toMatch(/\.lc-family-goals-overview-header > img \{\s*width: 8rem;\s*height: 8rem;/);
+  expect(css).toMatch(/\.lc-family-goals-overview-header > img \{\s*width: 10rem;\s*height: 10rem;/);
   expect(css).toContain("html:not(.dark) .lc-family-goals-grid {");
   expect(css).toContain("@media (orientation: landscape)");
   expect(css).toContain("grid-template-columns: repeat(2, minmax(0, 1fr))");

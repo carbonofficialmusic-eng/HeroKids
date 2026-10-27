@@ -11,12 +11,12 @@ html:not(.dark) .lc-family-goals-container { max-width: 42rem; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  min-height: 7rem;
+  min-height: 9rem;
   margin-top: 0 !important;
 }
 .lc-family-goals-overview-header > img {
-  width: 8rem;
-  height: 8rem;
+  width: 10rem;
+  height: 10rem;
   margin-block: -.75rem;
   object-fit: contain;
   filter: drop-shadow(0 2px 3px rgb(0 0 0 / .12));
