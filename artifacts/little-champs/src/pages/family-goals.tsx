@@ -326,10 +326,7 @@ export default function FamilyGoals() {
                 <Plus className="h-6 w-6 text-primary" />
               </div>
               <div className="flex-1">
-                <h3 className="font-semibold text-lg mb-1">{t("familyGoals.createNewGoal")}</h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  {t("familyGoals.createNewGoalDesc")}
-                </p>
+                <h3 className="font-semibold text-lg mb-4">{t("familyGoals.createGoalsAndPolls")}</h3>
                 <div className="flex flex-wrap gap-2" role="group" aria-label={t("familyPolls.createChoice")}>
                   <Button onClick={() => setCreateDialogOpen(true)} data-testid="button-create-goal">
                     <Plus className="h-4 w-4 mr-2" />
