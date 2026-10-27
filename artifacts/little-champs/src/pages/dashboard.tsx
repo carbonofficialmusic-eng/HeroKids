@@ -1927,7 +1927,7 @@ export default function Dashboard() {
                         >
                           <div className="flex items-center gap-2">
                             <span className="text-lg">{getCategoryEmoji(category)}</span>
-                            <span className="font-semibold bg-muted px-2 py-0.5 rounded-md text-sm">{getCategoryLabel(category)}</span>
+                            <span className="lc-category-label font-semibold bg-muted px-2 py-0.5 rounded-md text-sm">{getCategoryLabel(category)}</span>
                             <Badge variant="secondary" className="text-xs">
                               {categoryTasks.length}
                             </Badge>

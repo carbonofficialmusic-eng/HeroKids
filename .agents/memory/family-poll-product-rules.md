@@ -39,6 +39,12 @@ Auf der Familienziele-Seite lassen sich Abstimmungen und Ziele unabhängig über
 
 **Why for styling:** Der Nutzer hat die Kategoriezeilen als direkte Designvorlage bestätigt und die orangenen Pfeile ausdrücklich auf das helle Dashboard ausgeweitet.
 
+Die normalen Kategorienamen auf beiden Dashboards erhalten im hellen Modus dieselbe graue Hinterlegung und weiße Schrift wie die Titel auf der Familienziele-Seite.
+
+**Why:** Der Nutzer hat nach dem Seitenvergleich ausdrücklich die „gleiche graue Umrandung der Wörter bei den Kategorien“ auf dem Dashboard verlangt.
+
+**How to apply:** Nur die Titelhinterlegung angleichen; Kategorie-Icons, Zähler, Pfeile und Dark Mode nicht zusätzlich verändern.
+
 Sind nur beendete Abstimmungen vorhanden, ersetzt ein kompakter Link „Abstimmungsergebnisse anzeigen“ die gesamte Abstimmungs-Kopfzeile im Dashboard. Kein zusätzlicher Hinweis auf fehlende offene Abstimmungen.
 
 **Why:** Der Nutzer möchte abgeschlossene Abstimmungen kompakt über einen deutlich sichtbaren Seitenlink aufrufen.

@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Match the gray title backing used by the family goals overview. */
+html:not(.dark) .lc-category-label {
+  background-color: rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
 /* Light-mode category toggles use the landing page accent, just like the goals overview. */
 html:not(.dark) .lc-category-arrow,
 html:not(.dark) [data-testid^="button-category-"] > svg:last-child {
