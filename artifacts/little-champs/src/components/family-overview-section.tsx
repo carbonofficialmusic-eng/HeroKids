@@ -20,7 +20,7 @@ export function FamilyOverviewSection({ title, testId, count, children }: Props)
         >
           <span className="flex min-w-0 items-center gap-3">
             <span className="rounded-md bg-black/30 px-2.5 py-0.5 text-base font-bold text-white">{title}</span>
-            <Badge variant="secondary" className="shrink-0 rounded-full font-sans tabular-nums" data-testid={`count-${testId}`}>
+            <Badge variant="secondary" className="lc-section-counter shrink-0 rounded-full font-sans tabular-nums" data-testid={`count-${testId}`}>
               {count}
             </Badge>
           </span>

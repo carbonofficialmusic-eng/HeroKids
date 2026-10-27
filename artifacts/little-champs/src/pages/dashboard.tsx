@@ -1782,7 +1782,7 @@ export default function Dashboard() {
                             <span className="font-semibold bg-muted px-2 py-0.5 rounded-md text-sm text-amber-600 dark:text-amber-400">
                               {t("dashboard.importantTasks", { defaultValue: "Wichtig" })}
                             </span>
-                            <Badge variant="secondary" className="text-xs">{importantActiveTasks.length}</Badge>
+                            <Badge variant="secondary" className="lc-section-counter text-xs">{importantActiveTasks.length}</Badge>
                           </div>
                           <ChevronDown
                             className={`h-4 w-4 transition-transform ${
@@ -1847,7 +1847,7 @@ export default function Dashboard() {
                             <span className="font-semibold bg-muted px-2 py-0.5 rounded-md text-sm text-cyan-700 dark:text-cyan-300">
                               {t("dashboard.appointmentTasks")}
                             </span>
-                            <Badge variant="secondary" className="text-xs">{fixedAppointmentTasks.length}</Badge>
+                            <Badge variant="secondary" className="lc-section-counter text-xs">{fixedAppointmentTasks.length}</Badge>
                           </div>
                           <ChevronDown
                             className={`h-4 w-4 transition-transform ${
@@ -1928,7 +1928,7 @@ export default function Dashboard() {
                           <div className="flex items-center gap-2">
                             <span className="text-lg">{getCategoryEmoji(category)}</span>
                             <span className="lc-category-label font-semibold bg-muted px-2 py-0.5 rounded-md text-sm">{getCategoryLabel(category)}</span>
-                            <Badge variant="secondary" className="text-xs">
+                            <Badge variant="secondary" className="lc-section-counter text-xs">
                               {categoryTasks.length}
                             </Badge>
                           </div>

@@ -45,6 +45,12 @@ Die normalen Kategorienamen auf beiden Dashboards erhalten im hellen Modus diese
 
 **How to apply:** Nur die Titelhinterlegung angleichen; Kategorie-Icons, Zähler, Pfeile und Dark Mode nicht zusätzlich verändern.
 
+Die Kategorien-Zähler auf beiden Dashboards sowie die Bereichszähler „Abstimmungen“ und „Ziele“ verwenden im hellen Modus Landingpage-Orange statt Gelb.
+
+**Why:** Der Nutzer hat diese Zähler ausdrücklich gemeinsam zur Umfärbung ausgewählt.
+
+**How to apply:** Nur diese Zähler umfärben, nicht sämtliche gelben Badges; Dark Mode bleibt unverändert.
+
 Sind nur beendete Abstimmungen vorhanden, ersetzt ein kompakter Link „Abstimmungsergebnisse anzeigen“ die gesamte Abstimmungs-Kopfzeile im Dashboard. Kein zusätzlicher Hinweis auf fehlende offene Abstimmungen.
 
 **Why:** Der Nutzer möchte abgeschlossene Abstimmungen kompakt über einen deutlich sichtbaren Seitenlink aufrufen.
