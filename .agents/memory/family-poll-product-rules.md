@@ -12,3 +12,9 @@ Abstimmungen gehören zu den Familienzielen und sind ab dem Paket Family benutzb
 **Why:** Der Nutzer hat den gemeinsamen Tarifzugang ab Family und die Bezeichnung auf der Pakete-Seite ausdrücklich bestätigt.
 
 **How to apply:** Den bestehenden Familienziele-Zugang für Abstimmungen beibehalten. Oben zwischen Ziel- und Abstimmungserstellung wählen lassen. Auf dem Dashboard gehören Abstimmungen zum Bereich Familienziele, müssen sich aber deutlich von Familienzielkarten unterscheiden. Weitere Regeln wie manuelles Ende und Stimmenänderung sind keine ausdrücklich bestätigten Vorgaben.
+
+Der Familienziele-Schnellbutton auf dem Dashboard bleibt unverändert in voller Breite; kein zusätzliches Plus daneben.
+
+**Why:** Der Nutzer hat die verkleinerte Schaltfläche mit separatem Plus ausdrücklich abgelehnt: „Der Button bleibt wie vorher.“
+
+**How to apply:** Neue Erstellaktionen auf der Familienziele-Seite oder im zugehörigen Inhaltsabschnitt anbieten, nicht durch Verkleinern des bestehenden Schnellbuttons.

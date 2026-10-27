@@ -1626,8 +1626,7 @@ export default function Dashboard() {
                   )}
                 </div>
                 {/* Row 2: Family Goals, Send Points */}
-                <div className="flex items-stretch gap-2 w-full min-w-0">
-                <Link href="/family-goals" className="flex-1 min-w-0" aria-disabled={start.visible || undefined} tabIndex={start.visible ? -1 : undefined} onClick={(event) => { if (start.visible) event.preventDefault(); }}>
+                <Link href="/family-goals" className="w-full" aria-disabled={start.visible || undefined} tabIndex={start.visible ? -1 : undefined} onClick={(event) => { if (start.visible) event.preventDefault(); }}>
                    <Button variant="card" data-testid="button-family-goals" data-tour="tour-family-goals" className="lc-action-button lc-action-cyan w-full min-h-14 h-auto py-3 justify-start px-4 gap-3 whitespace-normal">
                     <span className="lc-icon-bubble w-6 flex-shrink-0 flex justify-center">
                       <Target className="h-5 w-5" />
@@ -1635,16 +1634,6 @@ export default function Dashboard() {
                     <span className="text-left flex-1 text-sm leading-snug">{t("dashboard.familyGoals")}</span>
                   </Button>
                 </Link>
-                {isParent && parentPolls.hasAccess && (
-                  <FamilyCreateChoice
-                    testId="button-family-create-choice-quick"
-                    disabled={start.visible}
-                    className="lc-icon-button h-auto min-h-14 w-12 bg-card border-2 border-border shadow-sm text-foreground flex-shrink-0"
-                    onGoal={() => navigate("/family-goals?create=goal")}
-                    onPoll={() => setPollDialogOpen(true)}
-                  />
-                )}
-                </div>
                 <Button
                   variant="card"
                   data-testid="button-send-points"
