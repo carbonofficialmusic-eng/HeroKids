@@ -1497,6 +1497,8 @@
     "pointsSplitEvenly": "积分已平均分配。",
     "sharingCompleteError": "无法完成分享。",
     "joinableRewards": "一起参与",
+    "gridView": "网格",
+    "listView": "列表",
     "joinableRewardsDesc": "其他人正在分享 - 现在加入！",
     "initiated": "发起者",
     "participants": "{{count}}位参与者",

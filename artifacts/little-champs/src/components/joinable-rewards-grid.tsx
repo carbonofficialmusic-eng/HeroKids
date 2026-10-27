@@ -9,10 +9,10 @@ export function JoinableRewardsIcon() {
   );
 }
 
-export function JoinableRewardsGrid({ count, children }: { count: number; children: ReactNode }) {
+export function JoinableRewardsGrid({ count, compact = count >= 4, children }: { count: number; compact?: boolean; children: ReactNode }) {
   return (
-    <div data-testid="joinable-rewards-grid" data-compact={count >= 4}
-      className={count >= 4
+    <div data-testid="joinable-rewards-grid" data-compact={compact}
+      className={compact
         ? "lc-joinable-rewards-grid lc-joinable-rewards-grid--compact"
         : "grid grid-cols-1 sm:grid-cols-2 gap-4"}>
       {children}

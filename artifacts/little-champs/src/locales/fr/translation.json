@@ -1497,6 +1497,8 @@
     "pointsSplitEvenly": "Les points ont été répartis équitablement.",
     "sharingCompleteError": "Impossible de terminer le partage.",
     "joinableRewards": "Participe",
+    "gridView": "Grille",
+    "listView": "Liste",
     "joinableRewardsDesc": "D'autres partagent - rejoins maintenant !",
     "initiated": "Initié par",
     "participants": "{{count}} participants",

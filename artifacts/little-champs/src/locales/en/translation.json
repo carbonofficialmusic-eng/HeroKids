@@ -1560,6 +1560,8 @@
     "leftSharingDesc": "You have left the shared reward.",
     "leaveError": "Could not leave sharing.",
     "joinableRewards": "Join in",
+    "gridView": "Grid",
+    "listView": "List",
     "joinableRewardsDesc": "Others are sharing - join now!",
     "initiated": "Started by",
     "participants": "{{count}} participants",

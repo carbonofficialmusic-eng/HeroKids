@@ -1497,6 +1497,8 @@
     "pointsSplitEvenly": "Los puntos se dividieron equitativamente.",
     "sharingCompleteError": "No se pudo completar el compartir.",
     "joinableRewards": "Participa",
+    "gridView": "Cuadrícula",
+    "listView": "Lista",
     "joinableRewardsDesc": "¡Otros están compartiendo - únete ahora!",
     "initiated": "Iniciado por",
     "participants": "{{count}} participantes",

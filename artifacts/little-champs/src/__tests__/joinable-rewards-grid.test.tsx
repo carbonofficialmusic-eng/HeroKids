@@ -53,6 +53,6 @@ it("uses a compact illustration and matching reserved space", () => {
   const dir = path.dirname(fileURLToPath(import.meta.url));
   expect(existsSync(path.resolve(dir, "../../public/nav-icons/join-rewards.png"))).toBe(true);
   const page = readFileSync(path.resolve(dir, "../pages/kid-dashboard.tsx"), "utf8");
-  expect(page).toContain("<JoinableRewardsGrid count={joinableRewards.length}>");
+  expect(page).toContain('<JoinableRewardsGrid count={joinableRewards.length} compact={kidDashboardView === "grid"}>');
   expect(page).toContain("<JoinableRewardsIcon />");
 });

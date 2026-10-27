@@ -1532,6 +1532,8 @@
     "leftSharingDesc": "Du lämnade den delade belöningen.",
     "leaveError": "Kunde inte lämna delningen.",
     "joinableRewards": "Var med",
+    "gridView": "Rutnät",
+    "listView": "Lista",
     "joinableRewardsDesc": "Andra delar - gå med nu!",
     "initiated": "Startad av",
     "participants": "{{count}} deltagare",

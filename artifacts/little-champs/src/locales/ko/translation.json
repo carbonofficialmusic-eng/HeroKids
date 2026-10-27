@@ -1426,6 +1426,8 @@
     "pointsSplitEvenly": "포인트가 균등하게 나눠졌어요.",
     "sharingCompleteError": "공유를 완료할 수 없습니다.",
     "joinableRewards": "함께해요",
+    "gridView": "격자",
+    "listView": "목록",
     "joinableRewardsDesc": "다른 사람들이 공유 중 - 지금 참여하세요!",
     "initiated": "시작한 사람",
     "participants": "{{count}}명 참여자",

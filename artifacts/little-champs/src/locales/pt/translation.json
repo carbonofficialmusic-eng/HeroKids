@@ -1545,6 +1545,8 @@
     "leftSharingDesc": "Você saiu da recompensa compartilhada.",
     "leaveError": "Não foi possível sair do compartilhamento.",
     "joinableRewards": "Participa",
+    "gridView": "Grelha",
+    "listView": "Lista",
     "joinableRewardsDesc": "Outros estão compartilhando - participe agora!",
     "initiated": "Iniciado por",
     "participants": "{{count}} participantes",

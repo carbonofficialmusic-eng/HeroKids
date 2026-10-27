@@ -19,7 +19,7 @@ import { KidAvailabilityBadge } from "@/components/kid-availability-badge";
 import { format, isToday, isTomorrow, parseISO, addDays } from "date-fns";
 import { filterKidTasksByDate as filterKidTasksByDateUtil, getKidRecurringAvailabilityDate, formatKidAvailabilityDate } from "@/lib/task-filters";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { ChevronDown, ChevronLeft, ChevronRight, Clock, Moon, MessageSquare, RefreshCw, LayoutGrid, LayoutList, Camera, CalendarDays, Pin, Gem, Hourglass, Lock, LogOut } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Clock, Moon, MessageSquare, RefreshCw, Camera, CalendarDays, Pin, Gem, Hourglass, Lock, LogOut } from "lucide-react";
 import { RewardIconDisplay } from "@/lib/reward-icon";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -110,6 +110,7 @@ import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
 import "@/components/dashboard-family-goals.css";
 import { getJoinableRewards } from "@/lib/joinable-rewards";
 import { JoinableRewardsGrid, JoinableRewardsIcon } from "@/components/joinable-rewards-grid";
+import { KidDashboardViewToggle, KidRewardGrid } from "@/components/kid-dashboard-layout";
 
 // Extended Task type with metadata from API
 interface TaskWithMeta extends Task {
@@ -2439,6 +2440,14 @@ export default function KidDashboard() {
             rewardCount={new Set([...myRedemptions, ...joinedSharedRewards].map(reward => String(reward.id))).size}
           /></>
         ) : (<>
+        <div className="flex justify-end" data-testid="kid-dashboard-layout-toolbar">
+          <KidDashboardViewToggle
+            view={kidDashboardView}
+            onChange={setKidDashboardView}
+            gridLabel={t("kidDashboard.gridView")}
+            listLabel={t("kidDashboard.listView")}
+          />
+        </div>
         {/* Little Champs Logo */}
         <div className="flex justify-center">
           <img 
@@ -2539,12 +2548,12 @@ export default function KidDashboard() {
                 </Button>
               )}
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <KidRewardGrid compact={kidDashboardView === "grid"} section="bonus" listClassName="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {specialRewards.slice(0, 2).map((achievement, index) => (
                 <div key={achievement.id} className="lc-kid-achievement-card relative rounded-2xl border bg-gradient-to-br from-indigo-900/80 via-purple-900/80 to-violet-900/80 border-violet-500/40 shadow-xl shadow-violet-500/10 overflow-hidden">
                   {/* Shine overlay */}
                   <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
-                  <div className="p-4 flex items-center gap-3">
+                  <div className="lc-kid-achievement-content p-4 flex items-center gap-3">
                     {/* Icon box */}
                     {ACHIEVEMENT_BADGES[achievement.slug] ? (
                       <img
@@ -2582,7 +2591,7 @@ export default function KidDashboard() {
                   </div>
                 </div>
               ))}
-            </div>
+            </KidRewardGrid>
           </div>
         )}
 
@@ -2595,7 +2604,7 @@ export default function KidDashboard() {
                 {t("kidDashboard.joinableRewards")}
               </h2>
             </div>
-            <JoinableRewardsGrid count={joinableRewards.length}>
+            <JoinableRewardsGrid count={joinableRewards.length} compact={kidDashboardView === "grid"}>
               {joinableRewards
                 .map((shared, index) => {
                   const hasJoined = shared.participants.some(p => p.memberId === member?.id) || justJoinedIds.has(String(shared.id));
@@ -2719,7 +2728,7 @@ export default function KidDashboard() {
                 {t("kidDashboard.rewards")}
               </h2>
             </div>
-            {activeRewards.length > 3 && (
+            {activeRewards.length > (kidDashboardView === "grid" ? 4 : 3) && (
               <Button variant="ghost" size="icon" asChild className={`bg-card border-2 border-border shadow-sm text-foreground flex-shrink-0${activeRewards.length === 4 ? " lc-rewards-four-only-link" : ""}`} data-testid="button-view-all-rewards-board">
                 <Link href="/rewards-board" onClick={() => sessionStorage.setItem("dashboardScrollTarget", "section-rewards")}>
                   <ChevronRight className="h-5 w-5" />
@@ -2735,13 +2744,13 @@ export default function KidDashboard() {
               <p className="lc-empty-state-description text-sm text-muted-foreground mt-2">{t("kidDashboard.parentsCanCreate")}</p>
             </Card>
           ) : (
-            <div className="lc-dashboard-rewards-grid space-y-4">
+            <KidRewardGrid compact={kidDashboardView === "grid"} section="rewards" listClassName="lc-dashboard-rewards-grid space-y-4">
               {activeRewards.slice(0, 4).map((reward, index) => (
                 <div key={reward.id} className={index === 3 ? "lc-rewards-mobile-fourth" : undefined}>
                   <RewardCard reward={reward} currentPoints={currentPoints} member={member} />
                 </div>
               ))}
-            </div>
+            </KidRewardGrid>
           )}
         </div>
 
@@ -2763,7 +2772,7 @@ export default function KidDashboard() {
                 </Link>
               </Button>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <KidRewardGrid compact={kidDashboardView === "grid"} section="treasure" listClassName="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {dashboardLastTwo.filter((r: any) => r._isOwn).map((redemption: any, index: number) => {
                 const typed = redemption as RedemptionWithDetails;
                 const participants: any[] = (typed as any).sharingParticipants || [];
@@ -2791,7 +2800,7 @@ export default function KidDashboard() {
                     }}
                   >
                     {/* Icon zone */}
-                    <div className="flex justify-center pt-5 pb-3 relative">
+                    <div className="lc-purchased-reward-icon-zone flex justify-center pt-5 pb-3 relative">
                       <Sparkles className="absolute left-5 top-4 h-3.5 w-3.5 opacity-40" style={{ color: rc.textColor }} />
                       <Sparkles className="absolute right-5 top-5 h-3 w-3 opacity-30" style={{ color: rc.textColor }} />
                       <div
@@ -2803,7 +2812,7 @@ export default function KidDashboard() {
                     </div>
 
                     {/* Content zone */}
-                    <div className="px-4 pb-4 space-y-3">
+                    <div className="lc-purchased-reward-content px-4 pb-4 space-y-3">
                       <h3 className="lc-purchased-reward-title font-black text-xl text-center text-white leading-tight" style={{ fontFamily: "Fredoka, sans-serif", textShadow: `0 1px 8px ${rc.glow}` }}>
                         {typed.rewardTitle || t("kidDashboard.reward")}
                       </h3>
@@ -2920,7 +2929,7 @@ export default function KidDashboard() {
                     }}
                   >
                     {/* Icon zone */}
-                    <div className="flex justify-center pt-5 pb-3 relative">
+                    <div className="lc-purchased-reward-icon-zone flex justify-center pt-5 pb-3 relative">
                       <Sparkles className="absolute left-5 top-4 h-3.5 w-3.5 opacity-40" style={{ color: jRc.textColor }} />
                       <Sparkles className="absolute right-5 top-5 h-3 w-3 opacity-30" style={{ color: jRc.textColor }} />
                       <div
@@ -2932,7 +2941,7 @@ export default function KidDashboard() {
                     </div>
 
                     {/* Content zone */}
-                    <div className="px-4 pb-4 space-y-3">
+                    <div className="lc-purchased-reward-content px-4 pb-4 space-y-3">
                       <h3 className="lc-purchased-reward-title font-black text-xl text-center text-white leading-tight" style={{ fontFamily: "Fredoka, sans-serif", textShadow: `0 1px 8px ${jRc.glow}` }}>
                         {joined.rewardTitle || t("kidDashboard.reward")}
                       </h3>
@@ -3020,13 +3029,13 @@ export default function KidDashboard() {
                   </div>
                 );
               })}
-            </div>
+            </KidRewardGrid>
           </div>
         )}
 
         {/* Tasks Section */}
         <div className="space-y-6">
-          {/* Title row: heading left, toggle right */}
+          {/* Layout toggle is shared by the whole board, above the hero. */}
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
@@ -3036,15 +3045,6 @@ export default function KidDashboard() {
                 {t("kidDashboard.tasks")}
               </h2>
             </div>
-            <Button
-              size="icon"
-              variant="ghost"
-              onClick={() => setKidDashboardView(kidDashboardView === "list" ? "grid" : "list")}
-              className={`flex-shrink-0 bg-card border-2 border-border shadow-sm toggle-elevate${kidDashboardView === "grid" ? " toggle-elevated" : ""}`}
-              data-testid="button-kid-view-toggle"
-            >
-              {kidDashboardView === "grid" ? <LayoutGrid className="h-4 w-4" /> : <LayoutList className="h-4 w-4" />}
-            </Button>
           </div>
 
           {/* Filter tabs row */}

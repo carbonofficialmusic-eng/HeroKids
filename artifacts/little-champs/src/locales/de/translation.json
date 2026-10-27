@@ -1563,6 +1563,8 @@
     "leftSharingDesc": "Du hast die geteilte Belohnung verlassen.",
     "leaveError": "Verlassen nicht möglich.",
     "joinableRewards": "Mitmachen",
+    "gridView": "Raster",
+    "listView": "Liste",
     "joinableRewardsDesc": "Andere teilen gerade - jetzt mitmachen!",
     "initiated": "Gestartet von",
     "participants": "{{count}} Teilnehmer",
