@@ -32,10 +32,10 @@ describe("family polls UI", () => {
     expect(onRetry).toHaveBeenCalled();
   });
 
-  it("keeps the overview link when only closed polls exist", () => {
-    wrap(createElement(FamilyPollsSection, { member: parent, polls: [{ ...poll, closedAt: "2026-01-02T00:00:00Z" }], variant: "kid" }));
-    expect(screen.getByTestId("link-all-polls-kid")).toBeTruthy();
-    expect(screen.getByTestId("text-no-open-polls-kid")).toBeTruthy();
+  it.each(["kid", "parent"] as const)("keeps the %s overview link without a no-open-polls hint", (variant) => {
+    wrap(createElement(FamilyPollsSection, { member: parent, polls: [{ ...poll, closedAt: "2026-01-02T00:00:00Z" }], variant }));
+    expect(screen.getByTestId(`link-all-polls-${variant}`)).toBeTruthy();
+    expect(screen.queryByText("familyPolls.noOpenPolls")).toBeNull();
   });
 
   it("excluded parent sees the poll without a vote action", () => {

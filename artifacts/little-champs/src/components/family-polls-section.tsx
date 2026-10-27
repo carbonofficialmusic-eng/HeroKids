@@ -20,7 +20,7 @@ interface Props {
   onRetry?: () => void;
 }
 
-/** Separate polls block shown below family goals. Dashboard variants show open polls only. */
+/** Polls appear above family goals. Dashboard variants show open polls only. */
 export function FamilyPollsSection({ member, polls, variant, isLoading, isError, onRetry }: Props) {
   const { t } = useTranslation();
   const { vote, close, remove } = useFamilyPollMutations();
@@ -57,9 +57,7 @@ export function FamilyPollsSection({ member, polls, variant, isLoading, isError,
           <p>{t("familyPolls.loadError")}</p>
           {onRetry && <Button size="sm" variant="outline" onClick={onRetry} data-testid="button-retry-polls">{t("familyPolls.retry")}</Button>}
         </div>
-      ) : list.length === 0 && variant !== "overview" ? (
-        <p className="lc-poll-foot" data-testid={`text-no-open-polls-${variant}`}>{t("familyPolls.noOpenPolls")}</p>
-      ) : list.length === 0 ? (
+      ) : list.length === 0 && variant !== "overview" ? null : list.length === 0 ? (
         <div className="lc-poll-card lc-poll-state" data-testid="empty-family-polls">
           <Vote className="h-6 w-6 opacity-60" aria-hidden="true" />
           <p>{isParent ? t("familyPolls.emptyParent") : t("familyPolls.emptyChild")}</p>
