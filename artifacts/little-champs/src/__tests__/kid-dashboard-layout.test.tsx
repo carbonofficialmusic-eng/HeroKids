@@ -14,7 +14,7 @@ function Board() {
   const [view, setView] = useState<"list" | "grid">("list");
   return <>
     <KidDashboardViewToggle view={view} onChange={setView} gridLabel="Raster" listLabel="Liste" />
-    {["bonus", "rewards", "treasure"].map(section =>
+    {["rewards", "treasure"].map(section =>
       <KidRewardGrid key={section} section={section} compact={view === "grid"} listClassName="original-list">
         <button disabled>Locked</button><button>Action</button>
       </KidRewardGrid>
@@ -25,7 +25,7 @@ function Board() {
   </>;
 }
 
-it("one switch changes all four reward sections and restores their list layouts", () => {
+it("one switch changes the shop, treasure and joinable sections and restores their list layouts", () => {
   render(<Board />);
   const toggle = screen.getByTestId("button-kid-view-toggle");
   for (const mode of ["list", "grid", "list"]) {
@@ -33,7 +33,7 @@ it("one switch changes all four reward sections and restores their list layouts"
     const compact = mode === "grid";
     expect(toggle.getAttribute("aria-pressed")).toBe(String(compact));
     expect(toggle.textContent).toBe(compact ? "Raster" : "Liste");
-    for (const section of ["bonus", "rewards", "treasure"]) {
+    for (const section of ["rewards", "treasure"]) {
       const grid = screen.getByTestId(`kid-${section}-layout`);
       expect(grid.dataset.compact).toBe(String(compact));
       expect(grid.className).toBe(compact ? "lc-kid-reward-compact-grid" : "original-list");
@@ -59,7 +59,7 @@ it("the real board places its single switch beside the star counter and pinboard
   expect(toolbar).toContain('data-testid="button-scroll-to-pinboard-kid"');
   expect(toolbar).toContain('<div className="ml-auto flex-shrink-0">');
   expect(toolbar).toContain("<KidDashboardViewToggle");
-  for (const section of ["bonus", "rewards", "treasure"]) {
+  for (const section of ["rewards", "treasure"]) {
     expect(source).toContain(`compact={kidDashboardView === "grid"} section="${section}"`);
   }
   expect(source).toContain("useMemberDashboardView(member?.id)");

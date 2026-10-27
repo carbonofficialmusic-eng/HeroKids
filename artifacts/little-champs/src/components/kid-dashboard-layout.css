@@ -40,24 +40,6 @@
 .lc-kid-reward-compact-grid .lc-purchased-reward-content .rounded-full { font-size: .65rem; padding: .25rem .375rem; }
 .lc-kid-reward-compact-grid .lc-purchased-reward-content .text-sm { font-size: .7rem; overflow-wrap: anywhere; }
 .lc-kid-reward-compact-grid .lc-purchased-reward-content .flex { min-width: 0; flex-wrap: wrap; }
-.lc-kid-reward-compact-grid .lc-kid-achievement-content {
-  padding: .625rem;
-  flex-direction: column;
-  text-align: center;
-  gap: .375rem;
-}
-.lc-kid-reward-compact-grid .lc-kid-achievement-content > img,
-.lc-kid-reward-compact-grid .lc-kid-achievement-icon { width: 40px; height: 40px; }
-.lc-kid-reward-compact-grid .lc-kid-achievement-content > .flex-1 { width: 100%; }
-.lc-kid-reward-compact-grid .lc-kid-achievement-content h3,
-.lc-kid-reward-compact-grid .lc-kid-achievement-content p {
-  white-space: normal;
-  overflow-wrap: anywhere;
-  font-size: .8rem;
-  line-height: 1.25;
-}
-.lc-kid-reward-compact-grid .lc-kid-achievement-content p { font-size: .7rem; }
-.lc-kid-reward-compact-grid .lc-kid-achievement-content button { min-width: 36px; min-height: 36px; display: grid; place-items: center; }
 .lc-kid-reward-compact-grid .lc-redeem-button,
 .lc-kid-reward-compact-grid .lc-purchased-reward-content button {
   min-height: 44px;

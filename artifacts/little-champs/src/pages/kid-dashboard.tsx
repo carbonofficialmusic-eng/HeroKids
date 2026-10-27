@@ -27,7 +27,6 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
   AlertDialog,
   AlertDialogContent,
@@ -80,7 +79,7 @@ import {
 
 import type { User, FamilyMember, Reward, Task, Family, RewardRedemption, FamilyGoal } from "@shared/schema";
 import familyGoalsIcon from "@assets/family-goals-icon.png";
-import { ACHIEVEMENT_BADGES } from "@/lib/achievement-badges";
+import { KidBonusRewards } from "@/components/kid-bonus-rewards";
 import { queryClient, apiRequest, getDevHeaders } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { ProfileMenu } from "@/components/profile-menu";
@@ -2522,73 +2521,7 @@ export default function KidDashboard() {
         </div>
         </>)}
 
-        {/* Special Achievement Rewards Section */}
         <ParentStartContentGate locked={showKidStarter} className="space-y-8" data-testid="kid-start-lower-content">
-        {specialRewards.length > 0 && (
-          <div className="space-y-4" id="section-bonus-rewards">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
-                  <img src="/nav-icons/bonus.png" alt="" className="w-full h-full object-contain drop-shadow-sm" />
-                </div>
-                <h2 className="text-2xl font-bold text-white" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 2px 4px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6), 0 0 20px rgba(0,0,0,0.4)" }}>
-                  {t("kidDashboard.specialPrizes")}
-                </h2>
-              </div>
-              {specialRewards.length > 2 && (
-                <Button variant="ghost" size="icon" asChild className="bg-card border-2 border-border shadow-sm text-foreground flex-shrink-0 mb-1" data-testid="button-view-all-achievements">
-                  <Link href="/my-achievements" onClick={() => sessionStorage.setItem("dashboardScrollTarget", "section-bonus-rewards")}>
-                    <ChevronRight className="h-5 w-5" />
-                  </Link>
-                </Button>
-              )}
-            </div>
-            <KidRewardGrid compact={kidDashboardView === "grid"} section="bonus" listClassName="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {specialRewards.slice(0, 2).map((achievement, index) => (
-                <div key={achievement.id} className="lc-kid-achievement-card relative rounded-2xl border bg-gradient-to-br from-indigo-900/80 via-purple-900/80 to-violet-900/80 border-violet-500/40 shadow-xl shadow-violet-500/10 overflow-hidden">
-                  {/* Shine overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
-                  <div className="lc-kid-achievement-content p-4 flex items-center gap-3">
-                    {/* Icon box */}
-                    {ACHIEVEMENT_BADGES[achievement.slug] ? (
-                      <img
-                        src={ACHIEVEMENT_BADGES[achievement.slug]}
-                        alt=""
-                        className="h-14 w-14 flex-shrink-0 object-contain drop-shadow-md"
-                      />
-                    ) : (
-                      <div className="lc-kid-achievement-icon relative flex-shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500/20 to-purple-500/20 border border-violet-400/20 flex items-center justify-center shadow-inner overflow-hidden">
-                        <Gift className="h-7 w-7 text-violet-300" />
-                      </div>
-                    )}
-                    {/* Content */}
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-bold text-base text-white truncate" style={{ fontFamily: "Fredoka, sans-serif" }}>
-                        {t(`achievements.title_${achievement.slug}`)}
-                      </h3>
-                      <p className="text-sm text-violet-300 font-semibold truncate" style={{ fontFamily: "Fredoka, sans-serif" }}>
-                        {achievement.rewardType === "custom" && achievement.customReward
-                          ? achievement.customReward
-                          : `+${achievement.bonusPoints} ${t("points")}`}
-                      </p>
-                    </div>
-                    {/* Info button */}
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <button className="flex-shrink-0 text-white/30 hover:text-white/60 transition-colors" data-testid={`button-info-${achievement.slug}`}>
-                          <Info className="h-4 w-4" />
-                        </button>
-                      </PopoverTrigger>
-                      <PopoverContent side="left" className="max-w-[250px]">
-                        <p className="text-sm">{t(`achievements.desc_${achievement.slug}`)}</p>
-                      </PopoverContent>
-                    </Popover>
-                  </div>
-                </div>
-              ))}
-            </KidRewardGrid>
-          </div>
-        )}
 
         {/* Active Shared Rewards Section - From other family members */}
         {joinableRewards.length > 0 && (
@@ -3391,6 +3324,7 @@ export default function KidDashboard() {
           </div>
           <Pinboard currentMemberId={member?.id ?? null} />
         </div>
+        <KidBonusRewards achievements={specialRewards} />
 
         {/* Leaderboard Section — mobile only (desktop version is in right column) */}
         {familyData?.showLeaderboard && (
@@ -3423,6 +3357,7 @@ export default function KidDashboard() {
       {/* Right column — sticky (desktop only): pinboard + optional leaderboard */}
       <ParentStartContentGate locked={showKidStarter} data-testid="kid-start-sidebar-content" className="hidden lg:flex lg:col-span-1 flex-col gap-4 self-start sticky" style={{ top: 'calc(var(--header-h) + var(--sat, env(safe-area-inset-top)) + 1rem)' }}>
         <Pinboard currentMemberId={member?.id ?? null} />
+        <KidBonusRewards achievements={specialRewards} sidebar />
         {familyData?.showLeaderboard && (
           <div className="space-y-4">
             {hasFeature(familyData?.subscriptionTier as SubscriptionTier || "free", "weeklyLeaderboard") && (
