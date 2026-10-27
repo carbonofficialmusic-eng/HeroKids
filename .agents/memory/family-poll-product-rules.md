@@ -11,7 +11,13 @@ Abstimmungen gehören zu den Familienzielen und sind ab dem Paket Family benutzb
 
 **Why:** Der Nutzer hat den gemeinsamen Tarifzugang ab Family und die Bezeichnung auf der Pakete-Seite ausdrücklich bestätigt.
 
-**How to apply:** Den bestehenden Familienziele-Zugang für Abstimmungen beibehalten. Oben zwischen Ziel- und Abstimmungserstellung wählen lassen. Auf dem Dashboard gehören Abstimmungen zum Bereich Familienziele, müssen sich aber deutlich von Familienzielkarten unterscheiden. Weitere Regeln wie manuelles Ende und Stimmenänderung sind keine ausdrücklich bestätigten Vorgaben.
+**How to apply:** Den bestehenden Familienziele-Zugang für Abstimmungen beibehalten. Oben zwischen Ziel- und Abstimmungserstellung wählen lassen. Auf dem Dashboard gehören Abstimmungen zum Bereich Familienziele, müssen sich aber deutlich von Familienzielkarten unterscheiden.
+
+Abstimmungen enden automatisch mit der letzten Stimme aller aktuell stimmberechtigten Mitglieder. Eltern zählen nur bei aktivierter Elternteilnahme, pausierte Profile nicht.
+
+**Why:** Der Nutzer hat festgelegt: „Abstimmungen beenden sich von selbst nach Abgabe der letzten Stimme“.
+
+**How to apply:** Letzte Stimme und Abschluss atomar speichern, danach Ergebnisse freigeben und weitere Stimmenänderungen sperren. Manuelles vorzeitiges Beenden bleibt möglich.
 
 Der Familienziele-Schnellbutton auf dem Dashboard bleibt unverändert in voller Breite; kein zusätzliches Plus daneben.
 

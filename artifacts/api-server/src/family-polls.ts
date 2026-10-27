@@ -90,7 +90,7 @@ export async function createFamilyPoll(actor: PollActor, input: FamilyPollInput)
 }
 
 export async function voteFamilyPoll(actor: PollActor, id: string, optionId: string) {
-  return withPollFamily(actor, true, async (tx, member) => {
+  return withPollFamily(actor, true, async (tx, member, members) => {
     const poll = await getPoll(tx, member.familyName, id);
     if (poll.closedAt) throw new PollError(409, "poll_closed");
     if (!poll.parentsParticipate && member.role === "parent") throw new PollError(403, "children_only");
@@ -100,6 +100,15 @@ export async function voteFamilyPoll(actor: PollActor, id: string, optionId: str
         target: [familyPollVotes.pollId, familyPollVotes.memberId],
         set: { optionId, updatedAt: new Date() },
       });
+    const eligible = members.filter(m => poll.parentsParticipate || m.role === "child");
+    const votes = await tx.select({ memberId: familyPollVotes.memberId }).from(familyPollVotes)
+      .where(eq(familyPollVotes.pollId, poll.id));
+    const voters = new Set(votes.map(v => v.memberId));
+    // The family write lock keeps the final vote and closure atomic, including
+    // simultaneous votes and a parent closing the poll at the same time.
+    if (eligible.length > 0 && eligible.every(m => voters.has(m.id))) {
+      await tx.update(familyPolls).set({ closedAt: new Date() }).where(eq(familyPolls.id, poll.id));
+    }
   });
 }
 

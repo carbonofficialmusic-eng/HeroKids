@@ -9,7 +9,7 @@ describe.skipIf(process.env.RUN_POLL_DB_TESTS !== "1")("family polls database li
   let schema: typeof import("@workspace/db");
   let api: typeof import("./family-polls");
   let eq: typeof import("drizzle-orm").eq;
-  let parent: FamilyMember, child: FamilyMember, outsider: FamilyMember;
+  let parent: FamilyMember, child: FamilyMember, secondChild: FamilyMember, outsider: FamilyMember;
   let hiddenId: string;
   const familyName = `Poll QA ${randomUUID()}`;
   const otherFamily = `Poll QA ${randomUUID()}`;
@@ -25,9 +25,10 @@ describe.skipIf(process.env.RUN_POLL_DB_TESTS !== "1")("family polls database li
       { familyName, joinCode: randomUUID().slice(0, 6), subscriptionTier: "family_hero" },
       { familyName: otherFamily, joinCode: randomUUID().slice(0, 6), subscriptionTier: "family_hero" },
     ]);
-    [parent, child, outsider] = await db.insert(schema.familyMembers).values([
+    [parent, child, secondChild, outsider] = await db.insert(schema.familyMembers).values([
       { familyName, displayName: "Poll QA Parent", role: "parent" },
       { familyName, displayName: "Poll QA Child", role: "child" },
+      { familyName, displayName: "Poll QA Second Child", role: "child" },
       { familyName: otherFamily, displayName: "Poll QA Outsider", role: "parent" },
     ]).returning();
   }, 30000);
@@ -43,7 +44,7 @@ describe.skipIf(process.env.RUN_POLL_DB_TESTS !== "1")("family polls database li
     const input = { question: "Schwimmen?", kind: "yes_no" as const, resultsVisibility: "after_close" as const, parentsParticipate: false };
     await expect(api.createFamilyPoll(child, input)).rejects.toMatchObject({ status: 403, code: "parents_only" });
     hiddenId = (await api.createFamilyPoll(parent, input)).id;
-    expect((await api.listFamilyPolls(parent))[0]).toMatchObject({ id: hiddenId, canVote: false, eligibleCount: 1, results: null });
+    expect((await api.listFamilyPolls(parent))[0]).toMatchObject({ id: hiddenId, canVote: false, eligibleCount: 2, results: null });
   });
   it("prevents parent voting, foreign votes/options, forged identities and child administration", async () => {
     await expect(api.voteFamilyPoll(parent, hiddenId, "yes")).rejects.toMatchObject({ code: "children_only" });
@@ -79,13 +80,46 @@ describe.skipIf(process.env.RUN_POLL_DB_TESTS !== "1")("family polls database li
       resultsVisibility: "immediate", parentsParticipate: true,
     });
     const view = (await api.listFamilyPolls(parent)).find(p => p.id === id)!;
-    expect(view.eligibleCount).toBe(2);
+    expect(view.eligibleCount).toBe(3);
     await api.voteFamilyPoll(parent, id, view.options[0].id);
     await api.voteFamilyPoll(child, id, view.options[1].id);
     expect((await api.listFamilyPolls(child)).find(p => p.id === id)?.results)
       .toEqual({ totalVotes: 2, counts: { [view.options[0].id]: 1, [view.options[1].id]: 1 } });
+    expect((await api.listFamilyPolls(child)).find(p => p.id === id)?.closedAt).toBeNull();
+    await api.voteFamilyPoll(secondChild, id, view.options[1].id);
+    expect((await api.listFamilyPolls(parent)).find(p => p.id === id)).toMatchObject({
+      canVote: false, closedAt: expect.any(String), results: { totalVotes: 3 },
+    });
     await api.deleteFamilyPoll(parent, id);
     expect(await db.select().from(schema.familyPollVotes).where(eq(schema.familyPollVotes.pollId, id))).toEqual([]);
+  });
+  it("automatically closes and reveals hidden results after concurrent final child votes without waiting for parents", async () => {
+    const { id } = await api.createFamilyPoll(parent, {
+      question: "Alle fertig?", kind: "yes_no", resultsVisibility: "after_close", parentsParticipate: false,
+    });
+    await Promise.all([api.voteFamilyPoll(child, id, "yes"), api.voteFamilyPoll(secondChild, id, "no")]);
+    for (const member of [parent, child, secondChild]) {
+      expect((await api.listFamilyPolls(member)).find(p => p.id === id)).toMatchObject({
+        closedAt: expect.any(String), canVote: false, eligibleCount: 2,
+        results: { totalVotes: 2, counts: { yes: 1, no: 1 } },
+      });
+    }
+    await expect(api.voteFamilyPoll(child, id, "no")).rejects.toMatchObject({ code: "poll_closed" });
+  });
+  it("does not wait for paused children and closes after a single eligible child's vote", async () => {
+    await db.update(schema.familyMembers).set({ isPaused: true }).where(eq(schema.familyMembers.id, secondChild.id));
+    try {
+      const { id } = await api.createFamilyPoll(parent, {
+        question: "Nur aktive Kinder?", kind: "yes_no", resultsVisibility: "after_close", parentsParticipate: false,
+      });
+      await api.voteFamilyPoll(child, id, "yes");
+      expect((await api.listFamilyPolls(parent)).find(p => p.id === id)).toMatchObject({
+        closedAt: expect.any(String), canVote: false, eligibleCount: 1,
+        results: { totalVotes: 1, counts: { yes: 1, no: 0 } },
+      });
+    } finally {
+      await db.update(schema.familyMembers).set({ isPaused: false }).where(eq(schema.familyMembers.id, secondChild.id));
+    }
   });
   it("blocks paused members and enforces subscription access without deleting votes", async () => {
     await db.update(schema.familyMembers).set({ isPaused: true }).where(eq(schema.familyMembers.id, child.id));
