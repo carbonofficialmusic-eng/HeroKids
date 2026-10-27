@@ -9,19 +9,13 @@ html:not(.dark) .lc-category-label {
 }
 
 /* Light-mode category toggles use the landing page accent, just like the goals overview. */
-html:not(.dark) .lc-category-arrow,
-html:not(.dark) [data-testid^="button-category-"] > svg:last-child {
+html:not(.dark) .lc-category-arrow {
   background: #ff5d00;
   border-color: #ff5d00;
   color: #fff;
 }
 html:not(.dark) [data-testid^="button-category-"] > svg:last-child {
-  width: 1.625rem;
-  height: 1.625rem;
-  padding: .25rem;
-  border: 1px solid #ff5d00;
-  border-radius: .5rem;
-  flex-shrink: 0;
+  color: #ff5d00;
 }
 /* Diagnostic marker distinguishes the loaded stylesheet from the JS build. */
 html {
