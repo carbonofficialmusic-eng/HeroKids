@@ -1774,7 +1774,7 @@ export default function KidDashboard() {
     staleTime: 5 * 60 * 1000,
   });
 
-  const goalPreview = familyGoalPreview(goals);
+  const goalPreview = familyGoalPreview(goals, kidDashboardView);
 
   // Show celebration modal for recently completed goals that haven't been celebrated yet.
   // This catches members who missed the live WS event (e.g. were on a sub-page).
