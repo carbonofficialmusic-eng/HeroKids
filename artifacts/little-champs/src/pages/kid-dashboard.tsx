@@ -3207,6 +3207,9 @@ export default function KidDashboard() {
               <FamilyGoalsViewAll hasMore={goalPreview.hasMore} />
             </div>
 
+            {member && (
+              <FamilyPollsSection key={member.id} member={member} polls={kidPolls.polls} variant="kid" isError={kidPolls.isError} onRetry={() => kidPolls.refetch()} />
+            )}
             {goalPreview.visible.length > 0 && (
             <div className={kidDashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-6"} data-testid="kid-family-goals-grid">
             {goalPreview.visible.map((goal) => {
@@ -3313,9 +3316,6 @@ export default function KidDashboard() {
               );
             })}
             </div>
-            )}
-            {member && (
-              <FamilyPollsSection key={member.id} member={member} polls={kidPolls.polls} variant="kid" isError={kidPolls.isError} onRetry={() => kidPolls.refetch()} />
             )}
           </div>
         )}

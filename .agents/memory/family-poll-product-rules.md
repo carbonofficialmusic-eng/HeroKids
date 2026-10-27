@@ -18,3 +18,9 @@ Der Familienziele-Schnellbutton auf dem Dashboard bleibt unverändert in voller 
 **Why:** Der Nutzer hat die verkleinerte Schaltfläche mit separatem Plus ausdrücklich abgelehnt: „Der Button bleibt wie vorher.“
 
 **How to apply:** Neue Erstellaktionen auf der Familienziele-Seite oder im zugehörigen Inhaltsabschnitt anbieten, nicht durch Verkleinern des bestehenden Schnellbuttons.
+
+Abstimmungen stehen im Bereich Familienziele immer oberhalb der Zielkarten, sowohl auf beiden Dashboards als auch in der Übersicht.
+
+**Why:** Der Nutzer hat ausdrücklich festgelegt: „Abstimmungen werden unter Familienzielen immer oben dargestellt“.
+
+**How to apply:** Bei künftigen Layoutänderungen die Reihenfolge Abstimmungen vor Familienzielen beibehalten.

@@ -354,6 +354,20 @@ export default function FamilyGoals() {
           </Card>
         )}
 
+        {member && familyPolls.hasAccess && (
+          <div className="mt-10">
+            <FamilyPollsSection
+              key={member.id}
+              member={member}
+              polls={familyPolls.polls}
+              variant="overview"
+              isLoading={familyPolls.isLoading}
+              isError={familyPolls.isError}
+              onRetry={() => familyPolls.refetch()}
+            />
+          </div>
+        )}
+
         <div className="lc-family-goals-grid space-y-8" data-testid="family-goals-active-list">
           {activeGoals.map((goal) => {
             const progress = calculateProgress(goal);
@@ -598,20 +612,6 @@ export default function FamilyGoals() {
             );
           })}
         </div>
-
-        {member && familyPolls.hasAccess && (
-          <div className="mt-10">
-            <FamilyPollsSection
-              key={member.id}
-              member={member}
-              polls={familyPolls.polls}
-              variant="overview"
-              isLoading={familyPolls.isLoading}
-              isError={familyPolls.isError}
-              onRetry={() => familyPolls.refetch()}
-            />
-          </div>
-        )}
 
         {completedGoals.length > 0 && (
           <div className="mt-12">
