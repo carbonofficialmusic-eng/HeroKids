@@ -39,6 +39,12 @@ Auf der Familienziele-Seite lassen sich Abstimmungen und Ziele unabhängig über
 
 **Why for styling:** Der Nutzer hat die Kategoriezeilen als direkte Designvorlage bestätigt und die orangenen Pfeile ausdrücklich auf das helle Dashboard ausgeweitet.
 
+Die orangenen Kategorie-Pfeile auf dem Elternboard sollen dieselbe kleinere Größe wie auf dem Kinderboard haben.
+
+**Why:** Der Nutzer bevorzugt ausdrücklich die dezentere Größe des Kinderboards und bat, nur das Elternboard daran anzupassen.
+
+**How to apply:** Kinderboard als Größenreferenz verwenden; keine zusätzliche Vergrößerung der Pfeile und keine Änderung der dunklen Variante.
+
 Die normalen Kategorienamen auf beiden Dashboards erhalten im hellen Modus dieselbe graue Hinterlegung und weiße Schrift wie die Titel auf der Familienziele-Seite.
 
 **Why:** Der Nutzer hat nach dem Seitenvergleich ausdrücklich die „gleiche graue Umrandung der Wörter bei den Kategorien“ auf dem Dashboard verlangt.
