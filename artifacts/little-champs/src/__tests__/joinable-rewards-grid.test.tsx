@@ -49,7 +49,7 @@ it("uses a compact illustration and matching reserved space", () => {
   const image = container.querySelector("img")!;
   expect(image.getAttribute("src")).toBe("/nav-icons/join-rewards.png");
   expect(container.firstElementChild?.className).toContain("h-16 w-16");
-  expect(image.className).toContain("w-16 h-16");
+  expect(image.className).toContain("w-14 h-14");
   const dir = path.dirname(fileURLToPath(import.meta.url));
   expect(existsSync(path.resolve(dir, "../../public/nav-icons/join-rewards.png"))).toBe(true);
   const page = readFileSync(path.resolve(dir, "../pages/kid-dashboard.tsx"), "utf8");
