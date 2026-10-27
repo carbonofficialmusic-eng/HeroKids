@@ -1544,7 +1544,7 @@
     "leftSharing": "Saiu",
     "leftSharingDesc": "Você saiu da recompensa compartilhada.",
     "leaveError": "Não foi possível sair do compartilhamento.",
-    "joinableRewards": "Recompensas para participar",
+    "joinableRewards": "Participa",
     "joinableRewardsDesc": "Outros estão compartilhando - participe agora!",
     "initiated": "Iniciado por",
     "participants": "{{count}} participantes",

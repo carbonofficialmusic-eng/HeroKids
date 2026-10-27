@@ -1562,7 +1562,7 @@
     "leftSharing": "Verlassen",
     "leftSharingDesc": "Du hast die geteilte Belohnung verlassen.",
     "leaveError": "Verlassen nicht möglich.",
-    "joinableRewards": "Belohnungen zum Mitmachen",
+    "joinableRewards": "Mitmachen",
     "joinableRewardsDesc": "Andere teilen gerade - jetzt mitmachen!",
     "initiated": "Gestartet von",
     "participants": "{{count}} Teilnehmer",

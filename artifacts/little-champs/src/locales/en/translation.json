@@ -1559,7 +1559,7 @@
     "leftSharing": "Left sharing",
     "leftSharingDesc": "You have left the shared reward.",
     "leaveError": "Could not leave sharing.",
-    "joinableRewards": "Rewards to join",
+    "joinableRewards": "Join in",
     "joinableRewardsDesc": "Others are sharing - join now!",
     "initiated": "Started by",
     "participants": "{{count}} participants",

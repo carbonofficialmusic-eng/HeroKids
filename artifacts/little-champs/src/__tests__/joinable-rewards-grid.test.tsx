@@ -44,11 +44,11 @@ it("returns to the normal layout after joining or dismissing a fourth card", () 
   expect(screen.getByTestId("joinable-rewards-grid").dataset.compact).toBe("false");
 });
 
-it("uses a smaller illustration without moving the heading or changing its reserved space", () => {
+it("uses a compact illustration and matching reserved space", () => {
   const { container } = render(<JoinableRewardsIcon />);
   const image = container.querySelector("img")!;
   expect(image.getAttribute("src")).toBe("/nav-icons/join-rewards.png");
-  expect(container.firstElementChild?.className).toContain("h-24 w-24");
+  expect(container.firstElementChild?.className).toContain("h-16 w-16");
   expect(image.className).toContain("w-16 h-16");
   const dir = path.dirname(fileURLToPath(import.meta.url));
   expect(existsSync(path.resolve(dir, "../../public/nav-icons/join-rewards.png"))).toBe(true);

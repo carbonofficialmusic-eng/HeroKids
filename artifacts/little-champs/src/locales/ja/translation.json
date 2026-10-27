@@ -1496,7 +1496,7 @@
     "sharingCompleted": "共有が完了しました！",
     "pointsSplitEvenly": "ポイントが均等に分配されました。",
     "sharingCompleteError": "共有を完了できませんでした。",
-    "joinableRewards": "参加できる報酬",
+    "joinableRewards": "参加しよう",
     "joinableRewardsDesc": "他の人が共有中 - 今すぐ参加！",
     "initiated": "開始者",
     "participants": "{{count}}人の参加者",
