@@ -74,6 +74,8 @@ it("collapses polls and all goals independently through their heading buttons", 
   const goals = screen.getByTestId("toggle-family-goals");
   expect(polls.getAttribute("aria-expanded")).toBe("true");
   expect(goals.getAttribute("aria-expanded")).toBe("true");
+  expect(screen.getByTestId("count-family-polls").textContent).toBe("0");
+  expect(screen.getByTestId("count-family-goals").textContent).toBe("5");
   fireEvent.click(polls);
   expect(polls.getAttribute("aria-expanded")).toBe("false");
   expect(goals.getAttribute("aria-expanded")).toBe("true");
@@ -83,6 +85,8 @@ it("collapses polls and all goals independently through their heading buttons", 
   expect(goals.getAttribute("aria-expanded")).toBe("false");
   expect(screen.queryByTestId("card-goal-1")).toBeNull();
   expect(screen.queryByTestId("card-completed-goal-completed")).toBeNull();
+  expect(screen.getByTestId("count-family-goals").textContent).toBe("5");
+  expect(screen.getByTestId("count-family-polls").textContent).toBe("0");
   fireEvent.click(polls);
   expect(screen.getByTestId("section-family-polls-overview")).toBeTruthy();
   expect(goals.getAttribute("aria-expanded")).toBe("false");

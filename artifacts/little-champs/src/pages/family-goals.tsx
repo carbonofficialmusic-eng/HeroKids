@@ -357,7 +357,7 @@ export default function FamilyGoals() {
 
         {member && familyPolls.hasAccess && (
           <div className="mt-10">
-            <FamilyOverviewSection key={member.id} title={t("familyPolls.sectionTitle")} testId="family-polls">
+            <FamilyOverviewSection key={member.id} title={t("familyPolls.sectionTitle")} testId="family-polls" count={familyPolls.polls.length}>
             <FamilyPollsSection
               key={member.id}
               member={member}
@@ -373,7 +373,7 @@ export default function FamilyGoals() {
         )}
 
         {goals.length > 0 && (
-        <FamilyOverviewSection title={t("familyPolls.goalsSectionTitle")} testId="family-goals">
+        <FamilyOverviewSection title={t("familyPolls.goalsSectionTitle")} testId="family-goals" count={activeGoals.length + completedGoals.length}>
         <div className="lc-family-goals-grid space-y-8" data-testid="family-goals-active-list">
           {activeGoals.map((goal) => {
             const progress = calculateProgress(goal);

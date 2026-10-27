@@ -35,7 +35,7 @@ Auf der Familienziele-Seite lassen sich Abstimmungen und Ziele unabhängig über
 
 **Why:** Der Nutzer hat diese Interaktion ausdrücklich nur für die Familienziele-Seite angefordert.
 
-**How to apply:** Beide Überschriften als tastaturbedienbare Schalter mit Zustandspfeil gestalten; Dashboard-Darstellung nicht damit verändern.
+**How to apply:** Beide Überschriften als tastaturbedienbare Schalter mit Zustandspfeil und Anzahl direkt daneben gestalten. Pfeilschaltflächen nur im hellen Modus im Landingpage-Orange; Dark Mode unverändert. Dashboard-Darstellung nicht damit verändern.
 
 Sind nur beendete Abstimmungen vorhanden, ersetzt ein kompakter Link „Abstimmungsergebnisse anzeigen“ die gesamte Abstimmungs-Kopfzeile im Dashboard. Kein zusätzlicher Hinweis auf fehlende offene Abstimmungen.
 

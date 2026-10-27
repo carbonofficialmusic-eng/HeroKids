@@ -5,10 +5,11 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 interface Props {
   title: string;
   testId: string;
+  count: number;
   children: ReactNode;
 }
 
-export function FamilyOverviewSection({ title, testId, children }: Props) {
+export function FamilyOverviewSection({ title, testId, count, children }: Props) {
   return (
     <Collapsible defaultOpen className="space-y-3">
       <h2 className="font-accent text-lg font-bold">
@@ -17,8 +18,13 @@ export function FamilyOverviewSection({ title, testId, children }: Props) {
           data-testid={`toggle-${testId}`}
         >
           <span>{title}</span>
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card">
+          <span className="flex shrink-0 items-center gap-2">
+          <span className="inline-flex min-w-7 items-center justify-center rounded-full border border-border bg-card px-2 py-0.5 font-sans text-sm font-semibold tabular-nums" data-testid={`count-${testId}`}>
+            {count}
+          </span>
+          <span className="lc-family-section-arrow flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card">
             <ChevronDown className="h-4 w-4 transition-transform group-data-[state=closed]:-rotate-90 motion-reduce:transition-none" aria-hidden="true" />
+          </span>
           </span>
         </CollapsibleTrigger>
       </h2>
