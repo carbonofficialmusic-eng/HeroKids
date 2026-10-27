@@ -368,6 +368,11 @@ export default function FamilyGoals() {
           </div>
         )}
 
+        {activeGoals.length > 0 && (
+          <h2 className="text-lg font-bold font-accent" data-testid="heading-family-goals">
+            {t("familyPolls.goalsSectionTitle")}
+          </h2>
+        )}
         <div className="lc-family-goals-grid space-y-8" data-testid="family-goals-active-list">
           {activeGoals.map((goal) => {
             const progress = calculateProgress(goal);

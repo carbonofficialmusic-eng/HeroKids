@@ -2143,6 +2143,11 @@ export default function Dashboard() {
                     <FamilyPollsSection key={member.id} member={member} polls={parentPolls.polls} variant="parent" isError={parentPolls.isError} onRetry={() => parentPolls.refetch()} />
                   )}
                   {parentGoalPreview.visible.length > 0 && (
+                    <h3 className="lc-parent-section-heading text-base font-bold font-accent">
+                      {t("familyPolls.goalsSectionTitle")}
+                    </h3>
+                  )}
+                  {parentGoalPreview.visible.length > 0 && (
                   <div className={dashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-3"} data-testid="parent-family-goals-grid">
                   {parentGoalPreview.visible.map((goal) => {
                     const progress = Math.min((goal.currentPoints / goal.targetPoints) * 100, 100);

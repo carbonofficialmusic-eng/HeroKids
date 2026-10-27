@@ -2005,6 +2005,7 @@
     "chooseGoal": "Criar meta",
     "choosePoll": "Criar votação",
     "sectionTitle": "Votações",
+    "goalsSectionTitle": "Objetivos",
     "showResults": "Ver resultados das votações",
     "allPolls": "Todas as votações",
     "allPollsWithClosed": "Todas ({{count}} encerradas)",

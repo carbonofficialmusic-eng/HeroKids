@@ -1957,6 +1957,7 @@
     "chooseGoal": "Crear meta",
     "choosePoll": "Crear votación",
     "sectionTitle": "Votaciones",
+    "goalsSectionTitle": "Objetivos",
     "showResults": "Ver resultados de las votaciones",
     "allPolls": "Todas las votaciones",
     "allPollsWithClosed": "Todas ({{count}} terminadas)",

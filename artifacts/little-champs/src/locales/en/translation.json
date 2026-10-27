@@ -2016,6 +2016,7 @@
     "chooseGoal": "Create goal",
     "choosePoll": "Create poll",
     "sectionTitle": "Polls",
+    "goalsSectionTitle": "Goals",
     "showResults": "View poll results",
     "allPolls": "All polls",
     "allPollsWithClosed": "All ({{count}} ended)",

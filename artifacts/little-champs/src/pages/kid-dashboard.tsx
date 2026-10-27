@@ -3211,6 +3211,11 @@ export default function KidDashboard() {
               <FamilyPollsSection key={member.id} member={member} polls={kidPolls.polls} variant="kid" isError={kidPolls.isError} onRetry={() => kidPolls.refetch()} />
             )}
             {goalPreview.visible.length > 0 && (
+              <h3 className="text-xl font-bold font-accent text-white" style={{ textShadow: "0 2px 4px rgba(0,0,0,.8), 0 4px 12px rgba(0,0,0,.6)" }}>
+                {t("familyPolls.goalsSectionTitle")}
+              </h3>
+            )}
+            {goalPreview.visible.length > 0 && (
             <div className={kidDashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-6"} data-testid="kid-family-goals-grid">
             {goalPreview.visible.map((goal) => {
               const progress = calculateProgress(goal);
