@@ -105,6 +105,8 @@ import { ParentStartContentGate } from "@/components/parent-start-content-gate";
 import { useParentStartOcclusion } from "@/hooks/useParentStartOcclusion";
 import { ChildStarterCelebration, type ChildStarterSelection } from "@/components/child-starter-celebration";
 import { useStartSkin } from "@/hooks/useStartSkin";
+import { familyGoalPreview } from "@/lib/family-goal-preview";
+import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
 
 // Extended Task type with metadata from API
 interface TaskWithMeta extends Task {
@@ -1771,6 +1773,8 @@ export default function KidDashboard() {
     staleTime: 5 * 60 * 1000,
   });
 
+  const goalPreview = familyGoalPreview(goals);
+
   // Show celebration modal for recently completed goals that haven't been celebrated yet.
   // This catches members who missed the live WS event (e.g. were on a sub-page).
   useEffect(() => {
@@ -3256,18 +3260,21 @@ export default function KidDashboard() {
         </div>
 
         {/* Family Goals Section */}
-        {goals.filter(g => g.isActive).length > 0 && (
-          <div className="lc-kid-goals space-y-6">
-            <div className="flex items-center gap-3">
+        {goalPreview.visible.length > 0 && (
+          <div id="section-family-goals" className="lc-kid-goals space-y-6">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
               <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
                 <img src={familyGoalsIcon} alt="" className="h-32 w-32 max-w-none object-contain drop-shadow-sm" />
               </div>
               <h2 className="text-2xl font-bold text-white" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 2px 4px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6), 0 0 20px rgba(0,0,0,0.4)" }}>
                 {t("kidDashboard.familyGoals")}
               </h2>
+              </div>
+              <FamilyGoalsViewAll hasMore={goalPreview.hasMore} />
             </div>
 
-            {goals.filter(g => g.isActive).map((goal, index) => {
+            {goalPreview.visible.map((goal) => {
               const progress = calculateProgress(goal);
               const currentPeriod = getCurrentPeriod(goal.contributionPeriod);
               const isCompleted = goal.currentPoints >= goal.targetPoints;

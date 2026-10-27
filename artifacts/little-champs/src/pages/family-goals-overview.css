@@ -1,0 +1,36 @@
+/* The approved dark management view stays unchanged. */
+.lc-family-goals-overview-header { display: none; }
+
+html:not(.dark) .lc-family-goals-page {
+  padding: calc(1rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 5rem max(1rem, env(safe-area-inset-left)) !important;
+}
+html:not(.dark) .lc-family-goals-container { max-width: 42rem; }
+html:not(.dark) .lc-family-goals-legacy-header { display: none; }
+html:not(.dark) .lc-family-goals-overview-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 7rem;
+  margin-top: 0 !important;
+}
+html:not(.dark) .lc-family-goals-overview-header > img {
+  width: 8rem;
+  height: 8rem;
+  margin-block: -.75rem;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / .12));
+}
+html:not(.dark) .lc-family-goals-overview-header > a { justify-self: start; }
+html:not(.dark) .lc-family-goals-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+html:not(.dark) .lc-family-goals-grid > * { margin-top: 0 !important; min-width: 0; }
+html:not(.dark) .lc-family-goals-grid .lc-goal-management-card > div { padding: 1.25rem; }
+html:not(.dark) .lc-family-goals-grid h3 { overflow-wrap: anywhere; }
+@media (orientation: landscape) {
+  html:not(.dark) .lc-family-goals-container { max-width: 56rem; }
+  html:not(.dark) .lc-family-goals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

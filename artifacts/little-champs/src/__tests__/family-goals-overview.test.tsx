@@ -1,0 +1,78 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import i18n from "@/i18n";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const state = vi.hoisted(() => ({
+  role: "parent",
+  goals: [] as Record<string, unknown>[],
+  mutate: vi.fn(),
+}));
+vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "test-user" } }) }));
+vi.mock("@/hooks/useWebSocket", () => ({ useWebSocket: vi.fn() }));
+vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
+vi.mock("@/components/family-goal-dialog", () => ({ FamilyGoalDialog: () => null }));
+vi.mock("@/lib/queryClient", () => ({ apiRequest: vi.fn(), queryClient: { invalidateQueries: vi.fn(), setQueryData: vi.fn() } }));
+vi.mock("@tanstack/react-query", () => ({
+  useQuery: ({ queryKey }: { queryKey: string[] }) => {
+    const data = queryKey[0] === "/api/family-members/current"
+      ? { id: "test-member", role: state.role, familyName: "test-family", totalPoints: 500 }
+      : queryKey[0] === "/api/family-goals" ? state.goals
+      : queryKey[0] === "/api/families/current" ? { subscriptionTier: "family" }
+      : queryKey[0] === "/api/family-goals/all-contributions" ? {}
+      : [];
+    return { data, isLoading: false };
+  },
+  useMutation: () => ({ mutate: state.mutate, isPending: false }),
+}));
+import FamilyGoals from "@/pages/family-goals";
+
+function goal(id: string, isActive = true) {
+  return {
+    id, isActive, title: `Ziel ${id}`, iconEmoji: "🎯", targetPoints: 1000, currentPoints: 100,
+    contributionPeriod: "weekly", contributionAmount: 50, contributions: [],
+    currentPeriod: "2026-W44", completedAt: isActive ? null : "2026-10-26T12:00:00Z",
+  };
+}
+beforeEach(async () => {
+  await i18n.changeLanguage("de");
+  state.role = "parent";
+  state.goals = [goal("1"), goal("2"), goal("3"), goal("4"), goal("completed", false)];
+  state.mutate.mockClear();
+});
+afterEach(cleanup);
+
+it.each(["parent", "child"])("keeps all goals and completed goals, with role-correct controls for %s", role => {
+  state.role = role;
+  render(<FamilyGoals />);
+  expect(screen.getByTestId("family-goals-active-list").children).toHaveLength(4);
+  expect(screen.getByTestId("card-completed-goal-completed")).toBeTruthy();
+  expect(screen.getAllByTestId(/^button-contribute-/)).toHaveLength(4);
+  expect(screen.queryAllByTestId(/^button-edit-goal-/)).toHaveLength(role === "parent" ? 4 : 0);
+  expect(screen.queryAllByTestId(/^button-delete-goal-/)).toHaveLength(role === "parent" ? 4 : 0);
+  expect(!!screen.queryByTestId("button-create-goal")).toBe(role === "parent");
+  expect(screen.getByTestId("button-back-family-goals").getAttribute("href"))
+    .toBe(role === "parent" ? "/dashboard" : "/kid-dashboard");
+});
+
+it("continues to show progress, current-period contributions and point restrictions", () => {
+  state.goals[0].contributions = [{ id: "contribution", memberId: "test-member" }];
+  state.goals[1].contributionAmount = 600;
+  render(<FamilyGoals />);
+  expect(screen.queryByTestId("button-contribute-1")).toBeNull();
+  expect((screen.getByTestId("button-contribute-2") as HTMLButtonElement).disabled).toBe(true);
+  expect((screen.getByTestId("button-contribute-3") as HTMLButtonElement).disabled).toBe(false);
+  expect(screen.getAllByRole("progressbar")).toHaveLength(4);
+});
+
+it("scopes the new responsive overview styling to light mode", () => {
+  const dir = path.dirname(fileURLToPath(import.meta.url));
+  const css = readFileSync(path.resolve(dir, "../pages/family-goals-overview.css"), "utf8");
+  expect(css).toContain(".lc-family-goals-overview-header { display: none; }");
+  expect(css).toContain("html:not(.dark) .lc-family-goals-legacy-header { display: none; }");
+  expect(css).toContain("@media (orientation: landscape)");
+  expect(css).toContain("grid-template-columns: repeat(2, minmax(0, 1fr))");
+});

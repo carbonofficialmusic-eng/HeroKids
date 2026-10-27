@@ -1,0 +1,66 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { familyGoalPreview } from "@/lib/family-goal-preview";
+import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
+import i18n from "@/i18n";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+beforeEach(async () => { await i18n.changeLanguage("de"); });
+afterEach(() => { cleanup(); sessionStorage.clear(); });
+
+function Preview({ goals }: { goals: { id: string; isActive: boolean }[] }) {
+  const preview = familyGoalPreview(goals);
+  return <section>
+    {preview.visible.map(goal => <span key={goal.id} data-testid="preview-goal">{goal.id}</span>)}
+    <FamilyGoalsViewAll hasMore={preview.hasMore} />
+  </section>;
+}
+const goals = (count: number) => Array.from({ length: count }, (_, i) => ({ id: `goal-${i}`, isActive: true }));
+
+it.each([0, 1, 3, 4, 8])("shows at most three active goals and the right link threshold for %i goals", count => {
+  const data = goals(count);
+  data.splice(1, 0, { id: "completed", isActive: false });
+  const original = data.slice();
+  render(<Preview goals={data} />);
+  expect(screen.queryAllByTestId("preview-goal").map(el => el.textContent))
+    .toEqual(goals(Math.min(count, 3)).map(goal => goal.id));
+  expect(!!screen.queryByTestId("button-view-all-family-goals")).toBe(count > 3);
+  expect(data).toEqual(original);
+});
+
+it("updates immediately when goals are created, completed or removed", () => {
+  const three = goals(3);
+  const { rerender } = render(<Preview goals={three} />);
+  expect(screen.queryByRole("link")).toBeNull();
+  const four = goals(4);
+  rerender(<Preview goals={four} />);
+  expect(screen.getByRole("link").getAttribute("href")).toBe("/family-goals");
+  rerender(<Preview goals={four.map((g, i) => ({ ...g, isActive: i !== 0 }))} />);
+  expect(screen.queryByRole("link")).toBeNull();
+  expect(screen.getAllByTestId("preview-goal").map(el => el.textContent)).toEqual(["goal-1", "goal-2", "goal-3"]);
+  rerender(<Preview goals={four} />);
+  rerender(<Preview goals={three} />);
+  expect(screen.queryByRole("link")).toBeNull();
+});
+
+it("uses the existing overview and remembers the originating dashboard section", () => {
+  render(<Preview goals={goals(4)} />);
+  const link = screen.getByRole("link", { name: "Alle ansehen →" });
+  fireEvent.click(link);
+  expect(sessionStorage.getItem("dashboardScrollTarget")).toBe("section-family-goals");
+});
+
+it("uses the same preview and link policy on both actual dashboards", () => {
+  const dir = path.dirname(fileURLToPath(import.meta.url));
+  for (const file of ["dashboard", "kid-dashboard"]) {
+    const source = readFileSync(path.resolve(dir, `../pages/${file}.tsx`), "utf8");
+    expect(source).toContain('from "@/lib/family-goal-preview"');
+    expect(source).toContain('<FamilyGoalsViewAll hasMore={');
+    expect(source).toContain('id="section-family-goals"');
+    expect(source).toMatch(/(?:parentGoalPreview|goalPreview)\.visible\.map/);
+    expect(source).not.toMatch(/(?:parentGoals|goals)\.filter\(g => g\.isActive\)\.map/);
+  }
+});

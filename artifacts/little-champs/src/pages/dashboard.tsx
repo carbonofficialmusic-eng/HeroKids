@@ -78,6 +78,8 @@ import { ParentStartBackdrop, ParentStartScreen } from "@/components/parent-star
 import { ParentStartContentGate } from "@/components/parent-start-content-gate";
 import { useStartSkin } from "@/hooks/useStartSkin";
 import { useParentStartOcclusion } from "@/hooks/useParentStartOcclusion";
+import { familyGoalPreview } from "@/lib/family-goal-preview";
+import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
 
 // Custom hook for sticky sidebar on desktop
 
@@ -575,6 +577,8 @@ export default function Dashboard() {
     enabled: !!member,
     staleTime: 5 * 60 * 1000,
   });
+
+  const parentGoalPreview = familyGoalPreview(parentGoals);
 
   // Show celebration modal for recently completed goals that haven't been celebrated yet.
   // This catches members who missed the live WS event (e.g. were on a sub-page).
@@ -2118,15 +2122,18 @@ export default function Dashboard() {
             {/* Sidebar - sticky on desktop */}
             <ParentStartContentGate locked={start.visible} className="self-start sticky space-y-6" data-testid="parent-start-sidebar-content" style={{ top: 'calc(var(--header-h) + var(--sat, env(safe-area-inset-top)) + 1rem)' }}>
               {/* Family Goals Widget - shown above pinboard like on kid dashboard */}
-              {parentGoals.filter(g => g.isActive).length > 0 && (
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3">
+              {parentGoalPreview.visible.length > 0 && (
+                <div id="section-family-goals" className="space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
                     <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
                       <img src={familyGoalsIcon} alt="" className="h-32 w-32 max-w-none object-contain drop-shadow-sm" />
                     </div>
                     <h2 className="lc-parent-section-heading text-lg font-bold font-accent">{t("familyGoals.title")}</h2>
+                    </div>
+                    <FamilyGoalsViewAll hasMore={parentGoalPreview.hasMore} />
                   </div>
-                  {parentGoals.filter(g => g.isActive).map((goal) => {
+                  {parentGoalPreview.visible.map((goal) => {
                     const progress = Math.min((goal.currentPoints / goal.targetPoints) * 100, 100);
                     const currentPeriod = goal.currentPeriod || getGoalCurrentPeriod(goal.contributionPeriod);
                     const isCompleted = goal.currentPoints >= goal.targetPoints;

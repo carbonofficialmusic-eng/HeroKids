@@ -46,6 +46,7 @@ import familyGoalsIcon from "@assets/family-goals-icon.png";
 import type { FamilyGoal, GoalContribution, FamilyMember, Family } from "@shared/schema";
 import { FamilyGoalDialog } from "@/components/family-goal-dialog";
 import { hasFeature, type SubscriptionTier } from "@shared/tier-config";
+import "./family-goals-overview.css";
 
 type FamilyGoalWithContributions = FamilyGoal & {
   contributions: GoalContribution[];
@@ -268,9 +269,9 @@ export default function FamilyGoals() {
 
   return (
     <div className="lc-family-goals-page min-h-screen p-6" style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))', paddingLeft: 'max(1.5rem, env(safe-area-inset-left))', paddingRight: 'max(1.5rem, env(safe-area-inset-right))' }}>
-      <div className="max-w-4xl mx-auto space-y-6">
-        <div className="mb-8">
-          <Link href="/dashboard">
+      <div className="lc-family-goals-container max-w-4xl mx-auto space-y-6">
+        <div className="lc-family-goals-legacy-header mb-8">
+          <Link href={member?.role === "parent" ? "/dashboard" : "/kid-dashboard"}>
             <Button 
               variant="outline" 
               size="sm"
@@ -285,6 +286,18 @@ export default function FamilyGoals() {
             <img src={familyGoalsIcon} alt="" className="h-24 w-24 object-contain drop-shadow-sm" />
             {t("familyGoals.title")}
           </h1>
+        </div>
+
+        <div className="lc-family-goals-overview-header">
+          <Button variant="outline" size="sm" asChild className="gap-2 bg-background/30 backdrop-blur-sm border-border/40" data-testid="button-back-family-goals">
+            <Link href={member?.role === "parent" ? "/dashboard" : "/kid-dashboard"}>
+              <ArrowLeft className="h-4 w-4" />
+              {t("common.back")}
+            </Link>
+          </Button>
+          <img src={familyGoalsIcon} alt="" />
+          <div aria-hidden="true" />
+          <h1 className="sr-only">{t("familyGoals.title")}</h1>
         </div>
 
         {member?.role === "parent" && !hasGoalsFeature && !!familyData && (
@@ -341,7 +354,7 @@ export default function FamilyGoals() {
           </Card>
         )}
 
-        <div className="space-y-8">
+        <div className="lc-family-goals-grid space-y-8" data-testid="family-goals-active-list">
           {activeGoals.map((goal) => {
             const progress = calculateProgress(goal);
             const currentPeriod = goal.currentPeriod || getCurrentPeriod(goal.contributionPeriod);
@@ -592,7 +605,7 @@ export default function FamilyGoals() {
               <CheckCircle2 className="h-6 w-6 text-green-500" />
               {t("familyGoals.achievedGoals")}
             </h2>
-            <div className="grid gap-4">
+            <div className="lc-family-goals-grid grid gap-4">
               {completedGoals.map((goal) => (
                   <Card key={goal.id} className="lc-goal-completed p-4 opacity-75" data-testid={`card-completed-goal-${goal.id}`}>
                   <div className="flex items-center gap-4">
