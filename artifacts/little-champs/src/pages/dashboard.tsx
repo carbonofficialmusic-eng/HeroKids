@@ -80,6 +80,7 @@ import { useStartSkin } from "@/hooks/useStartSkin";
 import { useParentStartOcclusion } from "@/hooks/useParentStartOcclusion";
 import { familyGoalPreview } from "@/lib/family-goal-preview";
 import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
+import "@/components/dashboard-family-goals.css";
 
 // Custom hook for sticky sidebar on desktop
 
@@ -2133,6 +2134,7 @@ export default function Dashboard() {
                     </div>
                     <FamilyGoalsViewAll hasMore={parentGoalPreview.hasMore} />
                   </div>
+                  <div className={dashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-3"} data-testid="parent-family-goals-grid">
                   {parentGoalPreview.visible.map((goal) => {
                     const progress = Math.min((goal.currentPoints / goal.targetPoints) * 100, 100);
                     const currentPeriod = goal.currentPeriod || getGoalCurrentPeriod(goal.contributionPeriod);
@@ -2142,7 +2144,7 @@ export default function Dashboard() {
                     return (
                       <Card key={goal.id} className="lc-goal-card p-4 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border border-blue-500/30" data-testid={`card-parent-goal-${goal.id}`}>
                         <div className="space-y-3">
-                          <div className="flex items-start gap-3">
+                          <div className="lc-goal-summary flex items-start gap-3">
                             <div className="lc-goal-illustration text-3xl flex-shrink-0">{goal.iconEmoji}</div>
                             <div className="flex-1 min-w-0">
                               <h3 className="font-bold text-base leading-tight">{goal.title}</h3>
@@ -2166,7 +2168,7 @@ export default function Dashboard() {
                           </div>
 
                           <div>
-                            <div className="flex items-center justify-between mb-1.5">
+                            <div className="lc-goal-progress-meta flex items-center justify-between mb-1.5">
                               <span className="text-xs font-medium text-muted-foreground">{t("familyGoals.progress")}</span>
                               <span className="text-xs font-bold">{goal.currentPoints} / {goal.targetPoints}</span>
                             </div>
@@ -2174,7 +2176,7 @@ export default function Dashboard() {
                           </div>
 
                           {goal.contributions && goal.contributions.length > 0 && (
-                            <div className="flex items-center gap-2">
+                            <div className="lc-goal-contributors flex items-center gap-2">
                               <span className="text-xs text-muted-foreground">{t("familyGoals.contributedThisPeriod")}:</span>
                               <div className="flex -space-x-1.5">
                                 {goal.contributions.map((c) => {
@@ -2191,8 +2193,8 @@ export default function Dashboard() {
                             </div>
                           )}
 
-                          <div className="flex items-center justify-between pt-2 border-t">
-                            <span className="text-xs text-muted-foreground">{formatGoalPeriod(currentPeriod, goal.contributionPeriod)}</span>
+                          <div className="lc-goal-footer flex items-center justify-between pt-2 border-t">
+                            <span className="lc-goal-period text-xs text-muted-foreground">{formatGoalPeriod(currentPeriod, goal.contributionPeriod)}</span>
                             {!isCompleted && member && (
                               alreadyContributed ? (
                                 <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-muted/50 border border-border/50">
@@ -2217,6 +2219,7 @@ export default function Dashboard() {
                       </Card>
                     );
                   })}
+                  </div>
                 </div>
               )}
 

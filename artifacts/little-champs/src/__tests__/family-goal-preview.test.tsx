@@ -64,3 +64,17 @@ it("uses the same preview and link policy on both actual dashboards", () => {
     expect(source).not.toMatch(/(?:parentGoals|goals)\.filter\(g => g\.isActive\)\.map/);
   }
 });
+
+it("uses compact family-goal cards only when each dashboard's grid mode is selected", () => {
+  const dir = path.dirname(fileURLToPath(import.meta.url));
+  const parent = readFileSync(path.resolve(dir, "../pages/dashboard.tsx"), "utf8");
+  const child = readFileSync(path.resolve(dir, "../pages/kid-dashboard.tsx"), "utf8");
+  expect(parent).toContain('dashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-3"');
+  expect(child).toContain('kidDashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-6"');
+  const css = readFileSync(path.resolve(dir, "../components/dashboard-family-goals.css"), "utf8");
+  expect(css).toContain("grid-template-columns: repeat(2, minmax(0, 1fr))");
+  expect(css).toContain("min-height: 44px");
+  // Every selector is tied to the opt-in grid; list and full-page cards are untouched.
+  const selectors = css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{/g);
+  for (const [, selector] of selectors) expect(selector.trim()).toMatch(/^\.lc-goals-compact-grid/);
+});

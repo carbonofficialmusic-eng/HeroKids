@@ -107,6 +107,7 @@ import { ChildStarterCelebration, type ChildStarterSelection } from "@/component
 import { useStartSkin } from "@/hooks/useStartSkin";
 import { familyGoalPreview } from "@/lib/family-goal-preview";
 import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
+import "@/components/dashboard-family-goals.css";
 
 // Extended Task type with metadata from API
 interface TaskWithMeta extends Task {
@@ -3274,6 +3275,7 @@ export default function KidDashboard() {
               <FamilyGoalsViewAll hasMore={goalPreview.hasMore} />
             </div>
 
+            <div className={kidDashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-6"} data-testid="kid-family-goals-grid">
             {goalPreview.visible.map((goal) => {
               const progress = calculateProgress(goal);
               const currentPeriod = getCurrentPeriod(goal.contributionPeriod);
@@ -3283,7 +3285,7 @@ export default function KidDashboard() {
                 <div key={goal.id}>
                    <Card className="lc-kid-goal-card p-6 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border-2 border-blue-500/30 rounded-3xl">
                     <div className="space-y-4">
-                      <div className="flex items-start gap-4">
+                      <div className="lc-goal-summary flex items-start gap-4">
                          <div className="lc-kid-goal-icon text-5xl flex-shrink-0">{goal.iconEmoji}</div>
                         <div className="flex-1 min-w-0">
                           <h3 className="text-2xl font-bold mb-1" style={{ fontFamily: "Fredoka, sans-serif" }}>
@@ -3312,7 +3314,7 @@ export default function KidDashboard() {
                       </div>
 
                       <div>
-                        <div className="flex items-center justify-between mb-2">
+                        <div className="lc-goal-progress-meta flex items-center justify-between mb-2">
                           <span className="text-sm font-medium">{t("kidDashboard.progressLabel")}</span>
                           <span className="text-sm font-bold">
                             {t("kidDashboard.goalProgress", { current: goal.currentPoints, target: goal.targetPoints })}
@@ -3323,7 +3325,7 @@ export default function KidDashboard() {
 
                       {/* Contributors list - shows who has contributed this period */}
                       {(goal as any).contributions && (goal as any).contributions.length > 0 && (
-                        <div className="flex items-center gap-2 pt-2">
+                        <div className="lc-goal-contributors flex items-center gap-2 pt-2">
                           <span className="text-sm text-muted-foreground">{t("familyGoals.contributedThisPeriod")}:</span>
                           <div className="flex -space-x-2">
                             {(goal as any).contributions.map((contribution: any) => {
@@ -3347,8 +3349,8 @@ export default function KidDashboard() {
                         </div>
                       )}
 
-                      <div className="flex items-center justify-between pt-4 border-t">
-                        <div className="text-sm text-muted-foreground">
+                      <div className="lc-goal-footer flex items-center justify-between pt-4 border-t">
+                        <div className="lc-goal-period text-sm text-muted-foreground">
                           {formatPeriod(currentPeriod, goal.contributionPeriod)}
                         </div>
                         {!isCompleted && member && (
@@ -3377,6 +3379,7 @@ export default function KidDashboard() {
                 </div>
               );
             })}
+            </div>
           </div>
         )}
 

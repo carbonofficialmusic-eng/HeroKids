@@ -14,6 +14,7 @@
 - [Skip CI Convention](skip-ci-convention.md) — `[skip ci]` documents intent but does not reliably stop Xcode Cloud; workflow filters or manual cancellation are required
 - [RevenueCat downgrade verification](revenuecat-downgrade-verification.md) — verify live entitlements before any expiration/billing event removes paid access
 - [Light-only interface design](light-only-interface-design.md) — future visual changes target only Light Mode; the approved Dark Mode must remain unchanged
+- [Familienziele im Rastermodus](family-goals-grid-scope.md) — kompakte Karten wie Belohnungen nur im gewählten Raster; Liste unverändert, Theme-Farben erhalten.
 - [Legacy hero visual direction](legacy-hero-visual-direction.md) — approved modern hero style keeps the logo’s turquoise, gold-orange, and deep navy palette
 - [iOS browser rotation touch layers](ios-browser-rotation-touch-layers.md) — Replit’s iOS browser may keep stale button hit regions after rotation; repaint alone is insufficient
 - [Shared-task approval display](shared-task-approval-display.md) — each child’s card must show that child’s approval, even while other assigned members remain pending
