@@ -355,7 +355,7 @@ export function useDiscoverSkin(memberId?: string, legacy = false) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (skinId: string) => api<{skinId: string;starFound?: boolean;legacySkinAwarded?: string}>('/api/skins/discover','POST',{skinId},legacy?'device':'tv'),
-    onSuccess: () => {qc.invalidateQueries({queryKey: ['tv-skins',memberId]});qc.invalidateQueries({queryKey: ['tv-session']});},
+    onSuccess: () => {qc.invalidateQueries({queryKey: ['tv-skins',memberId]});qc.invalidateQueries({queryKey: ['tv-session']});qc.invalidateQueries({queryKey:['tv-family-overview']});},
   });
 }
 export function useEquipSkin(memberId?: string, legacy = false) {

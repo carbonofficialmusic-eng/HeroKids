@@ -1,21 +1,20 @@
 import type { ReactNode } from 'react';
-import { ArrowRight, Gift, ListChecks, Target } from 'lucide-react';
+import { ArrowRight, Gift, ListChecks, Shirt, Star, Target, Trophy } from 'lucide-react';
+import type { TvFamilyOverview } from '../hooks/use-tv-family-overview';
 import type { TvMember } from '../hooks/use-tv-data';
 import { tvText } from '../lib/tv-language';
 
-export interface TvFamilyOverview {
-  date: string; completedToday: number;
-  members: Array<{memberId:string;completedToday:number}>;
-  goals: Array<{id:string;title:string;currentPoints:number;targetPoints:number;completed:boolean}>;
-}
+export type { TvFamilyOverview };
 
 /** Daily start screen. Progress numbers come only from real approved completions. */
-export function TvFamilyHome({familyName,members,overview,loading,error,onRetry,renderAvatar,onStart,onTasks,onRewards,onGoals}:{
+export function TvFamilyHome({familyName,members,overview,loading,error,onRetry,renderAvatar,onStart,onTasks,onRewards,onGoals,onSkins}:{
   familyName?:string; members:TvMember[]; overview?:TvFamilyOverview; loading:boolean; error:boolean; onRetry:()=>void;
-  renderAvatar:(member:TvMember)=>ReactNode; onStart:()=>void; onTasks:()=>void; onRewards:()=>void; onGoals:()=>void;
+  renderAvatar:(member:TvMember)=>ReactNode; onStart:()=>void; onTasks:()=>void; onRewards:()=>void; onGoals:()=>void; onSkins:()=>void;
 }) {
   const name = familyName?.trim();
-  const counts = new Map((overview?.members ?? []).map(m=>[m.memberId,m.completedToday] as [string,number]));
+  const ready = !loading && !error && !!overview;
+  const stats = new Map((overview?.members ?? []).map(m=>[m.memberId,m] as [string,TvFamilyOverview['members'][number]]));
+  const num = (v?:number) => typeof v === 'number' && isFinite(v) ? v.toLocaleString() : '–';
   return <section className="tv-home" data-testid="tv-family-home">
     <div className="tv-home-copy">
       <h1 className="tv-home-title" data-testid="text-home-greeting">{name ? tvText('Hallo, Familie {0}',[name]) : tvText('Hallo, Familie')}</h1>
@@ -28,7 +27,13 @@ export function TvFamilyHome({familyName,members,overview,loading,error,onRetry,
         {members.map(m=><li key={m.id} data-testid={`home-member-${m.id}`}>
           {renderAvatar(m)}
           <strong>{m.displayName}</strong>
-          {!loading && !error && overview && <small data-testid={`text-member-today-${m.id}`}>{tvText('{0} heute',[counts.get(m.id) ?? 0])}</small>}
+          {(()=>{const st = ready ? stats.get(m.id) : undefined;
+            const pts = ready && typeof st?.totalPoints === 'number' ? st.totalPoints : m.totalPoints;
+            return <span className="tv-home-member-stats">
+              <span className="tv-home-stat points" data-testid={`text-member-points-${m.id}`} aria-label={tvText('Verfügbar: {0} Punkte',[num(pts)])}><Trophy size={16}/><b>{num(pts)}</b><em>{tvText('Punkte')}</em></span>
+              <span className="tv-home-stat stars" data-testid={`text-member-stars-${m.id}`} aria-label={tvText('Gefundene Sterne')}><Star size={16}/><b>{num(st?.starsFound)}/{num(st?.totalStars)}</b><em>{tvText('Sterne')}</em></span>
+            </span>;})()}
+          {ready && <small data-testid={`text-member-today-${m.id}`}>{tvText('{0} heute',[stats.get(m.id)?.completedToday ?? 0])}</small>}
         </li>)}
       </ul>
       <button className="tv-welcome-connect tv-home-start" onClick={onStart} data-testid="button-start-family-round">
@@ -39,6 +44,7 @@ export function TvFamilyHome({familyName,members,overview,loading,error,onRetry,
       <button className="tv-home-tile" onClick={onTasks} data-testid="button-home-tasks" data-remote-color="red"><span className="tv-home-tile-icon red"><ListChecks size={34}/></span><span className="tv-home-tile-text"><strong>Aufgaben</strong><small>Profil wählen und loslegen · Rot</small></span><ArrowRight size={26}/></button>
       <button className="tv-home-tile" onClick={onRewards} data-testid="button-home-rewards" data-remote-color="green"><span className="tv-home-tile-icon green"><Gift size={34}/></span><span className="tv-home-tile-text"><strong>Belohnungen</strong><small>Punkte gegen Wünsche tauschen · Grün</small></span><ArrowRight size={26}/></button>
       <button className="tv-home-tile" onClick={onGoals} data-testid="button-home-goals" data-remote-color="yellow"><span className="tv-home-tile-icon yellow"><Target size={34}/></span><span className="tv-home-tile-text"><strong>Familienziele</strong><small>Gemeinsam auf etwas sparen · Gelb</small></span><ArrowRight size={26}/></button>
+      <button className="tv-home-tile" onClick={onSkins} data-testid="button-home-skins" data-remote-color="blue"><span className="tv-home-tile-icon blue"><Shirt size={34}/></span><span className="tv-home-tile-text"><strong>Character Skins</strong><small>Figuren und Sterne sammeln · Blau</small></span><ArrowRight size={26}/></button>
     </div>
   </section>;
 }

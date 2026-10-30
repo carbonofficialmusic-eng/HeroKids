@@ -7,7 +7,7 @@ import { setTvLanguage } from './lib/tv-language';
 
 const { complete, member, task, pendingPair, select, shortcut } = vi.hoisted(() => ({
   select:vi.fn(),
-  shortcut:{current:undefined as undefined|((destination:'tasks'|'rewards'|'goals')=>void)},
+  shortcut:{current:undefined as undefined|((destination:'tasks'|'rewards'|'goals'|'skins')=>void)},
   complete: vi.fn(),
   pendingPair: vi.fn<() => any>(() => null),
   member: {id:'child',displayName:'Mia',role:'child',totalPoints:0,activeSkinId:'test-skin'},
@@ -19,7 +19,7 @@ vi.mock('lucide-react', () => {
   const Icon = () => null;
   return Object.fromEntries([
     'ArrowLeft','ArrowRight','CalendarDays','Camera','Check','ChevronRight','CircleHelp',
-    'Crown','Gamepad2','Home','Gift','ListChecks','Target','LockKeyhole','LogOut','RefreshCw','ShieldCheck','Sparkles','Star','Trophy','Users','X',
+    'Crown','Gamepad2','Home','Gift','ListChecks','Target','LockKeyhole','LogOut','RefreshCw','ShieldCheck','Shirt','Sparkles','Star','Trophy','Users','X',
   ].map(name=>[name,Icon]));
 });
 // Data hooks are mocked, so no real query provider is needed. Avoid loading
@@ -125,7 +125,7 @@ describe('TV task completion with one confirmation', () => {
     fireEvent.click(screen.getByTestId('button-switch-member'));
     expect(screen.getByText('Wer ist heute dran?')).toBeTruthy();
   });
-  it.each(['tasks','rewards','goals'] as const)('routes the %s color shortcut through profile selection on home', async destination => {
+  it.each(['tasks','rewards','goals','skins'] as const)('routes the %s color shortcut through profile selection on home', async destination => {
     render(createElement(App));
     await screen.findByTestId('tv-family-home');
     // The real remote hook calls this callback for LG keycodes 403/404/405.
@@ -133,7 +133,31 @@ describe('TV task completion with one confirmation', () => {
     expect(screen.getByText('Wer ist heute dran?')).toBeTruthy();
     fireEvent.click(screen.getByTestId('button-select-member-child'));
     if(destination==='goals') expect(await screen.findByTestId('tv-family-goals')).toBeTruthy();
-    else expect(await screen.findByTestId(destination==='tasks'?'button-nav-tasks':'button-nav-shop')).toBeTruthy();
+    else expect((await screen.findByTestId(destination==='tasks'?'button-nav-tasks':destination==='skins'?'button-nav-skins':'button-nav-shop')).className).toContain('active');
+  });
+  it.each(['child','parent'])('opens Character Skins after profile selection for %s',async role=>{
+    member.role=role;
+    render(createElement(App));
+    fireEvent.click(await screen.findByTestId('button-home-skins'));
+    expect(screen.getByText('Wer ist heute dran?')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('button-select-member-child'));
+    if(role==='parent'){
+      expect(select).not.toHaveBeenCalled();
+      fireEvent.change(screen.getByTestId('input-parent-pin'),{target:{value:'1234'}});
+      fireEvent.click(screen.getByTestId('button-submit-pin'));
+    }
+    expect((await screen.findByTestId('button-nav-skins')).className).toContain('active');
+    act(()=>shortcut.current?.('tasks'));
+    expect(await screen.findByText('Aufgabe erledigen')).toBeTruthy();
+    act(()=>shortcut.current?.('skins'));
+    expect(screen.getByTestId('button-nav-skins').className).toContain('active');
+    fireEvent.click(screen.getByTestId('button-switch-member'));
+    fireEvent.click(screen.getByTestId('button-select-member-child'));
+    if(role==='parent'){
+      fireEvent.change(screen.getByTestId('input-parent-pin'),{target:{value:'1234'}});
+      fireEvent.click(screen.getByTestId('button-submit-pin'));
+    }
+    expect((await screen.findByTestId('button-nav-skins')).className).toContain('active');
   });
   it('uses the active profile for color shortcuts inside the app',async()=>{
     render(createElement(App));

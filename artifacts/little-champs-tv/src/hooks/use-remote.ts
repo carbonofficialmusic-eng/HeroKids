@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { rememberFocus, resolveFocus, remoteSelector as selector, type FocusLocation } from '../lib/tv-focus';
 
 /** Spatial focus navigation for TV remotes, including read-only task cards as scroll stops. */
-export type TvColorShortcut = 'tasks' | 'rewards' | 'goals';
+export type TvColorShortcut = 'tasks' | 'rewards' | 'goals' | 'skins';
 
 export function useRemote(scope: string, dialogOpen: boolean, onBack: () => void, initialDialogFocus?: string, returnFocus?: string, onColorShortcut?: (destination: TvColorShortcut) => void) {
   const shortcutRef = useRef(onColorShortcut);
@@ -105,8 +105,8 @@ export function useRemote(scope: string, dialogOpen: boolean, onBack: () => void
       const key = ({13:'Enter',37:'ArrowLeft',38:'ArrowUp',39:'ArrowRight',40:'ArrowDown',461:'Back'} as Record<number,string>)[event.keyCode] ?? event.key;
       // webOS sends 461 for Back; the local preview also accepts Escape.
        const editing = document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement;
-       const shortcut = ({403:'tasks',404:'rewards',405:'goals'} as const)[event.keyCode as 403|404|405]
-         ?? ({ColorF0Red:'tasks',ColorF1Green:'rewards',ColorF2Yellow:'goals'} as Record<string,TvColorShortcut>)[event.key];
+       const shortcut = ({403:'tasks',404:'rewards',405:'goals',406:'skins'} as const)[event.keyCode as 403|404|405|406]
+         ?? ({ColorF0Red:'tasks',ColorF1Green:'rewards',ColorF2Yellow:'goals',ColorF3Blue:'skins'} as Record<string,TvColorShortcut>)[event.key];
        if (shortcut) {
          if (!dialogRef.current && !editing && shortcutRef.current) {
            event.preventDefault();

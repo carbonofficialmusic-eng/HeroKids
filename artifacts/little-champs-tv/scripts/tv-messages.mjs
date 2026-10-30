@@ -18,6 +18,11 @@ In diesem Bereich ist ein Fehler aufgetreten. Der Rest der App läuft weiter.|Th
 {0} Bitte den Fotobeweis für {1} in der Handy-App prüfen. Genehmigen bleibt gesperrt.|{0} Check the photo proof for {1} in the phone app. Approval remains disabled.|{0} Vérifiez la preuve de {1} dans l'app mobile. L'approbation reste bloquée.|{0} Revisa la prueba de {1} en la app móvil. La aprobación sigue bloqueada.|{0} Verifica a prova de {1} na app móvel. A aprovação continua bloqueada.|{0} Granska fotobeviset för {1} i mobilappen. Godkännande är spärrat.|{0} スマートフォンで{1}の写真を確認してください。承認は無効です。|{0} 请在手机应用中检查{1}的照片证明。批准仍被禁用。|{0} 휴대폰 앱에서 {1}의 사진 증거를 확인하세요. 승인은 차단됩니다.
 Noch {0} Min. gültig|Valid for {0} more min.|Valable encore {0} min.|Válido {0} min. más|Válido por mais {0} min.|Giltig i {0} min. till|あと{0}分有効|还有{0}分钟有效|{0}분 동안 유효
 Freigabe ohne TV-Zugang erhalten. Bitte erneut versuchen.|Approval received without TV access. Please try again.|Validation reçue sans accès TV. Réessayez.|Autorización recibida sin acceso a TV. Inténtalo de nuevo.|Autorização recebida sem acesso à TV. Tenta novamente.|Godkännande utan TV-åtkomst. Försök igen.|承認されましたがTVのアクセスがありません。再試行してください。|已确认但无电视访问权限，请重试。|TV 접근 권한 없이 승인되었습니다. 다시 시도해 주세요.
+Punkte|points|points|puntos|pontos|poäng|ポイント|积分|포인트
+Sterne|stars|étoiles|estrellas|estrelas|stjärnor|星|星星|별
+Gefundene Sterne|Stars found|Étoiles trouvées|Estrellas encontradas|Estrelas encontradas|Hittade stjärnor|見つけた星|已发现星星|찾은 별
+Character Skins|Character skins|Skins de personnages|Skins de personajes|Skins de personagens|Karaktärsskins|キャラクタースキン|角色皮肤|캐릭터 스킨
+Figuren und Sterne sammeln · Blau|Collect characters and stars · Blue|Collectionner personnages et étoiles · Bleu|Colecciona personajes y estrellas · Azul|Colecionar personagens e estrelas · Azul|Samla figurer och stjärnor · Blå|キャラクターと星を集める · 青|收集角色和星星 · 蓝色|캐릭터와 별 모으기 · 파랑
 `.trim().split('\n').map(line => line.split('|'));
 // TV-only messages. Column order: de | en | fr | es | pt | sv | ja | zh | ko.
 // Shared app labels and skin names are selected from the existing app catalogs.

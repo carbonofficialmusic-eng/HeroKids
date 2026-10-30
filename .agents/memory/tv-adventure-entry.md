@@ -21,8 +21,14 @@ The adventure scenery must also cover startup before the family session is known
 
 **How to apply:** When changing entry artwork, check every loading gate and the initial HTML as well as the settled home. Keep login persistence and encryption unchanged.
 
-Use the plural “Familienziele” for navigation. From the family home, all three activity cards first open “Wer ist heute dran?”; goals then reuse the selected profile for contributions. Inside a profile, goals belongs between rewards and “Zur Familie” in the menu.
+Use the plural “Familienziele” for navigation. From the family home, all four activity cards first open “Wer ist heute dran?”; goals then reuse the selected profile for contributions. Inside a profile, goals belongs between rewards and “Zur Familie” in the menu.
 
 **Why:** The user explicitly requested the same profile-first entry for goals as for tasks and rewards.
 
-**How to apply:** Preserve parent PIN checks. Color shortcuts match the cards: red opens tasks, green rewards, yellow family goals. Home shortcuts require profile selection; within an open profile they navigate directly. Never let them dismiss or bypass a PIN or confirmation dialog.
+**How to apply:** Preserve parent PIN checks. Color shortcuts match the cards: red opens tasks, green rewards, yellow family goals, blue Character Skins. Home shortcuts require profile selection; within an open profile they navigate directly. Never let them dismiss or bypass a PIN or confirmation dialog.
+
+The family start screen shows available points and found stars out of 48 alongside every member's daily completions. Keep all four colored activity cards below, making the buttons compact if needed.
+
+**Why:** The user wants the daily home to provide useful family information before choosing a profile, not merely act as a launcher.
+
+**How to apply:** Use real per-member balances and discoveries; loading/error states must not invent zeroes. Preserve a readable TV layout and show the family's profiles without hiding their stats under the action buttons.

@@ -13,6 +13,7 @@ function Harness({dialogOpen=false}:{dialogOpen?:boolean}) {
       <button data-testid="tasks">Aufgaben</button>
       <button data-testid="rewards">Belohnungen</button>
       <button data-testid="goals">Familienziele</button>
+      <button data-testid="skins">Character Skins</button>
     </div>
     <input aria-label="PIN"/>
     {dialogOpen && <div role="dialog"><button>Bestätigen</button></div>}
@@ -27,7 +28,7 @@ beforeEach(()=>{
   HTMLElement.prototype.scrollIntoView=vi.fn();
   vi.spyOn(HTMLElement.prototype,'getBoundingClientRect').mockImplementation(function(this:HTMLElement){
     const id=this.getAttribute('data-testid');
-    const left=id==='profile'?200:id==='rewards'?600:id==='goals'?1200:0;
+    const left=id==='profile'?200:id==='rewards'?600:id==='goals'?1200:id==='skins'?1800:0;
     const top=id==='profile'?0:150;
     const width=id==='profile'?500:400;
     return {left,top,width,height:100,right:left+width,bottom:top+100,x:left,y:top,toJSON:()=>({})};
@@ -43,6 +44,10 @@ describe('TV remote home navigation and color keys',()=>{
     expect(document.activeElement).toBe(screen.getByTestId('rewards'));
     fireEvent.keyDown(document,{key:'ArrowRight',keyCode:39});
     expect(document.activeElement).toBe(screen.getByTestId('goals'));
+    fireEvent.keyDown(document,{key:'ArrowRight',keyCode:39});
+    expect(document.activeElement).toBe(screen.getByTestId('skins'));
+    fireEvent.keyDown(document,{key:'ArrowLeft',keyCode:37});
+    expect(document.activeElement).toBe(screen.getByTestId('goals'));
     fireEvent.keyDown(document,{key:'ArrowLeft',keyCode:37});
     expect(document.activeElement).toBe(screen.getByTestId('rewards'));
     fireEvent.keyDown(document,{key:'ArrowLeft',keyCode:37});
@@ -54,6 +59,7 @@ describe('TV remote home navigation and color keys',()=>{
     [403,'ColorF0Red','tasks'],
     [404,'ColorF1Green','rewards'],
     [405,'ColorF2Yellow','goals'],
+    [406,'ColorF3Blue','skins'],
   ] as Array<[number,string,TvColorShortcut]>)('maps LG code %i and key %s to %s',(keyCode,key,destination)=>{
     render(createElement(Harness));
     fireEvent.keyDown(document,{keyCode});
@@ -67,12 +73,14 @@ describe('TV remote home navigation and color keys',()=>{
     fireEvent.keyDown(document,{keyCode:403});
     fireEvent.keyDown(document,{keyCode:404});
     fireEvent.keyDown(document,{keyCode:405});
+    fireEvent.keyDown(document,{keyCode:406});
     expect(shortcut).not.toHaveBeenCalled();
   });
   it('does not navigate while entering a PIN',()=>{
     render(createElement(Harness));
     screen.getByLabelText('PIN').focus();
     fireEvent.keyDown(document,{keyCode:405});
+    fireEvent.keyDown(document,{keyCode:406});
     expect(shortcut).not.toHaveBeenCalled();
   });
 });

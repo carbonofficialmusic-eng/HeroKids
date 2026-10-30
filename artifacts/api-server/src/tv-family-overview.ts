@@ -27,13 +27,21 @@ interface Goal {
   completedAt: Date | null;
 }
 
+interface MemberStats {
+  memberId: string;
+  totalPoints: number;
+  starsFound: number;
+  totalStars: number;
+}
+
 /** Only family-wide counts and public goal progress, never task/proof/PIN data. */
 export function buildTvFamilyOverview(
   memberIds: string[], completions: Completion[], goals: Goal[],
-  timezone: string, now = new Date(),
+  timezone: string, now = new Date(), memberStats: MemberStats[] = [],
 ) {
   const day = tvFamilyDay(timezone, now);
   const counts = new Map(memberIds.map(id => [id, 0]));
+  const statsByMember = new Map(memberStats.map(stats => [stats.memberId, stats]));
   for (const completion of completions) {
     if (completion.status !== "approved" || !counts.has(completion.memberId) || !completion.completedAt) continue;
     const timestamp = new Date(completion.completedAt).getTime();
@@ -44,7 +52,13 @@ export function buildTvFamilyOverview(
   return {
     date: day.date,
     completedToday: Array.from(counts.values()).reduce((sum, count) => sum + count, 0),
-    members: Array.from(counts, ([memberId, completedToday]) => ({ memberId, completedToday })),
+    members: Array.from(counts, ([memberId, completedToday]) => {
+      const stats = statsByMember.get(memberId);
+      return {
+        memberId, completedToday,
+        ...(stats ? {totalPoints:stats.totalPoints,starsFound:stats.starsFound,totalStars:stats.totalStars} : {}),
+      };
+    }),
     goals: goals.filter(goal => goal.isActive).map(goal => ({
       id: goal.id, title: goal.title,
       currentPoints: Math.max(0, goal.currentPoints),

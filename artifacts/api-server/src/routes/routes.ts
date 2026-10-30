@@ -181,7 +181,7 @@ async function validateTaskMemberSelection(
   );
 }
 import { calculateAvailableCards, canUnlockSkin, getSkinPosition, isLegacySkin, LEGACY_UNLOCK_THRESHOLD, LEGACY_SKIN_ORDER, MIXED_SKIN_ORDER, TOTAL_HIDDEN_STARS } from "../shared/skin-config";
-import { eq, inArray, and, desc, gte, lt } from "drizzle-orm";
+import { eq, inArray, and, desc, gte, lt, sql } from "drizzle-orm";
 import "../types";
 import { registerAdminEmailHealthRoutes } from "../adminEmailHealthRoutes";
 import { registerAdminMemberAccountRoutes } from "../adminMemberAccountRoutes";
@@ -909,7 +909,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Match the existing family-goals read policy, including active trials.
       const goalsOnTrial = !!(context.family.trialEndsAt && new Date(context.family.trialEndsAt) > now);
       const canReadGoals = hasFeature(context.family.subscriptionTier as SubscriptionTier, "familyGoals") || goalsOnTrial;
-      const [completions, goals] = await Promise.all([
+      const [completions, goals, foundStars] = await Promise.all([
         db.select({
           memberId: tvOverviewCompletions.memberId,
           status: tvOverviewCompletions.status,
@@ -923,9 +923,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
             lt(tvOverviewCompletions.completedAt, day.end),
           )),
         canReadGoals ? storage.getFamilyGoalsByFamily(context.family.familyName) : Promise.resolve([]),
+        // Read the actual discoveries, without initializing or modifying skins.
+        db.select({
+          memberId: starPlacements.memberId,
+          starsFound: sql<number>`count(*)::int`,
+        }).from(starPlacements)
+          .innerJoin(tvOverviewMembers, eq(tvOverviewMembers.id, starPlacements.memberId))
+          .where(and(eq(tvOverviewMembers.familyName, context.family.familyName), eq(starPlacements.found, true)))
+          .groupBy(starPlacements.memberId),
       ]);
       res.setHeader("Cache-Control", "no-store");
-      return res.json(buildTvFamilyOverview(context.members.map(member => member.id), completions, goals, timezone, now));
+      const starsByMember = new Map(foundStars.map(row => [row.memberId, row.starsFound]));
+      return res.json(buildTvFamilyOverview(context.members.map(member => member.id), completions, goals, timezone, now,
+        context.members.map(member => ({
+          memberId:member.id,totalPoints:member.totalPoints ?? 0,
+          starsFound:starsByMember.get(member.id) ?? 0,totalStars:TOTAL_HIDDEN_STARS,
+        })),
+      ));
     } catch (error) {
       req.log.error({ err: error }, "Unable to load TV family overview");
       return res.status(500).json({ message: "Family overview is temporarily unavailable" });

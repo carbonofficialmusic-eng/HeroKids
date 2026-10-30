@@ -2,6 +2,21 @@ import { describe, expect, it } from "vitest";
 import { buildTvFamilyOverview, tvFamilyDay } from "./tv-family-overview";
 
 describe("family TV overview", () => {
+  it("returns real per-profile points and discovered stars, including zero, without leaking unrelated stats",()=>{
+    const now=new Date("2026-10-30T10:00:00Z");
+    const stats=[
+      {memberId:"child",totalPoints:1234,starsFound:7,totalStars:48,pin:"never-share"},
+      {memberId:"parent",totalPoints:0,starsFound:0,totalStars:48},
+      {memberId:"other-family",totalPoints:999,starsFound:48,totalStars:48},
+    ];
+    const result=buildTvFamilyOverview(["child","parent"],[],[],"Europe/Berlin",now,stats);
+    expect(result.members).toEqual([
+      {memberId:"child",completedToday:0,totalPoints:1234,starsFound:7,totalStars:48},
+      {memberId:"parent",completedToday:0,totalPoints:0,starsFound:0,totalStars:48},
+    ]);
+    expect(JSON.stringify(result)).not.toContain("never-share");
+    expect(JSON.stringify(result)).not.toContain("other-family");
+  });
   it("uses the family's date rather than UTC and excludes unapproved or other-member activity", () => {
     const result = buildTvFamilyOverview(["child", "parent"], [
       { memberId: "child", status: "approved", completedAt: "2026-10-29T23:30:00Z" },

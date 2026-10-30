@@ -1022,3 +1022,17 @@ mtime_ms = 1793371804747
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/b5db172e-9dbb-4496-85f5-afd48115bf58/404be417-b636-4f86-af18-77f3c7a2ec69"
 storage_version_token = "1793371819165908"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "Qlgb2rH4YyqmEqsE2YGL9"
+uri = "file://artifacts/little-champs-tv/dist/net.littlechamps.app.tv_1.0.70_all.zip"
+type = "unspecified"
+title = "TV-Update 1.0.70"
+description = "Profil-Punkte und Sterne auf dem Startbildschirm, vier kompakte Aktivitätskarten und Character Skins auf der blauen Fernbedienungstaste. Serveränderungen zuerst veröffentlichen."
+logical_id = "1714bf79-73a0-4cb3-83c7-9dc521383d15"
+content_hash = "sha256:1b5c5a46a000e881bd5b32f5aa04418273d1e67a6dc00384cef9b9441932af30"
+size = 28966231
+mtime_ms = 1793372629303
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/1714bf79-73a0-4cb3-83c7-9dc521383d15/8724879c-bda9-47e9-b598-a8ac2b045d64"
+storage_version_token = "1793372650325179"
+content_type = "application/octet-stream"
