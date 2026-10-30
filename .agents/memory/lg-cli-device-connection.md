@@ -26,3 +26,9 @@ Beim erneuten Ausgeben des bestätigten Mac-Installationswegs dessen Befehlsfolg
 **Why:** Der Nutzer hat den zuvor funktionierenden vollständigen Befehl erneut bereitgestellt und ausdrücklich dieselbe Vorgehensweise verlangt. Ein Wechsel zu `ares-install`, SCP oder erneutem Paketieren ist für diesen Gerätefall nicht erforderlich.
 
 **How to apply:** Nur Version, Paketname und temporären TV-Dateinamen aktualisieren. Der bestätigte Aufruf verwendet `luna-send-pub -i`, `luna://com.webos.appInstallService/dev/install`, `id: "com.ares.defaultName"` und `subscribe: true`. SSH-Optionen sind `HostKeyAlgorithms=+ssh-rsa`, `PubkeyAcceptedAlgorithms=+ssh-rsa` und `IdentitiesOnly=yes`; die Übertragung erfolgt mit `ssh -T ... 'cat > /tmp/<paket>.ipk' < <lokale-ipk>`. Geräteadresse und konkreten Schlüsselpfad ausschließlich aus dem aktuellen Nutzerbefehl übernehmen, niemals in Projektmemory speichern.
+
+Der Screenshot-Aufruf `com.webos.surfacemanager/captureCompositorOutput` ist auf dem realen LG-TV für die Developer-Mode-SSH-Sitzung nicht freigegeben.
+
+**Why:** Ein Terminal-Screenshot vom 2026-10-30 zeigt ausdrücklich `Denied method call`; die SSH-Anmeldung selbst war erfolgreich. Die anschließend hochgeladene PNG hatte null Byte.
+
+**How to apply:** Diesen Aufruf nicht erneut als funktionierende Screenshot-Lösung anbieten. Andere Capture-Dienste sind damit weder bestätigt noch ausgeschlossen. Einen lokalen Bilddownload erst nach bestätigtem Capture-Erfolg empfehlen; eine vorhandene umgeleitete Datei allein beweist keinen Erfolg.
