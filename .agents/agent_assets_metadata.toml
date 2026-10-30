@@ -887,28 +887,28 @@ content_type = "application/octet-stream"
 id = "or5PCmYuG_4mn9fDh-K-2"
 uri = "file://generated-artifacts/lg-qa/Little_Champs_TV_1.0.62_Self_Checklist_DRAFT.xlsx"
 type = "table"
-title = "LG Self-Checklist – vorbereiteter Entwurf"
-description = "Offizielle Excel-Vorlage mit 104 Prüfpunkten, app-spezifischen Kommentaren und offenen Testergebnissen."
+title = "LG-Formular: Selbstprüfungs-Checkliste"
+description = "Offizielle Excel-Vorlage 5.0 mit Kommentaren: 33 Hauptprüfpunkte und 51 Zusatzprüfpunkte offen; 20 Hauptprüfpunkte mit begründetem N/A."
 logical_id = "03ca187b-f00e-480a-92f0-7b9b3000c410"
 content_hash = "sha256:fe1b659adcd118fd679ab8091e4f411c6c1826987c0158a161ebc5accba4f31e"
 size = 3078703
 mtime_ms = 1793346296972
-storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/03ca187b-f00e-480a-92f0-7b9b3000c410/51809a24-b2c8-467b-ad99-5e07df92d26e"
-storage_version_token = "1793346377480431"
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/03ca187b-f00e-480a-92f0-7b9b3000c410/3064c0f8-16fe-4ded-b57c-17c445c528ec"
+storage_version_token = "1793388206205865"
 content_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 [[outputs]]
 id = "wdB_dx-NTIoyCCpGRfB1A"
 uri = "file://generated-artifacts/lg-qa/Little_Champs_TV_1.0.62_UX_Scenario_DRAFT.pptx"
 type = "slides"
-title = "LG UX Scenario – vorbereiteter Entwurf"
-description = "19 Seiten Bedienungsbeschreibung für LG, mit nummerierten Ansichten und markierten fehlenden Bildern."
+title = "LG-Formular: bearbeitbarer UX-Entwurf"
+description = "Bearbeitbare Arbeitskopie der LG-UX-Vorlage 4.3. Enthält vorbereitete Abläufe, offene Felder und Bildplatzhalter; Stand 1.0.62."
 logical_id = "3ab56c25-60f8-4132-b4a1-8bbad7b1b6da"
 content_hash = "sha256:53da0818f2a0af4a2a7ff0549c32ceed4105f391f325101600b8f3eeed4e0920"
 size = 1603003
 mtime_ms = 1793346297996
-storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/3ab56c25-60f8-4132-b4a1-8bbad7b1b6da/22383708-3e28-49dd-a272-0d4a62766368"
-storage_version_token = "1793346378648926"
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/3ab56c25-60f8-4132-b4a1-8bbad7b1b6da/4581d7f9-31e1-449d-a224-f4f9b25f7f04"
+storage_version_token = "1793388207366048"
 content_type = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
 
 [[outputs]]
@@ -1092,3 +1092,17 @@ mtime_ms = 1793387477129
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/77821d6c-5d17-4cb0-b3ba-a440f4a61c42/3d0bda0c-69d1-4796-89ce-2edc11b4c3a9"
 storage_version_token = "1793387497455410"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "PFAu7a0LPQZI_Myu8Rq4n"
+uri = "file://generated-artifacts/lg-qa/Little_Champs_TV_1.0.62_UX_Scenario_DRAFT.pdf"
+type = "pdf"
+title = "LG-Formular: UX-Ablauf zum Ansehen"
+description = "Vorbereiteter Entwurf für 1.0.62. Offene Angaben stehen als OPEN, fehlende Bilder als IMAGE REQUIRED. Noch nicht für die aktuelle Version aktualisiert."
+logical_id = "3518a1f4-9eff-404c-b641-7b2a63149c82"
+content_hash = "sha256:0e1618e567f65cd6bf1c05c67e325f0c39e6aec627347fb569d63a4794d655ff"
+size = 705407
+mtime_ms = 1793346301913
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/3518a1f4-9eff-404c-b641-7b2a63149c82/e7b9de0f-dbad-44f7-874a-37ca3e4140c9"
+storage_version_token = "1793388204965374"
+content_type = "application/pdf"
