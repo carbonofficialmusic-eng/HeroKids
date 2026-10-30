@@ -33,4 +33,8 @@ Der Screenshot-Aufruf `com.webos.surfacemanager/captureCompositorOutput` ist auf
 
 **How to apply:** Diesen Aufruf nicht erneut als funktionierende Screenshot-Lösung anbieten. Andere Capture-Dienste sind damit weder bestätigt noch ausgeschlossen. Einen lokalen Bilddownload erst nach bestätigtem Capture-Erfolg empfehlen; eine vorhandene umgeleitete Datei allein beweist keinen Erfolg.
 
-Der ältere Dienstname `com.webos.service.tv.capture` existiert auf diesem TV ebenfalls nicht (`Service does not exist`). Der dokumentierte alternative Name `com.webos.service.capture` ist bisher nicht am Gerät bestätigt. Fehlenden Dienst und fehlende Zugriffsberechtigung unterscheiden; keine universelle Screenshot-Unterstützung für Developer-Mode-SSH versprechen.
+Der ältere Dienstname `com.webos.service.tv.capture` existiert auf diesem TV nicht (`Service does not exist`). Der alternative Dienst `com.webos.service.capture/executeOneShot` existiert, verweigert dem Developer-Mode-Benutzer aber ebenfalls den Zugriff (`Denied method call`, am 2026-10-30 vom Nutzer gezeigt).
+
+**Why:** Beide dokumentierten Capture-Wege wurden am realen Gerät geprüft; weder ein anderer Dateipfad noch erneute SSH-Anmeldung behebt die fehlende Berechtigung.
+
+**How to apply:** Keine weiteren Varianten dieser SSH-Aufrufe anbieten. Für tatsächliche Geräteansichten ein Foto des TVs verwenden; eine Browser-Vorschau ist kein Nachweis der realen TV-Darstellung. Fehlenden Dienst und fehlende Zugriffsberechtigung unterscheiden und keine universelle Screenshot-Unterstützung für Developer-Mode-SSH versprechen.
