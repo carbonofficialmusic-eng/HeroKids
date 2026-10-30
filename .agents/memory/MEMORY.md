@@ -92,3 +92,4 @@
 - [Familienabstimmungen](family-poll-product-rules.md) — Eltern erstellen Ja/Nein oder eigene Antworten und wählen sofortige oder abschließende Stimmensichtbarkeit.
 - [Punkteprüfung beim Beitritt](shared-reward-join-policy.md) — ausreichendes Guthaben bereits vor dem Belohnungsbeitritt prüfen; Abbuchung und erneute Prüfung bleiben beim Abschluss.
 - [Verschlüsselte TV-Anmeldung](tv-credential-storage.md) — dauerhafte Kopplung erhalten; kein Klartext-Fallback, keine Hardware-Sicherheitszusage für webOS 5.
+- [Deployment image budget](deployment-image-budget.md) — successful builds can still exceed image limits; exclude development archives without deleting app assets.
