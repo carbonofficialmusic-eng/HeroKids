@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/reac
 import { ArrowLeft, ArrowRight, CalendarDays, Camera, Check, ChevronRight, CircleHelp, Crown, Gamepad2, LockKeyhole, LogOut, RefreshCw, ShieldCheck, Sparkles, Star, Trophy, Users, X } from 'lucide-react';
 import { isLegacySkin, LEGACY_SKIN_ORDER, STARS_PER_LEGACY_AVATAR, TOTAL_HIDDEN_STARS } from '../../../lib/legacy-shared/src/skin-config';
 import { useRemote } from './hooks/use-remote';
-import { apiOrigin, isPrivateTvAvatar, loadPrivateTvAvatar, memberAvatarUrl, skinAssetUrl, clearPendingPair, getPendingPair, useAppointments, useCompleteTask, useDiscoverSkin, useEquipSkin, usePairPoll, useSelectMember, useSession, useSkins, useStartPair, useTaskCategoryNames, useTasks, useUnpair, type PairRequest, type TvMember, type TvTask, type TvSkin } from './hooks/use-tv-data';
+import { apiOrigin, isPrivateTvAvatar, loadPrivateTvAvatar, memberAvatarUrl, skinAssetUrl, getPendingPair, useAppointments, useCompleteTask, useDiscoverSkin, useEquipSkin, usePairPoll, useSelectMember, useSession, useSkins, useStartPair, useTaskCategoryNames, useTasks, useUnpair, type PairRequest, type TvMember, type TvTask, type TvSkin } from './hooks/use-tv-data';
 import { TvTaskBoard } from './components/tv-task-board';
 import { TvRewards } from './components/tv-rewards';
 import { TvSkinCardArt } from './components/tv-skin-card-art';
@@ -80,7 +80,10 @@ function TvApp() {
     return ()=>cancelAnimationFrame(frame);
   },[page,member?.id]);
   useEffect(()=>{
-    if (session.data?.authenticated) setPage(current=> !pairRequest && (current==='pair' || (!session.data?.member && !['pair','member'].includes(current))) ? 'member' : current);
+    if (session.data?.authenticated) {
+      if (!session.data.legacy && pairRequest) setPairRequest(null);
+      setPage(current=> (!pairRequest || !session.data?.legacy) && (current==='pair' || (!session.data?.member && !['pair','member'].includes(current))) ? 'member' : current);
+    }
     else if (session.data && !session.data.authenticated && !pairRequest) {setPage('pair');setDialog(null);}
   },[session.data?.authenticated,session.data?.selectedMemberId,pairRequest]);
   useEffect(()=>{
@@ -128,7 +131,7 @@ function TvApp() {
     return ()=>cancelAnimationFrame(frame);
   },[page,dialog,skins.data,skins.isFetching,equip.isPending,discover.isPending]);
   const beginPair=async()=>{
-    setNotice('');setPairRequest(null);clearPendingPair();
+    setNotice('');setPairRequest(null);
     try {const result=await startPair.mutateAsync();setPairRequest(result);setClock(Date.now());setPage('pair');}
     catch(e) {setNotice(e instanceof Error?e.message:'Verbindungscode konnte nicht erstellt werden.');}
   };

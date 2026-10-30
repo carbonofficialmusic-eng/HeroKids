@@ -924,3 +924,17 @@ mtime_ms = 1793346358753
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/ec73120c-0f8f-497a-acc2-bb63ca51bced/aa1cd5cb-cc88-488e-8bc1-4aeb3504cb48"
 storage_version_token = "1793346379811543"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "mhKY8xTG-jthM04-LgmSj"
+uri = "file://artifacts/little-champs-tv/dist/net.littlechamps.app.tv_1.0.63_all.zip"
+type = "unspecified"
+title = "Little Champs TV 1.0.63"
+description = "Fertige LG-IPK mit verschlüsselter Anmeldung und Hinweisen für die Geräteprüfung. Kein erneuter Build auf dem Mac nötig."
+logical_id = "371d1499-2ee9-42dc-a7d9-69ef89f7cf85"
+content_hash = "sha256:ed1bf1e98c100d16c969ad0153b485cd6eb7e4abe20fefc463c279d4616e904e"
+size = 28381841
+mtime_ms = 1793347766490
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/371d1499-2ee9-42dc-a7d9-69ef89f7cf85/18cf0bec-0ec2-47d0-b270-18be43a33d33"
+storage_version_token = "1793347852172932"
+content_type = "application/octet-stream"

@@ -5,8 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { setTvLanguage } from './lib/tv-language';
 
-const { complete, member, task } = vi.hoisted(() => ({
+const { complete, member, task, pendingPair } = vi.hoisted(() => ({
   complete: vi.fn(),
+  pendingPair: vi.fn<() => any>(() => null),
   member: {id:'child',displayName:'Mia',role:'child',totalPoints:0},
   task: {id:'task',title:'Aufräumen',points:10,requiresApproval:true},
 }));
@@ -37,7 +38,7 @@ vi.mock('./hooks/use-tv-data', () => {
   const mutation = () => ({isPending:false,mutateAsync:vi.fn()});
   return {
     apiOrigin:'',isPrivateTvAvatar:()=>false,memberAvatarUrl:()=>null,skinAssetUrl:()=>null,
-    loadPrivateTvAvatar:vi.fn(),clearPendingPair:vi.fn(),getPendingPair:()=>null,
+    loadPrivateTvAvatar:vi.fn(),clearPendingPair:vi.fn(),getPendingPair:pendingPair,
     useSession:()=>({data:{authenticated:true,member,members:[member],selectedMemberId:member.id},isLoading:false}),
     useTasks:query,useAppointments:query,useTaskCategoryNames:()=>({data:{},isError:false}),
     useSkins:()=>({data:{skins:[]}}),usePairPoll:()=>({}),
@@ -47,6 +48,7 @@ vi.mock('./hooks/use-tv-data', () => {
 });
 
 beforeEach(() => {
+  pendingPair.mockReturnValue(null);
   setTvLanguage('de');
   complete.mockReset();
   vi.stubGlobal('requestAnimationFrame',(callback:FrameRequestCallback)=>setTimeout(()=>callback(0),0));
@@ -56,6 +58,13 @@ beforeEach(() => {
 afterEach(() => {cleanup();vi.restoreAllMocks();vi.unstubAllGlobals();});
 
 describe('TV task completion with one confirmation', () => {
+  it('shows member selection instead of a stale pairing code after restoring a verified session', async () => {
+    pendingPair.mockReturnValue({id:'pending',secret:'synthetic-secret',code:'123456',expiresAt:new Date(Date.now()+60000).toISOString()});
+    render(createElement(App));
+    fireEvent.click(await screen.findByTestId('button-select-member-child'));
+    expect(await screen.findByText('Aufgabe erledigen')).toBeTruthy();
+    expect(screen.queryByTestId('status-pair')).toBeNull();
+  });
   it.each([
     {result:{},message:'Die Aufgabe wartet auf die Freigabe.'},
     {result:{partial:true,dailyProgress:1,dailyTarget:3},message:'1 von 3 Ausführungen heute. Die Aufgabe ist noch nicht fertig.'},

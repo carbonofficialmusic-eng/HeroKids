@@ -7,6 +7,7 @@ import penguinAvatar from '@assets/generated_images/Cute_penguin_avatar_characte
 import lionAvatar from '@assets/generated_images/Cute_lion_avatar_character_5e5b20aa.png';
 import { resolveTvAssetUrl, resolveTvSkinAssetUrl } from '../lib/tv-asset-url';
 import { syncTvFamilyLanguage, tvApiError, tvText } from '../lib/tv-language';
+import { tvCredentialVault } from '../lib/tv-credential-vault';
 const rewardCacheKeys = ['tv-rewards','tv-redemptions','tv-shared','tv-requests','tv-pending','tv-family'];
 
 export interface TvMember {
@@ -81,19 +82,16 @@ export interface SkinsResponse {
   starPlacements?: Record<string, boolean>;
 }
 
-const TOKEN_KEY = 'little-champs-tv-token';
-const DEVICE_KEY = 'little-champs-tv-device-token';
-const PENDING_KEY = 'little-champs-tv-pair-pending';
 export interface PairRequest {id: string; secret: string; code: string; expiresAt: string}
 export const getPendingPair = (): PairRequest | null => {
   try {
-    const saved = window.sessionStorage.getItem(PENDING_KEY);
+    const saved = tvCredentialVault().get('pair');
     return saved ? JSON.parse(saved) as PairRequest : null;
   } catch { return null; }
 };
-export const clearPendingPair = () => window.sessionStorage.removeItem(PENDING_KEY);
-export const hasTvToken = () => !!window.localStorage.getItem(TOKEN_KEY);
-export const hasDeviceToken = () => !!window.localStorage.getItem(DEVICE_KEY);
+export const clearPendingPair = () => tvCredentialVault().remove('pair');
+export const hasTvToken = () => !!tvCredentialVault().get('tv');
+export const hasDeviceToken = () => !!tvCredentialVault().get('device');
 export const apiOrigin = (import.meta.env.VITE_TV_API_ORIGIN || '').replace(/\/$/, '');
 const devAssetBase = import.meta.env.DEV
   ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}/source-assets`
@@ -126,6 +124,7 @@ export function isPrivateTvAvatar(path: string | null | undefined): path is stri
 }
 export async function loadPrivateTvAvatar(path: string): Promise<string> {
   if (!isPrivateTvAvatar(path)) throw new Error('Invalid TV avatar path');
+  await tvCredentialVault().initialize();
   const token = getToken();
   if (!token) throw new Error('TV session required for private avatar');
   const response = await fetch(`${apiOrigin}${path}`, {
@@ -141,6 +140,7 @@ export async function loadPrivateTvAvatar(path: string): Promise<string> {
 /** Private proof media must never be loaded with a plain img URL: it needs the TV bearer token. */
 export async function loadPrivateTvTaskProof(completionId: string): Promise<string> {
   if (!/^[a-zA-Z0-9_-]+$/.test(completionId)) throw new Error('Ungültige Einreichung.');
+  await tvCredentialVault().initialize();
   const token = getToken();
   if (!token) throw new Error('Für den Fotobeweis ist ein Familien-TV-Profil erforderlich.');
   const response = await fetch(`${apiOrigin}/api/tv/task-proofs/${encodeURIComponent(completionId)}`, {
@@ -154,16 +154,17 @@ export async function loadPrivateTvTaskProof(completionId: string): Promise<stri
   if (!photo.type.startsWith('image/')) throw new Error('Der Fotobeweis ist kein Bild.');
   return URL.createObjectURL(photo);
 }
-const getToken = () => window.localStorage.getItem(TOKEN_KEY);
+const getToken = () => tvCredentialVault().get('tv');
 
 async function revokeOldChildLink(): Promise<void> {
-  if (!window.localStorage.getItem(DEVICE_KEY)) return;
+  if (!hasDeviceToken()) return;
   await api<{success:boolean}>('/api/device-link/logout','POST',undefined,'device');
-  window.localStorage.removeItem(DEVICE_KEY);
+  await tvCredentialVault().remove('device');
 }
 
 export async function api<T>(path: string, method = 'GET', body?: unknown, auth: 'tv' | 'device' | 'none' = 'tv'): Promise<T> {
-  const token = auth === 'tv' ? getToken() : auth === 'device' ? window.localStorage.getItem(DEVICE_KEY) : null;
+  await tvCredentialVault().initialize();
+  const token = auth === 'tv' ? getToken() : auth === 'device' ? tvCredentialVault().get('device') : null;
   const response = await fetch(`${apiOrigin}${path}`, {
     method, credentials: 'omit',
     headers: {...(body === undefined ? {} : {'Content-Type': 'application/json'}), ...(token ? {Authorization: `${auth === 'device' ? 'Device' : 'TV'} ${token}`} : {})},
@@ -184,6 +185,7 @@ export async function api<T>(path: string, method = 'GET', body?: unknown, auth:
 
 export function useSession() {
   return useQuery({queryKey: ['tv-session'], queryFn: async (): Promise<TvSession> => {
+    await tvCredentialVault().initialize();
     if (hasTvToken()) {
       let session: TvSession;
       try { session = await api<TvSession>('/api/tv/session'); }
@@ -193,11 +195,14 @@ export function useSession() {
         throw error;
       }
       if (!session.authenticated) {
-        window.localStorage.removeItem(TOKEN_KEY);
+        await tvCredentialVault().remove('tv');
         syncTvFamilyLanguage(null);
         return {authenticated: false, members: []};
       }
       syncTvFamilyLanguage(session.language || 'en');
+      // Recover a restart between committing the approved token and clearing
+      // its old pairing request. A verified family session wins over the code.
+      if (tvCredentialVault().get('pair')) await clearPendingPair();
       // The old child credential must stay available until its server-side
       // revocation succeeds. Retry while the family TV session remains active.
       if (hasDeviceToken()) void revokeOldChildLink().catch(() => {});
@@ -211,7 +216,7 @@ export function useSession() {
           const linked: TvMember = {id:legacy.memberId || 'linked',displayName:legacy.memberName || 'Kind',role:'child',avatarUrl:legacy.avatarUrl,totalPoints:legacy.totalPoints,totalEarned:legacy.totalEarned};
           return {authenticated:true,legacy:true,language:legacy.language,familyName:legacy.familyName,members:[linked],member:linked,selectedMemberId:linked.id};
         }
-        window.localStorage.removeItem(DEVICE_KEY);
+        await tvCredentialVault().remove('device');
       } catch (error) {
         if (!hasDeviceToken()) return {authenticated:false,members:[]};
         throw error;
@@ -225,9 +230,9 @@ export function useStartPair() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async () => {
-      clearPendingPair();
+      await clearPendingPair();
       const result = await api<PairRequest>('/api/tv/pair/start','POST',undefined,'none');
-      window.sessionStorage.setItem(PENDING_KEY,JSON.stringify(result));
+      await tvCredentialVault().set('pair',JSON.stringify(result));
       return result;
     },
     onSuccess: () => qc.removeQueries({queryKey:['tv-pair-poll']}),
@@ -237,7 +242,7 @@ export function usePairPoll(pair: PairRequest | null) {
   const qc = useQueryClient();
   return useQuery({
     queryKey:['tv-pair-poll',pair?.id],
-    enabled:!!pair,
+    enabled:!!pair && !hasTvToken(),
     retry:false,
     refetchInterval:3000,
     queryFn:async () => {
@@ -248,9 +253,9 @@ export function usePairPoll(pair: PairRequest | null) {
         if (!result.tvToken) throw new Error('Freigabe ohne TV-Zugang erhalten. Bitte erneut versuchen.');
         // Revoke the linked-child token only after approval. The TV token is
         // persisted first, so a failed legacy logout cannot strand the TV.
-        window.localStorage.setItem(TOKEN_KEY,result.tvToken);
-        clearPendingPair();
-        const oldToken = window.localStorage.getItem(DEVICE_KEY);
+        await tvCredentialVault().set('tv',result.tvToken);
+        await clearPendingPair();
+        const oldToken = tvCredentialVault().get('device');
         if (oldToken) {
           try { await revokeOldChildLink(); } catch { /* Keep token for retry on the next session refresh. */ }
         }
@@ -293,7 +298,7 @@ export function useUnpair() {
   return useMutation({
     mutationFn: () => hasTvToken() ? api<{success:boolean}>('/api/tv/logout','POST') : api<{success:boolean}>('/api/device-link/logout','POST',undefined,'device'),
     onSuccess: async () => {
-      window.localStorage.removeItem(TOKEN_KEY);window.localStorage.removeItem(DEVICE_KEY);clearPendingPair();
+      await tvCredentialVault().remove('tv','device','pair');
        await qc.cancelQueries({queryKey:['tv-tasks']});await qc.cancelQueries({queryKey:['tv-skins']});await qc.cancelQueries({queryKey:['tv-shopping-items']});
        await Promise.all(rewardCacheKeys.map(key=>qc.cancelQueries({queryKey:[key]})));
        qc.removeQueries({queryKey:['tv-tasks']});qc.removeQueries({queryKey:['tv-skins']});qc.removeQueries({queryKey:['tv-shopping-items']});
