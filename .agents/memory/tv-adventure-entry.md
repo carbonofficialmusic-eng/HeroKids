@@ -15,9 +15,9 @@ Use the user's adventure background as actual scenery and their composited welco
 
 **How to apply:** Confine the new presentation to TV entry views; retain large text, generous space and a bright remote focus. Preserve the established Web/iOS and ordinary task/skin dashboards.
 
-The adventure scenery must also cover startup before the family session is known, including encrypted-login initialization and session loading, not only the final welcome/home.
+The adventure scenery must also cover startup before the family session is known, including encrypted-login initialization and session loading, not only the final welcome/home. “Wer ist heute dran?” always keeps that same family-home image; the previous profile's skin must not appear during selection or parent PIN entry. Switch to the chosen profile's backdrop only after selection succeeds.
 
-**Why:** The user reported seeing the old opening background even after the new home was installed; startup is a separate visible phase.
+**Why:** The user reported seeing the old opening background even after the new home was installed; startup is a separate visible phase. They also explicitly want neutral family scenery throughout profile selection rather than the previous member's personal image.
 
 **How to apply:** When changing entry artwork, check every loading gate and the initial HTML as well as the settled home. Keep login persistence and encryption unchanged.
 

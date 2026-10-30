@@ -10,7 +10,7 @@ const { complete, member, task, pendingPair, select, shortcut } = vi.hoisted(() 
   shortcut:{current:undefined as undefined|((destination:'tasks'|'rewards'|'goals')=>void)},
   complete: vi.fn(),
   pendingPair: vi.fn<() => any>(() => null),
-  member: {id:'child',displayName:'Mia',role:'child',totalPoints:0},
+  member: {id:'child',displayName:'Mia',role:'child',totalPoints:0,activeSkinId:'test-skin'},
   task: {id:'task',title:'Aufräumen',points:10,requiresApproval:true},
 }));
 
@@ -41,7 +41,7 @@ vi.mock('./hooks/use-tv-data', () => {
   const query = () => ({data:[],isLoading:false,isFetching:false,refetch:vi.fn()});
   const mutation = () => ({isPending:false,mutateAsync:vi.fn()});
   return {
-    apiOrigin:'',isPrivateTvAvatar:()=>false,memberAvatarUrl:()=>null,skinAssetUrl:()=>null,
+    apiOrigin:'',isPrivateTvAvatar:()=>false,memberAvatarUrl:()=>null,skinAssetUrl:(id:string,kind:string)=>`/test-skins/${id}/${kind}.webp`,
     loadPrivateTvAvatar:vi.fn(),clearPendingPair:vi.fn(),getPendingPair:pendingPair,
     useSession:()=>({data:{authenticated:true,member,members:[member],selectedMemberId:member.id},isLoading:false}),
     useTasks:query,useAppointments:query,useTaskCategoryNames:()=>({data:{},isError:false}),
@@ -65,6 +65,33 @@ beforeEach(() => {
 afterEach(() => {cleanup();vi.restoreAllMocks();vi.unstubAllGlobals();});
 
 describe('TV task completion with one confirmation', () => {
+  it.each(['child','parent'])('keeps the family background until %s selection succeeds',async role=>{
+    member.role=role;
+    let finishSelection!:()=>void;
+    select.mockImplementation(()=>new Promise<void>(resolve=>{finishSelection=resolve;}));
+    const {container}=render(createElement(App));
+    await screen.findByTestId('tv-family-home');
+    const background=()=>container.querySelector<HTMLImageElement>('.tv-skin-background')?.getAttribute('src');
+    fireEvent.click(screen.getByTestId('button-start-family-round'));
+    expect(screen.getByText('Wer ist heute dran?')).toBeTruthy();
+    expect(background()).toBe('./brand/tv-adventure-background.jpg');
+    expect(container.querySelector('img[src^="/test-skins/"]')).toBeNull();
+    fireEvent.click(screen.getByTestId('button-select-member-child'));
+    if(role==='parent'){
+      expect(background()).toBe('./brand/tv-adventure-background.jpg');
+      expect(select).not.toHaveBeenCalled();
+      fireEvent.change(screen.getByTestId('input-parent-pin'),{target:{value:'1234'}});
+      fireEvent.click(screen.getByTestId('button-submit-pin'));
+    }
+    expect(select).toHaveBeenCalledTimes(1);
+    expect(background()).toBe('./brand/tv-adventure-background.jpg');
+    await act(async()=>{finishSelection();});
+    expect(await screen.findByText('Aufgabe erledigen')).toBeTruthy();
+    expect(background()).toBe('/test-skins/test-skin/backgrounds.webp');
+    fireEvent.click(screen.getByTestId('button-switch-member'));
+    expect(background()).toBe('./brand/tv-adventure-background.jpg');
+    expect(container.querySelector('img[src^="/test-skins/"]')).toBeNull();
+  });
   it('selects a profile before showing goals and reuses it for contributions', async () => {
     render(createElement(App));
     fireEvent.click(await screen.findByTestId('button-home-goals'));

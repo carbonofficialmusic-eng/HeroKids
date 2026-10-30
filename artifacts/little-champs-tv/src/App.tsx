@@ -206,7 +206,7 @@ function TvApp() {
 
   const activeBackground = member?.activeSkinId ? skinAssetUrl(member.activeSkinId,'backgrounds') : undefined;
   const isPairing = page === 'pair' || session.data?.authenticated === false;
-  const isAdventure = session.isLoading || isPairing || page==='home' || page==='goals';
+  const isAdventure = session.isLoading || isPairing || page==='home' || page==='member' || page==='goals';
   const openFromHome=(intent:'tasks'|'rewards'|'goals')=>{memberIntent.current=intent;setContributionGoal(undefined);setNotice('');setPage('member');};
   return <div className={`tv dark ${activeBackground && !isAdventure ? 'has-skin-background' : ''}${isPairing && !isAdventure ? ' is-pairing' : ''}${isAdventure ? ' is-adventure' : ''}${page==='home' ? ' is-family-home' : ''}${isAdventure && !session.data?.authenticated ? ' is-welcome' : ''}`}>
     {isAdventure && <img className="tv-skin-background tv-adventure-background" src="./brand/tv-adventure-background.jpg" alt="" aria-hidden="true"/>}

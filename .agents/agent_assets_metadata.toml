@@ -1008,3 +1008,17 @@ mtime_ms = 1793369522314
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/135676cc-2b20-4944-8d49-84fe1ba9e77b/12358718-a072-4039-946b-3197ac8d14c6"
 storage_version_token = "1793369537023132"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "i-bccxrGAycSA-tWNrasy"
+uri = "file://artifacts/little-champs-tv/dist/net.littlechamps.app.tv_1.0.69_all.zip"
+type = "unspecified"
+title = "TV-Update 1.0.69"
+description = "Die Profilwahl zeigt den Familienstart-Hintergrund; persönliche Hintergründe erscheinen erst nach erfolgreicher Auswahl."
+logical_id = "b5db172e-9dbb-4496-85f5-afd48115bf58"
+content_hash = "sha256:865c25b209b060fb943c7511e8eed2d676eb69f60e55f0a4353923cfbebb492b"
+size = 28965634
+mtime_ms = 1793371804747
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/b5db172e-9dbb-4496-85f5-afd48115bf58/404be417-b636-4f86-af18-77f3c7a2ec69"
+storage_version_token = "1793371819165908"
+content_type = "application/octet-stream"
