@@ -1050,3 +1050,17 @@ mtime_ms = 1793373819007
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/595795bd-0014-4fa2-8904-bdce790993e1/29d98443-cb52-4643-baae-5bff62e231cf"
 storage_version_token = "1793373836151494"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "7wbBWnSmMy81e1Q2MNstI"
+uri = "file://artifacts/little-champs-tv/dist/net.littlechamps.app.tv_1.0.72_all.zip"
+type = "unspecified"
+title = "TV-Update 1.0.72"
+description = "Gemeinsamer Märchenpark-Hintergrund für Familienziele und Zielbeiträge, für alle Eltern- und Kinderprofile identisch. Bild lokal im TV-Paket enthalten."
+logical_id = "f66fd47f-f72a-4b45-a17c-f7abac08c774"
+content_hash = "sha256:b459c64aeb50fd298dfeee2122da528a8eafd9a85d8b30e384fecbbede84538f"
+size = 29508215
+mtime_ms = 1793385892832
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/f66fd47f-f72a-4b45-a17c-f7abac08c774/b5778e4d-1847-49c7-9bcc-309f28681416"
+storage_version_token = "1793385926154575"
+content_type = "application/octet-stream"

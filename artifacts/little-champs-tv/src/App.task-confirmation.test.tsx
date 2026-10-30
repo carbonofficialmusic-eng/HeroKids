@@ -122,8 +122,15 @@ describe('TV task completion with one confirmation', () => {
     expect(goals.nextElementSibling?.getAttribute('data-testid')).toBe('button-family-home');
     fireEvent.click(goals);
     expect(await screen.findByTestId('tv-family-goals')).toBeTruthy();
+    expect(screen.getByTestId('tv-family-goals-background').getAttribute('src')).toBe('./brand/tv-family-goals-background.jpg');
+    expect(document.querySelector('img[src="/test-skins/test-skin/backgrounds.webp"]')).toBeNull();
+    fireEvent.click(screen.getByTestId('button-select-goal-goal'));
+    expect(await screen.findByTestId('tv-goal-contributions')).toBeTruthy();
+    expect(screen.getByTestId('tv-family-goals-background').getAttribute('src')).toBe('./brand/tv-family-goals-background.jpg');
     fireEvent.click(screen.getByTestId('button-switch-member'));
     expect(screen.getByText('Wer ist heute dran?')).toBeTruthy();
+    expect(screen.queryByTestId('tv-family-goals-background')).toBeNull();
+    expect(document.querySelector('img[src="./brand/tv-adventure-background.jpg"]')).not.toBeNull();
   });
   it.each(['tasks','rewards','goals','skins'] as const)('routes the %s color shortcut through profile selection on home', async destination => {
     render(createElement(App));

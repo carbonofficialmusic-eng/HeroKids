@@ -450,6 +450,7 @@ h1,h2,h3,.member-card strong,.task h3 {color:#f7fbff}
 .tv.is-adventure {background:#16204a}
 .tv.is-adventure:after {display:block;background:linear-gradient(90deg,rgba(14,22,60,.78) 0,rgba(14,22,60,.46) 34%,rgba(14,22,60,0) 56%),linear-gradient(0deg,rgba(14,22,60,.55) 0,rgba(14,22,60,0) 26%);background-size:auto}
 .tv-adventure-background {object-position:68% 42%}
+.tv-family-goals-background {object-position:center}
 .tv.is-welcome>.topbar {display:none}
 .tv.is-adventure>.topbar {background:transparent;border-bottom:0;position:relative}
 .tv.is-adventure main {max-width:none}

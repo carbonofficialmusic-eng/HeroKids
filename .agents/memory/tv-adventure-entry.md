@@ -32,3 +32,9 @@ The family start screen shows profiles in rows of four (eight profiles form 4+4)
 **Why:** The user wants useful family information before choosing a profile and explicitly corrected the long single-row layout and redundant stat labels.
 
 **How to apply:** Use real per-member balances and discoveries; loading/error states must not invent zeroes. Preserve a readable TV layout and show the family's profiles without hiding their stats under the action buttons.
+
+TV family goals use the uploaded family-trip/fairytale-park artwork as a shared background for every profile, including goal contributions. Individual skins still apply to ordinary profile dashboards; profile selection keeps the original family adventure background.
+
+**Why:** The user explicitly chose the family-trip image for Familienziele and said it should be the same for everyone there.
+
+**How to apply:** Keep this scoped to TV goals, not Web/iOS or the global family home, and bundle the image locally in the TV installer.

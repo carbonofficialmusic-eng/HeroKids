@@ -206,10 +206,11 @@ function TvApp() {
 
   const activeBackground = member?.activeSkinId ? skinAssetUrl(member.activeSkinId,'backgrounds') : undefined;
   const isPairing = page === 'pair' || session.data?.authenticated === false;
-  const isAdventure = session.isLoading || isPairing || page==='home' || page==='member' || page==='goals';
+  const isFamilyGoals = !session.isLoading && !isPairing && (page==='goals' || page==='goal-contributions');
+  const isAdventure = session.isLoading || isPairing || page==='home' || page==='member' || isFamilyGoals;
   const openFromHome=(intent:'tasks'|'rewards'|'goals'|'skins')=>{memberIntent.current=intent;setContributionGoal(undefined);setNotice('');setPage('member');};
   return <div className={`tv dark ${activeBackground && !isAdventure ? 'has-skin-background' : ''}${isPairing && !isAdventure ? ' is-pairing' : ''}${isAdventure ? ' is-adventure' : ''}${page==='home' ? ' is-family-home' : ''}${isAdventure && !session.data?.authenticated ? ' is-welcome' : ''}`}>
-    {isAdventure && <img className="tv-skin-background tv-adventure-background" src="./brand/tv-adventure-background.jpg" alt="" aria-hidden="true"/>}
+    {isAdventure && <img className={`tv-skin-background tv-adventure-background${isFamilyGoals?' tv-family-goals-background':''}`} src={isFamilyGoals?'./brand/tv-family-goals-background.jpg':'./brand/tv-adventure-background.jpg'} data-testid={isFamilyGoals?'tv-family-goals-background':undefined} alt="" aria-hidden="true"/>}
     {activeBackground && !isPairing && !isAdventure && <img className="tv-skin-background" src={activeBackground} alt="" aria-hidden="true"/>}
     <header className={`topbar ${member && !['pair','member','home'].includes(page) ? 'dashboard-topbar' : ''}`}>
       <div className="brand"><img src="./brand/littlechamps_logo.png" alt="Little Champs"/><div><strong>Little Champs</strong><small>Familien-TV</small></div></div>
