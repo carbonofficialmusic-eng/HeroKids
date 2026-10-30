@@ -952,3 +952,17 @@ mtime_ms = 1793357551804
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/0dfe21f3-5ab2-4f82-95a5-d389826ea645/455fe633-6347-4407-a7e9-aff5f61ad782"
 storage_version_token = "1793357567534713"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "ZhR1bYqzpLrv9XvSahx5M"
+uri = "file://artifacts/little-champs-tv/dist/net.littlechamps.app.tv_1.0.65_all.zip"
+type = "unspecified"
+title = "Little Champs TV 1.0.65"
+description = "Fertiger LG-webOS-Build mit dem neuen Abenteuer-Hintergrund am Start. ZIP mit IPK und Installationshinweisen, ca. 29 MB."
+logical_id = "b780a8fa-3146-4eba-8cc3-faffbeaad79f"
+content_hash = "sha256:f250183c2ed61c29d84b4cdc7dd585389db4c37ca73b0f855799659b369160d5"
+size = 28964084
+mtime_ms = 1793363640870
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/b780a8fa-3146-4eba-8cc3-faffbeaad79f/2c2478af-b12e-4509-8496-12e3d4572c1c"
+storage_version_token = "1793363698095936"
+content_type = "application/octet-stream"
