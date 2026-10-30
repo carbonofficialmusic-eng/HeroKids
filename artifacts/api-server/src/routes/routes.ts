@@ -14,6 +14,8 @@ import { registerFamilyPollRoutes } from "../family-polls";
 import { chooseStartSkin, createFirstStartTask } from "../start-skin-onboarding";
 import { isStartPending } from "../start-skin-policy";
 import { verifyTvParentPin } from "../tvParentPin";
+import { buildTvFamilyOverview, tvFamilyDay } from "../tv-family-overview";
+import { taskCompletions as tvOverviewCompletions, familyMembers as tvOverviewMembers } from "../shared/schema";
 import { resolveTvManagementParent } from "../tvParentManagement";
 import { sendPushToMembers, queueChatPush, cancelQueuedChatPush, isChildPushQuietHours } from "../apns";
 import { db } from "../db";
@@ -179,7 +181,7 @@ async function validateTaskMemberSelection(
   );
 }
 import { calculateAvailableCards, canUnlockSkin, getSkinPosition, isLegacySkin, LEGACY_UNLOCK_THRESHOLD, LEGACY_SKIN_ORDER, MIXED_SKIN_ORDER, TOTAL_HIDDEN_STARS } from "../shared/skin-config";
-import { eq, inArray, and, desc } from "drizzle-orm";
+import { eq, inArray, and, desc, gte, lt } from "drizzle-orm";
 import "../types";
 import { registerAdminEmailHealthRoutes } from "../adminEmailHealthRoutes";
 import { registerAdminMemberAccountRoutes } from "../adminMemberAccountRoutes";
@@ -893,6 +895,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/tv/session", rateLimit(60, 60 * 1000), async (req: any, res) => {
     const context = await resolveTvSession(req);
     res.json(tvSessionPayload(context));
+  });
+
+  // A paired family TV may see shared counts before choosing a profile.
+  // Member-private tasks, proofs, PINs and account details never leave here.
+  app.get("/api/tv/family-overview", rateLimit(60, 60 * 1000), async (req: any, res) => {
+    try {
+      const context = await resolveTvSession(req);
+      if (!context) return res.status(401).json({ message: "TV authorization is invalid or revoked" });
+      const timezone = context.family.timezone || "Europe/Berlin";
+      const now = new Date();
+      const day = tvFamilyDay(timezone, now);
+      // Match the existing family-goals read policy, including active trials.
+      const goalsOnTrial = !!(context.family.trialEndsAt && new Date(context.family.trialEndsAt) > now);
+      const canReadGoals = hasFeature(context.family.subscriptionTier as SubscriptionTier, "familyGoals") || goalsOnTrial;
+      const [completions, goals] = await Promise.all([
+        db.select({
+          memberId: tvOverviewCompletions.memberId,
+          status: tvOverviewCompletions.status,
+          completedAt: tvOverviewCompletions.completedAt,
+        }).from(tvOverviewCompletions)
+          .innerJoin(tvOverviewMembers, eq(tvOverviewMembers.id, tvOverviewCompletions.memberId))
+          .where(and(
+            eq(tvOverviewMembers.familyName, context.family.familyName),
+            eq(tvOverviewCompletions.status, "approved"),
+            gte(tvOverviewCompletions.completedAt, day.start),
+            lt(tvOverviewCompletions.completedAt, day.end),
+          )),
+        canReadGoals ? storage.getFamilyGoalsByFamily(context.family.familyName) : Promise.resolve([]),
+      ]);
+      res.setHeader("Cache-Control", "no-store");
+      return res.json(buildTvFamilyOverview(context.members.map(member => member.id), completions, goals, timezone, now));
+    } catch (error) {
+      req.log.error({ err: error }, "Unable to load TV family overview");
+      return res.status(500).json({ message: "Family overview is temporarily unavailable" });
+    }
   });
 
   // TV tokens can read only the current uploaded avatar of a member in their

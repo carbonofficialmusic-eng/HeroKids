@@ -11,14 +11,19 @@ This establishes installation/pairing evidence, not a separately recorded
 pass for every scenario below. Record the precise TV model, webOS version,
 test date and per-scenario results before submission.
 
-Version 1.0.63 is the production-targeted package. Preparation documents are
+Version 1.0.64 is the production-targeted package. Preparation documents are
 generated separately and do not contain private reviewer credentials.
 
 ## UX scenario for reviewers
 
-1. Launch Little Champs TV. A new TV shows a pairing code, not a password form.
+1. Launch Little Champs TV. A new TV shows the illustrated welcome screen with
+   the focused Connect TV action. Selecting it shows the pairing code, not a
+   password form.
 2. With an authenticated Little Champs parent account on a phone, approve this
-   code for the same family. The TV then displays the family member selector.
+   code for the same family. The TV then displays the family home. Subsequent
+   starts restore this home without repeating phone approval. Start the family
+   round to choose a profile; Tasks and Rewards choose their destination only
+   after profile selection/PIN. Family goals are read-only on the TV.
    The seller submission will need a **separately prepared reviewer test
    account/family and setup instructions**, not private household credentials.
 3. Choose a child profile to see tasks, due dates, skins and rewards. A task
@@ -44,7 +49,7 @@ The reviewer should use generated data suitable for sharing with LG.
 | Auth and private data | Pair through a parent phone, change profiles, require PIN for parent, revoke on logout. Test wrong PIN, offline recovery and expired/revoked session. **Device check pending.** |
 | Credentials | From 1.0.63, TV/legacy-device tokens and pending pairing secrets use AES-256-GCM ciphertext in IndexedDB. A per-installation, non-exportable CryptoKey is stored separately in IndexedDB; no fixed/raw encryption key is bundled. Existing cleartext is removed only after encrypted read-back succeeds. Storage failures block startup rather than fall back to cleartext. This is **software encryption, not hardware-backed key protection**: LG Keymanager3 is unavailable on webOS 5. Browser tests do not prove hardware support or LG acceptance. **Migration, restart and logout on the physical TV remain pending.** |
 | Localization/region | Interface supports German, English, French, Spanish, Portuguese, Swedish, Japanese, Chinese and Korean. Before pairing, it detects the device/browser language (unsupported languages fall back to English). After pairing, it follows the saved family language; changes arrive on the next session refresh (normally within 30 seconds). Test layout, remote focus and CJK glyphs on the real TV before choosing store countries. User-authored family content is not machine-translated. **Device check pending.** |
-| Connectivity | The release package 1.0.63 targets the verified production origin `https://herokids.app`; the origin is embedded at build time. Previous production session availability and successful pairing are confirmed. Offline/reconnect and encrypted credential support in the new package still need individual real-device evidence. |
+| Connectivity | The release package 1.0.64 targets the verified production origin `https://herokids.app`; the origin is embedded at build time. The new read-only `/api/tv/family-overview` endpoint must be published before installing the new TV package for full daily progress/goal support. Previous production session availability and successful pairing are confirmed. Offline/reconnect, family-home focus/navigation and encrypted credential support in the new package still need individual real-device evidence. |
 | Feature exclusions | No media playback, sound controls or TV in-app purchases. Mark their checklist items N/A with those reasons only; rewards redeem earned family points, not money or TV IAP. |
 
 After tests, fill in LG's official form with results, device model, webOS

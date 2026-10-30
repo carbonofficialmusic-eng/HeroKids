@@ -17,7 +17,7 @@ vi.mock('lucide-react', () => {
   const Icon = () => null;
   return Object.fromEntries([
     'ArrowLeft','ArrowRight','CalendarDays','Camera','Check','ChevronRight','CircleHelp',
-    'Crown','Gamepad2','LockKeyhole','LogOut','RefreshCw','ShieldCheck','Sparkles','Star','Trophy','Users','X',
+    'Crown','Gamepad2','Home','Gift','ListChecks','Target','LockKeyhole','LogOut','RefreshCw','ShieldCheck','Sparkles','Star','Trophy','Users','X',
   ].map(name=>[name,Icon]));
 });
 // Data hooks are mocked, so no real query provider is needed. Avoid loading
@@ -33,6 +33,7 @@ vi.mock('./components/tv-task-board', () => ({
 vi.mock('./components/tv-rewards', () => ({TvRewards:()=>null}));
 vi.mock('./components/tv-skin-card-art', () => ({TvSkinCardArt:()=>null}));
 vi.mock('./components/tv-shopping-list-dialog', () => ({TvShoppingListDialog:()=>null}));
+vi.mock('./hooks/use-tv-family-overview', () => ({useTvFamilyOverview:()=>({data:{date:'2025-01-01',completedToday:2,members:[{memberId:'child',completedToday:2}],goals:[]},isLoading:false,isError:false,refetch:vi.fn()})}));
 vi.mock('./hooks/use-tv-data', () => {
   const query = () => ({data:[],isLoading:false,isFetching:false,refetch:vi.fn()});
   const mutation = () => ({isPending:false,mutateAsync:vi.fn()});
@@ -58,9 +59,18 @@ beforeEach(() => {
 afterEach(() => {cleanup();vi.restoreAllMocks();vi.unstubAllGlobals();});
 
 describe('TV task completion with one confirmation', () => {
+  it('opens the family home first with real progress', async () => {
+    render(createElement(App));
+    expect(await screen.findByTestId('tv-family-home')).toBeTruthy();
+    expect(screen.getByTestId('text-completed-today').textContent).toBe('2');
+    expect(screen.getByTestId('button-home-tasks')).toBeTruthy();
+    expect(screen.getByTestId('button-home-rewards')).toBeTruthy();
+    expect(screen.getByTestId('button-home-goals')).toBeTruthy();
+  });
   it('shows member selection instead of a stale pairing code after restoring a verified session', async () => {
     pendingPair.mockReturnValue({id:'pending',secret:'synthetic-secret',code:'123456',expiresAt:new Date(Date.now()+60000).toISOString()});
     render(createElement(App));
+    fireEvent.click(await screen.findByTestId('button-start-family-round'));
     fireEvent.click(await screen.findByTestId('button-select-member-child'));
     expect(await screen.findByText('Aufgabe erledigen')).toBeTruthy();
     expect(screen.queryByTestId('status-pair')).toBeNull();
@@ -72,6 +82,7 @@ describe('TV task completion with one confirmation', () => {
   ])('shows the result without a second confirmation: $message', async ({result,message}) => {
     complete.mockResolvedValue(result);
     render(createElement(App));
+    fireEvent.click(await screen.findByTestId('button-start-family-round'));
     fireEvent.click(await screen.findByTestId('button-select-member-child'));
     fireEvent.click(await screen.findByText('Aufgabe erledigen'));
     expect(complete).not.toHaveBeenCalled();
@@ -86,6 +97,7 @@ describe('TV task completion with one confirmation', () => {
   it('keeps submission errors visible instead of claiming success', async () => {
     complete.mockRejectedValue(new Error('Verbindung unterbrochen'));
     render(createElement(App));
+    fireEvent.click(await screen.findByTestId('button-start-family-round'));
     fireEvent.click(await screen.findByTestId('button-select-member-child'));
     fireEvent.click(await screen.findByText('Aufgabe erledigen'));
     fireEvent.click(screen.getByTestId('button-confirm-task'));

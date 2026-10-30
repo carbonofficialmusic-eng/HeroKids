@@ -23,7 +23,7 @@ export function createTvCatalog() {
     'src/App.tsx','src/components/tv-rewards.tsx','src/components/tv-task-card.tsx',
     'src/components/tv-task-board.tsx','src/components/tv-shopping-list-dialog.tsx',
     'src/components/error-boundary.tsx','src/hooks/use-tv-data.ts','src/lib/tv-task-feedback.ts',
-    'src/lib/tv-language.ts',
+    'src/lib/tv-language.ts','src/components/tv-welcome-screen.tsx','src/components/tv-family-home.tsx',
   ].map(file => fs.readFileSync(path.join(root, 'artifacts/little-champs-tv', file), 'utf8')).join('\n');
   for (const [key, german] of Object.entries(shared.de)) {
     if (key.startsWith('skinNames.')) {

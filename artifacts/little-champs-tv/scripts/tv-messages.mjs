@@ -10,6 +10,36 @@ Freigabe ohne TV-Zugang erhalten. Bitte erneut versuchen.|Approval received with
 // TV-only messages. Column order: de | en | fr | es | pt | sv | ja | zh | ko.
 // Shared app labels and skin names are selected from the existing app catalogs.
 export const tvMessages = `
+Große Abenteuer.|Big adventures.|De grandes aventures.|Grandes aventuras.|Grandes aventuras.|Stora äventyr.|大きな冒険を。|伟大的冒险。|큰 모험을.
+Gemeinsam erleben.|Shared together.|À vivre ensemble.|Para vivir juntos.|Para viver juntos.|Upplev dem tillsammans.|みんなで一緒に。|一起来体验。|함께 경험해요.
+Euer Familienalltag auf dem großen Bildschirm.|Your family's everyday life on the big screen.|Votre quotidien familial sur grand écran.|Vuestro día a día familiar en la pantalla grande.|O dia a dia da vossa família no ecrã grande.|Er familjevardag på den stora skärmen.|家族の毎日を大きな画面で。|在大屏幕上展示你们的家庭日常。|우리 가족의 일상을 큰 화면으로.
+Einmal verbinden. Gemeinsam loslegen.|Connect once. Start together.|Connectez une fois. Commencez ensemble.|Conecta una vez. Empezad juntos.|Liga uma vez. Comecem juntos.|Anslut en gång. Kom igång tillsammans.|一度つなげば、みんなでスタート。|连接一次，一起开始。|한 번 연결하고 함께 시작해요.
+Code am TV anzeigen|Show code on TV|Afficher le code sur la TV|Mostrar código en la TV|Mostrar código na TV|Visa kod på TV:n|TVにコードを表示|在电视上显示代码|TV에 코드 표시
+App am Handy öffnen|Open the app on your phone|Ouvrir l'app sur le téléphone|Abrir la app en el móvil|Abrir a app no telemóvel|Öppna appen på mobilen|スマートフォンでアプリを開く|在手机上打开应用|휴대폰에서 앱 열기
+TV freigeben|Approve TV|Autoriser la TV|Autorizar TV|Autorizar TV|Godkänn TV:n|TVを承認|授权电视|TV 승인
+So gebt ihr den TV frei|How to approve this TV|Comment autoriser cette TV|Cómo autorizar esta TV|Como autorizar esta TV|Så godkänner ni TV:n|TVの承認方法|如何授权这台电视|TV 승인 방법
+Öffnet Little Champs auf dem Handy, mit dem eure Familie erstellt wurde.|Open Little Champs on the phone that created your family.|Ouvrez Little Champs sur le téléphone qui a créé votre famille.|Abrid Little Champs en el móvil con el que se creó vuestra familia.|Abram a Little Champs no telemóvel com que a família foi criada.|Öppna Little Champs på mobilen som skapade er familj.|家族を作成したスマートフォンで Little Champs を開きます。|在创建家庭的手机上打开 Little Champs。|가족을 만든 휴대폰에서 Little Champs를 여세요.
+Geht zu Einstellungen → TV-Freigabe.|Go to Settings → TV approval.|Allez dans Paramètres → Autorisation TV.|Id a Ajustes → Autorización de TV.|Vão a Definições → Autorização da TV.|Gå till Inställningar → TV-godkännande.|設定 → TVの承認 を開きます。|前往 设置 → 电视授权。|설정 → TV 승인으로 이동하세요.
+Gebt diesen Code ein und bestätigt die Freigabe.|Enter this code and confirm the approval.|Saisissez ce code et confirmez l'autorisation.|Introducid este código y confirmad la autorización.|Introduzam este código e confirmem a autorização.|Ange koden och bekräfta godkännandet.|このコードを入力して承認を確定します。|输入此代码并确认授权。|이 코드를 입력하고 승인을 확인하세요.
+Hallo, Familie {0}|Hello, {0} family|Bonjour, famille {0}|Hola, familia {0}|Olá, família {0}|Hej, familjen {0}|こんにちは、{0}ファミリー|你好，{0}一家|안녕하세요, {0} 가족
+Hallo, Familie|Hello, family|Bonjour, la famille|Hola, familia|Olá, família|Hej, familjen|こんにちは、ファミリー|你好，一家人|안녕하세요, 가족 여러분
+Heute gemeinsam geschafft|completed together today|accomplies ensemble aujourd'hui|completadas juntos hoy|concluídas juntos hoje|klarade tillsammans idag|今日みんなで達成|今天一起完成|오늘 함께 완료
+Fortschritt gerade nicht verfügbar|Progress unavailable right now|Progression indisponible pour le moment|Progreso no disponible ahora|Progresso indisponível neste momento|Framsteg är inte tillgängliga just nu|現在進捗を表示できません|暂时无法显示进度|지금은 진행 상황을 볼 수 없습니다
+Erneut versuchen|Try again|Réessayer|Reintentar|Tentar novamente|Försök igen|再試行|重试|다시 시도
+{0} heute|{0} today|{0} aujourd'hui|{0} hoy|{0} hoje|{0} idag|今日{0}件|今天{0}项|오늘 {0}개
+Familienrunde starten|Start family round|Lancer le tour en famille|Empezar ronda familiar|Começar ronda em família|Starta familjerunda|ファミリーラウンドを開始|开始家庭回合|가족 라운드 시작
+Aufgaben|Tasks|Tâches|Tareas|Tarefas|Uppgifter|タスク|任务|할 일
+Belohnungen|Rewards|Récompenses|Recompensas|Recompensas|Belöningar|ごほうび|奖励|보상
+Familienziel|Family goal|Objectif familial|Meta familiar|Objetivo familiar|Familjemål|家族の目標|家庭目标|가족 목표
+Profil wählen und loslegen|Pick a profile and get going|Choisir un profil et commencer|Elige un perfil y empieza|Escolhe um perfil e começa|Välj en profil och sätt igång|プロフィールを選んでスタート|选择档案并开始|프로필을 고르고 시작하세요
+Punkte gegen Wünsche tauschen|Trade points for wishes|Échanger des points contre des souhaits|Canjear puntos por deseos|Trocar pontos por desejos|Byt poäng mot önskningar|ポイントを願いごとに交換|用积分兑换心愿|포인트로 소원 교환
+Gemeinsam auf etwas sparen|Save up for something together|Économiser ensemble pour un projet|Ahorrar juntos para algo|Poupar juntos para algo|Spara ihop till något tillsammans|みんなで目標に向けてためる|一起为目标积攒|함께 목표를 위해 모으기
+Ziele konnten nicht geladen werden|Goals could not be loaded|Impossible de charger les objectifs|No se pudieron cargar las metas|Não foi possível carregar os objetivos|Målen kunde inte laddas|目標を読み込めません|无法加载目标|목표를 불러올 수 없습니다
+Noch kein Familienziel|No family goal yet|Pas encore d'objectif familial|Aún no hay meta familiar|Ainda sem objetivo familiar|Inget familjemål ännu|家族の目標はまだありません|暂无家庭目标|아직 가족 목표가 없습니다
+Familienziele legt ihr in der Handy-App an.|Create family goals in the phone app.|Créez les objectifs familiaux dans l'app mobile.|Cread las metas familiares en la app móvil.|Criem objetivos familiares na app móvel.|Skapa familjemål i mobilappen.|家族の目標はスマートフォンのアプリで作成します。|请在手机应用中创建家庭目标。|가족 목표는 휴대폰 앱에서 만드세요.
+Erreicht|Reached|Atteint|Alcanzada|Alcançado|Uppnått|達成|已达成|달성
+{0} / {1} Punkte|{0} / {1} points|{0} / {1} points|{0} / {1} puntos|{0} / {1} pontos|{0} / {1} poäng|{0} / {1} ポイント|{0} / {1} 积分|{0} / {1} 포인트
+Zur Familie|Family home|Accueil famille|Inicio familiar|Início da família|Familjestart|ファミリーホーム|家庭主页|가족 홈
 Lädt|Loading|Chargement|Cargando|A carregar|Laddar|読み込み中|加载中|불러오는 중
 Familien-TV|Family TV|TV familiale|TV familiar|TV familiar|Familje-TV|ファミリーTV|家庭电视|가족 TV
 Skins|Skins|Skins|Skins|Skins|Skins|スキン|皮肤|스킨

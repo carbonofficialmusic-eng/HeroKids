@@ -93,3 +93,4 @@
 - [Punkteprüfung beim Beitritt](shared-reward-join-policy.md) — ausreichendes Guthaben bereits vor dem Belohnungsbeitritt prüfen; Abbuchung und erneute Prüfung bleiben beim Abschluss.
 - [Verschlüsselte TV-Anmeldung](tv-credential-storage.md) — dauerhafte Kopplung erhalten; kein Klartext-Fallback, keine Hardware-Sicherheitszusage für webOS 5.
 - [Deployment image budget](deployment-image-budget.md) — successful builds can still exceed image limits; exclude development archives without deleting app assets.
+- [TV adventure entry](tv-adventure-entry.md) — illustrated first-time pairing; returning families see avatars, real daily progress and a shared-round entry instead.

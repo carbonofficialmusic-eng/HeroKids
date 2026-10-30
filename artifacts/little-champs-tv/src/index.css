@@ -444,3 +444,92 @@ h1,h2,h3,.member-card strong,.task h3 {color:#f7fbff}
 .tv button,.tv .pill,.tv .task-label,.tv .person-state,.tv .tv-daily-progress {letter-spacing:.015em}
 .tv .tv-category-heading {letter-spacing:.01em}
 @media(max-width:767px) {.tv {padding:20px 20px 100px}.pair-card {padding:25px}.pair-code span {height:58px;font-size:28px}.tv h1 {font-size:45px}.tv h2 {font-size:29px}.tv .reward-head h1 {font-size:32px}}
+/* Adventure entry views (welcome + family home). Scoped to .tv.is-adventure.
+   webOS 5 / Chromium 68: no clamp(), no flex gap, no backdrop-filter. */
+.tv.is-adventure {background:#16204a}
+.tv.is-adventure:after {display:block;background:linear-gradient(90deg,rgba(14,22,60,.78) 0,rgba(14,22,60,.46) 34%,rgba(14,22,60,0) 56%),linear-gradient(0deg,rgba(14,22,60,.55) 0,rgba(14,22,60,0) 26%);background-size:auto}
+.tv-adventure-background {object-position:68% 42%}
+.tv.is-welcome>.topbar {display:none}
+.tv.is-adventure>.topbar {background:transparent;border-bottom:0;position:relative}
+.tv.is-adventure main {max-width:none}
+.tv-welcome,.tv-home {position:relative;min-height:calc(100vh - 70px);display:flex;flex-direction:column;padding:1vw 0 0}
+.tv-welcome-copy,.tv-home-copy {max-width:46vw}
+.tv-welcome-brand {display:flex;align-items:center;margin-bottom:3.2vw}
+.tv-welcome-brand img {width:6.4vw;height:6.4vw;min-width:64px;min-height:64px;object-fit:contain;margin-right:1.1vw;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.tv-welcome-brand strong {font:600 2.6vw Fredoka,Nunito,sans-serif;color:#fffaf0;text-shadow:0 2px 10px rgba(10,16,50,.6)}
+.tv .tv-welcome-title,.tv .tv-home-title {font:700 5vw/1.06 Fredoka,Nunito,sans-serif;color:#fffaf0;margin:0 0 1.4vw;letter-spacing:-.02em;text-shadow:0 4px 18px rgba(10,16,50,.65)}
+.tv-welcome-title span {display:block}
+.tv-welcome-sub {font-size:1.9vw;line-height:1.35;color:#e8ecff;margin:0 0 2.8vw;text-shadow:0 2px 10px rgba(10,16,50,.7)}
+.tv-welcome-connect {display:flex;align-items:center;justify-content:center;position:relative;width:34vw;min-width:320px;min-height:6.4vw;padding:0 2vw;border:3px solid rgba(255,255,255,.85);border-radius:1.6vw;background:linear-gradient(180deg,#7fe0ff,#29b3f0);color:#0d2a5c;font:700 2.7vw Fredoka,Nunito,sans-serif;box-shadow:0 8px 0 #1680b8,0 14px 30px rgba(8,20,60,.45);cursor:pointer}
+.tv-welcome-connect kbd {position:absolute;right:1.4vw;top:50%;margin-top:-1.3vw;height:2.6vw;min-width:3.2vw;line-height:2.6vw;padding:0 .6vw;border-radius:.6vw;background:#0d1d47;color:#fff;font:800 1.2vw Nunito,sans-serif}
+.tv .tv-welcome-connect:focus,.tv .tv-welcome-connect.remote-focused {outline:4px solid #fffbe6!important;outline-offset:5px!important;box-shadow:0 8px 0 #1680b8,0 0 0 12px rgba(127,224,255,.35),0 0 46px 10px rgba(150,230,255,.6)!important}
+.tv-welcome-note {font-size:1.35vw;color:#dfe5ff;margin:1.6vw 0 0;text-shadow:0 2px 8px rgba(10,16,50,.7)}
+.tv-welcome-return {margin-top:1.6vw}
+.tv-welcome-steps {list-style:none;margin:auto 0 1.4vw;padding:1.3vw 1.6vw;display:flex;border-radius:1.4vw;background:rgba(18,26,66,.82);border:1px solid rgba(160,180,255,.28)}
+.tv-welcome-steps li {flex:1;display:flex;align-items:center;justify-content:center;font:600 1.75vw Fredoka,Nunito,sans-serif;color:#f4f6ff}
+.tv-welcome-steps li+li {border-left:1px solid rgba(160,180,255,.28)}
+.tv-welcome-steps b {display:inline-block;width:3vw;height:3vw;line-height:3vw;text-align:center;border-radius:.7vw;background:#1f5fa8;color:#fff;margin-right:1.2vw;font-size:1.6vw}
+.tv .tv-welcome-code {min-height:0;padding:2vw 2.2vw;max-width:44vw;background:rgba(14,24,62,.9)}
+.tv-welcome-code h2 {font-size:2.3vw;margin:0 0 1vw}
+.tv-approval-steps {margin:0 0 1.4vw;padding-left:1.6em;color:#e8ecff;font-size:1.45vw;line-height:1.45}
+.tv-approval-steps li {margin-bottom:.4vw}
+.tv-welcome-code .pair-code span {height:5.4vw;font-size:3vw;margin-right:.6vw}
+.tv-welcome-code .pair-code span:last-child {margin-right:0}
+.tv-welcome-code .pair-status {font-size:1.35vw}
+/* Family home */
+.tv .tv-home-title {font-size:4.4vw}
+.tv-home-progress {display:flex;align-items:baseline;min-height:4vw;margin-bottom:1.8vw;color:#fffaf0;text-shadow:0 2px 10px rgba(10,16,50,.7)}
+.tv-home-progress strong {font:700 4vw Fredoka,sans-serif;color:#ffd968;margin-right:1vw}
+.tv-home-progress>span {font-size:1.8vw}
+.tv-home-progress-skeleton {display:block;width:22vw;height:3vw;border-radius:1vw;background:rgba(255,255,255,.18)}
+.tv-home-progress .tv-home-progress-error {font-size:1.5vw;color:#ffd7c9}
+.tv-home-progress-error .text-button {margin-left:1vw;font-size:1.5vw;color:#bfeeff}
+.tv-home-members {list-style:none;margin:0 0 2.6vw;padding:0;display:flex;flex-wrap:wrap}
+.tv-home-members li {display:flex;flex-direction:column;align-items:center;width:8.6vw;margin:0 1vw 1vw 0;text-align:center}
+.tv-home-members .avatar {width:6.4vw;height:6.4vw;min-width:60px;min-height:60px;border-radius:50%;display:grid;place-items:center;overflow:hidden;border:3px solid #fffaf0;box-shadow:0 6px 16px rgba(8,14,44,.5);font:700 2.6vw Fredoka,sans-serif}
+.tv-home-members strong {display:block;max-width:100%;margin-top:.6vw;font:600 1.4vw Fredoka,sans-serif;color:#fffaf0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 2px 8px rgba(10,16,50,.8)}
+.tv-home-members small {display:inline-block;margin-top:.3vw;padding:.2vw .7vw;border-radius:2vw;background:rgba(18,26,66,.8);color:#ffe28a;font-size:1.1vw}
+.tv-home-tiles {display:flex;margin:auto 0 1.4vw}
+.tv-home-tile {flex:1;display:flex;align-items:center;text-align:left;min-height:7.4vw;padding:1.2vw 1.6vw;margin-right:1.4vw;border-radius:1.4vw;border:1px solid rgba(160,180,255,.3);background:rgba(18,26,66,.84);color:#f4f6ff;cursor:pointer}
+.tv-home-tile:last-child {margin-right:0}
+.tv-home-tile:focus {background:rgba(28,44,104,.95)}
+.tv-home-tile-icon {flex:none;display:grid;place-items:center;width:4.4vw;height:4.4vw;border-radius:1vw;background:#1f5fa8;color:#fff;margin-right:1.2vw}
+.tv-home-tile-icon.gold {background:#c9861a}.tv-home-tile-icon.rose {background:#b8457a}
+.tv-home-tile-text {flex:1;min-width:0}
+.tv-home-tile-text strong {display:block;font:600 2vw Fredoka,sans-serif}
+.tv-home-tile-text small {display:block;margin-top:.2vw;font-size:1.2vw;color:#c8d1f5}
+/* Read-only goals */
+.tv-goals {max-width:60vw;padding-top:2vw}
+.tv .tv-goals h1 {color:#fffaf0;text-shadow:0 4px 14px rgba(10,16,50,.7)}
+.tv-goal-list {list-style:none;margin:0;padding:0}
+.tv-goal {padding:1.6vw 1.8vw;margin-bottom:1.2vw;border-radius:1.4vw;background:rgba(18,26,66,.88);border:1px solid rgba(160,180,255,.3)}
+.tv-goal.done {border-color:rgba(120,230,160,.6)}
+.tv-goal-head {display:flex;align-items:center;justify-content:space-between}
+.tv-goal-head strong {font:600 2vw Fredoka,sans-serif;color:#fff}
+.tv-goal-bar {height:1vw;min-height:10px;margin:1vw 0 .6vw;border-radius:1vw;background:#2a3570;overflow:hidden}
+.tv-goal-bar span {display:block;height:100%;background:#ffd968}
+.tv-goal small {font-size:1.3vw;color:#d6dcff}
+.tv-goals-back {margin-top:1.4vw}
+/* The daily home shares a viewport with its header and footer. Do not give
+   its content another full viewport of minimum height underneath them. */
+@media(min-width:851px) {
+  .tv.is-family-home {height:100vh;min-height:100vh;overflow:hidden;padding:18px 5vw 16px}
+  .tv.is-family-home>.topbar {flex:none;padding:8px 12px 14px}
+  .tv.is-family-home .brand img {width:48px;height:48px}
+  .tv.is-family-home .brand strong {font-size:26px}
+  .tv.is-family-home>main {flex:1;min-height:0;padding-top:8px}
+  .tv.is-family-home>.hint {flex:none;margin-top:12px;font-size:14px}
+  .tv.is-family-home .tv-home {height:100%;min-height:0;padding-top:0}
+  .tv.is-family-home .tv-home-copy {flex:1;min-height:0;display:flex;flex-direction:column}
+  .tv.is-family-home .tv-home-title {flex:none;font-size:3.3vw;line-height:1.06;margin-bottom:.8vw}
+  .tv.is-family-home .tv-home-progress {flex:none;min-height:0;margin-bottom:.75vw}
+  .tv.is-family-home .tv-home-progress strong {font-size:2.8vw;line-height:1.1}
+  .tv.is-family-home .tv-home-progress>span {font-size:1.6vw}
+  .tv.is-family-home .tv-home-members {flex:1;min-height:0;overflow-y:auto;align-content:flex-start;margin-bottom:1vw}
+  .tv.is-family-home .tv-home-members .avatar {width:5vw;height:5vw}
+  .tv.is-family-home .tv-home-members strong {font-size:1.3vw}
+  .tv.is-family-home .tv-home-members small {font-size:1.05vw}
+  .tv.is-family-home .tv-home-start {flex:none;min-height:64px;height:5.2vw;width:40vw;max-width:100%;font-size:2.1vw;padding:0 6vw 0 1vw;margin-bottom:1.4vw}
+  .tv.is-family-home .tv-home-tiles {flex:none;margin:0}
+}
+@media(max-width:850px) {.tv-welcome-copy,.tv-home-copy,.tv-goals,.tv .tv-welcome-code {max-width:none}.tv .tv-welcome-title,.tv .tv-home-title {font-size:40px}.tv-welcome-sub {font-size:18px}.tv-welcome-connect {width:100%;font-size:24px;min-height:64px}.tv-welcome-connect kbd {font-size:12px;height:24px;line-height:24px;margin-top:-12px}.tv-welcome-steps,.tv-home-tiles {flex-direction:column}.tv-welcome-steps li {justify-content:flex-start;padding:8px 0;font-size:17px}.tv-welcome-steps li+li {border-left:0}.tv-welcome-steps b {width:32px;height:32px;line-height:32px;font-size:15px}.tv-home-tile {margin:0 0 12px;min-height:80px}.tv-home-tile-text strong {font-size:20px}.tv-home-tile-text small,.tv-welcome-note {font-size:14px}.tv-home-members li {width:90px}.tv-home-members strong {font-size:15px}.tv-home-members small {font-size:12px}.tv-home-progress>span {font-size:18px}.tv-home-progress strong {font-size:36px}.tv-approval-steps,.tv-welcome-code .pair-status {font-size:16px}.tv-welcome-code h2 {font-size:24px}.tv-welcome-code .pair-code span {height:56px;font-size:26px}.tv-welcome-brand strong {font-size:24px}}
