@@ -9,6 +9,7 @@ import type { FamilyPollView } from "@shared/family-polls";
 import { FamilyPollCard } from "@/components/family-poll-card";
 import { useFamilyPollMutations } from "@/hooks/use-family-polls";
 import { usePollResultsNotice } from "@/hooks/use-poll-results-notice";
+import { useDashboardPolls } from "@/hooks/use-dashboard-polls";
 import { sortPolls } from "@/lib/family-polls";
 import "./family-polls.css";
 
@@ -22,13 +23,14 @@ interface Props {
   hideHeading?: boolean;
 }
 
-/** Polls appear above family goals. Dashboard variants show open polls only. */
+/** Dashboard results linger briefly; the overview keeps all results. */
 export function FamilyPollsSection({ member, polls, variant, isLoading, isError, onRetry, hideHeading }: Props) {
   const { t } = useTranslation();
   const { vote, close, remove } = useFamilyPollMutations();
   const [pending, setPending] = useState<{ pollId: string; optionId: string } | null>(null);
   const isParent = member.role === "parent";
-  const list = sortPolls(variant === "overview" ? polls : polls.filter(p => !p.closedAt));
+  const dashboardPolls = useDashboardPolls(member.id, polls, variant !== "overview" && !isLoading && !isError);
+  const list = sortPolls(variant === "overview" ? polls : dashboardPolls);
   const closedCount = polls.length - polls.filter(p => !p.closedAt).length;
   const resultsNotice = usePollResultsNotice(member.id, polls, variant !== "overview");
 

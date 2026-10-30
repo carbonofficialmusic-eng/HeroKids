@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -20,6 +20,144 @@ const poll: FamilyPollView = {
 };
 const wrap = (el: any) => render(createElement(QueryClientProvider, { client: new QueryClient() }, el));
 const parent = { id: "m1", role: "parent" as const };
+
+describe.each(["parent", "kid"] as const)("%s dashboard result grace period", (variant) => {
+  const member: { id: string; role: "child" | "parent" } = { id: variant, role: variant === "kid" ? "child" : "parent" };
+  const open: FamilyPollView = {
+    ...poll, canVote: true, parentsParticipate: true, ownOptionId: "yes",
+    results: { totalVotes: 1, counts: { yes: 1, no: 0 } },
+  };
+  const closed: FamilyPollView = {
+    ...open, closedAt: "2026-01-02T00:00:00Z", canVote: false,
+    results: { totalVotes: 2, counts: { yes: 1, no: 1 } },
+  };
+  function setup(initial: FamilyPollView[], initialMember = member) {
+    const client = new QueryClient({ defaultOptions: { queries: { gcTime: Infinity } } });
+    const view = (polls: FamilyPollView[], activeMember = initialMember) =>
+      createElement(QueryClientProvider, { client },
+        createElement(FamilyPollsSection, { member: activeMember, polls, variant }));
+    const result = render(view(initial));
+    return { ...result, update: (polls: FamilyPollView[], activeMember = initialMember) => result.rerender(view(polls, activeMember)) };
+  }
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 9, 30, 12));
+  });
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+    localStorage.clear();
+  });
+
+  it("shows the last remote vote, final own selection and outcome immediately for exactly eight seconds", () => {
+    const { update } = setup([open]);
+    // Simulate receipt of a completed state from another device, long after closedAt.
+    update([closed]);
+    expect(screen.getByTestId("status-poll-p1").textContent).toBe("familyPolls.closed");
+    expect(screen.getByTestId("text-poll-count-p1-no").textContent).toContain('"count":1');
+    expect(screen.getByTestId("text-poll-own-status-p1").textContent).toContain("familyPolls.yourFinalVote");
+    expect(screen.getByTestId("button-vote-p1-yes").getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByTestId("text-poll-outcome-p1").textContent).toContain("familyPolls.tie");
+    expect((screen.getByTestId("button-vote-p1-no") as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.queryByTestId(`link-poll-results-${variant}`)).toBeNull();
+    act(() => vi.advanceTimersByTime(7_999));
+    expect(screen.getByTestId("card-poll-p1")).toBeTruthy();
+    act(() => vi.advanceTimersByTime(1));
+    expect(screen.queryByTestId("card-poll-p1")).toBeNull();
+    expect(screen.getByTestId(`link-poll-results-${variant}`)).toBeTruthy();
+  });
+
+  it("reveals hidden results only on completion, with the final local vote and all voting disabled", () => {
+    const { update } = setup([{ ...open, ownOptionId: null, resultsVisibility: "after_close", results: null }]);
+    expect(screen.getByTestId("text-poll-hidden-p1")).toBeTruthy();
+    expect(screen.queryByTestId("text-poll-count-p1-no")).toBeNull();
+    update([{ ...closed, resultsVisibility: "after_close", ownOptionId: "no" }]);
+    expect(screen.queryByTestId("text-poll-hidden-p1")).toBeNull();
+    expect(screen.getByTestId("text-poll-count-p1-no").textContent).toContain('"count":1');
+    expect(screen.getByTestId("button-vote-p1-no").getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByTestId("text-poll-own-status-p1").textContent).toContain("familyPolls.yourFinalVote");
+    expect((screen.getByTestId("button-vote-p1-yes") as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByTestId("button-vote-p1-no") as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("uses fresh closed data without extending the deadline on repeated updates", () => {
+    const { update } = setup([open]);
+    update([closed]);
+    act(() => vi.advanceTimersByTime(4_000));
+    update([{ ...closed, results: { totalVotes: 2, counts: { yes: 2, no: 0 } } }]);
+    expect(screen.getByTestId("text-poll-count-p1-yes").textContent).toContain('"count":2');
+    expect(screen.getByTestId("text-poll-outcome-p1").textContent).toContain("familyPolls.winner");
+    act(() => vi.advanceTimersByTime(3_999));
+    update([{ ...closed }]);
+    expect(screen.getByTestId("card-poll-p1")).toBeTruthy();
+    act(() => vi.advanceTimersByTime(1));
+    expect(screen.queryByTestId("card-poll-p1")).toBeNull();
+    update([{ ...closed }]);
+    expect(screen.queryByTestId("card-poll-p1")).toBeNull();
+  });
+
+  it("expires each completed card independently and leaves other open polls intact", () => {
+    const second = { ...open, id: "p2" };
+    const third = { ...open, id: "p3" };
+    const { update } = setup([open, second, third]);
+    update([closed, second, third]);
+    act(() => vi.advanceTimersByTime(3_000));
+    update([closed, { ...closed, id: "p2" }, third]);
+    act(() => vi.advanceTimersByTime(5_000));
+    expect(screen.queryByTestId("card-poll-p1")).toBeNull();
+    expect(screen.getByTestId("card-poll-p2")).toBeTruthy();
+    expect(screen.getByTestId("card-poll-p3")).toBeTruthy();
+    act(() => vi.advanceTimersByTime(3_000));
+    expect(screen.queryByTestId("card-poll-p2")).toBeNull();
+    expect(screen.getByTestId("card-poll-p3")).toBeTruthy();
+    expect(screen.queryByTestId(`link-poll-results-${variant}`)).toBeNull();
+  });
+
+  it("does not replay initial results or results after returning to the page", () => {
+    const { update, unmount } = setup([closed]);
+    expect(screen.queryByTestId("card-poll-p1")).toBeNull();
+    update([open]);
+    update([closed]);
+    expect(screen.getByTestId("card-poll-p1")).toBeTruthy();
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
+    setup([closed]);
+    expect(screen.queryByTestId("card-poll-p1")).toBeNull();
+  });
+
+  it("clears retention and timers on profile changes, even without a React key", () => {
+    const { update, unmount } = setup([open]);
+    update([closed]);
+    update([closed], { ...member, id: "another-member" });
+    expect(screen.queryByTestId("card-poll-p1")).toBeNull();
+    update([closed], member);
+    expect(screen.queryByTestId("card-poll-p1")).toBeNull();
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("removes deleted cards and cancels their timers rather than keeping a snapshot", () => {
+    const { update } = setup([open]);
+    update([closed]);
+    update([]);
+    expect(screen.queryByTestId("card-poll-p1")).toBeNull();
+    expect(screen.queryByTestId(`section-family-polls-${variant}`)).toBeNull();
+    expect(vi.getTimerCount()).toBe(0);
+    update([closed]);
+    expect(screen.queryByTestId("card-poll-p1")).toBeNull();
+  });
+
+  it("still respects the existing results-link day rule after retention expires", () => {
+    localStorage.setItem(`lc-poll-results-viewed:${member.id}`, JSON.stringify({
+      [`${closed.id}:${closed.closedAt}`]: "2026-10-29",
+    }));
+    const { update } = setup([open]);
+    update([closed]);
+    expect(screen.getByTestId("card-poll-p1")).toBeTruthy();
+    act(() => vi.advanceTimersByTime(8_000));
+    expect(screen.queryByTestId(`section-family-polls-${variant}`)).toBeNull();
+  });
+});
 
 describe("family polls UI", () => {
   afterEach(() => {
@@ -50,6 +188,20 @@ describe("family polls UI", () => {
     expect(screen.getByText("familyPolls.sectionTitle")).toBeTruthy();
     expect(screen.getByTestId("card-poll-p1")).toBeTruthy();
     expect(screen.queryByTestId("link-poll-results-parent")).toBeNull();
+  });
+
+  it("keeps initial and newly completed overview results permanently without a retention timer", () => {
+    vi.useFakeTimers();
+    const client = new QueryClient({ defaultOptions: { queries: { gcTime: Infinity } } });
+    const view = (polls: FamilyPollView[]) => createElement(QueryClientProvider, { client },
+      createElement(FamilyPollsSection, { member: parent, polls, variant: "overview" }));
+    const closed = { ...poll, closedAt: "2026-01-02T00:00:00Z" };
+    const { rerender } = render(view([closed, { ...poll, id: "second" }]));
+    rerender(view([closed, { ...closed, id: "second" }]));
+    expect(vi.getTimerCount()).toBe(0);
+    act(() => vi.advanceTimersByTime(60_000));
+    expect(screen.getByTestId("card-poll-p1")).toBeTruthy();
+    expect(screen.getByTestId("card-poll-second")).toBeTruthy();
   });
 
   it.each(["parent", "kid"] as const)("hides the %s results link the day after clicking, then restores it for new results", (variant) => {

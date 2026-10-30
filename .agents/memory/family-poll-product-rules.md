@@ -75,11 +75,17 @@ Die Kategorien-Zähler auf beiden Dashboards sowie die Bereichszähler „Abstim
 
 **How to apply:** Orange bleibt auf die Pfeile beschränkt; Zähler und Dark Mode nicht umfärben.
 
-Sind nur beendete Abstimmungen vorhanden, ersetzt ein kompakter Link „Abstimmungsergebnisse anzeigen“ die gesamte Abstimmungs-Kopfzeile im Dashboard. Kein zusätzlicher Hinweis auf fehlende offene Abstimmungen.
+Sind nur beendete Abstimmungen vorhanden und ist keine Nachanzeige mehr aktiv, ersetzt ein kompakter Link „Abstimmungsergebnisse anzeigen“ die gesamte Abstimmungs-Kopfzeile im Dashboard. Kein zusätzlicher Hinweis auf fehlende offene Abstimmungen.
 
 **Why:** Der Nutzer möchte abgeschlossene Abstimmungen kompakt über einen deutlich sichtbaren Seitenlink aufrufen.
 
 **How to apply:** Ergebnisse bleiben auf der Familienziele-Seite; offene Abstimmungskarten weiterhin direkt auf dem Dashboard anzeigen.
+
+Der sofortige Abstimmungsabschluss und das Ausblenden sind getrennte Produktentscheidungen: Eine bereits offen angezeigte Dashboard-Karte zeigt das vollständige Endergebnis noch acht Sekunden ab Empfang des Abschlusses; die Stimmensperre gilt sofort.
+
+**Why:** Die letzte Stimme und das Endergebnis sollen lesbar bleiben, auch wenn ein anderes Gerät die Abstimmung abschließt, ohne weitere Stimmenänderungen zu erlauben.
+
+**How to apply:** Nur lokal beobachtete Übergänge nachanzeigen, keine historischen Ergebnisse beim Seitenaufruf. Die Ergebnislink-Tagesregel und die dauerhafte Familienziele-Übersicht bleiben unverändert.
 
 Nach dem ersten Anklicken bleibt der Ergebnislink nur bis zum Ende dieses Kalendertags sichtbar. Ab dem Folgetag ist er verborgen, bis eine weitere Abstimmung endet. Ungelesene Ergebnisse verfallen nicht automatisch.
 
