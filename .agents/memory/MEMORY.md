@@ -90,3 +90,4 @@
 - [Plattformen auf der Landingpage](landing-platform-positioning.md) — Web, iOS und iPad als verfügbar nennen; LG TV ausdrücklich als bald verfügbar ankündigen.
 - [Landingpage mit Seitenabstand](landing-responsive-spacing.md) — zweispaltig erst mit sichtbarem Freiraum neben dem begrenzten Inhalt, nicht schon bei knapper Desktopbreite.
 - [Familienabstimmungen](family-poll-product-rules.md) — Eltern erstellen Ja/Nein oder eigene Antworten und wählen sofortige oder abschließende Stimmensichtbarkeit.
+- [Punkteprüfung beim Beitritt](shared-reward-join-policy.md) — ausreichendes Guthaben bereits vor dem Belohnungsbeitritt prüfen; Abbuchung und erneute Prüfung bleiben beim Abschluss.

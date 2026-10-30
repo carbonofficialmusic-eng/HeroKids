@@ -75,6 +75,7 @@ externalPort = 3000
 
 [nix]
 channel = "stable-25_05"
+packages = ["freetype", "gumbo", "harfbuzz", "jbig2dec", "lcms2", "libimagequant", "libjpeg", "libjpeg_turbo", "libreoffice", "libtiff", "libwebp", "libxcrypt", "mupdf", "openjpeg", "swig", "tcl", "tk", "xcbuild", "zlib"]
 
 [objectStorage]
 defaultBucketID = "replit-objstore-985f36e6-158d-4316-8d22-5e4228a8f037"

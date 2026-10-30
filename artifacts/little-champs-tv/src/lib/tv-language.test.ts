@@ -38,6 +38,18 @@ describe('TV languages', () => {
     expect(tvTextValue('custom API diagnostic')).toBe('custom API diagnostic');
   });
 
+  it('shows a sharing balance failure rather than a connection error in every language', () => {
+    for (const language of TV_LANGUAGES) {
+      setTvLanguage(language);
+      const message = '„Testkind“ hat nicht genügend Punkte für den Anteil: benötigt 100, verfügbar 25. Es wurden keine Punkte abgebucht. Das Teilen bleibt aktiv.';
+      expect(tvApiError(409, '/api/rewards/redemptions/redemption%3Atest/finalize', message))
+        .toBe(tvText('Nicht genügend Punkte.'));
+      expect(tvApiError(409, '/api/rewards/redemptions/redemption%3Atest/join',
+        '„Testkind“ hat nicht genügend Punkte für den Anteil: benötigt 100, verfügbar 25. Der Beitritt wurde nicht durchgeführt. Es wurden keine Punkte abgebucht.'))
+        .toBe(tvText('Nicht genügend Punkte.'));
+    }
+  });
+
   it('localizes server and connection errors without showing English server details', () => {
     setTvLanguage('fr');
     expect(tvApiError(401,'/api/tv/select-member','Invalid PIN')).toBe(tvText('Die PIN ist falsch. Bitte erneut versuchen.'));

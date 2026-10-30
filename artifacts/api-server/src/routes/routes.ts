@@ -9,6 +9,7 @@ import bcrypt from "bcrypt";
 import Stripe from "stripe";
 import { formatInTimeZone, fromZonedTime, toZonedTime } from "date-fns-tz";
 import { storage } from "../storage";
+import { InsufficientRewardSharingPointsError } from "../rewardSharingError";
 import { registerFamilyPollRoutes } from "../family-polls";
 import { chooseStartSkin, createFirstStartTask } from "../start-skin-onboarding";
 import { isStartPending } from "../start-skin-policy";
@@ -5658,11 +5659,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "You can't join your own shared reward" });
       }
       
-      // The final, locked allocation determines each member's exact share.
-      // A pre-join estimate can become stale as other members join and used
-      // to reject valid non-divisible splits.
-      
-      // Join the sharing
+      // Storage checks the prospective share and current balance under locks
+      // before inserting the participant. Finalization rechecks balances.
       const participant = await storage.joinRewardSharing(redemptionId, member.id);
       
       // Get the reward for notification message
@@ -5699,7 +5697,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         participant,
       });
     } catch (error: any) {
-      console.error("Error joining shared reward:", error);
+      if (error instanceof InsufficientRewardSharingPointsError) {
+        return res.status(409).json({
+          code: error.code,
+          message: error.message,
+          requiredPoints: error.requiredPoints,
+          availablePoints: error.availablePoints,
+        });
+      }
+      req.log.error({ err: error }, "Error joining shared reward");
       res.status(500).json({ message: "Failed to join shared reward" });
     }
     return;
@@ -5768,7 +5774,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         participants,
       });
     } catch (error: any) {
-      console.error("Error finalizing shared reward:", error);
+      if (error instanceof InsufficientRewardSharingPointsError) {
+        return res.status(409).json({
+          code: error.code,
+          message: error.message,
+          requiredPoints: error.requiredPoints,
+          availablePoints: error.availablePoints,
+        });
+      }
+      req.log.error({ err: error }, "Error finalizing shared reward");
       res.status(500).json({ message: error.message || "Failed to finalize shared reward" });
     }
     return;

@@ -108,6 +108,7 @@ import {
   type TaskCompletionCapacity,
 } from "./task-mode-policy";
 import { allocateRewardShares } from "@shared/reward-sharing";
+import { InsufficientRewardSharingPointsError } from "./rewardSharingError";
 import { allocateDailyTaskPoints } from "./daily-task-allocation";
 import { getPendingProofAttachments } from "./pendingCompletionAttachments";
 import { z } from "zod/v4";
@@ -3502,21 +3503,42 @@ export class DatabaseStorage implements IStorage {
         throw new Error("Sharing is not active for this reward");
       }
 
-      // Check if member already joined
-      const existing = await tx
+      if (redemption.memberId === memberId) {
+        throw new Error("You can't join your own shared reward");
+      }
+
+      // The redemption lock serializes joins, departures and finalization.
+      const participants = await tx
         .select()
         .from(rewardSharingParticipants)
-        .where(
-          and(
-            eq(rewardSharingParticipants.redemptionId, redemptionId),
-            eq(rewardSharingParticipants.memberId, memberId)
-          )
-        )
-        .limit(1);
+        .where(eq(rewardSharingParticipants.redemptionId, redemptionId));
 
-      if (existing.length > 0) {
-        // Already joined - return existing record
-        return existing[0];
+      const existing = participants.find(participant => participant.memberId === memberId);
+      if (existing) {
+        // An idempotent retry does not create or charge another participant.
+        return existing;
+      }
+
+      const [member] = await tx
+        .select()
+        .from(familyMembers)
+        .where(eq(familyMembers.id, memberId))
+        .for("update")
+        .limit(1);
+      if (!member) throw new Error("Family member not found");
+
+      // Use exactly the same deterministic allocation as finalization, not
+      // ceil(cost / count), which rejects valid non-divisible shares.
+      const shares = allocateRewardShares(redemption.originalPointsSpent, [
+        redemption.memberId,
+        ...participants.map(participant => participant.memberId),
+        memberId,
+      ]);
+      const requiredPoints = shares.get(memberId)!;
+      if (member.totalPoints < requiredPoints) {
+        throw new InsufficientRewardSharingPointsError(
+          member.displayName, requiredPoints, member.totalPoints, "join",
+        );
       }
 
       // Add participant (points will be calculated when finalized)
@@ -3589,7 +3611,7 @@ export class DatabaseStorage implements IStorage {
         const member = lockedMembers.get(memberId)!;
         const share = shares.get(memberId)!;
         if (member.totalPoints < share) {
-          throw new Error(`Member ${member.displayName} doesn't have enough points (needs ${share}, has ${member.totalPoints})`);
+          throw new InsufficientRewardSharingPointsError(member.displayName, share, member.totalPoints);
         }
       }
 

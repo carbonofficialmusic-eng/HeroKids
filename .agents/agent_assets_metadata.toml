@@ -882,3 +882,45 @@ mtime_ms = 1793145538032
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/ec68bccf-5f6b-4bbf-af43-074b0f128b30/b70a7868-56d3-42e7-95e2-824b767466c4"
 storage_version_token = "1793145562500121"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "or5PCmYuG_4mn9fDh-K-2"
+uri = "file://generated-artifacts/lg-qa/Little_Champs_TV_1.0.62_Self_Checklist_DRAFT.xlsx"
+type = "table"
+title = "LG Self-Checklist – vorbereiteter Entwurf"
+description = "Offizielle Excel-Vorlage mit 104 Prüfpunkten, app-spezifischen Kommentaren und offenen Testergebnissen."
+logical_id = "03ca187b-f00e-480a-92f0-7b9b3000c410"
+content_hash = "sha256:fe1b659adcd118fd679ab8091e4f411c6c1826987c0158a161ebc5accba4f31e"
+size = 3078703
+mtime_ms = 1793346296972
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/03ca187b-f00e-480a-92f0-7b9b3000c410/51809a24-b2c8-467b-ad99-5e07df92d26e"
+storage_version_token = "1793346377480431"
+content_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+[[outputs]]
+id = "wdB_dx-NTIoyCCpGRfB1A"
+uri = "file://generated-artifacts/lg-qa/Little_Champs_TV_1.0.62_UX_Scenario_DRAFT.pptx"
+type = "slides"
+title = "LG UX Scenario – vorbereiteter Entwurf"
+description = "19 Seiten Bedienungsbeschreibung für LG, mit nummerierten Ansichten und markierten fehlenden Bildern."
+logical_id = "3ab56c25-60f8-4132-b4a1-8bbad7b1b6da"
+content_hash = "sha256:53da0818f2a0af4a2a7ff0549c32ceed4105f391f325101600b8f3eeed4e0920"
+size = 1603003
+mtime_ms = 1793346297996
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/3ab56c25-60f8-4132-b4a1-8bbad7b1b6da/22383708-3e28-49dd-a272-0d4a62766368"
+storage_version_token = "1793346378648926"
+content_type = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+
+[[outputs]]
+id = "0HSo96nAC-eviUK0JWlGo"
+uri = "file://generated-artifacts/lg-qa/Little_Champs_TV_LG_QA_Vorbereitung.zip"
+type = "unspecified"
+title = "Alle LG-QA-Unterlagen herunterladen"
+description = "Excel, PowerPoint in PPT und PPTX, PDF-Lesefassung sowie deutsche Hinweise zu den noch offenen Schritten."
+logical_id = "ec73120c-0f8f-497a-acc2-bb63ca51bced"
+content_hash = "sha256:d4b184d9537779f95e22c7ffe81e8b8dd11806db4183ea4801b716361444e2c5"
+size = 2983305
+mtime_ms = 1793346358753
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/ec73120c-0f8f-497a-acc2-bb63ca51bced/aa1cd5cb-cc88-488e-8bc1-4aeb3504cb48"
+storage_version_token = "1793346379811543"
+content_type = "application/octet-stream"

@@ -14,3 +14,15 @@ Die vom Nutzer bereitgestellten TV-Fotos dienen der Vorbereitung der LG-Einreich
 **Why:** Der Nutzer hat nach dem Foto-Upload ausdrücklich den gemeinsamen Zweck klargestellt: „wir wollen die App bei LG einreichen“.
 
 **How to apply:** Bilder im Einreichungskontext bewerten. Fotos als tatsächliche Geräteansicht von sauberen Store-Abbildungen unterscheiden; aus einem Standbild keine vollständigen Funktionstests oder eine garantierte LG-Akzeptanz ableiten.
+
+LG-QA-Unterlagen werden als bearbeitete Kopien der vom Nutzer bereitgestellten offiziellen Excel-/PowerPoint-Vorlagen vorbereitet, nicht als neu gestaltete Marketing-Präsentation.
+
+**Why:** Der Nutzer hat die beiden Originale aus `documents_for_app_qa` bereitgestellt und ausdrücklich deren Vorbereitung bestätigt. Die Excel-Vorlage enthält eingebettete Bestandteile, die bei einem vollständigen Neuaufbau verloren gehen könnten.
+
+**How to apply:** Originalstruktur und Vorlagenbestandteile erhalten. Reviewer-Texte auf Englisch; offene Nachweise ausdrücklich als Entwurf markieren. Leere Testergebnisfelder bedeuten ungeprüft; nur tatsächlich nicht angebotene Funktionen mit begründetem N/A versehen. Fotos mit privaten Profilnamen vor Einbettung sichtbar anonymisieren.
+
+Legacy-Office-Konvertierung gilt erst nach erneutem Öffnen und visueller Kontrolle der exportierten Dateien als erfolgreich.
+
+**Why:** Bei der alten LG-PowerPoint-Vorlage meldete der Konverter zunächst einen erfolgreichen Prozessabschluss, obwohl die nachbearbeitete Datei wegen Paket-Metadatenproblemen nicht geladen werden konnte.
+
+**How to apply:** Nicht nur den Exitcode prüfen: erwartete Ausgabedateien, eindeutige ZIP-Teile und gerenderte Seiten kontrollieren. Dokumentierte Gerätebelege und Bilder nie allein wegen einer erfolgreichen Dateierzeugung als geprüft behandeln.
