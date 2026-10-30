@@ -197,11 +197,10 @@ function TvApp() {
 
   const activeBackground = member?.activeSkinId ? skinAssetUrl(member.activeSkinId,'backgrounds') : undefined;
   const isPairing = page === 'pair' || session.data?.authenticated === false;
-  const isAdventure = !session.isLoading && !session.isError && (isPairing || page==='home' || page==='goals');
+  const isAdventure = session.isLoading || isPairing || page==='home' || page==='goals';
   const openFromHome=(intent:'tasks'|'rewards')=>{memberIntent.current=intent;setNotice('');setPage('member');};
   return <div className={`tv dark ${activeBackground && !isAdventure ? 'has-skin-background' : ''}${isPairing && !isAdventure ? ' is-pairing' : ''}${isAdventure ? ' is-adventure' : ''}${page==='home' ? ' is-family-home' : ''}${isAdventure && !session.data?.authenticated ? ' is-welcome' : ''}`}>
     {isAdventure && <img className="tv-skin-background tv-adventure-background" src="./brand/tv-adventure-background.jpg" alt="" aria-hidden="true"/>}
-    {isPairing && !isAdventure && <img className="tv-skin-background" src="./brand/tv-login-background.jpg" alt="" aria-hidden="true"/>}
     {activeBackground && !isPairing && !isAdventure && <img className="tv-skin-background" src={activeBackground} alt="" aria-hidden="true"/>}
     <header className={`topbar ${member && !['pair','member','home','goals'].includes(page) ? 'dashboard-topbar' : ''}`}>
       <div className="brand"><img src="./brand/littlechamps_logo.png" alt="Little Champs"/><div><strong>Little Champs</strong><small>Familien-TV</small></div></div>

@@ -51,7 +51,9 @@ export function TvCredentialGate({ children }: { children: ReactNode }) {
     return () => document.removeEventListener('keydown', back);
   }, [status]);
   if (status === 'ready') return children;
-  return <div className="tv"><main><section className="empty" role={status === 'error' ? 'alert' : 'status'} data-testid="secure-storage-status">
+  return <div className="tv dark is-adventure">
+    <img className="tv-skin-background tv-adventure-background" src="./brand/tv-adventure-background.jpg" alt="" aria-hidden="true"/>
+    <main><section className="empty" role={status === 'error' ? 'alert' : 'status'} data-testid="secure-storage-status">
     <h1>{text[0]}</h1><p>{status === 'error' ? text[2] : text[1]}</p>
     {status === 'error' && <button className="button primary" data-testid="button-retry-secure-storage" onClick={() => setAttempt(value => value + 1)}>{text[3]}</button>}
   </section></main></div>;

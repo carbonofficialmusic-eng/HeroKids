@@ -980,3 +980,17 @@ mtime_ms = 1793366935071
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/00552725-5de3-4a43-86d3-d491e7bd39fb/1326dfaa-6014-47ac-ad38-ba829c10a618"
 storage_version_token = "1793367300353633"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "ffecusLgHeAhxZJzwreUB"
+uri = "file://artifacts/little-champs-tv/dist/net.littlechamps.app.tv_1.0.67_all.zip"
+type = "unspecified"
+title = "TV-Update 1.0.67"
+description = "LG-webOS-Paket mit neuem Hintergrund auch während der Start- und Anmeldephase."
+logical_id = "8d037f2f-37d0-42fb-9cb9-81a1e15f8026"
+content_hash = "sha256:8bb59b00d9eef76477319dea9c7e839b7fe5303bcad380845fc869498d75abd2"
+size = 28965152
+mtime_ms = 1793368673966
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/8d037f2f-37d0-42fb-9cb9-81a1e15f8026/6f03c03a-27eb-423e-8936-4d7d5fa68da9"
+storage_version_token = "1793368688554798"
+content_type = "application/octet-stream"

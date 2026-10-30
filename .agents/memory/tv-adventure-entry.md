@@ -14,3 +14,9 @@ Use the user's adventure background as actual scenery and their composited welco
 **Why:** The user found large dark panels too obstructive and long explanations hard to read from the sofa.
 
 **How to apply:** Confine the new presentation to TV entry views; retain large text, generous space and a bright remote focus. Preserve the established Web/iOS and ordinary task/skin dashboards.
+
+The adventure scenery must also cover startup before the family session is known, including encrypted-login initialization and session loading, not only the final welcome/home.
+
+**Why:** The user reported seeing the old opening background even after the new home was installed; startup is a separate visible phase.
+
+**How to apply:** When changing entry artwork, check every loading gate and the initial HTML as well as the settled home. Keep login persistence and encryption unchanged.
