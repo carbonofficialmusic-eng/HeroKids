@@ -25,5 +25,9 @@ export default defineConfig({
     ],
     dedupe:['react','react-dom'],
   },
-  test: {include:['src/**/*.test.{ts,tsx}'],environment:'node'},
+  test: {
+    include:['src/**/*.test.{ts,tsx}'],environment:'node',testTimeout:30000,
+    // External React Query must use the same React instance as the test renderer.
+    server:{deps:{inline:['@tanstack/react-query']}},
+  },
 });

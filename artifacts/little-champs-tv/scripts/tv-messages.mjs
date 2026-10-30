@@ -1,4 +1,16 @@
 const extraMessages = `
+Aufgaben heute gemeinsam geschafft|tasks completed together today|tâches accomplies ensemble aujourd'hui|tareas completadas juntos hoy|tarefas concluídas juntos hoje|uppgifter klarade tillsammans idag|件のタスクを今日みんなで達成|项任务今天一起完成|개의 할 일을 오늘 함께 완료
+Profil auswählen|Choose a profile|Choisir un profil|Elegir un perfil|Escolher um perfil|Välj profil|プロフィールを選択|选择档案|프로필 선택
+Einzahlen|Contribute|Contribuer|Aportar|Contribuir|Bidra|ポイントを入れる|存入积分|포인트 기여
+Verfügbar: {0} Punkte|Available: {0} points|Disponible : {0} points|Disponibles: {0} puntos|Disponíveis: {0} pontos|Tillgängligt: {0} poäng|利用可能：{0}ポイント|可用：{0}积分|사용 가능: {0}포인트
+Punkte eingezahlt.|Points contributed.|Points versés.|Puntos aportados.|Pontos contribuídos.|Poäng insatta.|ポイントを入れました。|积分已存入。|포인트를 기여했습니다.
+Kein offenes Familienziel|No open family goal|Aucun objectif familial ouvert|No hay objetivos familiares pendientes|Nenhum objetivo familiar em aberto|Inget öppet familjemål|進行中の家族目標はありません|暂无进行中的家庭目标|진행 중인 가족 목표가 없습니다
+Wöchentlicher Beitrag: {0} Punkte|Weekly contribution: {0} points|Contribution hebdomadaire : {0} points|Aportación semanal: {0} puntos|Contribuição semanal: {0} pontos|Veckobidrag: {0} poäng|毎週の貢献：{0}ポイント|每周存入：{0}积分|주간 기여: {0}포인트
+Monatlicher Beitrag: {0} Punkte|Monthly contribution: {0} points|Contribution mensuelle : {0} points|Aportación mensual: {0} puntos|Contribuição mensal: {0} pontos|Månadsbidrag: {0} poäng|毎月の貢献：{0}ポイント|每月存入：{0}积分|월간 기여: {0}포인트
+Für diesen Zeitraum bereits eingezahlt|Already contributed this period|Déjà versé pour cette période|Ya has aportado en este período|Já contribuiu neste período|Redan insatt för perioden|この期間は入金済みです|本期已存入|이번 기간에 이미 기여했습니다
+Einzahlung bestätigen|Confirm contribution|Confirmer le versement|Confirmar aportación|Confirmar contribuição|Bekräfta insättning|入金を確認|确认存入|기여 확인
+{0} Punkte von {1} in „{2}“ einzahlen?|Contribute {0} points from {1} to “{2}”?|Verser {0} points de {1} dans « {2} » ?|¿Aportar {0} puntos de {1} a «{2}»?|Contribuir {0} pontos de {1} para «{2}»?|Sätt in {0} poäng från {1} i ”{2}”?|{1}の{0}ポイントを「{2}」に入れますか？|将{1}的{0}积分存入“{2}”？|{1}의 {0}포인트를 “{2}”에 기여할까요?
+Wird eingezahlt…|Contributing…|Versement…|Aportando…|A contribuir…|Sätter in…|入金中…|正在存入…|기여 중…
 Etwas ist schiefgelaufen|Something went wrong|Une erreur est survenue|Algo salió mal|Ocorreu um erro|Något gick fel|問題が発生しました|发生错误|문제가 발생했습니다
 In diesem Bereich ist ein Fehler aufgetreten. Der Rest der App läuft weiter.|This part of the app hit an error. The rest of the app is still running.|Cette partie a rencontré une erreur. Le reste de l'app fonctionne.|Esta parte encontró un error. El resto de la app sigue funcionando.|Esta parte teve um erro. O resto da app continua a funcionar.|Den här delen fick ett fel. Resten av appen fungerar.|この部分でエラーが発生しました。他の部分は動作しています。|此部分出现错误，应用其他部分仍在运行。|이 부분에서 오류가 발생했습니다. 앱의 다른 부분은 계속 작동합니다.
 {0} / {1} Sterne|{0} / {1} stars|{0} / {1} étoiles|{0} / {1} estrellas|{0} / {1} estrelas|{0} / {1} stjärnor|星{0} / {1}|{0} / {1}颗星星|별 {0} / {1}

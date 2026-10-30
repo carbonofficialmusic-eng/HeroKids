@@ -22,7 +22,7 @@ export function TvFamilyHome({familyName,members,overview,loading,error,onRetry,
       <div className="tv-home-progress" data-testid="status-home-progress">
         {loading ? <span className="tv-home-progress-skeleton" aria-label="Lädt"/> :
          error || !overview ? <span className="tv-home-progress-error">Fortschritt gerade nicht verfügbar <button className="text-button" onClick={onRetry} data-testid="button-retry-overview">Erneut versuchen</button></span> :
-         <><strong data-testid="text-completed-today">{overview.completedToday}</strong><span>Heute gemeinsam geschafft</span></>}
+         <><strong data-testid="text-completed-today">{overview.completedToday}</strong><span>Aufgaben heute gemeinsam geschafft</span></>}
       </div>
       <ul className="tv-home-members">
         {members.map(m=><li key={m.id} data-testid={`home-member-${m.id}`}>
@@ -32,7 +32,7 @@ export function TvFamilyHome({familyName,members,overview,loading,error,onRetry,
         </li>)}
       </ul>
       <button className="tv-welcome-connect tv-home-start" onClick={onStart} data-testid="button-start-family-round">
-        <span>Familienrunde starten</span><kbd aria-hidden="true">OK</kbd>
+        <span>Profil auswählen</span><kbd aria-hidden="true">OK</kbd>
       </button>
     </div>
     <div className="tv-home-tiles">
@@ -43,8 +43,8 @@ export function TvFamilyHome({familyName,members,overview,loading,error,onRetry,
   </section>;
 }
 
-/** Read-only goal list. Creating or changing goals stays in the phone app. */
-export function TvFamilyGoals({overview,loading,error,onRetry,onBack}:{overview?:TvFamilyOverview;loading:boolean;error:boolean;onRetry:()=>void;onBack:()=>void}) {
+/** Family-wide progress; spending points requires a PIN-gated profile selection first. */
+export function TvFamilyGoals({overview,loading,error,onRetry,onBack,onContribute}:{overview?:TvFamilyOverview;loading:boolean;error:boolean;onRetry:()=>void;onBack:()=>void;onContribute:(goalId:string)=>void}) {
   return <section className="tv-goals" aria-labelledby="tv-goals-title" data-testid="tv-family-goals">
     <h1 id="tv-goals-title">Familienziel</h1>
     {loading ? <div className="tv-goal-list"><div className="skeleton"/></div> :
@@ -56,6 +56,7 @@ export function TvFamilyGoals({overview,loading,error,onRetry,onBack}:{overview?
          <div className="tv-goal-head"><strong>{goal.title}</strong>{goal.completed && <span className="pill mint">Erreicht</span>}</div>
          <div className="tv-goal-bar" role="progressbar" aria-valuenow={goal.currentPoints} aria-valuemin={0} aria-valuemax={goal.targetPoints}><span style={{width:`${pct}%`}}/></div>
          <small>{tvText('{0} / {1} Punkte',[goal.currentPoints.toLocaleString(),goal.targetPoints.toLocaleString()])}</small>
+         {!goal.completed && <button className="button primary" onClick={()=>onContribute(goal.id)} data-testid={`button-select-goal-${goal.id}`}>Einzahlen</button>}
        </li>;
      })}</ul>}
     <button className="button tv-goals-back" onClick={onBack} data-testid="button-goals-back">Zur Familie</button>

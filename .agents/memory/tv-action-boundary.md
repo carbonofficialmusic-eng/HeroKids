@@ -3,6 +3,12 @@ name: TV-Aktionsgrenze
 description: Welche TV-Aktionen der Nutzer bewusst erlaubt und welche in Web und iOS bleiben.
 ---
 
+Familienziel-Einzahlungen sind am TV ausdrücklich erlaubt. Sie benötigen ein ausgewähltes Profil und bei Eltern die bestehende PIN-Freigabe. Es gelten die gleichen festgelegten Beiträge, Wochen-/Monatsgrenzen und Guthabenregeln wie auf dem Handy; die Familienansicht selbst darf keine Punkte eines beliebigen Mitglieds ausgeben.
+
+**Why:** Der Nutzer hat am 2026-10-30 die bisher nur lesbare Familienzielansicht ausdrücklich um Einzahlungen erweitern lassen.
+
+**How to apply:** Vor einer Einzahlung das Profil wählen lassen und Betrag, Profil und Ziel bestätigen. Das Erstellen, Bearbeiten und Löschen von Zielen bleibt außerhalb der TV-Nutzung.
+
 Die TV-App soll Aufgaben und Belohnungen anzeigen und die operativen Familienaktionen ermöglichen: Aufgaben einreichen und freigeben, Belohnungen kaufen und freigeben, Teilen verwalten und Skins ausrüsten. Das Anlegen, Bearbeiten und Löschen von Aufgaben oder Shop-Belohnungen gehört ausschließlich in die Web- und iOS-App; Eingabeformulare für Belohnungswünsche gehören ebenfalls nicht auf den Fernseher.
 
 **Why:** Der Nutzer hat ausdrücklich korrigiert, dass der TV keine Bearbeitungsoberfläche ist, nachdem eine Schaltfläche zum Erstellen von Belohnungen dort erschienen war.

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, ArrowRight, CalendarDays, Camera, Check, ChevronRight, CircleHelp, Crown, Gamepad2, Home, LockKeyhole, LogOut, RefreshCw, ShieldCheck, Sparkles, Star, Trophy, Users, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarDays, Camera, Check, ChevronRight, CircleHelp, Crown, Gamepad2, LockKeyhole, LogOut, RefreshCw, ShieldCheck, Sparkles, Star, Trophy, Users, X } from 'lucide-react';
 import { isLegacySkin, LEGACY_SKIN_ORDER, STARS_PER_LEGACY_AVATAR, TOTAL_HIDDEN_STARS } from '../../../lib/legacy-shared/src/skin-config';
 import { useRemote } from './hooks/use-remote';
 import { apiOrigin, isPrivateTvAvatar, loadPrivateTvAvatar, memberAvatarUrl, skinAssetUrl, getPendingPair, useAppointments, useCompleteTask, useDiscoverSkin, useEquipSkin, usePairPoll, useSelectMember, useSession, useSkins, useStartPair, useTaskCategoryNames, useTasks, useUnpair, type PairRequest, type TvMember, type TvTask, type TvSkin } from './hooks/use-tv-data';
@@ -11,11 +11,12 @@ import { TvShoppingListDialog } from './components/tv-shopping-list-dialog';
 import { taskCompletionFeedback, taskConfirmationText } from './lib/tv-task-feedback';
 import { TvWelcomeScreen } from './components/tv-welcome-screen';
 import { TvFamilyHome, TvFamilyGoals } from './components/tv-family-home';
+import { TvGoalContributions } from './components/tv-goal-contributions';
 import { useTvFamilyOverview } from './hooks/use-tv-family-overview';
 import { leaveTvToHome } from './lib/tv-platform-back';
 import { useTvLanguage, tvText, tvTextValue, tvSkinName } from './lib/tv-language';
 
-type Page = 'pair' | 'home' | 'goals' | 'member' | 'tasks' | 'skins' | 'approvals' | 'rewards' | 'shop' | 'chest';
+type Page = 'pair' | 'home' | 'goals' | 'goal-contributions' | 'member' | 'tasks' | 'skins' | 'approvals' | 'rewards' | 'shop' | 'chest';
 type Dialog = {kind:'pin';member:TvMember} | {kind:'task';task:TvTask} | {kind:'shopping';task:TvTask} | {kind:'photo';task:TvTask} | {kind:'appointment';task:TvTask} | {kind:'logout'} | {kind:'success';title:string;message?:string} | null;
 const queryClient = new QueryClient({defaultOptions:{queries:{retry:1,refetchOnWindowFocus:true,gcTime:60000}}});
 
@@ -60,7 +61,8 @@ function TvApp() {
   const [clock,setClock] = useState(Date.now());
   const choosingMember = useRef(false);
   // Destination chosen on the family home; applied only after choose()/PIN succeeds.
-  const memberIntent = useRef<'tasks'|'rewards'>('tasks');
+  const memberIntent = useRef<'tasks'|'rewards'|'goals'>('tasks');
+  const [contributionGoal,setContributionGoal] = useState<string>();
   const skinFocusAfterUpdate = useRef<{id:string;state:'active'|'discovered'} | null>(null);
   const startPair = useStartPair(), poll = usePairPoll(pairRequest), selectMember = useSelectMember(), unpair = useUnpair();
   const tasks = useTasks(page==='tasks' ? member?.id : undefined,legacy), complete = useCompleteTask(member?.id,legacy);
@@ -108,6 +110,7 @@ function TvApp() {
     if (page==='skins'||page==='approvals'||page==='rewards'||page==='shop'||page==='chest') setPage('tasks');
     else if (page==='tasks') setPage('member');
     else if (page==='goals') setPage('home');
+    else if (page==='goal-contributions') setPage('goals');
     else if (page==='member' && !legacy) {memberIntent.current='tasks';setPage('home');}
     else if (page==='pair' && legacy) setPage('member');
     else if (apiOrigin) leaveTvToHome();
@@ -116,7 +119,7 @@ function TvApp() {
      `${session.isLoading?'loading':page}:${member?.id||''}`,
      !!dialog||rewardDialog,
      back,
-      dialog?.kind==='pin' && dialog.member.usesDefaultPin ? '[data-testid="button-submit-pin"]' : dialog?.kind==='task' ? '[data-testid="button-confirm-task"]' : rewardDialog ? '[data-reward-redeem-confirm]' : undefined,
+      dialog?.kind==='pin' && dialog.member.usesDefaultPin ? '[data-testid="button-submit-pin"]' : dialog?.kind==='task' ? '[data-testid="button-confirm-task"]' : rewardDialog ? '[data-reward-redeem-confirm], [data-goal-contribute-confirm]' : undefined,
      page==='skins' && skinAction ? `[data-testid="card-skin-${skinAction}"] button:not(:disabled)` : page==='home' ? '[data-testid="button-start-family-round"]' : page==='pair' && !pairRequest ? '[data-testid="button-start-pair"]' : undefined,
    );
    useEffect(()=>{
@@ -150,7 +153,7 @@ function TvApp() {
     if (target.role==='parent' && enteredPin?.length !== 4) return;
     choosingMember.current = true;
     setNotice('');
-    try {await selectMember.mutateAsync({memberId:target.id,...(enteredPin?{pin:enteredPin}:{})});const intent=memberIntent.current;memberIntent.current='tasks';setPin('');setDialog(null);setPage(intent==='rewards' && !legacy ? (target.role==='parent'?'rewards':'shop') : 'tasks');setSkinAction(null);setRewardDialog(false);}
+    try {await selectMember.mutateAsync({memberId:target.id,...(enteredPin?{pin:enteredPin}:{})});const intent=memberIntent.current;memberIntent.current='tasks';setPin('');setDialog(null);setPage(intent==='goals' && !legacy ? 'goal-contributions' : intent==='rewards' && !legacy ? (target.role==='parent'?'rewards':'shop') : 'tasks');setSkinAction(null);setRewardDialog(false);}
     catch(e) {setPin('');setNotice(e instanceof Error?e.message:'Profil konnte nicht geöffnet werden. Bitte erneut versuchen.');}
     finally {choosingMember.current = false;}
   };
@@ -204,8 +207,8 @@ function TvApp() {
       <div className="brand"><img src="./brand/littlechamps_logo.png" alt="Little Champs"/><div><strong>Little Champs</strong><small>Familien-TV</small></div></div>
       {session.data?.authenticated && <div className="top-actions">
         {member && !['member','pair','home','goals'].includes(page) && <><button className={`button ${page==='tasks'?'active':''}`} onClick={()=>setPage('tasks')} data-testid="button-nav-tasks">Aufgaben</button><button className={`button ${page==='skins'?'active':''}`} onClick={()=>{setPage('skins');setSkinAction(null);}} data-testid="button-nav-skins">Skins</button>{member.role==='parent'&&!legacy?<><button className={`button ${page==='approvals'?'active':''}`} onClick={()=>setPage('approvals')} data-testid="button-nav-approvals">Genehmigungen</button><button className={`button ${page==='rewards'?'active':''}`} onClick={()=>setPage('rewards')} data-testid="button-nav-rewards">Belohnungen</button></>:<><button className={`button ${page==='shop'?'active':''}`} onClick={()=>setPage('shop')} data-testid="button-nav-shop">Belohnungsshop</button><button className={`button ${page==='chest'?'active':''}`} onClick={()=>setPage('chest')} data-testid="button-nav-chest">Schatzkiste</button></>}</>}
-        {!legacy && page!=='home' && <button className="button" onClick={()=>{memberIntent.current='tasks';setPage('home');setSkinAction(null);setDialog(null);setNotice('');}} data-testid="button-family-home"><Home size={20}/> Zur Familie</button>}
-        {page!=='member' && page!=='home' && page!=='goals' && <button className="button" onClick={()=>{memberIntent.current='tasks';setPage('member');setSkinAction(null);setDialog(null);setNotice('');}} data-testid="button-switch-member"><Users size={20}/> Profil wechseln</button>}
+        {!legacy && page!=='home' && <button className="button" onClick={()=>{memberIntent.current='tasks';setPage('home');setSkinAction(null);setDialog(null);setNotice('');}} data-testid="button-family-home">Zur Familie</button>}
+        {page!=='member' && page!=='home' && page!=='goals' && <button className="button" onClick={()=>{memberIntent.current=page==='goal-contributions'?'goals':'tasks';setPage('member');setSkinAction(null);setDialog(null);setNotice('');}} data-testid="button-switch-member">Profil wechseln</button>}
         <button className="button icon-button" onClick={()=>setDialog({kind:'logout'})} data-testid="button-unpair" aria-label="TV abmelden"><LogOut size={22}/></button>
       </div>}
     </header>
@@ -233,7 +236,8 @@ function TvApp() {
           <><div className="pair-status" data-testid="status-pair">{poll.isError ? 'Verbindung unterbrochen. Wir versuchen es erneut.' : poll.isFetching ? 'Warte auf Freigabe am Handy…' : 'Bitte auf dem Handy freigeben.'}</div><div className="pair-foot"><span>Noch {Math.max(0,Math.ceil((new Date(pairRequest.expiresAt).getTime()-clock)/60000))} Min. gültig</span><button className="text-button" onClick={beginPair} disabled={startPair.isPending} data-testid="button-new-code">Neuer Code</button></div></>}
         </div> : undefined}/> :
        page==='home' && !legacy ? <TvFamilyHome familyName={session.data.familyName} members={session.data.members} overview={overview.data} loading={overview.isLoading} error={overview.isError} onRetry={()=>{void overview.refetch();}} renderAvatar={m=><Avatar member={m}/>} onStart={()=>openFromHome('tasks')} onTasks={()=>openFromHome('tasks')} onRewards={()=>openFromHome('rewards')} onGoals={()=>setPage('goals')}/> :
-       page==='goals' && !legacy ? <TvFamilyGoals overview={overview.data} loading={overview.isLoading} error={overview.isError} onRetry={()=>{void overview.refetch();}} onBack={()=>setPage('home')}/> :
+       page==='goals' && !legacy ? <TvFamilyGoals overview={overview.data} loading={overview.isLoading} error={overview.isError} onRetry={()=>{void overview.refetch();}} onBack={()=>setPage('home')} onContribute={id=>{setContributionGoal(id);memberIntent.current='goals';setPage('member');setNotice('');}}/> :
+       page==='goal-contributions' && !legacy && member ? <TvGoalContributions member={member} goalId={contributionGoal} onBack={()=>setPage('goals')} onDialogChange={setRewardDialog}/> :
        page==='member' ? <section className="member-selection">
          <img className="member-selection-logo" src="./brand/littlechamps_logo.png" alt="Little Champs"/>
         <div className="page-head"><div><p className="eyebrow">{session.data.familyName || 'Eure Familie'}</p><h1>Wer ist heute dran?</h1></div></div>

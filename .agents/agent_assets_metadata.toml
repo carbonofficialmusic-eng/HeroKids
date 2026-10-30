@@ -966,3 +966,17 @@ mtime_ms = 1793363640870
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/b780a8fa-3146-4eba-8cc3-faffbeaad79f/2c2478af-b12e-4509-8496-12e3d4572c1c"
 storage_version_token = "1793363698095936"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "tHXXNpTMHz1GuC9uqciq_"
+uri = "file://artifacts/little-champs-tv/dist/net.littlechamps.app.tv_1.0.66_all.zip"
+type = "unspecified"
+title = "Little Champs TV 1.0.66"
+description = "Fertige LG-IPK mit angepassten Texten, Menüs und Einzahlungen in Familienziele. ZIP mit Installationshinweisen, ca. 29 MB. Serveränderungen vor der Installation veröffentlichen."
+logical_id = "00552725-5de3-4a43-86d3-d491e7bd39fb"
+content_hash = "sha256:e7a73767f1bcb550a2b03ac72565ecc179fbaddc1d16d7a11d387371b2dc5f14"
+size = 28965989
+mtime_ms = 1793366935071
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/00552725-5de3-4a43-86d3-d491e7bd39fb/1326dfaa-6014-47ac-ad38-ba829c10a618"
+storage_version_token = "1793367300353633"
+content_type = "application/octet-stream"

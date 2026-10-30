@@ -7594,6 +7594,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(201).json(contribution);
     } catch (error: any) {
       console.error("Error contributing to family goal:", error);
+      if (req.user?.tvSession && [
+        "This goal is no longer active",
+        "You have already contributed to this goal this period",
+        "Insufficient points to contribute",
+      ].includes(error.message)) {
+        return res.status(409).json({ message: error.message });
+      }
       res.status(500).json({ message: "Failed to contribute to family goal" });
     }
     return;

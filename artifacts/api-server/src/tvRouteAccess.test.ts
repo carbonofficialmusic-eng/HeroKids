@@ -1,6 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { isAllowedTvApiRequest } from "./tvRouteAccess";
 
+describe("TV family goal contribution boundary", () => {
+  it("allows existing goal status and contributions, not goal administration", () => {
+    expect(isAllowedTvApiRequest("GET", "/api/family-goals")).toBe(true);
+    expect(isAllowedTvApiRequest("POST", "/api/family-goals/goal_1/contribute")).toBe(true);
+    for (const [method, path] of [
+      ["POST", "/api/family-goals"], ["PUT", "/api/family-goals/goal_1"],
+      ["DELETE", "/api/family-goals/goal_1"], ["POST", "/api/family-goals/goal_1/reset"],
+      ["GET", "/api/family-goals/goal_1/contribute"],
+      ["POST", "/api/family-goals/goal_1/contribute/extra"],
+      ["POST", "/api/family-goals/goal%2Fother/contribute"],
+    ]) expect(isAllowedTvApiRequest(method, path)).toBe(false);
+  });
+});
+
 describe("TV shopping list operational boundary", () => {
   it("allows reading and toggling existing products only", () => {
     expect(isAllowedTvApiRequest("GET", "/api/tasks/task_1/shopping-items")).toBe(true);

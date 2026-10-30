@@ -12,6 +12,7 @@ const exactTvRoutes: Record<string, ReadonlySet<string>> = {
     "/api/rewards/shared",
     "/api/families/current",
     "/api/appointments",
+    "/api/family-goals",
   ]),
 };
 
@@ -20,6 +21,7 @@ const parameterizedTvRoutes: Partial<Record<string, readonly RegExp[]>> = {
     new RegExp(`^/api/tasks/${TV_ID}/shopping-items$`),
   ],
   POST: [
+    new RegExp(`^/api/family-goals/${TV_ID}/contribute$`),
     new RegExp(`^/api/tasks/completions/${TV_ID}/approve$`),
     new RegExp(`^/api/tasks/completions/${TV_ID}/reject$`),
     new RegExp(`^/api/rewards/${TV_ID}/redeem$`),

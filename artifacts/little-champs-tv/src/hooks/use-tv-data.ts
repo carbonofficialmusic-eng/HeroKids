@@ -8,7 +8,7 @@ import lionAvatar from '@assets/generated_images/Cute_lion_avatar_character_5e5b
 import { resolveTvAssetUrl, resolveTvSkinAssetUrl } from '../lib/tv-asset-url';
 import { syncTvFamilyLanguage, tvApiError, tvText } from '../lib/tv-language';
 import { tvCredentialVault } from '../lib/tv-credential-vault';
-const rewardCacheKeys = ['tv-rewards','tv-redemptions','tv-shared','tv-requests','tv-pending','tv-family','tv-family-overview'];
+const rewardCacheKeys = ['tv-rewards','tv-redemptions','tv-shared','tv-requests','tv-pending','tv-family','tv-family-overview','tv-goal-contributions'];
 
 export interface TvMember {
   id: string; displayName: string; role: 'parent' | 'child';
