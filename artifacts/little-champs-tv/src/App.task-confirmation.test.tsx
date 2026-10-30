@@ -5,7 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { setTvLanguage } from './lib/tv-language';
 
-const { complete, member, task, pendingPair, select, shortcut } = vi.hoisted(() => ({
+const { complete, member, task, pendingPair, select, shortcut, sessionState } = vi.hoisted(() => ({
+  sessionState:{isLoading:false,isError:false},
   select:vi.fn(),
   shortcut:{current:undefined as undefined|((destination:'tasks'|'rewards'|'goals'|'skins')=>void)},
   complete: vi.fn(),
@@ -43,7 +44,7 @@ vi.mock('./hooks/use-tv-data', () => {
   return {
     apiOrigin:'',isPrivateTvAvatar:()=>false,memberAvatarUrl:()=>null,skinAssetUrl:(id:string,kind:string)=>`/test-skins/${id}/${kind}.webp`,
     loadPrivateTvAvatar:vi.fn(),clearPendingPair:vi.fn(),getPendingPair:pendingPair,
-    useSession:()=>({data:{authenticated:true,member,members:[member],selectedMemberId:member.id},isLoading:false}),
+    useSession:()=>({data:sessionState.isLoading||sessionState.isError?undefined:{authenticated:true,member,members:[member],selectedMemberId:member.id},isLoading:sessionState.isLoading,isError:sessionState.isError,refetch:vi.fn()}),
     useTasks:query,useAppointments:query,useTaskCategoryNames:()=>({data:{},isError:false}),
     useSkins:()=>({data:{skins:[]}}),usePairPoll:()=>({}),
     useCompleteTask:()=>({isPending:false,mutateAsync:complete}),
@@ -52,6 +53,8 @@ vi.mock('./hooks/use-tv-data', () => {
 });
 
 beforeEach(() => {
+  sessionState.isLoading=false;
+  sessionState.isError=false;
   pendingPair.mockReturnValue(null);
   setTvLanguage('de');
   complete.mockReset();
@@ -65,6 +68,25 @@ beforeEach(() => {
 afterEach(() => {cleanup();vi.restoreAllMocks();vi.unstubAllGlobals();});
 
 describe('TV task completion with one confirmation', () => {
+  it('keeps startup artwork clear without skeleton panels and proceeds to the family home',async()=>{
+    sessionState.isLoading=true;
+    const {container,rerender}=render(createElement(App));
+    expect(screen.getByTestId('status-tv-startup').textContent).toBe('Lädt…');
+    expect(container.querySelector('.skeleton')).toBeNull();
+    expect(container.querySelector('img[src="./brand/tv-adventure-background.jpg"]')).not.toBeNull();
+    expect(screen.queryByTestId('tv-family-home')).toBeNull();
+    sessionState.isLoading=false;
+    rerender(createElement(App));
+    expect(await screen.findByTestId('tv-family-home')).toBeTruthy();
+    expect(screen.queryByTestId('status-tv-startup')).toBeNull();
+  });
+  it('shows the retry screen rather than getting stuck at the startup indicator on a connection error',()=>{
+    sessionState.isError=true;
+    render(createElement(App));
+    expect(screen.getByText('Keine Verbindung')).toBeTruthy();
+    expect(screen.getByTestId('button-empty-action').textContent).toBe('Erneut versuchen');
+    expect(screen.queryByTestId('status-tv-startup')).toBeNull();
+  });
   it.each(['child','parent'])('keeps the family background until %s selection succeeds',async role=>{
     member.role=role;
     let finishSelection!:()=>void;

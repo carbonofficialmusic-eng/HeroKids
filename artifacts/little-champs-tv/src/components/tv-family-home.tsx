@@ -3,6 +3,7 @@ import { ArrowRight, Gift, ListChecks, Shirt, Star, Target, Trophy } from 'lucid
 import type { TvFamilyOverview } from '../hooks/use-tv-family-overview';
 import type { TvMember } from '../hooks/use-tv-data';
 import { tvText } from '../lib/tv-language';
+import { TvLoadingStatus } from './tv-loading-status';
 
 export type { TvFamilyOverview };
 
@@ -19,7 +20,7 @@ export function TvFamilyHome({familyName,members,overview,loading,error,onRetry,
     <div className="tv-home-copy">
       <h1 className="tv-home-title" data-testid="text-home-greeting">{name ? tvText('Hallo, Familie {0}',[name]) : tvText('Hallo, Familie')}</h1>
       <div className="tv-home-progress" data-testid="status-home-progress">
-        {loading ? <span className="tv-home-progress-skeleton" aria-label="Lädt"/> :
+        {loading ? <TvLoadingStatus compact/> :
          error || !overview ? <span className="tv-home-progress-error">Fortschritt gerade nicht verfügbar <button className="text-button" onClick={onRetry} data-testid="button-retry-overview">Erneut versuchen</button></span> :
          <><strong data-testid="text-completed-today">{overview.completedToday}</strong><span>Aufgaben heute gemeinsam geschafft</span></>}
       </div>
@@ -53,7 +54,7 @@ export function TvFamilyHome({familyName,members,overview,loading,error,onRetry,
 export function TvFamilyGoals({overview,loading,error,onRetry,onBack,onContribute}:{overview?:TvFamilyOverview;loading:boolean;error:boolean;onRetry:()=>void;onBack:()=>void;onContribute:(goalId:string)=>void}) {
   return <section className="tv-goals" aria-labelledby="tv-goals-title" data-testid="tv-family-goals">
     <h1 id="tv-goals-title">Familienziele</h1>
-    {loading ? <div className="tv-goal-list"><div className="skeleton"/></div> :
+    {loading ? <TvLoadingStatus/> :
      error || !overview ? <div className="empty"><h2>Ziele konnten nicht geladen werden</h2><button className="button" onClick={onRetry} data-testid="button-retry-goals">Erneut versuchen</button></div> :
      !overview.goals.length ? <div className="empty"><Target size={42}/><h2>Noch kein Familienziel</h2><p>Familienziele legt ihr in der Handy-App an.</p></div> :
      <ul className="tv-goal-list">{overview.goals.map(goal=>{

@@ -1064,3 +1064,17 @@ mtime_ms = 1793385892832
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/f66fd47f-f72a-4b45-a17c-f7abac08c774/b5778e4d-1847-49c7-9bcc-309f28681416"
 storage_version_token = "1793385926154575"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "n4ChtYlaeZhtAxbVNzPNf"
+uri = "file://artifacts/little-champs-tv/dist/net.littlechamps.app.tv_1.0.73_all.zip"
+type = "unspecified"
+title = "TV-Update 1.0.73"
+description = "Kompaktere Familienziel-Karten und dezente Ladeanzeigen in der gesamten TV-App statt großer dunkler Platzhalter. Anmeldung, Fehlerhinweise und laufende Aktionen bleiben geschützt."
+logical_id = "6c1a5fef-5532-4271-88c6-13cc82a642f3"
+content_hash = "sha256:c1f8e2d61ecd4a5ef8120ab447070d1416b568fc8c9f8a47f53fa506c278ae0b"
+size = 29508218
+mtime_ms = 1793386670801
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/6c1a5fef-5532-4271-88c6-13cc82a642f3/e1f47c6c-8b02-4619-9b7c-8f07d174de26"
+storage_version_token = "1793386693436853"
+content_type = "application/octet-stream"

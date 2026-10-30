@@ -3,12 +3,12 @@ import { Check, Gift, Share2, Star, Users } from 'lucide-react';
 import { assetUrl, loadPrivateTvTaskProof, type TvMember } from '../hooks/use-tv-data';
 import { useRewardAction, useRewardData, type RewardAction, type TvRedemption, type TvPendingCompletion } from '../hooks/use-tv-rewards';
 import { useTvLanguage, tvText, tvTextValue } from '../lib/tv-language';
+import { TvLoadingStatus } from './tv-loading-status';
 
 type View='approvals'|'rewards'|'shop'|'chest';
 type Modal={kind:'confirm';title:string;detail:string;action:RewardAction}|{kind:'proof';url:string;completion:TvPendingCompletion;memberName:string}|null;
 function iconUrl(icon?:string|null) {return assetUrl(icon?.startsWith('/reward-icons/')?icon:'/reward-icons/gift.png');}
 function Badge({children,tone='amber'}:{children:ReactNode;tone?:string}) {return <span className={`pill ${tone}`}>{children}</span>;}
-function Load() {return <div className="reward-grid" aria-label="Lädt"><div className="skeleton"/><div className="skeleton"/></div>;}
 function Fault({error,retry}:{error:unknown;retry:()=>void}) {return <div className="empty"><h2>Verbindung unterbrochen</h2><p>{error instanceof Error?error.message:'Bitte versuche es noch einmal.'}</p><button className="button" onClick={retry}>Erneut versuchen</button></div>;}
 function rewardLabel(status:string) {return status==='completed'?'Erfüllt':status==='approved'?'Wartet auf Erfüllung':'Ausstehend';}
 type ProofImage={url?:string;ready?:boolean;error?:string};
@@ -59,7 +59,7 @@ function TaskApprovalCard({completion,ask,viewProof}:{completion:TvPendingComple
           <strong>{name}</strong>
           {image?.error?<div className="proof-error" role="alert"><p>{image.error} Bitte den Fotobeweis für {name} in der Handy-App prüfen. Genehmigen bleibt gesperrt.</p><button className="button" onClick={()=>setAttempt(n=>n+1)} data-testid={`button-retry-proof-${id}`}>Fotos erneut laden</button></div>:
           image?.url?<><img className="proof-preview" src={image.url} alt={`Fotobeweis von ${name} für ${completion.taskTitle}`} onLoad={()=>markImage(id,image.url!,true)} onError={()=>markImage(id,image.url!,false)}/><button className="button proof-open" disabled={!image.ready} onClick={()=>viewProof(image.url!,completion,name)} data-testid={`button-view-proof-${id}`}>Foto von {name} groß ansehen</button></>:
-          <div className="proof-loading skeleton" aria-label={`Fotobeweis von ${name} wird geladen`}/>}
+          <TvLoadingStatus/>}
         </div>;
       })}
     </div>}
@@ -136,7 +136,7 @@ export function TvRewards({view,member,legacy,onDialogChange}:{view:View;member:
        <div className="page-head"><div className="reward-head"><img src={assetUrl(`/nav-icons/${showApprovals?'clipboard':'shop'}.png`)} alt=""/><div><p className="eyebrow">{showApprovals?'Für Eltern':'Für eure Familie'}</p><h1>{showApprovals?'Genehmigungen':'Belohnungen'}</h1></div></div></div>}
     {error&&!modal&&<p className="status-line reward-error" role="alert">{tvTextValue(error)}</p>}
     {data.family.isError&&<p className="status-line reward-error" role="alert">Freigabe für geteilte Belohnungen konnte nicht geprüft werden. <button className="button" onClick={()=>data.family.refetch()}>Erneut prüfen</button></p>}
-    {listQuery.some(q=>q.isLoading)?<Load/>:listQuery.some(q=>q.isError)?<Fault error={listQuery.find(q=>q.isError)?.error} retry={refresh}/>:
+    {listQuery.some(q=>q.isLoading)?<TvLoadingStatus/>:listQuery.some(q=>q.isError)?<Fault error={listQuery.find(q=>q.isError)?.error} retry={refresh}/>:
      showApprovals?<><div className="reward-section"><h2>Aufgaben · {pending.length}</h2>{pending.length?<div className="reward-grid">{pending.map(c=><TaskApprovalCard key={c.id} completion={c} ask={ask} viewProof={(url,completion,memberName)=>{setProofViewed(false);open({kind:'proof',url,completion,memberName});}}/>)}</div>:<div className="empty"><Check size={35}/><h2>Alles geprüft</h2><p>Keine Aufgaben warten auf Genehmigung.</p></div>}</div><div className="reward-section"><h2>Belohnungswünsche · {requests.length}</h2>{requests.length?<div className="reward-grid">{requests.map(r=><article className="approval-card" key={r.id}><Badge>{r.pointThreshold} Punkte</Badge><h3>{r.title}</h3><p>{r.description}</p><p>Vorgeschlagen von {r.requester?.displayName||'einem Familienmitglied'}</p><div className="reward-actions"><button className="button gold" onClick={()=>ask('Wunsch genehmigen?',`„${r.title}“ wird als Belohnung in den Shop übernommen.`,{kind:'approve-request',id:r.id})} data-testid={`button-approve-request-${r.id}`}>Genehmigen</button><button className="button" onClick={()=>ask('Wunsch ablehnen?',`„${r.title}“ wird abgelehnt.`,{kind:'decline-request',id:r.id})} data-testid={`button-decline-request-${r.id}`}>Ablehnen</button></div></article>)}</div>:<div className="empty"><Star size={35}/><h2>Keine Wünsche offen</h2><p>Neue Belohnungsvorschläge erscheinen hier.</p></div>}</div></>:
       <>{(view==='chest'||view==='shop'||view==='rewards')&&shareEnabled&&joinable.length>0&&<div className="reward-section"><h2>Zum Mitmachen <Users size={22}/></h2><div className="reward-grid">{joinable.map(r=>redemptionCard(r,'joinable'))}</div></div>}
        {view!=='chest'&&<div className="reward-section"><h2 className={view==='shop'?'reward-visually-hidden':undefined}>{parent?'Belohnungen im Shop':'Verfügbare Belohnungen'}</h2>{rewardCards.length?<div className="reward-grid">{rewardCards}</div>:<div className="empty"><Gift size={35}/><h2>Noch keine Belohnungen</h2><p>Neue Belohnungen erstellt ihr in der Web- oder iOS-App.</p></div>}</div>}

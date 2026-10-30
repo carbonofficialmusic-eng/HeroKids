@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { TvFamilyHome, type TvFamilyOverview } from './tv-family-home';
+import { TvFamilyHome, TvFamilyGoals, type TvFamilyOverview } from './tv-family-home';
 import { setTvLanguage, TV_LANGUAGES } from '../lib/tv-language';
 
 vi.mock('lucide-react',()=>Object.fromEntries(['ArrowRight','Gift','ListChecks','Shirt','Star','Target','Trophy'].map(name=>[name,()=>null])));
@@ -22,6 +22,16 @@ function home(props:Partial<Parameters<typeof TvFamilyHome>[0]>={}){
   return render(<TvFamilyHome members={members} overview={overview} loading={false} error={false} onRetry={()=>{}} renderAvatar={()=>null} onStart={()=>{}} onTasks={()=>{}} onRewards={()=>{}} onGoals={()=>{}} onSkins={()=>{}} {...props}/>);
 }
 describe('TV family home profile information and four shortcuts',()=>{
+  it('keeps family progress loading compact without skeleton panels',()=>{
+    const {container}=home({loading:true});
+    expect(screen.getByTestId('status-tv-loading').textContent).toBe('Lädt…');
+    expect(container.querySelector('.skeleton,.tv-home-progress-skeleton')).toBeNull();
+  });
+  it('keeps family goal loading compact without placeholder cards',()=>{
+    const {container}=render(<TvFamilyGoals loading error={false} onRetry={()=>{}} onBack={()=>{}} onContribute={()=>{}}/>);
+    expect(screen.getByTestId('status-tv-loading').textContent).toBe('Lädt…');
+    expect(container.querySelector('.skeleton,.tv-goal')).toBeNull();
+  });
   it('shows each real balance, stars out of 48, and daily progress, including zero values',()=>{
     home();
     expect(screen.getByTestId('text-member-points-kid').textContent).toBe('150');

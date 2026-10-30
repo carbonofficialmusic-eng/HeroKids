@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { detectTvLanguage } from '../lib/tv-language';
 import { tvCredentialVault } from '../lib/tv-credential-vault';
 import { leaveTvToHome } from '../lib/tv-platform-back';
+import { TvStartupScreen } from './tv-startup-screen';
 
 const copy = {
   de: ['TV-Anmeldung', 'Verschlüsselte Anmeldung wird geladen…', 'Die verschlüsselte Anmeldung konnte nicht geladen werden. Es wird nicht auf unverschlüsselte Speicherung zurückgegriffen. Deine gespeicherten Daten bleiben erhalten. Bitte erneut versuchen.', 'Erneut versuchen'],
@@ -53,8 +54,8 @@ export function TvCredentialGate({ children }: { children: ReactNode }) {
   if (status === 'ready') return children;
   return <div className="tv dark is-adventure">
     <img className="tv-skin-background tv-adventure-background" src="./brand/tv-adventure-background.jpg" alt="" aria-hidden="true"/>
-    <main><section className="empty" role={status === 'error' ? 'alert' : 'status'} data-testid="secure-storage-status">
-    <h1>{text[0]}</h1><p>{status === 'error' ? text[2] : text[1]}</p>
-    {status === 'error' && <button className="button primary" data-testid="button-retry-secure-storage" onClick={() => setAttempt(value => value + 1)}>{text[3]}</button>}
-  </section></main></div>;
+    <main>{status === 'error' ? <section className="empty" role="alert" data-testid="secure-storage-status">
+    <h1>{text[0]}</h1><p>{text[2]}</p>
+    <button className="button primary" data-testid="button-retry-secure-storage" onClick={() => setAttempt(value => value + 1)}>{text[3]}</button>
+  </section> : <div data-testid="secure-storage-status"><TvStartupScreen label={text[1]}/></div>}</main></div>;
 }

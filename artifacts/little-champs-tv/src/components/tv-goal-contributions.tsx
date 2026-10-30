@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, type TvMember } from '../hooks/use-tv-data';
 import { tvText } from '../lib/tv-language';
+import { TvLoadingStatus } from './tv-loading-status';
 
 export interface TvContributionGoal {
   id: string; title: string; isActive: boolean; completedAt: string | null;
@@ -86,7 +87,7 @@ export function TvGoalContributions({member,goalId,onBack,onDialogChange}:{
     <h2>{member.displayName}</h2>
     <p>{tvText('Verfügbar: {0} Punkte',[member.totalPoints??0])}</p>
     {message && <p role="status" data-testid="text-contribution-result">{message}</p>}
-    {goals.isLoading ? <div className="skeleton"/> :
+    {goals.isLoading ? <TvLoadingStatus/> :
      goals.isError ? <div className="empty"><h2>Ziele konnten nicht geladen werden</h2><button className="button" onClick={()=>goals.refetch()}>Erneut versuchen</button></div> :
      !visible.length ? <p>Kein offenes Familienziel</p> :
      <ul className="tv-goal-list">{visible.map(goal=>{

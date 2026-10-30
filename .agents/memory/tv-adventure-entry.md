@@ -38,3 +38,9 @@ TV family goals use the uploaded family-trip/fairytale-park artwork as a shared 
 **Why:** The user explicitly chose the family-trip image for Familienziele and said it should be the same for everyone there.
 
 **How to apply:** Keep this scoped to TV goals, not Web/iOS or the global family home, and bundle the image locally in the TV installer.
+
+Keep family-goal cards on the left and compact enough to avoid covering the trip illustration. Across TV loading states, use discreet text/status indicators rather than large skeleton panels, including secure startup, dashboards, goals, rewards and photo proofs.
+
+**Why:** Photos from the real TV showed wide goal cards obscuring the car/family and two dark placeholder boxes flashing across the adventure scene at startup. The user also asked to address the same phenomenon elsewhere in the TV app.
+
+**How to apply:** Preserve real data, retries and authentication checks; improve loading presentation without artificially delaying startup or bypassing session initialization.

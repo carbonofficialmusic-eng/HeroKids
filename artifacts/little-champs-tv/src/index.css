@@ -378,7 +378,6 @@ h1,h2,h3,.member-card strong,.task h3 {color:#f7fbff}
 .proof-member {padding:15px;border:1px solid #385c8b;border-radius:17px;background:#0b1b32}
 .proof-member>strong {display:block;color:#ffe88a;font-size:19px}
 .proof-large {display:block;width:100%;max-height:56vh;object-fit:contain;background:#09182f;border:1px solid #53729b;border-radius:15px}
-.proof-loading {min-height:220px;margin:12px 0}
 .proof-open {margin-top:5px}
 .proof-error {background:#4a252b;border:1px solid #a95865;border-radius:14px;padding:15px;margin:12px 0}
 .proof-error p {color:#ffe0d8}
@@ -451,6 +450,10 @@ h1,h2,h3,.member-card strong,.task h3 {color:#f7fbff}
 .tv.is-adventure:after {display:block;background:linear-gradient(90deg,rgba(14,22,60,.78) 0,rgba(14,22,60,.46) 34%,rgba(14,22,60,0) 56%),linear-gradient(0deg,rgba(14,22,60,.55) 0,rgba(14,22,60,0) 26%);background-size:auto}
 .tv-adventure-background {object-position:68% 42%}
 .tv-family-goals-background {object-position:center}
+.tv-loading-status {display:flex;align-items:center;margin:1vw 0;color:#fffaf0;font-size:1.4vw;text-shadow:0 2px 8px rgba(10,16,50,.8)}
+.tv-loading-status.is-compact {display:inline-flex;margin:0;font-size:inherit}
+.tv-startup {position:fixed;left:5vw;bottom:5vh;margin:0}
+.tv-loading-indicator {width:.6vw;height:.6vw;min-width:7px;min-height:7px;margin-right:.65vw;border-radius:50%;background:#78dfff}
 .tv.is-welcome>.topbar {display:none}
 .tv.is-adventure>.topbar {background:transparent;border-bottom:0;position:relative}
 .tv.is-adventure main {max-width:none}
@@ -483,7 +486,6 @@ h1,h2,h3,.member-card strong,.task h3 {color:#f7fbff}
 .tv-home-progress {display:flex;align-items:baseline;min-height:4vw;margin-bottom:1.8vw;color:#fffaf0;text-shadow:0 2px 10px rgba(10,16,50,.7)}
 .tv-home-progress strong {font:700 4vw Fredoka,sans-serif;color:#ffd968;margin-right:1vw}
 .tv-home-progress>span {font-size:1.8vw}
-.tv-home-progress-skeleton {display:block;width:22vw;height:3vw;border-radius:1vw;background:rgba(255,255,255,.18)}
 .tv-home-progress .tv-home-progress-error {font-size:1.5vw;color:#ffd7c9}
 .tv-home-progress-error .text-button {margin-left:1vw;font-size:1.5vw;color:#bfeeff}
 .tv-home-members {list-style:none;margin:0 0 2.6vw;padding:0;display:flex;flex-wrap:wrap}
@@ -501,16 +503,16 @@ h1,h2,h3,.member-card strong,.task h3 {color:#f7fbff}
 .tv-home-tile-text strong {display:block;font:600 2vw Fredoka,sans-serif}
 .tv-home-tile-text small {display:block;margin-top:.2vw;font-size:1.2vw;color:#c8d1f5}
 /* Read-only goals */
-.tv-goals {max-width:60vw;padding-top:2vw}
+.tv-goals {max-width:46vw;padding-top:1.4vw}
 .tv .tv-goals h1 {color:#fffaf0;text-shadow:0 4px 14px rgba(10,16,50,.7)}
 .tv-goal-list {list-style:none;margin:0;padding:0}
-.tv-goal {padding:1.6vw 1.8vw;margin-bottom:1.2vw;border-radius:1.4vw;background:rgba(18,26,66,.88);border:1px solid rgba(160,180,255,.3)}
+.tv-goal {padding:1.1vw 1.3vw;margin-bottom:.8vw;border-radius:1.2vw;background:rgba(18,26,66,.88);border:1px solid rgba(160,180,255,.3)}
 .tv-goal.done {border-color:rgba(120,230,160,.6)}
 .tv-goal-head {display:flex;align-items:center;justify-content:space-between}
-.tv-goal-head strong {font:600 2vw Fredoka,sans-serif;color:#fff}
-.tv-goal-bar {height:1vw;min-height:10px;margin:1vw 0 .6vw;border-radius:1vw;background:#2a3570;overflow:hidden}
+.tv-goal-head strong {font:600 1.7vw Fredoka,sans-serif;color:#fff}
+.tv-goal-bar {height:.7vw;min-height:8px;margin:.65vw 0 .4vw;border-radius:1vw;background:#2a3570;overflow:hidden}
 .tv-goal-bar span {display:block;height:100%;background:#ffd968}
-.tv-goal small {font-size:1.3vw;color:#d6dcff}
+.tv-goal small {font-size:1.15vw;color:#d6dcff}
 .tv-goals-back {margin-top:1.4vw}
 /* The daily home shares a viewport with its header and footer. Do not give
    its content another full viewport of minimum height underneath them. */

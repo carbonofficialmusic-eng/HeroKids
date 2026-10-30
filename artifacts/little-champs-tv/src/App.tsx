@@ -10,6 +10,8 @@ import { TvSkinCardArt } from './components/tv-skin-card-art';
 import { TvShoppingListDialog } from './components/tv-shopping-list-dialog';
 import { taskCompletionFeedback, taskConfirmationText } from './lib/tv-task-feedback';
 import { TvWelcomeScreen } from './components/tv-welcome-screen';
+import { TvStartupScreen } from './components/tv-startup-screen';
+import { TvLoadingStatus } from './components/tv-loading-status';
 import { TvFamilyHome, TvFamilyGoals } from './components/tv-family-home';
 import { TvGoalContributions } from './components/tv-goal-contributions';
 import { useTvFamilyOverview } from './hooks/use-tv-family-overview';
@@ -20,7 +22,6 @@ type Page = 'pair' | 'home' | 'goals' | 'goal-contributions' | 'member' | 'tasks
 type Dialog = {kind:'pin';member:TvMember} | {kind:'task';task:TvTask} | {kind:'shopping';task:TvTask} | {kind:'photo';task:TvTask} | {kind:'appointment';task:TvTask} | {kind:'logout'} | {kind:'success';title:string;message?:string} | null;
 const queryClient = new QueryClient({defaultOptions:{queries:{retry:1,refetchOnWindowFocus:true,gcTime:60000}}});
 
-function LoadingTiles() { return <div className="task-grid" aria-label="Lädt"><div className="skeleton"/><div className="skeleton"/><div className="skeleton"/><div className="skeleton"/></div>; }
 function Empty({title,detail,action,onAction}:{title:string;detail:string;action?:string;onAction?:()=>void}) {
   return <div className="empty"><CircleHelp size={42}/><h2>{title}</h2><p>{detail}</p>{action && onAction && <button className="button" onClick={onAction} data-testid="button-empty-action">{action}</button>}</div>;
 }
@@ -235,7 +236,7 @@ function TvApp() {
           </div>
         </div>
       </div>}
-      {session.isLoading ? <section className="hero"><div className="skeleton"/><div className="skeleton"/></section> :
+      {session.isLoading ? <TvStartupScreen/> :
       session.isError ? <Empty title="Keine Verbindung" detail={session.error instanceof Error?session.error.message:'Der Server ist gerade nicht erreichbar.'} action="Erneut versuchen" onAction={()=>session.refetch()}/> :
       page==='pair' || !session.data?.authenticated ? <TvWelcomeScreen onConnect={beginPair} pending={startPair.isPending} notice={notice ? tvTextValue(notice) : undefined} onReturnLinked={legacy ? ()=>setPage('member') : undefined}
         codePanel={pairRequest ? <div className="pair-card tv-welcome-code">
@@ -260,13 +261,13 @@ function TvApp() {
         {notice && <p className="status-line" role="alert" data-testid="status-task-error">{tvTextValue(notice)}</p>}
         {taskFeedback && <p className="status-line" role="status" data-testid="status-task-success"><strong>{tvTextValue(taskFeedback.title)}</strong> {tvTextValue(taskFeedback.message)}</p>}
         {taskCategories.isError && <p className="status-line" role="alert">Die eigenen Kategorienamen konnten nicht geladen werden. Es werden Standardnamen angezeigt.</p>}
-        {tasks.isLoading||appointments.isLoading ? <LoadingTiles/> : tasks.isError||appointments.isError ? <Empty title="Aufgaben und Termine konnten nicht geladen werden" detail={tasks.error instanceof Error?tasks.error.message:appointments.error instanceof Error?appointments.error.message:'Bitte Verbindung prüfen.'} action="Erneut versuchen" onAction={()=>{void tasks.refetch();void appointments.refetch();}}/> :
+        {tasks.isLoading||appointments.isLoading ? <TvLoadingStatus/> : tasks.isError||appointments.isError ? <Empty title="Aufgaben und Termine konnten nicht geladen werden" detail={tasks.error instanceof Error?tasks.error.message:appointments.error instanceof Error?appointments.error.message:'Bitte Verbindung prüfen.'} action="Erneut versuchen" onAction={()=>{void tasks.refetch();void appointments.refetch();}}/> :
           <TvTaskBoard key={member.role} tasks={tasks.data||[]} appointments={appointments.data||[]} member={member} members={session.data.members} categoryNames={taskCategories.data?.categoryNames} onComplete={selected=>{setNotice('');setTaskFeedback(null);setDialog(selected.isShoppingList?{kind:'shopping',task:selected}:selected.requiresProof?{kind:'photo',task:selected}:{kind:'task',task:selected});}} onOpenAppointment={selected=>setDialog({kind:'appointment',task:selected})}/>}
       </section> :
       page==='skins' && member ? <section>
          <div className="page-head"><div><p className="eyebrow">Deine Sammlung</p><h1>Deine Skin-Galerie.</h1></div><div className="top-actions"><span className="pill amber"><Sparkles size={19}/>{skins.data?.availableCards ?? '–'} Karten bereit</span></div></div>
         {notice && <p role="alert" className="status-line" data-testid="status-skin-error">{tvTextValue(notice)}</p>}
-        {skins.isLoading ? <LoadingTiles/> : skins.isError ? <Empty title="Galerie nicht erreichbar" detail={skins.error instanceof Error?skins.error.message:'Bitte Verbindung prüfen.'} action="Erneut versuchen" onAction={()=>skins.refetch()}/> : !skins.data?.skins.length ? <Empty title="Noch keine Karten" detail="Deine Skin-Karten erscheinen hier automatisch, sobald sie verfügbar sind."/> :
+        {skins.isLoading ? <TvLoadingStatus/> : skins.isError ? <Empty title="Galerie nicht erreichbar" detail={skins.error instanceof Error?skins.error.message:'Bitte Verbindung prüfen.'} action="Erneut versuchen" onAction={()=>skins.refetch()}/> : !skins.data?.skins.length ? <Empty title="Noch keine Karten" detail="Deine Skin-Karten erscheinen hier automatisch, sobald sie verfügbar sind."/> :
          <>{skins.data.tierLimitReached && <p className="pill amber limit">Das Skin-Limit eurer Familie ist erreicht. Frag deine Eltern nach weiteren Skins.</p>}<div className="skin-stage">
          <div className="skin-preview"><span className="eyebrow">Anprobe</span>{(()=>{
            const selected=skins.data.skins.find(s=>s.id===skinAction) || skins.data.skins.find(s=>s.isActive) || skins.data.skins.find(s=>s.isDiscovered);
@@ -287,7 +288,7 @@ function TvApp() {
             </section>}
             <section className="regular-collection" aria-label="Weitere Skin-Karten"><div className="skin-grid">{regularSkins.map(renderSkinCard)}</div></section>
           </div></div></>}
-        </section> : member && ((member.role==='parent' && (page==='approvals'||page==='rewards')) || (member.role==='child' && (page==='shop'||page==='chest'))) ? <TvRewards key={member.id} view={page as 'approvals'|'rewards'|'shop'|'chest'} member={member} legacy={legacy} onDialogChange={setRewardDialog}/> : <LoadingTiles/>}
+        </section> : member && ((member.role==='parent' && (page==='approvals'||page==='rewards')) || (member.role==='child' && (page==='shop'||page==='chest'))) ? <TvRewards key={member.id} view={page as 'approvals'|'rewards'|'shop'|'chest'} member={member} legacy={legacy} onDialogChange={setRewardDialog}/> : <TvLoadingStatus/>}
     </main>
     {!(isAdventure && !session.data?.authenticated) && <footer className="hint"><kbd>← ↑ ↓ →</kbd> Bewegen <kbd>OK</kbd> Auswählen <kbd>Zurück</kbd> Zurück</footer>}
     {dialog && <div className="overlay"><div className="dialog" role="dialog" aria-modal="true" aria-labelledby="tv-dialog-title">
