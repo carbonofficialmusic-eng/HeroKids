@@ -14,3 +14,9 @@ Für weitere TV-Updates ein ZIP mit der bereits fertigen IPK und den bisherigen 
 **Why:** Der Nutzer wünscht die neue ZIP und den Befehl ausdrücklich „genau wie letztes Mal“. Der funktionierende Weg ist SSH; die Geräte-CLI scheiterte zuvor.
 
 **How to apply:** Den vorhandenen erfolgreichen Installationsbefehl nur auf die neue Version umstellen. Fehlt dieser im verfügbaren Verlauf, nach dem Befehl ohne Passphrase oder Schlüsselinhalt fragen, statt Geräteadresse, Schlüsselpfad oder einen anderen Installationsweg zu erfinden. Gerätebezogene Angaben nicht in Projektmemory speichern.
+
+Nur das neueste TV-Installationspaket aufbewahren, jeweils als IPK und fertige ZIP.
+
+**Why:** Der Nutzer hat ausdrücklich festgelegt, dass alte TV-Pakete weg können und nur das neueste benötigt wird.
+
+**How to apply:** Erst die neue Version vollständig bauen und prüfen, dann ältere Installationspakete entfernen. LG-Einreichungsunterlagen, Originalgrafiken und andere ZIP-Exporte sind keine alten Installationspakete und bleiben davon ausgenommen.
