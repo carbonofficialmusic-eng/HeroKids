@@ -32,3 +32,5 @@ Der Screenshot-Aufruf `com.webos.surfacemanager/captureCompositorOutput` ist auf
 **Why:** Ein Terminal-Screenshot vom 2026-10-30 zeigt ausdrücklich `Denied method call`; die SSH-Anmeldung selbst war erfolgreich. Die anschließend hochgeladene PNG hatte null Byte.
 
 **How to apply:** Diesen Aufruf nicht erneut als funktionierende Screenshot-Lösung anbieten. Andere Capture-Dienste sind damit weder bestätigt noch ausgeschlossen. Einen lokalen Bilddownload erst nach bestätigtem Capture-Erfolg empfehlen; eine vorhandene umgeleitete Datei allein beweist keinen Erfolg.
+
+Der ältere Dienstname `com.webos.service.tv.capture` existiert auf diesem TV ebenfalls nicht (`Service does not exist`). Der dokumentierte alternative Name `com.webos.service.capture` ist bisher nicht am Gerät bestätigt. Fehlenden Dienst und fehlende Zugriffsberechtigung unterscheiden; keine universelle Screenshot-Unterstützung für Developer-Mode-SSH versprechen.
