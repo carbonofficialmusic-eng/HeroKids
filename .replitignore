@@ -4,15 +4,24 @@
 # No need to store the pnpm store twice.
 # Development-only history, caches and the pre-migration backup are not
 # application resources. Keep them in the workspace, not in deployment images.
-/.git/
-/.cache/
-/.migration-backup/
+.git
+.cache
+.migration-backup
 
-/generated-artifacts/
+generated-artifacts
 /artifacts/little-champs-tv/dist/*.ipk
 /artifacts/little-champs-tv/dist/*.zip
 /artifacts/little-champs-tv/dist/webos-stage/
 .local
+
+# Publishing runs the Node services, not the local Python document tools.
+# Keep these installed in the workspace, but out of the published image.
+.pythonlibs
+
+# Obsolete root build and the separate bundled-development preview.
+# Production uses artifacts/little-champs/dist/public, which stays included.
+/dist
+/artifacts/little-champs/dist/development
 
 # Local reference screenshot, not an application resource.
 /attached_assets/IMG_3100_1792821260896.png
