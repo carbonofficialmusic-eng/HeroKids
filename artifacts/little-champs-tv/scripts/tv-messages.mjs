@@ -43,6 +43,10 @@ Familienrunde starten|Start family round|Lancer le tour en famille|Empezar ronda
 Aufgaben|Tasks|Tâches|Tareas|Tarefas|Uppgifter|タスク|任务|할 일
 Belohnungen|Rewards|Récompenses|Recompensas|Recompensas|Belöningar|ごほうび|奖励|보상
 Familienziel|Family goal|Objectif familial|Meta familiar|Objetivo familiar|Familjemål|家族の目標|家庭目标|가족 목표
+Familienziele|Family goals|Objectifs familiaux|Metas familiares|Objetivos familiares|Familjemål|家族の目標|家庭目标|가족 목표
+Profil wählen und loslegen · Rot|Pick a profile and get going · Red|Choisir un profil et commencer · Rouge|Elige un perfil y empieza · Rojo|Escolhe um perfil e começa · Vermelho|Välj en profil och sätt igång · Röd|プロフィールを選んでスタート · 赤|选择档案并开始 · 红色|프로필을 고르고 시작하세요 · 빨강
+Punkte gegen Wünsche tauschen · Grün|Trade points for wishes · Green|Échanger des points contre des souhaits · Vert|Canjear puntos por deseos · Verde|Trocar pontos por desejos · Verde|Byt poäng mot önskningar · Grön|ポイントを願いごとに交換 · 緑|用积分兑换心愿 · 绿色|포인트로 소원 교환 · 초록
+Gemeinsam auf etwas sparen · Gelb|Save up for something together · Yellow|Économiser ensemble pour un projet · Jaune|Ahorrar juntos para algo · Amarillo|Poupar juntos para algo · Amarelo|Spara ihop till något tillsammans · Gul|みんなで目標に向けてためる · 黄|一起为目标积攒 · 黄色|함께 목표를 위해 모으기 · 노랑
 Profil wählen und loslegen|Pick a profile and get going|Choisir un profil et commencer|Elige un perfil y empieza|Escolhe um perfil e começa|Välj en profil och sätt igång|プロフィールを選んでスタート|选择档案并开始|프로필을 고르고 시작하세요
 Punkte gegen Wünsche tauschen|Trade points for wishes|Échanger des points contre des souhaits|Canjear puntos por deseos|Trocar pontos por desejos|Byt poäng mot önskningar|ポイントを願いごとに交換|用积分兑换心愿|포인트로 소원 교환
 Gemeinsam auf etwas sparen|Save up for something together|Économiser ensemble pour un projet|Ahorrar juntos para algo|Poupar juntos para algo|Spara ihop till något tillsammans|みんなで目標に向けてためる|一起为目标积攒|함께 목표를 위해 모으기

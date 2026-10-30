@@ -82,7 +82,7 @@ export function TvGoalContributions({member,goalId,onBack,onDialogChange}:{
   };
   const visible=(goals.data??[]).filter(g=>g.id===goalId || (!goalId && g.isActive));
   return <section className="tv-goals" data-testid="tv-goal-contributions">
-    <h1>Familienziel</h1>
+    <h1>Familienziele</h1>
     <h2>{member.displayName}</h2>
     <p>{tvText('Verfügbar: {0} Punkte',[member.totalPoints??0])}</p>
     {message && <p role="status" data-testid="text-contribution-result">{message}</p>}

@@ -1,18 +1,20 @@
 // @vitest-environment jsdom
 import { createElement } from 'react';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { setTvLanguage } from './lib/tv-language';
 
-const { complete, member, task, pendingPair } = vi.hoisted(() => ({
+const { complete, member, task, pendingPair, select, shortcut } = vi.hoisted(() => ({
+  select:vi.fn(),
+  shortcut:{current:undefined as undefined|((destination:'tasks'|'rewards'|'goals')=>void)},
   complete: vi.fn(),
   pendingPair: vi.fn<() => any>(() => null),
   member: {id:'child',displayName:'Mia',role:'child',totalPoints:0},
   task: {id:'task',title:'Aufräumen',points:10,requiresApproval:true},
 }));
 
-vi.mock('./hooks/use-remote', () => ({useRemote:vi.fn()}));
+vi.mock('./hooks/use-remote', () => ({useRemote:vi.fn((_scope,_dialog,_back,_initial,_return,onShortcut)=>{shortcut.current=onShortcut;})}));
 vi.mock('lucide-react', () => {
   const Icon = () => null;
   return Object.fromEntries([
@@ -31,9 +33,10 @@ vi.mock('./components/tv-task-board', () => ({
   TvTaskBoard: ({onComplete}:any) => createElement('button', {onClick:()=>onComplete(task)}, 'Aufgabe erledigen'),
 }));
 vi.mock('./components/tv-rewards', () => ({TvRewards:()=>null}));
+vi.mock('./components/tv-goal-contributions', () => ({TvGoalContributions:({goalId,member}:any)=>createElement('div',{'data-testid':'tv-goal-contributions'},`${goalId}:${member.id}`)}));
 vi.mock('./components/tv-skin-card-art', () => ({TvSkinCardArt:()=>null}));
 vi.mock('./components/tv-shopping-list-dialog', () => ({TvShoppingListDialog:()=>null}));
-vi.mock('./hooks/use-tv-family-overview', () => ({useTvFamilyOverview:()=>({data:{date:'2025-01-01',completedToday:2,members:[{memberId:'child',completedToday:2}],goals:[]},isLoading:false,isError:false,refetch:vi.fn()})}));
+vi.mock('./hooks/use-tv-family-overview', () => ({useTvFamilyOverview:()=>({data:{date:'2025-01-01',completedToday:2,members:[{memberId:'child',completedToday:2}],goals:[{id:'goal',title:'Familienausflug',currentPoints:10,targetPoints:100,completed:false}]},isLoading:false,isError:false,refetch:vi.fn()})}));
 vi.mock('./hooks/use-tv-data', () => {
   const query = () => ({data:[],isLoading:false,isFetching:false,refetch:vi.fn()});
   const mutation = () => ({isPending:false,mutateAsync:vi.fn()});
@@ -44,7 +47,7 @@ vi.mock('./hooks/use-tv-data', () => {
     useTasks:query,useAppointments:query,useTaskCategoryNames:()=>({data:{},isError:false}),
     useSkins:()=>({data:{skins:[]}}),usePairPoll:()=>({}),
     useCompleteTask:()=>({isPending:false,mutateAsync:complete}),
-    useDiscoverSkin:mutation,useEquipSkin:mutation,useStartPair:mutation,useSelectMember:mutation,useUnpair:mutation,
+    useDiscoverSkin:mutation,useEquipSkin:mutation,useStartPair:mutation,useSelectMember:()=>({isPending:false,mutateAsync:select}),useUnpair:mutation,
   };
 });
 
@@ -52,6 +55,9 @@ beforeEach(() => {
   pendingPair.mockReturnValue(null);
   setTvLanguage('de');
   complete.mockReset();
+  select.mockReset().mockResolvedValue({});
+  member.role='child';
+  shortcut.current=undefined;
   vi.stubGlobal('requestAnimationFrame',(callback:FrameRequestCallback)=>setTimeout(()=>callback(0),0));
   vi.stubGlobal('cancelAnimationFrame',clearTimeout);
   vi.spyOn(window,'scrollTo').mockImplementation(()=>{});
@@ -59,6 +65,62 @@ beforeEach(() => {
 afterEach(() => {cleanup();vi.restoreAllMocks();vi.unstubAllGlobals();});
 
 describe('TV task completion with one confirmation', () => {
+  it('selects a profile before showing goals and reuses it for contributions', async () => {
+    render(createElement(App));
+    fireEvent.click(await screen.findByTestId('button-home-goals'));
+    expect(screen.getByText('Wer ist heute dran?')).toBeTruthy();
+    expect(screen.queryByTestId('tv-family-goals')).toBeNull();
+    fireEvent.click(screen.getByTestId('button-select-member-child'));
+    expect(await screen.findByTestId('tv-family-goals')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('button-select-goal-goal'));
+    expect(await screen.findByTestId('tv-goal-contributions')).toBeTruthy();
+    expect(screen.getByTestId('tv-goal-contributions').textContent).toBe('goal:child');
+    expect(select).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByTestId('button-switch-member'));
+    fireEvent.click(screen.getByTestId('button-select-member-child'));
+    expect(await screen.findByTestId('tv-goal-contributions')).toBeTruthy();
+  });
+  it.each(['child','parent'])('puts goals between rewards and the family button for %s', async role => {
+    member.role=role;
+    render(createElement(App));
+    fireEvent.click(await screen.findByTestId('button-start-family-round'));
+    fireEvent.click(screen.getByTestId('button-select-member-child'));
+    if(role==='parent') {
+      expect(screen.queryByTestId('button-nav-goals')).toBeNull();
+      fireEvent.change(screen.getByTestId('input-parent-pin'),{target:{value:'1234'}});
+      fireEvent.click(screen.getByTestId('button-submit-pin'));
+    }
+    const goals=await screen.findByTestId('button-nav-goals');
+    expect(goals.previousElementSibling?.getAttribute('data-testid')).toBe(role==='parent'?'button-nav-rewards':'button-nav-shop');
+    expect(goals.nextElementSibling?.getAttribute('data-testid')).toBe('button-family-home');
+    fireEvent.click(goals);
+    expect(await screen.findByTestId('tv-family-goals')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('button-switch-member'));
+    expect(screen.getByText('Wer ist heute dran?')).toBeTruthy();
+  });
+  it.each(['tasks','rewards','goals'] as const)('routes the %s color shortcut through profile selection on home', async destination => {
+    render(createElement(App));
+    await screen.findByTestId('tv-family-home');
+    // The real remote hook calls this callback for LG keycodes 403/404/405.
+    act(()=>shortcut.current?.(destination));
+    expect(screen.getByText('Wer ist heute dran?')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('button-select-member-child'));
+    if(destination==='goals') expect(await screen.findByTestId('tv-family-goals')).toBeTruthy();
+    else expect(await screen.findByTestId(destination==='tasks'?'button-nav-tasks':'button-nav-shop')).toBeTruthy();
+  });
+  it('uses the active profile for color shortcuts inside the app',async()=>{
+    render(createElement(App));
+    fireEvent.click(await screen.findByTestId('button-start-family-round'));
+    fireEvent.click(screen.getByTestId('button-select-member-child'));
+    await screen.findByTestId('button-nav-goals');
+    act(()=>shortcut.current?.('goals'));
+    expect(await screen.findByTestId('tv-family-goals')).toBeTruthy();
+    act(()=>shortcut.current?.('rewards'));
+    expect(screen.getByTestId('button-nav-shop').className).toContain('active');
+    act(()=>shortcut.current?.('tasks'));
+    expect(await screen.findByText('Aufgabe erledigen')).toBeTruthy();
+    expect(select).toHaveBeenCalledTimes(1);
+  });
   it('opens the family home first with real progress', async () => {
     render(createElement(App));
     expect(await screen.findByTestId('tv-family-home')).toBeTruthy();

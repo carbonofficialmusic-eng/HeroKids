@@ -12,6 +12,10 @@ function declarations(selector: string) {
 }
 
 describe('TV profile spacing on webOS and modern browsers', () => {
+  it('spaces menu buttons on webOS without unsupported flex gap',()=>{
+    expect(declarations('.top-actions')).toContain('gap:0');
+    expect(declarations('.top-actions>.button')).toContain('margin:6px');
+  });
   it('separates the points trophy from its label on webOS without a doubled modern-browser gap', () => {
     expect(declarations('.dashboard-points-title')).toContain('gap:0');
     expect(declarations('.dashboard-points-title > svg')).toContain('margin-right:12px');

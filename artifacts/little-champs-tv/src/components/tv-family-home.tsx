@@ -35,10 +35,10 @@ export function TvFamilyHome({familyName,members,overview,loading,error,onRetry,
         <span>Profil auswählen</span><kbd aria-hidden="true">OK</kbd>
       </button>
     </div>
-    <div className="tv-home-tiles">
-      <button className="tv-home-tile" onClick={onTasks} data-testid="button-home-tasks"><span className="tv-home-tile-icon"><ListChecks size={34}/></span><span className="tv-home-tile-text"><strong>Aufgaben</strong><small>Profil wählen und loslegen</small></span><ArrowRight size={26}/></button>
-      <button className="tv-home-tile" onClick={onRewards} data-testid="button-home-rewards"><span className="tv-home-tile-icon gold"><Gift size={34}/></span><span className="tv-home-tile-text"><strong>Belohnungen</strong><small>Punkte gegen Wünsche tauschen</small></span><ArrowRight size={26}/></button>
-      <button className="tv-home-tile" onClick={onGoals} data-testid="button-home-goals"><span className="tv-home-tile-icon rose"><Target size={34}/></span><span className="tv-home-tile-text"><strong>Familienziel</strong><small>Gemeinsam auf etwas sparen</small></span><ArrowRight size={26}/></button>
+    <div className="tv-home-tiles" data-remote-row>
+      <button className="tv-home-tile" onClick={onTasks} data-testid="button-home-tasks" data-remote-color="red"><span className="tv-home-tile-icon red"><ListChecks size={34}/></span><span className="tv-home-tile-text"><strong>Aufgaben</strong><small>Profil wählen und loslegen · Rot</small></span><ArrowRight size={26}/></button>
+      <button className="tv-home-tile" onClick={onRewards} data-testid="button-home-rewards" data-remote-color="green"><span className="tv-home-tile-icon green"><Gift size={34}/></span><span className="tv-home-tile-text"><strong>Belohnungen</strong><small>Punkte gegen Wünsche tauschen · Grün</small></span><ArrowRight size={26}/></button>
+      <button className="tv-home-tile" onClick={onGoals} data-testid="button-home-goals" data-remote-color="yellow"><span className="tv-home-tile-icon yellow"><Target size={34}/></span><span className="tv-home-tile-text"><strong>Familienziele</strong><small>Gemeinsam auf etwas sparen · Gelb</small></span><ArrowRight size={26}/></button>
     </div>
   </section>;
 }
@@ -46,7 +46,7 @@ export function TvFamilyHome({familyName,members,overview,loading,error,onRetry,
 /** Family-wide progress; spending points requires a PIN-gated profile selection first. */
 export function TvFamilyGoals({overview,loading,error,onRetry,onBack,onContribute}:{overview?:TvFamilyOverview;loading:boolean;error:boolean;onRetry:()=>void;onBack:()=>void;onContribute:(goalId:string)=>void}) {
   return <section className="tv-goals" aria-labelledby="tv-goals-title" data-testid="tv-family-goals">
-    <h1 id="tv-goals-title">Familienziel</h1>
+    <h1 id="tv-goals-title">Familienziele</h1>
     {loading ? <div className="tv-goal-list"><div className="skeleton"/></div> :
      error || !overview ? <div className="empty"><h2>Ziele konnten nicht geladen werden</h2><button className="button" onClick={onRetry} data-testid="button-retry-goals">Erneut versuchen</button></div> :
      !overview.goals.length ? <div className="empty"><Target size={42}/><h2>Noch kein Familienziel</h2><p>Familienziele legt ihr in der Handy-App an.</p></div> :

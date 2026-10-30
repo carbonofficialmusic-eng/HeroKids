@@ -994,3 +994,17 @@ mtime_ms = 1793368673966
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/8d037f2f-37d0-42fb-9cb9-81a1e15f8026/6f03c03a-27eb-423e-8936-4d7d5fa68da9"
 storage_version_token = "1793368688554798"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "E3_cwtLsuHUgXsAobkYDt"
+uri = "file://artifacts/little-champs-tv/dist/net.littlechamps.app.tv_1.0.68_all.zip"
+type = "unspecified"
+title = "TV-Update 1.0.68"
+description = "Familienziele mit Profilwahl, Menüabstände, korrigierte Pfeilnavigation und rote/grüne/gelbe Fernbedienungstasten."
+logical_id = "135676cc-2b20-4944-8d49-84fe1ba9e77b"
+content_hash = "sha256:e4a9de44ae66d72c0c4729e9b27d12eeaffba1849b62374060b0972000db8682"
+size = 28965654
+mtime_ms = 1793369522314
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/135676cc-2b20-4944-8d49-84fe1ba9e77b/12358718-a072-4039-946b-3197ac8d14c6"
+storage_version_token = "1793369537023132"
+content_type = "application/octet-stream"

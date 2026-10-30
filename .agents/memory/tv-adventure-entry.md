@@ -3,7 +3,7 @@ name: TV welcome and daily family home
 description: User's adventure-first reference and distinction between initial pairing and daily TV startup.
 ---
 
-Separate TV startup into an initial welcome/phone-approval journey and a daily family home. Returning families must not repeat pairing. The daily home greets the family, shows their avatars and real today's progress, offers “Profil auswählen”, and links to Aufgaben, Belohnungen and Familienziel. Describe the real count as “{Anzahl} Aufgaben heute gemeinsam geschafft”, never hardcode the example count of seven.
+Separate TV startup into an initial welcome/phone-approval journey and a daily family home. Returning families must not repeat pairing. The daily home greets the family, shows their avatars and real today's progress, offers “Profil auswählen”, and links to Aufgaben, Belohnungen and Familienziele. Describe the real count as “{Anzahl} Aufgaben heute gemeinsam geschafft”, never hardcode the example count of seven.
 
 **Why:** The user wants the family home rather than repeated connection instructions for everyday use, and explicitly renamed its primary action to “Profil auswählen” on 2026-10-30.
 
@@ -20,3 +20,9 @@ The adventure scenery must also cover startup before the family session is known
 **Why:** The user reported seeing the old opening background even after the new home was installed; startup is a separate visible phase.
 
 **How to apply:** When changing entry artwork, check every loading gate and the initial HTML as well as the settled home. Keep login persistence and encryption unchanged.
+
+Use the plural “Familienziele” for navigation. From the family home, all three activity cards first open “Wer ist heute dran?”; goals then reuse the selected profile for contributions. Inside a profile, goals belongs between rewards and “Zur Familie” in the menu.
+
+**Why:** The user explicitly requested the same profile-first entry for goals as for tasks and rewards.
+
+**How to apply:** Preserve parent PIN checks. Color shortcuts match the cards: red opens tasks, green rewards, yellow family goals. Home shortcuts require profile selection; within an open profile they navigate directly. Never let them dismiss or bypass a PIN or confirmation dialog.

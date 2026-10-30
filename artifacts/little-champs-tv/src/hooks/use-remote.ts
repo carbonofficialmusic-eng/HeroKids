@@ -2,7 +2,11 @@ import { useEffect, useRef } from 'react';
 import { rememberFocus, resolveFocus, remoteSelector as selector, type FocusLocation } from '../lib/tv-focus';
 
 /** Spatial focus navigation for TV remotes, including read-only task cards as scroll stops. */
-export function useRemote(scope: string, dialogOpen: boolean, onBack: () => void, initialDialogFocus?: string, returnFocus?: string) {
+export type TvColorShortcut = 'tasks' | 'rewards' | 'goals';
+
+export function useRemote(scope: string, dialogOpen: boolean, onBack: () => void, initialDialogFocus?: string, returnFocus?: string, onColorShortcut?: (destination: TvColorShortcut) => void) {
+  const shortcutRef = useRef(onColorShortcut);
+  shortcutRef.current = onColorShortcut;
   const backRef = useRef(onBack);
   backRef.current = onBack;
   const locations = useRef(new Map<string, FocusLocation>());
@@ -101,6 +105,15 @@ export function useRemote(scope: string, dialogOpen: boolean, onBack: () => void
       const key = ({13:'Enter',37:'ArrowLeft',38:'ArrowUp',39:'ArrowRight',40:'ArrowDown',461:'Back'} as Record<number,string>)[event.keyCode] ?? event.key;
       // webOS sends 461 for Back; the local preview also accepts Escape.
        const editing = document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement;
+       const shortcut = ({403:'tasks',404:'rewards',405:'goals'} as const)[event.keyCode as 403|404|405]
+         ?? ({ColorF0Red:'tasks',ColorF1Green:'rewards',ColorF2Yellow:'goals'} as Record<string,TvColorShortcut>)[event.key];
+       if (shortcut) {
+         if (!dialogRef.current && !editing && shortcutRef.current) {
+           event.preventDefault();
+           shortcutRef.current(shortcut);
+         }
+         return;
+       }
        if (key === 'Backspace' && editing) return;
        if (event.keyCode === 461 || key === 'Back' || key === 'Escape' || key === 'Backspace' || key === 'BrowserBack' || key === 'GoBack' || key === 'XF86Back') {
         event.preventDefault(); backRef.current(); return;
@@ -125,6 +138,17 @@ export function useRemote(scope: string, dialogOpen: boolean, onBack: () => void
       const rect = active.getBoundingClientRect();
       const originX = rect.left + rect.width / 2, originY = rect.top + rect.height / 2;
       const direction = key.slice(5);
+       // Wide home tiles must move along their row, not to a geometrically
+       // closer button above them. Also keeps header navigation predictable.
+       const row = !dialogOpen && (key === 'ArrowLeft' || key === 'ArrowRight') ? active.closest('[data-remote-row]') : null;
+       if (row) {
+         const stops = candidates.filter(el => row.contains(el));
+         const index = stops.indexOf(active);
+         const neighbor = stops[index + (key === 'ArrowRight' ? 1 : -1)];
+         neighbor?.focus({preventScroll:true});
+         neighbor?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+         return;
+       }
        // On the task board, vertical remote navigation follows visible DOM order.
        // Spatial scoring can otherwise jump from one wide category heading to
        // the next, skipping the cards between them.

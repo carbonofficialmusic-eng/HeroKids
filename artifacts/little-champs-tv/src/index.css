@@ -35,7 +35,8 @@ button:focus,input:focus,.remote-focused {outline:5px solid #f5ad36!important;ou
 .tv {min-height:100dvh; padding:clamp(22px,3.2vw,64px) clamp(28px,5.6vw,110px) 58px; background:radial-gradient(circle at 92% 0%,#d6eeed 0,transparent 34%),radial-gradient(circle at 8% 100%,#fce8cf 0,transparent 30%),#f1f5f2}
 .topbar {display:flex;align-items:center;justify-content:space-between;gap:28px;padding-bottom:24px;border-bottom:2px solid #d9e5e4}
 .brand {display:flex;align-items:center;gap:16px;min-width:0}.brand img {width:74px;height:74px;object-fit:contain}.brand strong {font:700 30px 'Trebuchet MS',sans-serif;color:#075b78}.brand small {display:block;color:#69828a;font-size:14px;letter-spacing:.17em;text-transform:uppercase}
-.top-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.top-actions {display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:flex-end}
+.top-actions>.button {margin:6px}
 .button {border:2px solid #c7dadd;background:#fffdf8;color:#234252;border-radius:16px;min-height:56px;padding:12px 22px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .16s,opacity .16s;box-shadow:0 5px 0 #d6e4e3;text-decoration:none}
 .button:hover:not(:disabled) {transform:translateY(-2px)}.button:active:not(:disabled) {transform:translateY(3px)}
 .code-key:focus,.code-key:hover:not(:disabled) {background:#ffca58;color:#173b4b;border-color:#b87900;transform:scale(1.08)}
@@ -494,7 +495,7 @@ h1,h2,h3,.member-card strong,.task h3 {color:#f7fbff}
 .tv-home-tile:last-child {margin-right:0}
 .tv-home-tile:focus {background:rgba(28,44,104,.95)}
 .tv-home-tile-icon {flex:none;display:grid;place-items:center;width:4.4vw;height:4.4vw;border-radius:1vw;background:#1f5fa8;color:#fff;margin-right:1.2vw}
-.tv-home-tile-icon.gold {background:#c9861a}.tv-home-tile-icon.rose {background:#b8457a}
+.tv-home-tile-icon.red {background:#d63f49}.tv-home-tile-icon.green {background:#21834b}.tv-home-tile-icon.yellow {background:#f5cc35;color:#352b09}
 .tv-home-tile-text {flex:1;min-width:0}
 .tv-home-tile-text strong {display:block;font:600 2vw Fredoka,sans-serif}
 .tv-home-tile-text small {display:block;margin-top:.2vw;font-size:1.2vw;color:#c8d1f5}
