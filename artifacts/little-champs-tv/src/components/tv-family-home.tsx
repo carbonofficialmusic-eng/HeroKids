@@ -30,8 +30,8 @@ export function TvFamilyHome({familyName,members,overview,loading,error,onRetry,
           {(()=>{const st = ready ? stats.get(m.id) : undefined;
             const pts = ready && typeof st?.totalPoints === 'number' ? st.totalPoints : m.totalPoints;
             return <span className="tv-home-member-stats">
-              <span className="tv-home-stat points" data-testid={`text-member-points-${m.id}`} aria-label={tvText('Verfügbar: {0} Punkte',[num(pts)])}><Trophy size={16}/><b>{num(pts)}</b><em>{tvText('Punkte')}</em></span>
-              <span className="tv-home-stat stars" data-testid={`text-member-stars-${m.id}`} aria-label={tvText('Gefundene Sterne')}><Star size={16}/><b>{num(st?.starsFound)}/{num(st?.totalStars)}</b><em>{tvText('Sterne')}</em></span>
+              <span className="tv-home-stat points" data-testid={`text-member-points-${m.id}`} aria-label={tvText('Verfügbar: {0} Punkte',[num(pts)])}><Trophy size={16} aria-hidden="true"/><b>{num(pts)}</b></span>
+              <span className="tv-home-stat stars" data-testid={`text-member-stars-${m.id}`} aria-label={`${tvText('Gefundene Sterne')}: ${num(st?.starsFound)}/${num(st?.totalStars)}`}><Star size={16} aria-hidden="true"/><b>{num(st?.starsFound)}/{num(st?.totalStars)}</b></span>
             </span>;})()}
           {ready && <small data-testid={`text-member-today-${m.id}`}>{tvText('{0} heute',[stats.get(m.id)?.completedToday ?? 0])}</small>}
         </li>)}

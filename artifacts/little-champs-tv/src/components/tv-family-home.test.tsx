@@ -24,16 +24,20 @@ function home(props:Partial<Parameters<typeof TvFamilyHome>[0]>={}){
 describe('TV family home profile information and four shortcuts',()=>{
   it('shows each real balance, stars out of 48, and daily progress, including zero values',()=>{
     home();
-    expect(screen.getByTestId('text-member-points-kid').textContent).toBe('150Punkte');
-    expect(screen.getByTestId('text-member-stars-kid').textContent).toBe('7/48Sterne');
-    expect(screen.getByTestId('text-member-points-parent').textContent).toBe('0Punkte');
-    expect(screen.getByTestId('text-member-stars-parent').textContent).toBe('0/48Sterne');
+    expect(screen.getByTestId('text-member-points-kid').textContent).toBe('150');
+    expect(screen.getByTestId('text-member-stars-kid').textContent).toBe('7/48');
+    expect(screen.getByTestId('text-member-points-parent').textContent).toBe('0');
+    expect(screen.getByTestId('text-member-stars-parent').textContent).toBe('0/48');
+    expect(screen.getByTestId('text-member-points-kid').getAttribute('aria-label')).toBe('Verfügbar: 150 Punkte');
+    expect(screen.getByTestId('text-member-stars-kid').getAttribute('aria-label')).toBe('Gefundene Sterne: 7/48');
+    expect(screen.getByTestId('text-member-points-kid').parentElement).toBe(screen.getByTestId('text-member-stars-kid').parentElement);
+    expect(screen.getByTestId('text-member-today-kid').previousElementSibling).toBe(screen.getByTestId('text-member-stars-kid').parentElement);
     expect(screen.getByTestId('text-member-today-kid').textContent).toBe('2 heute');
   });
   it.each([{loading:true},{error:true},{overview:undefined}])('does not invent zero star counts before stats are available: %o',props=>{
     home(props);
     expect(screen.getByTestId('text-member-stars-kid').textContent).toContain('–/–');
-    expect(screen.getByTestId('text-member-points-kid').textContent).toBe('120Punkte');
+    expect(screen.getByTestId('text-member-points-kid').textContent).toBe('120');
   });
   it('handles an older server response without inventing stars',()=>{
     home({overview:{...overview,members:[{memberId:'kid',completedToday:2}]}});

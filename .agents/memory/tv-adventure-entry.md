@@ -27,8 +27,8 @@ Use the plural “Familienziele” for navigation. From the family home, all fou
 
 **How to apply:** Preserve parent PIN checks. Color shortcuts match the cards: red opens tasks, green rewards, yellow family goals, blue Character Skins. Home shortcuts require profile selection; within an open profile they navigate directly. Never let them dismiss or bypass a PIN or confirmation dialog.
 
-The family start screen shows available points and found stars out of 48 alongside every member's daily completions. Keep all four colored activity cards below, making the buttons compact if needed.
+The family start screen shows profiles in rows of four (eight profiles form 4+4), never one long row. Under each name, show one compact row with points icon + balance and star icon + found/48, without visible “Punkte”/“Sterne” labels; daily task count goes on the following row. Keep “Profil auswählen” compact and all four colored activity cards below.
 
-**Why:** The user wants the daily home to provide useful family information before choosing a profile, not merely act as a launcher.
+**Why:** The user wants useful family information before choosing a profile and explicitly corrected the long single-row layout and redundant stat labels.
 
 **How to apply:** Use real per-member balances and discoveries; loading/error states must not invent zeroes. Preserve a readable TV layout and show the family's profiles without hiding their stats under the action buttons.

@@ -1036,3 +1036,17 @@ mtime_ms = 1793372629303
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/1714bf79-73a0-4cb3-83c7-9dc521383d15/8724879c-bda9-47e9-b598-a8ac2b045d64"
 storage_version_token = "1793372650325179"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "4DG9p6b5RKwghKexS-f70"
+uri = "file://artifacts/little-champs-tv/dist/net.littlechamps.app.tv_1.0.71_all.zip"
+type = "unspecified"
+title = "TV-Update 1.0.71"
+description = "Profile wieder 4 + 4, Punkte und Sterne kompakt nebeneinander ohne Text, heutige Aufgaben darunter und kleinerer Profilwahl-Button."
+logical_id = "595795bd-0014-4fa2-8904-bdce790993e1"
+content_hash = "sha256:8cd5fcfe8d3b24e54bcaa339ddd6559f37de5fddd3aa589c7e65396c75e00c5d"
+size = 28966257
+mtime_ms = 1793373819007
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/595795bd-0014-4fa2-8904-bdce790993e1/29d98443-cb52-4643-baae-5bff62e231cf"
+storage_version_token = "1793373836151494"
+content_type = "application/octet-stream"
