@@ -1078,3 +1078,17 @@ mtime_ms = 1793386670801
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/6c1a5fef-5532-4271-88c6-13cc82a642f3/e1f47c6c-8b02-4619-9b7c-8f07d174de26"
 storage_version_token = "1793386693436853"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "UjBhKWgW9TDUNjWCk6-kN"
+uri = "file://artifacts/little-champs-tv/dist/net.littlechamps.app.tv_1.0.74_all.zip"
+type = "unspecified"
+title = "TV-Update 1.0.74"
+description = "Familienziele: Einzahlungsbestätigung direkt über der Zielliste, ohne zusätzliche Profilseite oder Scrollsprung."
+logical_id = "77821d6c-5d17-4cb0-b3ba-a440f4a61c42"
+content_hash = "sha256:1eea78ae9b58976585933d3f168406c62d7191fa4be6dafd9f52258c63dfa629"
+size = 29508535
+mtime_ms = 1793387477129
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/77821d6c-5d17-4cb0-b3ba-a440f4a61c42/3d0bda0c-69d1-4796-89ce-2edc11b4c3a9"
+storage_version_token = "1793387497455410"
+content_type = "application/octet-stream"

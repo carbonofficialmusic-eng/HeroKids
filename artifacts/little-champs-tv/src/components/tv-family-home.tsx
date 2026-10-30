@@ -51,9 +51,10 @@ export function TvFamilyHome({familyName,members,overview,loading,error,onRetry,
 }
 
 /** Family-wide progress; spending points requires a PIN-gated profile selection first. */
-export function TvFamilyGoals({overview,loading,error,onRetry,onBack,onContribute}:{overview?:TvFamilyOverview;loading:boolean;error:boolean;onRetry:()=>void;onBack:()=>void;onContribute:(goalId:string)=>void}) {
+export function TvFamilyGoals({overview,loading,error,onRetry,onBack,onContribute,message}:{overview?:TvFamilyOverview;loading:boolean;error:boolean;onRetry:()=>void;onBack:()=>void;onContribute:(goalId:string)=>void;message?:string}) {
   return <section className="tv-goals" aria-labelledby="tv-goals-title" data-testid="tv-family-goals">
     <h1 id="tv-goals-title">Familienziele</h1>
+    {message && <p role="status">{message}</p>}
     {loading ? <TvLoadingStatus/> :
      error || !overview ? <div className="empty"><h2>Ziele konnten nicht geladen werden</h2><button className="button" onClick={onRetry} data-testid="button-retry-goals">Erneut versuchen</button></div> :
      !overview.goals.length ? <div className="empty"><Target size={42}/><h2>Noch kein Familienziel</h2><p>Familienziele legt ihr in der Handy-App an.</p></div> :

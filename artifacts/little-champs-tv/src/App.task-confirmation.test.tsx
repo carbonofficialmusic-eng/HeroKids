@@ -34,7 +34,10 @@ vi.mock('./components/tv-task-board', () => ({
   TvTaskBoard: ({onComplete}:any) => createElement('button', {onClick:()=>onComplete(task)}, 'Aufgabe erledigen'),
 }));
 vi.mock('./components/tv-rewards', () => ({TvRewards:()=>null}));
-vi.mock('./components/tv-goal-contributions', () => ({TvGoalContributions:({goalId,member}:any)=>createElement('div',{'data-testid':'tv-goal-contributions'},`${goalId}:${member.id}`)}));
+vi.mock('./components/tv-goal-contributions', () => ({TvGoalContributions:({goalId,member,dialogOnly,onBack}:any)=>createElement('section',{},
+  createElement('div',{'data-testid':'tv-goal-contributions','data-dialog-only':String(!!dialogOnly)},`${goalId}:${member.id}`),
+  createElement('button',{'data-testid':'cancel-contribution',onClick:onBack},'Abbrechen'),
+)}));
 vi.mock('./components/tv-skin-card-art', () => ({TvSkinCardArt:()=>null}));
 vi.mock('./components/tv-shopping-list-dialog', () => ({TvShoppingListDialog:()=>null}));
 vi.mock('./hooks/use-tv-family-overview', () => ({useTvFamilyOverview:()=>({data:{date:'2025-01-01',completedToday:2,members:[{memberId:'child',completedToday:2}],goals:[{id:'goal',title:'Familienausflug',currentPoints:10,targetPoints:100,completed:false}]},isLoading:false,isError:false,refetch:vi.fn()})}));
@@ -128,6 +131,24 @@ describe('TV task completion with one confirmation', () => {
     fireEvent.click(screen.getByTestId('button-switch-member'));
     fireEvent.click(screen.getByTestId('button-select-member-child'));
     expect(await screen.findByTestId('tv-goal-contributions')).toBeTruthy();
+  });
+  it('opens contribution confirmation over the unchanged goal list without dashboard headers or scroll resets',async()=>{
+    render(createElement(App));
+    fireEvent.click(await screen.findByTestId('button-home-goals'));
+    fireEvent.click(screen.getByTestId('button-select-member-child'));
+    const list=await screen.findByTestId('tv-family-goals');
+    await act(async()=>{await new Promise(resolve=>setTimeout(resolve,10));});
+    const scrollResets=vi.mocked(window.scrollTo).mock.calls.length;
+    fireEvent.click(screen.getByTestId('button-select-goal-goal'));
+    expect(screen.getByTestId('tv-goal-contributions').getAttribute('data-dialog-only')).toBe('true');
+    expect(screen.getByTestId('tv-family-goals')).toBe(list);
+    expect(screen.queryByTestId('tv-dashboard-profile')).toBeNull();
+    expect(screen.queryByTestId('tv-dashboard-points')).toBeNull();
+    fireEvent.click(screen.getByTestId('cancel-contribution'));
+    expect(screen.queryByTestId('tv-goal-contributions')).toBeNull();
+    expect(screen.getByTestId('tv-family-goals')).toBe(list);
+    await act(async()=>{await new Promise(resolve=>setTimeout(resolve,10));});
+    expect(vi.mocked(window.scrollTo).mock.calls.length).toBe(scrollResets);
   });
   it.each(['child','parent'])('puts goals between rewards and the family button for %s', async role => {
     member.role=role;

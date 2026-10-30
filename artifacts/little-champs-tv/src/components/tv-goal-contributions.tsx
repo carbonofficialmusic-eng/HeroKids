@@ -19,11 +19,12 @@ export function goalContributionState(goal:TvContributionGoal, member:TvMember) 
 }
 
 /** Uses the same fixed amount, period limits and atomic points ledger as the phone app. */
-export function TvGoalContributions({member,goalId,onBack,onDialogChange}:{
+export function TvGoalContributions({member,goalId,onBack,onDialogChange,dialogOnly=false,onSuccess}:{
   member:TvMember; goalId?:string; onBack:()=>void; onDialogChange:(open:boolean)=>void;
+  dialogOnly?:boolean; onSuccess?:()=>void;
 }) {
   const qc=useQueryClient();
-  const [confirm,setConfirm]=useState<TvContributionGoal|null>(null);
+  const [selected,setConfirm]=useState<TvContributionGoal|null>(null);
   const [message,setMessage]=useState('');
   const submitting=useRef(false);
   const initialFocusSet=useRef(false);
@@ -33,6 +34,7 @@ export function TvGoalContributions({member,goalId,onBack,onDialogChange}:{
     queryFn:()=>api<TvContributionGoal[]>('/api/family-goals'),
     refetchInterval:30000, staleTime:0,
   });
+  const confirm=dialogOnly ? goals.data?.find(goal=>goal.id===goalId)??null : selected;
   const contribution=useMutation({
     mutationFn:(id:string)=>api(`/api/family-goals/${encodeURIComponent(id)}/contribute`,'POST',{}),
     onSettled:async()=>{
@@ -44,36 +46,44 @@ export function TvGoalContributions({member,goalId,onBack,onDialogChange}:{
     },
   });
   useEffect(()=>{
-    if (goals.isLoading || initialFocusSet.current) return;
+    if (dialogOnly || goals.isLoading || initialFocusSet.current) return;
     initialFocusSet.current=true;
     const frame=requestAnimationFrame(()=>{
       document.querySelector<HTMLElement>('[data-testid^="button-contribute-"]:not(:disabled)')?.focus();
     });
     return ()=>cancelAnimationFrame(frame);
-  },[goals.isLoading]);
+  },[goals.isLoading,dialogOnly]);
   useEffect(()=>{
-    onDialogChange(!!confirm);
-    if (!confirm) return;
-    const close=()=>{if (!submitting.current) setConfirm(null);};
+    onDialogChange(dialogOnly || !!confirm);
+    if (!dialogOnly && !confirm) return;
+    const close=()=>{if (!submitting.current) {if(dialogOnly)onBack();else setConfirm(null);}};
     window.addEventListener('tv-reward-back',close);
     return ()=>window.removeEventListener('tv-reward-back',close);
-  },[!!confirm,onDialogChange]);
+  },[!!confirm,dialogOnly,onBack,onDialogChange]);
   useEffect(()=>()=>onDialogChange(false),[onDialogChange]);
   useEffect(()=>{
-    if (confirm) return;
+    if (dialogOnly || confirm) return;
     const frame=requestAnimationFrame(()=>{
       const previous=trigger.current;
       if (previous?.isConnected && !previous.hasAttribute('disabled')) previous.focus();
       else document.querySelector<HTMLElement>('[data-testid="button-contribution-back"]')?.focus();
     });
     return ()=>cancelAnimationFrame(frame);
-  },[confirm]);
+  },[confirm,dialogOnly]);
+  useEffect(()=>{
+    if (!dialogOnly || !confirm || goals.isFetching) return;
+    const frame=requestAnimationFrame(()=>{
+      document.querySelector<HTMLElement>('[data-goal-contribute-confirm]:not(:disabled)')?.focus({preventScroll:true});
+    });
+    return ()=>cancelAnimationFrame(frame);
+  },[dialogOnly,!!confirm,goals.isFetching]);
   const contribute=async()=>{
-    if (!confirm || submitting.current) return;
+    if (!confirm || submitting.current || goals.isFetching || goals.isError || goalContributionState(confirm,member)!=='available') return;
     submitting.current=true;
     try {
       await contribution.mutateAsync(confirm.id);
       setMessage(tvText('Punkte eingezahlt.'));
+      if(dialogOnly) {onSuccess?.();onBack();}
     } catch(error) {
       setMessage(error instanceof Error ? error.message : tvText('Keine Verbindung. Bitte erneut versuchen.'));
     } finally {
@@ -81,6 +91,23 @@ export function TvGoalContributions({member,goalId,onBack,onDialogChange}:{
       setConfirm(null);
     }
   };
+  if (dialogOnly) {
+    const state=confirm ? goalContributionState(confirm,member) : undefined;
+    const unavailable=state==='completed' ? tvText('Erreicht') : state==='contributed' ? tvText('Für diesen Zeitraum bereits eingezahlt') : state==='insufficient' ? tvText('Nicht genügend Punkte.') : '';
+    return <div className="overlay"><div className="dialog" role="dialog" aria-modal="true" aria-labelledby="tv-goal-confirm-title">
+      <h2 id="tv-goal-confirm-title">Einzahlung bestätigen</h2>
+      {goals.isLoading ? <TvLoadingStatus/> : goals.isError ? <p role="alert">Ziele konnten nicht geladen werden</p> :
+        confirm ? <><p>{tvText('{0} Punkte von {1} in „{2}“ einzahlen?',[confirm.contributionAmount,member.displayName,confirm.title])}</p>{unavailable && <p role="status">{unavailable}</p>}</> : <p>Kein offenes Familienziel</p>}
+      {message && <p role="alert">{message}</p>}
+      <div className="dialog-actions">
+        <button className="button" disabled={contribution.isPending} onClick={onBack}>Abbrechen</button>
+        {goals.isError ? <button className="button primary" onClick={()=>goals.refetch()}>Erneut versuchen</button> :
+          <button className="button primary" data-goal-contribute-confirm data-testid="button-confirm-contribution"
+            disabled={!confirm || state!=='available' || contribution.isPending || goals.isFetching}
+            onClick={contribute}>{contribution.isPending ? tvText('Wird eingezahlt…') : tvText('Einzahlen')}</button>}
+      </div>
+    </div></div>;
+  }
   const visible=(goals.data??[]).filter(g=>g.id===goalId || (!goalId && g.isActive));
   return <section className="tv-goals" data-testid="tv-goal-contributions">
     <h1>Familienziele</h1>

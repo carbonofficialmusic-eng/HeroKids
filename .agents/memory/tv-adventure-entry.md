@@ -44,3 +44,9 @@ Keep family-goal cards on the left and compact enough to avoid covering the trip
 **Why:** Photos from the real TV showed wide goal cards obscuring the car/family and two dark placeholder boxes flashing across the adventure scene at startup. The user also asked to address the same phenomenon elsewhere in the TV app.
 
 **How to apply:** Preserve real data, retries and authentication checks; improve loading presentation without artificially delaying startup or bypassing session initialization.
+
+An “Einzahlen” action on the TV family-goals overview opens the contribution confirmation directly over that same list. Do not introduce an intermediate personal dashboard or move the list's scroll position.
+
+**Why:** The user identified the extra contribution page and its large profile/points header as an unnecessary step that pushed the selected goal down the screen.
+
+**How to apply:** Keep the selected profile and parent PIN protection; fetch current eligibility in the confirmation, require explicit approval before spending, and return focus to the original goal when closing.
