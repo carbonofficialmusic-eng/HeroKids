@@ -298,10 +298,23 @@
       "date": "2026-10-31",
       "app_version": "1.0.74",
       "result": "OPEN",
-      "source": "Owner explicitly answered that this test has not yet been performed.",
-      "scope": "Pending: change the family language on the phone to English and verify automatic TV adoption without manual reload or new pairing, readable system text and unchanged user-authored content.",
+      "source": "Owner subsequently confirmed automatic language adoption in response to the requested English-switch test. The remaining combined checks have not been confirmed.",
+      "scope": "Automatic language adoption is separately recorded as PASS below. This combined test remains OPEN for English readability, preservation of user-authored text and switching back to German.",
       "not_covered": [
-        "Automatic English language adoption",
+        "English layouts and system-text readability",
+        "User-authored content preservation during language change",
+        "Switching back to German",
+        "Other supported languages"
+      ]
+    },
+    {
+      "test": "automatic_english_family_language_adoption",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation: the language changed automatically, following the instruction to change the family language on the phone to English while the TV app remained open.",
+      "scope": "Automatic adoption of the requested family-language change on the physical TV. No manual reload was reported; exact timing was not measured.",
+      "not_covered": [
         "English layouts and system-text readability",
         "User-authored content preservation during language change",
         "Switching back to German",
