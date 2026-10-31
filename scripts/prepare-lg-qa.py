@@ -19,12 +19,16 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "generated-artifacts/lg-qa"
+LEGACY_OUT = ROOT / "generated-artifacts/lg-qa"
 spec = importlib.util.spec_from_file_location("qa_content", ROOT / "scripts/lg-qa-content.py")
 content = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(content)
-DATE = "2026-10-30"
+DATE = "2026-10-31"
 VERSION = json.loads((ROOT / "artifacts/little-champs-tv/webos/appinfo.json").read_text())["version"]
+OUT = LEGACY_OUT / VERSION
+evidence_spec = importlib.util.spec_from_file_location("qa_evidence", ROOT / "scripts/lg-qa-evidence.py")
+evidence = importlib.util.module_from_spec(evidence_spec)
+evidence_spec.loader.exec_module(evidence)
 ORIGIN = "https://herokids.app"  # Verified via deployment metadata for this preparation.
 OUT.mkdir(parents=True, exist_ok=True)
 NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
@@ -52,6 +56,29 @@ def prepare_checklist():
     workbook = load_workbook(source, read_only=True)
     replacements = {}
     report = []
+    with zipfile.ZipFile(source) as z:
+        styles = ET.fromstring(z.read("xl/styles.xml"))
+    fills = styles.find(Q("fills"))
+    fill_id = len(fills)
+    fill = ET.SubElement(fills, Q("fill"))
+    pattern = ET.SubElement(fill, Q("patternFill"), patternType="solid")
+    ET.SubElement(pattern, Q("fgColor"), rgb="FFFFF2CC")
+    ET.SubElement(pattern, Q("bgColor"), indexed="64")
+    fills.set("count", str(len(fills)))
+    cell_styles = styles.find(Q("cellXfs"))
+    open_styles = {}
+
+    def highlight_open(root, address):
+        cell = root.find(f".//{Q('c')}[@r='{address}']")
+        original_style = int(cell.get("s", "0"))
+        if original_style not in open_styles:
+            highlighted = deepcopy(cell_styles[original_style])
+            highlighted.set("fillId", str(fill_id))
+            highlighted.set("applyFill", "1")
+            open_styles[original_style] = len(cell_styles)
+            cell_styles.append(highlighted)
+        cell.set("s", str(open_styles[original_style]))
+
     for index, sheet in enumerate(workbook):
         path = f"xl/worksheets/sheet{index + 1}.xml"
         with zipfile.ZipFile(source) as z:
@@ -74,8 +101,13 @@ def prepare_checklist():
                 label = str(row[5].value or "")
             patch_cell(root, f"{result_col}{physical_row}", result)
             patch_cell(root, f"{comment_col}{physical_row}", f"Little Champs TV {VERSION} draft ({DATE}). {comment}")
+            if result is None:
+                highlight_open(root, f"{result_col}{physical_row}")
+                highlight_open(root, f"{comment_col}{physical_row}")
             report.append({"sheet": sheet.title, "number": number, "result": result or "OPEN", "label": label, "comment": comment})
         replacements[path] = ET.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True)
+    cell_styles.set("count", str(len(cell_styles)))
+    replacements["xl/styles.xml"] = ET.tostring(styles, xml_declaration=True, encoding="UTF-8", standalone=True)
     dest = OUT / f"Little_Champs_TV_{VERSION}_Self_Checklist_DRAFT.xlsx"
     with zipfile.ZipFile(source) as original, zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as target:
         for item in original.infolist():
@@ -152,6 +184,10 @@ def table(slide, x, y, widths, rows, row_height=.45, size=12):
                 p.font.size = Pt(size)
                 p.font.color.rgb = rgb("FFFFFF" if r == 0 else NAVY)
                 p.font.bold = r == 0
+            if r > 0 and ("OPEN" in str(value) or "must be confirmed" in str(value)):
+                cell.fill.fore_color.rgb = rgb("FFF2CC")
+                for p in cell.text_frame.paragraphs:
+                    p.font.color.rgb = rgb("9C3B00")
     return sh
 
 
@@ -211,7 +247,11 @@ def redacted_photo():
 
 
 def prepare_presentation():
-    source = next((OUT / "source-converted").glob("*.pptx"))
+    source = next((LEGACY_OUT / "source-converted").glob("*.pptx"))
+    photos = json.loads((OUT / "photo-evidence.json").read_text())
+    by_key = {photo["key"]: photo for photo in photos}
+    def photo_path(key):
+        return OUT / by_key[key]["file"]
     # LibreOffice's legacy-PPT conversion uses a non-standard core-properties
     # relationship URI. Normalize it before python-pptx adds/edits metadata;
     # otherwise two parts with the same docProps/core.xml name are emitted.
@@ -235,7 +275,7 @@ def prepare_presentation():
         ("App version / ID", f"{VERSION} / net.littlechamps.app.tv"),
         ("Submission date", "OPEN — enter the actual submission date"),
         ("Developer / contact", "Little Champs — legal seller name and support email must be confirmed"),
-        ("Document status", "Draft. Reviewer access, device evidence and actual tests are incomplete."),
+        ("Document status", "Draft. All six requested photo groups supplied; reviewer access, device metadata and actual tests remain OPEN."),
     ], .53, 14)
     text(original[0], .7, 6.04, 9.2, .65, "Prepared from the supplied LG UX Scenario 4.3 template. This is not an LG approval, a completed checklist or permission to submit.", 14, color="B14D00")
 
@@ -245,8 +285,8 @@ def prepare_presentation():
         "2. Document history",
         "3. Evidence and numbered-control convention",
         "4. Pairing / detailed reviewer login",
-        "5. Main pages: start screen and child task board",
-        "6. Member selection, tasks, skins, shop, chest and parent approvals",
+        "5. Main pages: welcome, family home and child task board",
+        "6. Profiles/PIN, tasks, skins, rewards, approvals and family goals",
         "7. Paid content / household points",
         "8. In-app advertising and multimedia",
         "Appendix: outstanding submission requirements",
@@ -272,46 +312,76 @@ def prepare_presentation():
     frame(original[3], "2. Document History")
     table(original[3], .3, 1.1, [1.4, 1.0, 2.6, 5.2], [
         ("Prepared", "App ver.", "Document", "Contents / status"),
-        (DATE, VERSION, "UX Scenario draft", "Replaced LG sample material with Little Champs TV flows; identified missing views and reviewer access."),
-        ("OPEN", VERSION, "Final submission", "Record completed physical-device tests, attach clean final views and confirm contact / account details."),
+        (DATE, VERSION, "Updated UX draft", "25 owner-supplied TV photos added with opaque privacy masks; family home, role-specific rewards, goal deposits and encrypted credentials documented."),
+        ("OPEN", VERSION, "Final submission", "Record actual physical-device test results; confirm installed build, reviewer access, device metadata and seller details."),
     ], .9, 13)
-    text(original[3], .4, 4.55, 9.9, 1.5, "The user's physical-TV photo demonstrates a running child dashboard only. No unsupported Pass results, device model, firmware, submission date or reviewer credentials have been invented.", 18)
+    text(original[3], .4, 4.55, 9.9, 1.5, "All six requested UX photo groups are covered. The document targets 1.0.74; the installed version is not readable in the photos and still needs confirmation. No Pass, TV model, firmware, submission date or reviewer credentials have been invented.", 18)
 
     frame(original[4], "3. Page Description Convention", "How to read this preparation")
     table(original[4], .3, 1.3, [2.25, 7.95], [
         ("Marker", "Meaning"),
-        ("Numbered orange dots", "An actual control or display area on the accompanying image, described in the right-hand table."),
-        ("IMAGE REQUIRED", "A real app view still needs to be captured. No fabricated interface image is substituted."),
-        ("Browser preview", "Rendered from the TV web app; supports UX explanation, not proof of hardware behavior."),
-        ("Physical-TV photo", "User-supplied device view with identifying text redacted. Exact version/model/firmware remain unconfirmed."),
+        ("No. / description", "Numbered descriptions explain actual controls; numbers are explanatory, not test results."),
+        ("Photo evidence", "25 real TV photos supplied on 31 Oct 2026. The six agreed UX image groups are covered."),
+        ("Privacy masks", "Opaque blocks hide names, pairing code and private proof content. Original UI is not redrawn. EXIF is removed."),
+        ("Physical-TV photo", "Photographed device view, not a direct screenshot or guaranteed store asset. Installed version/model/firmware remain OPEN."),
         ("OPEN / blank result", "Test or information is incomplete. Not a Pass and not ready for final QA submission."),
         ("N/A", "A genuinely absent feature with an explicit reason; not a way to hide an untested applicable item."),
     ], .65, 13)
 
-    screen(original[5], content.SCREENS["login_code"])
-    screen(original[6], content.SCREENS["start"], OUT / "login-browser-preview.jpg",
-           [(1, 380, 80), (2, 1665, 660), (3, 780, 720)])
-    screen(original[7], content.SCREENS["tasks"], redacted_photo(),
-           [(1, 220, 370), (2, 480, 360), (3, 700, 170), (4, 230, 550), (5, 445, 680)])
+    screen(original[5], content.SCREENS["login_code"], photo_path("login_code"))
+    screen(original[6], content.SCREENS["start"], photo_path("start"))
+    screen(original[7], content.SCREENS["tasks"], photo_path("tasks"))
 
     frame(original[8], "6. Sub Page Description", "Navigation / reviewer path")
     paths = [
-        ("Unpaired TV", "Start connecting > code > phone approval by family creator"),
-        ("Member selector", "Choose child > child dashboard / choose parent > PIN > parent dashboard"),
-        ("Child functions", "Tasks > confirmation / shopping list / appointment; Skins; Shop; Chest"),
-        ("Parent functions", "Tasks; Skins; Approvals > proof review > decision; Reward decisions"),
+        ("Unpaired TV", "Connect TV > code > phone approval by family creator > family home"),
+        ("Family home", "Daily progress and profiles; choose destination/profile, then parent PIN where applicable"),
+        ("Child functions", "Tasks > one confirmation / shopping list / phone-photo notice; Skins with left-side detail; Shop; Chest"),
+        ("Parent functions", "Task/photo approvals; reward fulfillment decisions. No separate child-chest fulfillment dialog."),
         ("Back behavior", "Close current dialog / return from inner page; entry/member selector > webOS Home"),
         ("Logout", "Confirm TV logout > revoke family session > return to pairing"),
     ]
     table(original[8], .35, 1.25, [2.0, 8.1], [("Location", "Next state / expected operation")] + paths, .66, 14)
     text(original[8], .4, 6.1, 10.0, .6, "Hardware checks remain open for all transition details. Review ordinary remote, Magic Remote pointer, focus retention and cancellation separately.", 13)
-    screen(original[9], content.SCREENS["parent"])
-    screen(original[10], content.SCREENS["task_dialog"])
+    screen(original[9], content.SCREENS["parent"], photo_path("parent"))
+    screen(original[10], content.SCREENS["task_dialog"], photo_path("task_dialog"))
     extras = []
     for key in ("skins", "shop", "chest", "approvals"):
         slide = prs.slides.add_slide(original[10].slide_layout)
-        screen(slide, content.SCREENS[key])
+        screen(slide, content.SCREENS[key], photo_path(key))
         extras.append(slide)
+    used = {"login_code", "start", "tasks", "parent", "task_dialog", "skins", "shop", "chest", "approvals"}
+    for photo in photos:
+        if photo["key"] in used:
+            continue
+        slide = prs.slides.add_slide(original[10].slide_layout)
+        if photo["key"] == "family_home":
+            screen(slide, content.SCREENS["family_home"], OUT / photo["file"])
+            extras.append(slide)
+            continue
+        frame(slide, "6. Sub Page Description", photo["caption"])
+        image_fit(slide, OUT / photo["file"], x=.3, y=1.27, w=7.5, h=5.35)
+        notes = [
+            ("Evidence", f"Photo IMG_{photo['photo']}"),
+            ("Source", "Physical LG TV; supplied 31 Oct 2026"),
+            ("Privacy", "Opaque masks; no EXIF; no UI reconstruction"),
+            ("Build / device", "OPEN: confirm installed version, model and firmware"),
+            ("Test result", "OPEN: a still photo does not prove full behavior"),
+        ]
+        table(slide, 7.94, 1.27, [.83, 1.78], notes, .94, 10)
+        text(slide, .35, 6.67, 10, .3, f"Photo evidence only. {photo['caption']}.", 10)
+        extras.append(slide)
+    security = prs.slides.add_slide(original[10].slide_layout)
+    frame(security, "6. Sub Page Description", "Credential storage and current interaction rules")
+    table(security, .35, 1.25, [2.2, 7.9], [
+        ("Topic", "Implementation / verification boundary"),
+        ("TV credentials", "AES-256-GCM ciphertext in IndexedDB; separate non-exportable CryptoKey. No fixed bundled encryption key and no plaintext fallback."),
+        ("Security limitation", "Software encryption, not hardware-backed protection on webOS 5. OPEN: verify persistence, migration, restart, revocation and logout on the physical device."),
+        ("Skin details", "The detail / fitting preview is displayed to the left of the gallery; it is included in the gallery photo. Ordinary equip/reveal actions stay quiet unless a star is found."),
+        ("Reward fulfillment", "Shop redemption uses earned household points. Acquired rewards appear in the chest; only parents confirm fulfillment. No additional child-chest fulfillment dialog is required."),
+        ("Family-goal deposits", "Deposit opens one explicit confirmation over the unchanged goals overview. Cancel preserves the view; success refreshes totals. OPEN: record actual cancel, retry and accounting tests."),
+    ], .84, 12)
+    extras.append(security)
 
     frame(original[11], "7. Paid Content", "Household points are not a TV checkout")
     table(original[11], .35, 1.2, [2.3, 7.8], [
@@ -334,9 +404,9 @@ def prepare_presentation():
     frame(original[14], "Appendix", "Items required before LG submission")
     table(original[14], .3, 1.2, [2.65, 7.55], [
         ("Outstanding item", "Required action"),
-        ("Real device metadata", "Confirm TV model, webOS/firmware, installed 1.0.62 package, actual test dates and tester."),
+        ("Real device metadata", f"OPEN — confirm TV model, webOS/firmware, installed {VERSION} package, actual test dates and tester."),
         ("Reviewer access", "Prepare a separate synthetic review family, enabled entitlements, phone approval route and parent PIN via LG's secure submission fields."),
-        ("Images", "Add unobstructed final-device views for pairing code, profiles/PIN, task dialogs, gallery, shop/chest and parent approvals."),
+        ("UX photos supplied", "All six agreed groups are covered by 25 anonymized TV photos. No additional skin-detail or child-chest dialog photo is requested. Store assets remain OPEN."),
         ("Hardware self-check", "Complete applicable remote, reboot, cancellation, network, localization, stability and sign-out tests. Fill blank results only after testing."),
         ("Store / policy review", "Confirm legal seller/contact, asset rights, supported countries, store imagery, age rating and household reward/points policy treatment."),
         ("Final packaging", f"Attach the final {VERSION} IPK and the completed official checklist/UX documents. These draft files are not submission-ready."),
@@ -355,7 +425,7 @@ def prepare_presentation():
     props.author = "Little Champs"
     props.last_modified_by = "Little Champs"
     props.keywords = "LG, webOS, UX scenario, DRAFT"
-    props.created = props.modified = datetime(2026, 10, 30, 8, 0, 0)
+    props.created = props.modified = datetime(2026, 10, 31, 8, 0, 0)
     target = OUT / f"Little_Champs_TV_{VERSION}_UX_Scenario_DRAFT.pptx"
     prs.save(target)
     return target
@@ -376,15 +446,20 @@ DATEIEN
 - UX_Scenario_DRAFT.pptx / .ppt: ausgefüllte Arbeitskopie der LG-Vorlage 4.3,
   mit konkreten TV-Abläufen statt LG-Beispielinhalten.
   Das alte .ppt-Original wurde für die Bearbeitung konvertiert.
-  Browser-Vorschau und echtes TV-Foto sind getrennt gekennzeichnet.
-  Namen auf dem Gerätefoto wurden sichtbar geschwärzt.
-  Fehlende Ansichten stehen als IMAGE REQUIRED im Dokument.
+  Alle 25 neu bereitgestellten TV-Fotos sind eingearbeitet und als Fotos gekennzeichnet.
+  Namen, Kopplungscode und private Fotobelege sind mit deckenden Flächen geschwärzt.
+  EXIF-Metadaten sind entfernt; keine unveränderten Originalbilder sind eingebettet.
+  Die sechs vereinbarten Bildgruppen sind vollständig abgedeckt.
+  Skin-Details stehen links im Raster; Belohnungserfüllung bestätigt nur ein Elternteil.
+  Startseiten-Schnellzugriffe und Fernbedienungs-Farbtasten sind erklärt:
+  Rot = Aufgaben, Grün = Belohnungen, Gelb = Familienziele, Blau = Character Skins.
 - UX_Scenario_DRAFT.pdf: Lese-/Kontrollfassung; kein Ersatz für das verlangte Editierformat.
 
 WAS NOCH FEHLT
 1. Genaues TV-Modell, Firmware/webOS, tatsächlich installierte Paketversion und Testdatum.
-2. Saubere Gerätebilder: Start/Kopplungscode, Profilauswahl/PIN, Aufgabenbestätigung,
-   Einkaufslisten/Fotohinweis, Skins, Shop, Schatzkiste und Elternfreigaben.
+2. Bestätigen, dass die fotografierten Ansichten der einzureichenden Version entsprechen.
+   Die Zielversion dieser Unterlagen ist {VERSION}; die installierte Version ist auf den
+   Fotos nicht sichtbar. Empfangsdatum der Fotos ist 2026-10-31, nicht automatisch Testdatum.
 3. Reale Tests mit normaler Fernbedienung und Magic Remote, Back/Home, Neustart,
    Netzwerkunterbrechung, Sprache, Bestätigen/Abbrechen und Abmeldung.
 4. Getrennte Testfamilie mit synthetischen Inhalten und passenden Berechtigungen.
@@ -399,6 +474,7 @@ ERGEBNISSE VERVOLLSTÄNDIGEN
 In Blatt „Self-Checklist_Input Required“ stehen Ergebnisse in N und Kommentare in O.
 In „Other Check Points“ stehen Ergebnisse in G und Kommentare in H.
 Leere Ergebniszellen bedeuten OFFEN, nicht bestanden und auch nicht N/A.
+Offene Ergebnis- und Kommentarzellen sind zusätzlich hellgelb hervorgehoben.
 Erst tatsächlich getestete passende Fälle auf Pass setzen; Gründe für N/A prüfen.
 Ein Foto belegt weder alle Funktionen noch die vollständige LG-QA-Bereitschaft.
 Vor dem Einreichen DRAFT-/OPEN-Hinweise auflösen und die tatsächlichen Angaben eintragen.
@@ -419,6 +495,7 @@ https://seller.lgappstv.com/seller/support/RetrieveSelfCheckSample.lge
 
 
 if __name__ == "__main__":
+    evidence.prepare_photos(OUT)
     checklist, report = prepare_checklist()
     deck = prepare_presentation()
     readme(report)

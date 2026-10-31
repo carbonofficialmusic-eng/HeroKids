@@ -1106,3 +1106,59 @@ mtime_ms = 1793346301913
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/3518a1f4-9eff-404c-b641-7b2a63149c82/e7b9de0f-dbad-44f7-874a-37ca3e4140c9"
 storage_version_token = "1793388204965374"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "CyY5cI7DSK80Z3Bs2p--c"
+uri = "file://generated-artifacts/lg-qa/1.0.74/Little_Champs_TV_1.0.74_UX_Scenario_DRAFT.pdf"
+type = "pdf"
+title = "LG UX-Bericht 1.0.74 – PDF"
+description = "36 Seiten mit 25 anonymisierten TV-Fotos, allen sechs Bildgruppen und den vier Farbtasten auf Seite 16. Offene Nachweise gekennzeichnet."
+logical_id = "172d1eb0-e09b-4945-83b7-46aede9ccb07"
+content_hash = "sha256:fd550b790e384263dc4ff0d5e90ca093a6a63c4a4b7243c85e2d3dd5f9a0cd8d"
+size = 4611504
+mtime_ms = 1793455769632
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/172d1eb0-e09b-4945-83b7-46aede9ccb07/8f5411f6-be05-4acb-bdab-d63bea2d226b"
+storage_version_token = "1793455875776308"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "DHGPG6C6as2omSLb1DM-t"
+uri = "file://generated-artifacts/lg-qa/1.0.74/Little_Champs_TV_1.0.74_Self_Checklist_DRAFT.xlsx"
+type = "table"
+title = "LG Self-Checklist 1.0.74 – Excel"
+description = "Offizielle Vorlage mit aktualisierten Kommentaren, gelb markierten offenen Feldern und unveränderten Vorlagenbestandteilen."
+logical_id = "aed7b802-a137-4791-82a2-48ca8da3e818"
+content_hash = "sha256:85b3e7b841ae5ac432cd33a0dbb3bb3e1d2668e89b912f50d7a8c4a468088317"
+size = 3079234
+mtime_ms = 1793455821480
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/aed7b802-a137-4791-82a2-48ca8da3e818/260bb2f6-6826-41dd-8644-0a3f258c0415"
+storage_version_token = "1793455877110727"
+content_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+[[outputs]]
+id = "fM1fRfcxHckxcbUbSZ_N5"
+uri = "file://generated-artifacts/lg-qa/1.0.74/Little_Champs_TV_1.0.74_UX_Scenario_DRAFT.pptx"
+type = "slides"
+title = "LG UX-Bericht 1.0.74 – bearbeitbar"
+description = "Aktualisierte Arbeitskopie der LG-PowerPoint-Vorlage mit anonymisierten Gerätefotos."
+logical_id = "e935ac8a-94a5-46b1-9a7b-b6de566c4f47"
+content_hash = "sha256:210b262aba9ff3c55dc645216f7fc4f55ff57c3ff3f172978e13ef60c58706f0"
+size = 6249580
+mtime_ms = 1793455764984
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/e935ac8a-94a5-46b1-9a7b-b6de566c4f47/60f447e2-3516-4afa-ad4d-aa18dec0ef2e"
+storage_version_token = "1793455878469917"
+content_type = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+
+[[outputs]]
+id = "Qp438FwefAdpI5DBjN9qq"
+uri = "file://generated-artifacts/lg-qa/1.0.74/Little_Champs_TV_1.0.74_LG_QA_Arbeitsstand.zip"
+type = "unspecified"
+title = "LG-Unterlagen 1.0.74 – Gesamtpaket"
+description = "PDF, PPTX, ältere PPT-Fassung, Excel, anonymisierte Fotos und Hinweise zu den verbleibenden offenen Angaben. Rund 21 MB; keine ungeschwärzten Originalfotos."
+logical_id = "1a279880-adf5-4c2a-8887-bd85f54cc3f0"
+content_hash = "sha256:8d265823b4c4aeeaffc8d42f4a6611bc3562d69864bd3ed34eee3af591afc9b7"
+size = 21197630
+mtime_ms = 1793455852428
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/1a279880-adf5-4c2a-8887-bd85f54cc3f0/b580798a-3bf5-4f2d-b84a-5538328ff11b"
+storage_version_token = "1793455880030950"
+content_type = "application/octet-stream"

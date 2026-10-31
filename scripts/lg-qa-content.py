@@ -1,8 +1,8 @@
 """Reviewer-facing draft text. No credentials or private household information."""
 
 MAIN_COMMENTS = {
-    1: "OPEN - Confirm installation and launch of the final 1.0.62 IPK from the LG launcher. A user photo shows the task board on a physical TV, but does not independently verify this complete test.",
-    2: "OPEN - Check the new castle pairing background, loading state, member selection and both dashboards. Check all edges for overscan/clipping at 1920x1080. Existing physical-TV task-board photo is limited visual evidence only.",
+    1: "OPEN - Confirm installation and launch of the final 1.0.74 IPK from the LG launcher. The 25 supplied TV photos cover all six agreed UX groups, but the installed build/model/firmware are not readable and the full test is not independently verified.",
+    2: "OPEN - Photos show welcome, pairing, family home, profiles/PIN, tasks, skins, rewards, approvals and goals. Verify loading, overscan, clipping and edges at 1920x1080 on the final installed build; photos do not establish the complete result.",
     3: "OPEN - Test exit/relaunch, remote power off/on, and the checklist's applicable reboot cases. Confirm the paired family is restored securely. Record actual results; no reboot pass inferred from the photo.",
     4: "N/A - The TV app has no in-app advertisements or advertisement landing pages.",
     5: "OPEN - Check every screen and dialog at 1920x1080 on webOS 5. Verify aspect ratio, long content, PIN entry and layouts; a browser capture is not a hardware test.",
@@ -10,7 +10,7 @@ MAIN_COMMENTS = {
     7: "OPEN - Verify idle, focused and selected states for arrows/OK and Magic Remote pointer on all screens and modal dialogs.",
     8: "OPEN - Navigate tasks, skins and rewards repeatedly on the actual TV. Check flicker, stale content and memory-pressure restarts.",
     9: "N/A - No video playback or full-screen video viewing is provided.",
-    10: "OPEN - Follow all UX scenarios: pairing, profile selection, task submission, shopping lists, skins, rewards, approvals, cancellation and logout. Verify visible results after each action.",
+    10: "OPEN - Follow pairing > family home > profile/PIN; task confirmations, shopping lists, phone-photo notice, left-side skin details, shop/chest, parent fulfillment, approvals and direct goal-deposit confirmation. All six photo groups are covered; record actual cancellation, refresh and logout results separately.",
     11: "OPEN - Compare any on-screen Back/Cancel action with the remote Back key. Check dialogs, nested pages and entry screens.",
     12: "OPEN - The UI has no separate generic Exit control; it has TV logout and remote Back/Home behavior. Verify with LG's applicable Exit requirements before assigning Pass or N/A.",
     13: "OPEN - Run repeated task/skin/reward navigation on the physical TV; confirm no hangs, lockups or TV restarts. Do not infer stability from a still image.",
@@ -20,7 +20,7 @@ MAIN_COMMENTS = {
     17: "OPEN - Check applicable LG virtual keyboard controls and remote behavior for PIN entry. Determine applicability on the actual firmware.",
     18: "OPEN - Confirm required privacy/terms disclosures and the reviewer-access route. Do not assume legal-policy compliance from the absence of a TV registration form.",
     19: "N/A - Account and family creation are not offered in the TV app. An existing web/mobile family account approves the TV pairing code.",
-    20: "OPEN - Test new/expired pairing codes, phone approval by the family creator, persistent login, restart, wrong parental PIN and revoked/expired sessions. Prepare an isolated reviewer family.",
+    20: "OPEN - Test new/expired pairing codes, creator-phone approval, persistent login, restart, wrong parent PIN and revoked sessions. Tokens use AES-256-GCM ciphertext and a separate non-exportable CryptoKey in IndexedDB, with no plaintext fallback; this is software, not hardware-backed protection. Record physical-TV migration/restart/logout tests. Prepare an isolated reviewer family.",
     21: "OPEN - Use TV logout, confirm revocation and return to pairing, then relaunch and verify the previous family/profiles cannot be accessed.",
     22: "N/A - No search field or search feature is provided in the TV app.",
     23: "N/A - This family task/reward app does not provide adult-content access. The parental PIN protects administrative profiles; it is not adult-content verification.",
@@ -32,7 +32,7 @@ MAIN_COMMENTS = {
     29: "OPEN - Point at each interactive control and press OK. Include PIN dialog, confirmation/cancel controls and long lists.",
     30: "OPEN - Verify Magic Remote wheel scrolling in long task, skin, reward and approval lists and inside scrollable dialogs.",
     31: "OPEN - Verify directional navigation without lost focus; include category headers, card actions and focus retention after an item disappears.",
-    32: "OPEN - No color-key shortcuts are advertised by the current UI. Confirm no active color-key controls exist in the final package, then document the appropriate applicability result.",
+    32: "OPEN - Family-home tiles advertise remote color-key shortcuts: RED = Tasks, GREEN = Rewards, YELLOW = Family goals, BLUE = Character Skins (LG codes 403/404/405/406). Verify each on the real remote, with role/profile/PIN handling intact; shortcuts must not navigate away during dialogs or PIN entry.",
     33: "OPEN - Verify ordinary remote OK activates the focused control exactly once; include task and reward confirmation dialogs.",
     34: "N/A - The app is not Magic-Remote-only; it supports ordinary directional navigation and OK as well as pointer input. General remote behavior is tested under items 26/31/33/36-40.",
     35: "N/A - The prerequisite 'Magic remote control only' does not apply. The app intentionally supports ordinary remote navigation.",
@@ -66,7 +66,7 @@ OTHER_COMMENTS = {
     7: "OPEN - Check icon corner treatment against the store specification; do not infer compliance from the launcher icon alone.",
     8: "OPEN - Check icon background opacity and color in final exported store assets.",
     9: "OPEN - Review every icon/screenshot/background for age-appropriate and non-violent content.",
-    10: "OPEN - Supply distinct final store views. A browser preview and redacted device photo in the UX draft are not automatically compliant store screenshots.",
+    10: "OPEN - The UX draft now includes 25 anonymized physical-TV photos covering all six agreed groups. These are documentation photos, not automatically compliant store screenshots. Produce final store assets to the actual Seller Lounge upload specifications.",
     11: "OPEN - Write an accurate description of family tasks, points, skins, rewards and parent approvals. Disclose phone-based pairing.",
     12: "OPEN - Complete useful store descriptions in the required languages; no placeholder or very short listing text.",
     13: "OPEN - Verify app description accurately identifies the seller and does not imply LG endorsement.",
@@ -89,6 +89,18 @@ OTHER_DEFAULT = (
 )
 
 SCREENS = {
+    "family_home": {
+        "section": "5. Main Page Description",
+        "title": "Family home — four remote color-key shortcuts",
+        "labels": [
+            ("1", "RED / Rot: Aufgaben (Tasks)."),
+            ("2", "GREEN / Gruen: Belohnungen (Rewards)."),
+            ("3", "YELLOW / Gelb: Familienziele (Family goals)."),
+            ("4", "BLUE / Blau: Character Skins."),
+            ("5", "Use arrows + OK, pointer, or the matching remote color key."),
+        ],
+        "detail": "After pairing, the family home shows profiles, daily progress and four colored destination tiles. The matching remote keys are Red 403, Green 404, Yellow 405 and Blue 406. Profile/PIN requirements remain in effect. Shortcuts do not interrupt open dialogs or PIN entry. OPEN: record actual four-color-key tests on the LG remote.",
+    },
     "login_code": {
         "section": "4. Detailed Login Information",
         "title": "Pairing code and reviewer access",
@@ -96,10 +108,10 @@ SCREENS = {
             ("1", "TV: Start connecting creates a short-lived approval code."),
             ("2", "Phone: family creator signs in and opens Settings > TV approval."),
             ("3", "Phone: enter the TV code and approve this family TV."),
-            ("4", "TV: approval opens the family member selector."),
+            ("4", "TV: approval opens the family home; choose a profile/destination."),
             ("5", "Expired code: request a new code; do not reuse old codes."),
         ],
-        "detail": "REQUIRED BEFORE SUBMISSION: Prepare a dedicated reviewer family, synthetic tasks/rewards, child and parent profiles, suitable entitlements, a parent PIN and a tested phone-approval route. Provide reviewer credentials only through LG's designated secure fields; none are included here. Confirm account/device limits against LG's concurrent-test requirements. Add a real-TV pairing-code image.",
+        "detail": "Physical-TV pairing photo supplied; the temporary code is masked. OPEN: prepare a dedicated reviewer family with synthetic data, suitable entitlements, child/parent profiles, parent PIN and tested creator-phone approval instructions. Credentials belong only in LG's designated secure fields, not this document.",
         "placeholder": "IMAGE REQUIRED\nActual TV pairing-code screen\nand phone approval instructions\n(no household credentials)",
     },
     "start": {
@@ -112,19 +124,19 @@ SCREENS = {
             ("", "Remote: arrows move focus; OK activates the selected control."),
             ("", "Back on this entry screen hands control to webOS Home."),
         ],
-        "detail": "Image source: live browser preview of the TV UI, not a physical-TV capture. The castle/rainbow background is bundled locally in version 1.0.62. Replace or supplement this view with an unobstructed final-version device image. The UI follows device language before pairing; the paired family's language applies afterwards.",
+        "detail": "Actual LG TV photo of the illustrated welcome screen. Connect TV opens the code screen; returning paired families use the family home. Before pairing the UI follows device language, afterwards family language. OPEN: confirm installed build/model/firmware and actual remote/Back tests.",
     },
     "tasks": {
         "section": "5. Main Page Description",
         "title": "2. Child task board — physical-TV photo",
         "labels": [
-            ("1", "Active child profile; identifying text has been redacted."),
-            ("2", "Points: lifetime earned total and currently available balance."),
+            ("1", "Task categories and their expand/collapse controls."),
+            ("2", "Task title, description and point award."),
             ("3", "Top navigation: tasks, skins, reward shop, chest, profile switch."),
             ("4", "Task card: title, points, recurrence and per-member progress."),
             ("5", "Erledigt / Done opens the task's applicable confirmation flow."),
         ],
-        "detail": "Evidence: user-supplied photo of the app running on a physical LG TV, received 30 Oct 2026. Profile/participant names are visibly redacted; image is not retouched to simulate app behavior. Exact installed package version, TV model/firmware and test outcome still need recording. This still image proves neither task submission nor remote navigation.",
+        "detail": "Actual TV photo received 31 Oct 2026; names are opaquely masked. Supplemental photos show confirmation, green Done state, shopping list, phone-photo notice and appointment. The document targets 1.0.74; installed build/model/firmware and complete test results remain OPEN.",
     },
     "parent": {
         "section": "6. Sub Page Description",
@@ -136,7 +148,7 @@ SCREENS = {
             ("4", "Wrong PIN leaves the protected profile inaccessible."),
             ("5", "Profile switch returns to the member selector."),
         ],
-        "detail": "Navigation path: successful pairing > member selector > profile. Test correct/wrong/empty PIN, cancel/Back, ordinary remote and Magic Remote. Parent controls must not remain accessible after selecting a child. Add clean device images for member selection and PIN entry; do not include real names or the actual PIN.",
+        "detail": "Path: pairing > family home > profile selection > parent PIN where required. Profile-selection and empty PIN-entry photos are supplied; identifying names are masked. The PIN photo includes the LG on-screen keyboard. OPEN: correct/wrong/empty PIN, cancel/Back and both remote types; verify child profiles cannot access parent controls.",
         "placeholder": "IMAGES REQUIRED\nMember selection\nParent PIN dialog\nSynthetic profiles only",
     },
     "task_dialog": {
@@ -149,7 +161,7 @@ SCREENS = {
             ("4", "Photo-proof tasks direct submission to the phone."),
             ("5", "Appointment cards show the applicable appointment action."),
         ],
-        "detail": "After a successful action, verify the task's status/points and retained focus. Some tasks require parent approval rather than instant points. Test recurring/daily tasks and assigned/shared tasks with synthetic data. Confirmation, shopping-list, photo-required and appointment views still need hardware evidence.",
+        "detail": "Photos document a single task confirmation, Done state, shopping list, phone-photo notice and appointment action. Some tasks require parent approval. OPEN: record actual point/status changes, cancel behavior, focus retention, repeat-click protection and recurring/shared task results; photos alone are not a full Pass.",
         "placeholder": "IMAGES REQUIRED\nTask confirmation / result\nShopping list / photo-required notice\nAppointment detail",
     },
     "skins": {
@@ -157,12 +169,12 @@ SCREENS = {
         "title": "3. Skin gallery",
         "labels": [
             ("1", "Skins opens the selected member's collection."),
-            ("2", "Choose a card to open its skin action/preview."),
+            ("2", "The selected skin's detail / fitting preview appears on the left."),
             ("3", "Available reveal actions discover a card."),
             ("4", "Equip applies an available skin to this member."),
             ("5", "A star discovery shows its success message."),
         ],
-        "detail": "Normal equip/reveal actions without a found star stay quiet. Check focus retention, local artwork, full-size preview, counter changes and gallery refresh. Repeated navigation must not cause a low-memory restart on webOS 5. Add real-TV gallery, preview and star-result images.",
+        "detail": "Gallery photo includes the actual detail / fitting preview at the left; no separate detail-dialog image is missing. A supplemental photo documents a star discovery. Normal equip/reveal without a star stays quiet. OPEN: verify focus, counters, artwork, refresh and repeated-navigation stability on webOS 5.",
         "placeholder": "IMAGES REQUIRED\nSkin gallery and preview\nStar discovery result",
     },
     "shop": {
@@ -175,7 +187,7 @@ SCREENS = {
             ("4", "Cancel does not spend points or create a redemption."),
             ("5", "Check the available balance and acquired reward afterwards."),
         ],
-        "detail": "These are family-defined rewards redeemed with earned points, not a TV real-money checkout. Verify insufficient points, confirm/cancel, repeat-click protection and updates after approval. The TV cannot create, edit or delete reward templates. Add device images of a synthetic reward and its confirmation.",
+        "detail": "Shop and 400-point confirmation photos are supplied. Household rewards use earned points, not real-money TV checkout; TV cannot create/edit/delete templates. OPEN: verify insufficient points, confirm/cancel, duplicate-submit protection, point accounting and updates after parent decisions.",
         "placeholder": "IMAGES REQUIRED\nReward shop and confirmation\nSynthetic household rewards",
     },
     "chest": {
@@ -183,12 +195,12 @@ SCREENS = {
         "title": "5. Reward chest",
         "labels": [
             ("1", "Schatzkiste / Chest lists this member's acquired rewards."),
-            ("2", "Choose the applicable use/redeem action."),
-            ("3", "Read the confirmation before submitting."),
+            ("2", "Shop redemption places the acquired reward in the chest."),
+            ("3", "Only a parent confirms that the reward has been fulfilled."),
             ("4", "Pending parent decisions remain visibly pending."),
             ("5", "Check final status after approval, rejection or cancellation."),
         ],
-        "detail": "Verify the exact available actions for each synthetic reward state and the resulting point accounting. Cancel must leave the reward unchanged; approvals and refunds must not occur twice. Test focus when an action removes a card. Add real-TV chest and relevant state/dialog views.",
+        "detail": "Chest photos show waiting, fulfilled and shared rewards. The parent fulfillment confirmation and resulting overview are also supplied. There is no separate child-chest fulfillment dialog to photograph. OPEN: verify applicable share/cancel actions, accounting/refunds and focus after removal; do not infer test completion from still images.",
         "placeholder": "IMAGES REQUIRED\nChest and reward-state dialogs\nSynthetic rewards only",
     },
     "approvals": {
@@ -201,7 +213,7 @@ SCREENS = {
             ("4", "Approve or reject using the confirmation dialog."),
             ("5", "Belohnungen exposes the applicable parent reward decisions."),
         ],
-        "detail": "Verify wrong-PIN protection; no administrative access from a child profile. Approval of photo-proof submissions remains disabled until the required images load correctly. Use synthetic, non-personal proof images. Check that decisions update pending lists, member balances and other sessions; add actual device images.",
+        "detail": "Photos cover parent overview, loaded proof image, approve/reject confirmations and reward decisions. Names and private proof content are masked before sharing. OPEN: verify wrong-PIN/child-role protection, proof-load gating and decision updates to lists/balances/other sessions. All agreed UX photo groups are covered, not all hardware tests.",
         "placeholder": "IMAGES REQUIRED\nParent task approvals / photo review\nParent reward decisions",
     },
 }
