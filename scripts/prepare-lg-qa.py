@@ -282,7 +282,7 @@ def prepare_presentation():
         ("Field", "Prepared value / outstanding information"),
         ("App version / ID", f"{VERSION} / net.littlechamps.app.tv"),
         ("Submission date", "OPEN — enter the actual submission date"),
-        ("Developer / contact", "Little Champs — legal seller name and support email must be confirmed"),
+        ("Developer / contact", "Individual Seller (owner-selected). Legal seller/contact details and registration must be verified directly in LG Seller Lounge; no private details included here."),
         ("Document status", "Draft. All six requested photo groups supplied. Device series/firmware documented and installed version owner-confirmed; reviewer access and functional tests remain OPEN."),
     ], .53, 14)
     text(original[0], .7, 6.04, 9.2, .65, "Prepared from the supplied LG UX Scenario 4.3 template. This is not an LG approval, a completed checklist or permission to submit.", 14, color="B14D00")
@@ -498,7 +498,9 @@ WAS NOCH FEHLT
    Keine Kontokennung oder Zugangsdaten hier gespeichert.
    Zugangsdaten/PIN nur über die vorgesehenen sicheren LG-Felder bereitstellen.
    Keine privaten Haushaltskonten verwenden; keine Geheimnisse in diese Dateien schreiben.
-5. Rechtlicher Anbietername/Kontakt, Bild-/Markenrechte, Länder und Altersfreigabe.
+5. Anbieterart: Individual Seller / Privatperson, vom Nutzer festgelegt.
+   Registrierung sowie rechtlicher Anbietername/Kontakt direkt bei LG prüfen.
+   Bild-/Markenrechte, Länder, Kategorie und Altersfreigabe bleiben offen.
    Punkte gegen familieninterne Belohnungen nicht unbesehen als N/A für LG-Richtlinien werten.
 6. Finale Store-Bilder gemäß den beim Upload angezeigten Anforderungen.
    Das schräge TV-Foto ist Dokumentationsmaterial, kein garantierter Store-Screenshot.

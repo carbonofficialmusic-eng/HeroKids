@@ -9,6 +9,16 @@
   "webos_version_shown": null,
   "installed_app_version": "1.0.74",
   "installed_version_evidence": "Explicit owner confirmation; not displayed in the supplied settings photographs.",
+  "submission_preparation": {
+    "seller_type": "Individual Seller",
+    "seller_type_source": "Owner explicitly selected publication as a private individual.",
+    "seller_registration_verified": false,
+    "legal_contact_details": "To be entered or verified directly in LG Seller Lounge; no private contact details collected here.",
+    "countries": null,
+    "category": null,
+    "age_rating": null,
+    "asset_rights_review": "OPEN"
+  },
   "remote_available": "Owner clarified on 2026-10-31: buttons only, no scroll wheel. Magic Remote pointer/wheel tests are not established by this test session.",
   "reviewer_access_preparation": {
     "status": "Owner supplied a reviewer account and explicitly confirmed a separate test-only family with that account as family creator. No credentials or account identifier are retained in this evidence file.",
