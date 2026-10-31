@@ -224,6 +224,9 @@ def screen(slide, data, image=None, dots=()):
         point = image_fit(slide, image)
         for n, a, b in dots:
             dot(slide, *point(a, b), n)
+        if image.parent.name == "photos":
+            number = image.stem.split("-")[0]
+            text(slide, .3, 5.29, 7.1, .2, f"Photo IMG_{number} | owner-supplied LG TV photograph | privacy masks applied where needed", 8, color="606B75")
     else:
         rectangle(slide, .28, 1.25, 7.15, 4.02)
         text(slide, .7, 2.05, 6.3, 2.2, data["placeholder"], 23, True, "697A86", PP_ALIGN.CENTER)
@@ -284,8 +287,8 @@ def prepare_presentation():
         "1. Basic information",
         "2. Document history",
         "3. Evidence and numbered-control convention",
-        "4. Pairing / detailed reviewer login",
-        "5. Main pages: welcome, family home and child task board",
+        "4. Current welcome, pairing, family home, profiles and PIN (photos IMG_3256-3260)",
+        "5. Main pages: child task board",
         "6. Profiles/PIN, tasks, skins, rewards, approvals and family goals",
         "7. Paid content / household points",
         "8. In-app advertising and multimedia",
@@ -328,8 +331,9 @@ def prepare_presentation():
         ("N/A", "A genuinely absent feature with an explicit reason; not a way to hide an untested applicable item."),
     ], .65, 13)
 
-    screen(original[5], content.SCREENS["login_code"], photo_path("login_code"))
-    screen(original[6], content.SCREENS["start"], photo_path("start"))
+    entry_section = "4. Detailed Login Information"
+    screen(original[5], {**content.SCREENS["login_code"], "title": "2. Current pairing code / phone approval"}, photo_path("login_code"))
+    screen(original[6], {**content.SCREENS["start"], "section": entry_section, "title": "1. Current welcome / Connect TV"}, photo_path("start"))
     screen(original[7], content.SCREENS["tasks"], photo_path("tasks"))
 
     frame(original[8], "6. Sub Page Description", "Navigation / reviewer path")
@@ -343,7 +347,7 @@ def prepare_presentation():
     ]
     table(original[8], .35, 1.25, [2.0, 8.1], [("Location", "Next state / expected operation")] + paths, .66, 14)
     text(original[8], .4, 6.1, 10.0, .6, "Hardware checks remain open for all transition details. Review ordinary remote, Magic Remote pointer, focus retention and cancellation separately.", 13)
-    screen(original[9], content.SCREENS["parent"], photo_path("parent"))
+    screen(original[9], {**content.SCREENS["parent"], "section": entry_section, "title": "4. Current profile selection / parent protection"}, photo_path("parent"))
     screen(original[10], content.SCREENS["task_dialog"], photo_path("task_dialog"))
     extras = []
     for key in ("skins", "shop", "chest", "approvals"):
@@ -351,15 +355,18 @@ def prepare_presentation():
         screen(slide, content.SCREENS[key], photo_path(key))
         extras.append(slide)
     used = {"login_code", "start", "tasks", "parent", "task_dialog", "skins", "shop", "chest", "approvals"}
+    entry_slides = {}
     for photo in photos:
         if photo["key"] in used:
             continue
         slide = prs.slides.add_slide(original[10].slide_layout)
         if photo["key"] == "family_home":
-            screen(slide, content.SCREENS["family_home"], OUT / photo["file"])
-            extras.append(slide)
+            screen(slide, {**content.SCREENS["family_home"], "section": entry_section,
+                          "title": "3. Current family home / four remote color keys"}, OUT / photo["file"])
+            entry_slides["family_home"] = slide
             continue
-        frame(slide, "6. Sub Page Description", photo["caption"])
+        frame(slide, entry_section if photo["key"] == "pin" else "6. Sub Page Description",
+              "5. Current parent PIN / LG on-screen keyboard" if photo["key"] == "pin" else photo["caption"])
         image_fit(slide, OUT / photo["file"], x=.3, y=1.27, w=7.5, h=5.35)
         notes = [
             ("Evidence", f"Photo IMG_{photo['photo']}"),
@@ -370,7 +377,10 @@ def prepare_presentation():
         ]
         table(slide, 7.94, 1.27, [.83, 1.78], notes, .94, 10)
         text(slide, .35, 6.67, 10, .3, f"Photo evidence only. {photo['caption']}.", 10)
-        extras.append(slide)
+        if photo["key"] == "pin":
+            entry_slides["pin"] = slide
+        else:
+            extras.append(slide)
     security = prs.slides.add_slide(original[10].slide_layout)
     frame(security, "6. Sub Page Description", "Credential storage and current interaction rules")
     table(security, .35, 1.25, [2.2, 7.9], [
@@ -411,8 +421,11 @@ def prepare_presentation():
         ("Store / policy review", "Confirm legal seller/contact, asset rights, supported countries, store imagery, age rating and household reward/points policy treatment."),
         ("Final packaging", f"Attach the final {VERSION} IPK and the completed official checklist/UX documents. These draft files are not submission-ready."),
     ], .77, 12)
-    # Keep LG's original section order; insert extra app-specific subpages before Paid Content.
-    ordered = original[:11] + extras + original[11:]
+    # Keep LG's section sequence while showing all five current entry photos
+    # together in their actual welcome -> pairing -> home -> profile -> PIN order.
+    ordered = (original[:5]
+               + [original[6], original[5], entry_slides["family_home"], original[9], entry_slides["pin"]]
+               + [original[7], original[8], original[10]] + extras + original[11:])
     ids = {s.slide_id: node for s, node in zip(prs.slides, list(prs.slides._sldIdLst))}
     ordered_nodes = [ids[slide.slide_id] for slide in ordered]
     for node in list(prs.slides._sldIdLst):
@@ -447,6 +460,7 @@ DATEIEN
   mit konkreten TV-Abläufen statt LG-Beispielinhalten.
   Das alte .ppt-Original wurde für die Bearbeitung konvertiert.
   Alle 25 neu bereitgestellten TV-Fotos sind eingearbeitet und als Fotos gekennzeichnet.
+  Punkt 1 steht zusammenhängend auf Seiten 6–10: aktuelle HEIC-Fotos IMG_3256–3260.
   Namen, Kopplungscode und private Fotobelege sind mit deckenden Flächen geschwärzt.
   EXIF-Metadaten sind entfernt; keine unveränderten Originalbilder sind eingebettet.
   Die sechs vereinbarten Bildgruppen sind vollständig abgedeckt.
