@@ -34,6 +34,20 @@
   },
   "individual_test_results": [
     {
+      "test": "family_goal_deposit_confirmation_back_no_change",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner answered 'funktioniert' to the requested family-goal deposit confirmation and return-without-paying test.",
+      "scope": "Selecting a family-goal deposit opens confirmation before deduction. Leaving through the offered return/cancel control without depositing returns to family goals and leaves the member's point balance and goal progress unchanged. No exact control label or numeric values were collected.",
+      "not_covered": [
+        "Actual deposit submission and resulting accounting",
+        "Duplicate or concurrent deposits",
+        "Persistence after app relaunch",
+        "Exact focus location after return"
+      ]
+    },
+    {
       "test": "shopping_list_remote_navigation_toggle_and_back",
       "date": "2026-10-31",
       "app_version": "1.0.74",

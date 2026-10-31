@@ -396,7 +396,7 @@ def prepare_presentation():
         ("Security limitation", "Software encryption, not hardware-backed protection on webOS 5. OPEN: verify persistence, migration, restart, revocation and logout on the physical device."),
         ("Skin details", "The detail / fitting preview is displayed to the left of the gallery; it is included in the gallery photo. Ordinary equip/reveal actions stay quiet unless a star is found."),
         ("Reward fulfillment", "Shop redemption uses earned household points. Acquired rewards appear in the chest; only parents confirm fulfillment. No additional child-chest fulfillment dialog is required."),
-        ("Family-goal deposits", "Deposit opens one explicit confirmation over the unchanged goals overview. Cancel preserves the view; success refreshes totals. OPEN: record actual cancel, retry and accounting tests."),
+        ("Family-goal deposits", "Owner-confirmed on 2026-10-31 in app 1.0.74: deposit opens confirmation; returning without depositing restores goals and leaves balance/progress unchanged. OPEN: actual deposit, retry/accounting and exact focus; no specific return-button label was collected."),
     ], .84, 12)
     extras.append(security)
 
