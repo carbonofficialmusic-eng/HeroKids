@@ -3,7 +3,7 @@
 MAIN_COMMENTS = {
     1: "OPEN - On 2026-10-31 the owner confirmed app 1.0.74 is installed. Settings photos IMG_3285/3286 show model series UN71006LB and firmware 04.64.00. The complete model including screen size and the webOS version number are not shown. Confirm launch of the final IPK from the LG launcher; no full installation/launch test Pass is inferred from the metadata.",
     2: "OPEN - Photos show welcome, pairing, family home, profiles/PIN, tasks, skins, rewards, approvals and goals. Verify loading, overscan, clipping and edges at 1920x1080 on the final installed build; photos do not establish the complete result.",
-    3: "OPEN - Test exit/relaunch, remote power off/on, and the checklist's applicable reboot cases. Confirm the paired family is restored securely. Record actual results; no reboot pass inferred from the photo.",
+    3: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed app 1.0.74 reopens from the LG app menu with family pairing preserved and no new phone approval, without powering off the TV. OPEN: remote power off/on and applicable cold-reboot cases. App relaunch is not a TV reboot test.",
     4: "N/A - The TV app has no in-app advertisements or advertisement landing pages.",
     5: "OPEN - Check every screen and dialog at 1920x1080 on webOS 5. Verify aspect ratio, long content, PIN entry and layouts; a browser capture is not a hardware test.",
     6: "OPEN - Check text, wrapping, clipping and CJK glyphs in every offered language. Include long member names, task titles and shopping lists using non-private test data.",

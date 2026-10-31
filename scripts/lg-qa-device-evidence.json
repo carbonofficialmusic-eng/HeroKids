@@ -92,6 +92,19 @@
         "Cold reboot behavior",
         "Magic Remote testing"
       ]
+    },
+    {
+      "test": "pairing_persistence_after_app_relaunch",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation after reopening Little Champs TV from the LG app menu without powering off the TV.",
+      "scope": "Family pairing remains available after leaving and reopening the app; no new pairing-code approval on the phone is required.",
+      "not_covered": [
+        "TV power off/on or standby",
+        "Cold reboot",
+        "Credential revocation or logout"
+      ]
     }
   ]
 }
