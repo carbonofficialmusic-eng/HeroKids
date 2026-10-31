@@ -20,7 +20,8 @@
     "category_source": "Owner explicitly selected Life for the LG store listing.",
     "category_selection_verified": false,
     "age_rating": null,
-    "asset_rights_review": "OPEN"
+    "asset_rights_review": "OWNER CONFIRMED - Owner explicitly states that the necessary publication rights exist for all used content. No independent license, ownership or trademark audit has been performed.",
+    "asset_rights_evidence": "Explicit affirmative answer to the publication-rights question covering logo, skins, backgrounds, fonts, icons and generated/downloaded materials. Retain available license and usage evidence for reviewer requests."
   },
   "remote_available": "Owner clarified on 2026-10-31: buttons only, no scroll wheel. Magic Remote pointer/wheel tests are not established by this test session.",
   "reviewer_access_preparation": {

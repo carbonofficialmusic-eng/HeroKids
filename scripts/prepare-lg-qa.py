@@ -503,7 +503,9 @@ WAS NOCH FEHLT
    Länderziel: weltweit, in allen für diese App bei LG auswählbaren Ländern.
    Tatsächliche Auswahl, regionale Anforderungen und Verfügbarkeit noch prüfen.
    Kategorie: Life, vom Nutzer festgelegt; endgültige Auswahl bei LG prüfen.
-   Bild-/Markenrechte und Altersfreigabe bleiben offen.
+   Veröffentlichungsrechte für alle Inhalte: vom Nutzer ausdrücklich bestätigt,
+   keine unabhängige Lizenz- oder Markenprüfung. Nachweise aufbewahren.
+   Altersfreigabe und gesonderte Namens-/Markenkonfliktprüfung bleiben offen.
    Punkte gegen familieninterne Belohnungen nicht unbesehen als N/A für LG-Richtlinien werten.
 6. Finale Store-Bilder gemäß den beim Upload angezeigten Anforderungen.
    Das schräge TV-Foto ist Dokumentationsmaterial, kein garantierter Store-Screenshot.

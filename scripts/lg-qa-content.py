@@ -59,7 +59,7 @@ MAIN_COMMENTS = {
 OTHER_COMMENTS = {
     1: "OPEN - Confirm final Seller Lounge title: Little Champs TV. Review title clarity in all submitted locales.",
     2: "OPEN - Check final title and localized metadata for inappropriate wording.",
-    3: "OPEN - Seller must verify rights to app name, logos, character artwork, backgrounds and all submitted assets; ownership is not established by code inspection.",
+    3: "OWNER CONFIRMED - Seller explicitly confirms the necessary publication rights for all used content, including logo, skins/character artwork, backgrounds, fonts and icons, including generated/downloaded materials. This is a seller declaration, not an independent license/ownership or trademark audit. Keep applicable rights evidence available; name-conflict checks remain separate.",
     4: "OPEN - Confirm seller identity and store metadata do not imply LG authorship or endorsement.",
     5: "OPEN - Check LG Content Store for conflicting or confusing app names before submission.",
     6: "OPEN - Verify the final store icon is square and meets the current Seller Lounge upload specifications.",
