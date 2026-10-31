@@ -336,6 +336,20 @@
         "Rejection handling",
         "Repeat or team task behavior"
       ]
+    },
+    {
+      "test": "approved_test_task_and_points_persist_after_relaunch",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation after leaving the app via Back and reopening it without performing another submission or approval.",
+      "scope": "The one-time test task remains completed and is not offered as open again; the child's available balance remains exactly ten points above the original noted balance.",
+      "not_covered": [
+        "Deliberate duplicate submissions or approvals",
+        "Concurrent requests or server-side idempotency",
+        "Persistence after cold reboot",
+        "Repeat or team task behavior"
+      ]
     }
   ]
 }
