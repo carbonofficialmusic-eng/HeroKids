@@ -148,7 +148,7 @@ SCREENS = {
             ("4", "Wrong PIN leaves the protected profile inaccessible."),
             ("5", "Profile switch returns to the member selector."),
         ],
-        "detail": "Path: pairing > family home > profile selection > parent PIN. Photos show profiles and empty PIN entry with LG keyboard; names are masked. On 2026-10-31 the owner confirmed wrong/empty PINs block access and a correct PIN after a wrong attempt opens the parent area in app 1.0.74. OPEN: PIN cancel/Back, child-role protection and Magic Remote operation.",
+        "detail": "Path: pairing > family home > profile selection > parent PIN. Photos show profiles and LG keyboard; names are masked. Owner-confirmed on 2026-10-31 in app 1.0.74: wrong/empty PINs block access; correct PIN after a wrong attempt opens the parent area; Back returns to profiles without access. OPEN: child-role protection, PIN color-key suppression and Magic Remote operation.",
         "placeholder": "IMAGES REQUIRED\nMember selection\nParent PIN dialog\nSynthetic profiles only",
     },
     "task_dialog": {

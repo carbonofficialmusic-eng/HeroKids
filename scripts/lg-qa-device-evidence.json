@@ -160,6 +160,19 @@
         "Child-role authorization outside this PIN entry test",
         "Color-key suppression during PIN entry"
       ]
+    },
+    {
+      "test": "parent_pin_back_returns_to_profile_selection",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation on the physical TV using the buttons-only remote.",
+      "scope": "Back from the PIN prompt returns to profile selection without granting parent access. The number of Back presses required to dismiss the on-screen keyboard was not distinguished.",
+      "not_covered": [
+        "Color-key suppression during PIN entry",
+        "Repeated-attempt handling",
+        "Magic Remote operation"
+      ]
     }
   ]
 }
