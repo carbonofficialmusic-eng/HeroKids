@@ -306,7 +306,7 @@ def prepare_presentation():
         ("App title / category", "Little Champs TV / Lifestyle — final store category to be confirmed"),
         ("File type / resolution", "Web app packaged as IPK / 1920 x 1080, 16:9"),
         ("Platform / baseline", "LG webOS TV; hardware baseline webOS 5 / Chromium 68"),
-        ("Service area / geo-block", "OPEN — select supported countries and verify reviewer access; no geo-block claim made"),
+        ("Service area / geo-block", "Owner requests worldwide release: all LG-selectable countries, subject to approval/regional requirements. OPEN: final country selection, regional service availability, actual geo-block configuration and reviewer access."),
         ("Service languages", "German, English, French, Spanish, Portuguese, Swedish, Japanese, Chinese, Korean"),
         ("SDK / build tools", "Web app (not a native SDK app); @webos-tools/cli packager / Vite chrome68 build target"),
         ("In-app ad / sound", "No banner/video advertisements; no BGM, sound effects or audio playback"),
@@ -500,7 +500,9 @@ WAS NOCH FEHLT
    Keine privaten Haushaltskonten verwenden; keine Geheimnisse in diese Dateien schreiben.
 5. Anbieterart: Individual Seller / Privatperson, vom Nutzer festgelegt.
    Registrierung sowie rechtlicher Anbietername/Kontakt direkt bei LG prüfen.
-   Bild-/Markenrechte, Länder, Kategorie und Altersfreigabe bleiben offen.
+   Länderziel: weltweit, in allen für diese App bei LG auswählbaren Ländern.
+   Tatsächliche Auswahl, regionale Anforderungen und Verfügbarkeit noch prüfen.
+   Bild-/Markenrechte, Kategorie und Altersfreigabe bleiben offen.
    Punkte gegen familieninterne Belohnungen nicht unbesehen als N/A für LG-Richtlinien werten.
 6. Finale Store-Bilder gemäß den beim Upload angezeigten Anforderungen.
    Das schräge TV-Foto ist Dokumentationsmaterial, kein garantierter Store-Screenshot.

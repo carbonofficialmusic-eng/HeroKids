@@ -56,3 +56,9 @@ Gemeinsame Aufgaben-/Punktelogik nicht für jede Variante erneut am TV abfragen.
 **Why:** Der Nutzer bestätigte die Trennung ausdrücklich, um die Geräteprüfung nicht durch wiederholte Prüfungen derselben gemeinsamen Berechnungen unnötig zu verlängern.
 
 **How to apply:** Den bestätigten positiven TV-Aufgabenablauf als grundlegenden Integrationsnachweis verwenden. Weitere Gerätetests auf unterschiedliche TV-Interaktionen und Plattformrisiken konzentrieren. Die Scope-Vereinbarung selbst liefert keinen Testnachweis; keine pauschalen Pass-Ergebnisse und keine als Gerätetest umetikettierten Web-/App-Tests.
+
+Das gewünschte LG-Veröffentlichungsgebiet für Little Champs TV ist weltweit, nicht nur der deutschsprachige Raum.
+
+**Why:** Auf die Frage nach den gewünschten Ländern antwortete der Nutzer ausdrücklich „weltweit“.
+
+**How to apply:** Alle für die App in der Seller Lounge auswählbaren Länder als Ziel vorbereiten; tatsächliche Auswahl, regionale Anforderungen und LG-Freigabe getrennt prüfen. Die Absicht ist keine bestätigte globale Verfügbarkeit.

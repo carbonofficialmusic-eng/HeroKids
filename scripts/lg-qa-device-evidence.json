@@ -14,7 +14,8 @@
     "seller_type_source": "Owner explicitly selected publication as a private individual.",
     "seller_registration_verified": false,
     "legal_contact_details": "To be entered or verified directly in LG Seller Lounge; no private contact details collected here.",
-    "countries": null,
+    "countries": "Worldwide release requested by owner: all countries available for this app in LG Seller Lounge, subject to LG approval and applicable regional requirements.",
+    "country_selection_verified": false,
     "category": null,
     "age_rating": null,
     "asset_rights_review": "OPEN"

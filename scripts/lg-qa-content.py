@@ -71,7 +71,7 @@ OTHER_COMMENTS = {
     12: "OPEN - Complete useful store descriptions in the required languages; no placeholder or very short listing text.",
     13: "OPEN - Verify app description accurately identifies the seller and does not imply LG endorsement.",
     14: "OPEN - Verify final launcher/splash imagery against current LG guidelines. In-app pairing background is not a substitute for a required launcher asset.",
-    15: "OPEN - Confirm English title/description, English UI support, proposed countries and geo-block configuration. Do not choose unsupported restrictions without checking LG's QA access requirements.",
+    15: "PARTIALLY PREPARED - Owner requests worldwide distribution across all countries available for this app in LG Seller Lounge, subject to approval and regional requirements; this is release intent, not verified availability. All nine offered UI languages were owner-tested. OPEN: final country selection, regional service availability, English store title/description and actual geo-block configuration; verify reviewer access.",
     43: "OPEN - Review gamification/skin reveal and household reward design against LG's age-rating and gambling rules; do not classify as compliant solely because points are not money.",
     44: "OPEN - No TV cash-out UI is implemented. Seller must also verify the complete service has no real-money cash-out of points.",
     45: "OPEN - No real-money purchase on TV. Disclose any web/mobile subscription and verify whether any off-TV point/item purchase affects this item.",
