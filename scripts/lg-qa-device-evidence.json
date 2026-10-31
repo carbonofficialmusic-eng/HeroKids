@@ -308,6 +308,20 @@
         "Points before and after submission or approval",
         "Duplicate action prevention"
       ]
+    },
+    {
+      "test": "test_task_submission_pending_without_points",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation after selecting the 10-point test task on the TV and confirming submission once.",
+      "scope": "The submitted task waits for parent approval and the child's available points remain unchanged compared with the owner's noted initial balance. No numeric balance was collected.",
+      "not_covered": [
+        "Parent approval and points payout",
+        "Rejection handling",
+        "Duplicate submission prevention",
+        "Repeat or team task behavior"
+      ]
     }
   ]
 }
