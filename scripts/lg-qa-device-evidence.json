@@ -343,6 +343,20 @@
       ]
     },
     {
+      "test": "all_supported_family_languages_switch_and_readability",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "languages": ["DE", "EN", "FR", "ES", "PT", "SV", "JA", "ZH", "KO"],
+      "source": "After confirming switching, readable text and return to German for the earlier languages, the owner explicitly stated that all languages had now been tested and could be marked tested.",
+      "scope": "Owner-observed family-language switching and readability on the physical TV across all nine offered languages in the current walkthrough. Extends the earlier language-specific results; those retain their original scope.",
+      "not_covered": [
+        "Every screen, glyph or extreme user-authored text length",
+        "Explicit comparison of user-authored content before and after language changes",
+        "Device-language selection before pairing and unsupported-language fallback"
+      ]
+    },
+    {
       "test": "phone_created_test_task_visible_on_tv",
       "date": "2026-10-31",
       "app_version": "1.0.74",
