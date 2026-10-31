@@ -32,7 +32,7 @@ MAIN_COMMENTS = {
     29: "OPEN - Pointing at controls and selecting with Magic Remote OK remain unverified. Confirmed arrows/OK button navigation is a separate test, not pointer evidence.",
     30: "OPEN - Available remote has no scroll wheel. Verify Magic Remote wheel scrolling with suitable hardware in long lists and scrollable dialogs. Lack of test hardware is not N/A.",
     31: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed every selectable element is reachable with arrows/OK and the selection is visible across the specified screens/dialogs in app 1.0.74. OPEN: explicitly verify focus retention after an item disappears; no dynamic-action result is inferred.",
-    32: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed on the physical TV (app 1.0.74): RED = Tasks, GREEN = Rewards, YELLOW = Family goals, BLUE = Character Skins all open the correct destination. Separate tests confirmed all four keys leave parent PIN entry and a task-completion confirmation unchanged, without navigation, parent access or task confirmation respectively. OPEN: remaining dialog types and child-role protection outside PIN entry.",
+    32: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed on the physical TV (app 1.0.74): RED = Tasks, GREEN = Rewards, YELLOW = Family goals, BLUE = Character Skins all open the correct destination. Separate tests confirmed all four keys leave parent PIN entry and a task-completion confirmation unchanged, without navigation, parent access or task confirmation respectively. Parent decisions are inaccessible in the tested child interface. OPEN: remaining dialog types; no direct API authorization test is implied.",
     33: "OPEN - Verify ordinary remote OK activates the focused control exactly once; include task and reward confirmation dialogs.",
     34: "N/A - The app is not Magic-Remote-only; it supports ordinary directional navigation and OK as well as pointer input. General remote behavior is tested under items 26/31/33/36-40.",
     35: "N/A - The prerequisite 'Magic remote control only' does not apply. The app intentionally supports ordinary remote navigation.",
@@ -99,7 +99,7 @@ SCREENS = {
             ("4", "BLUE / Blau: Character Skins."),
             ("5", "Use arrows + OK, pointer, or the matching remote color key."),
         ],
-        "detail": "Family home shows profiles, daily progress and four destinations. Keys: Red 403, Green 404, Yellow 405, Blue 406. Owner-confirmed on the LG remote on 2026-10-31 with app 1.0.74: all four destinations work; keys do not interrupt PIN entry or a task confirmation, grant access or confirm the task. OPEN: remaining dialog types and child-role protection.",
+        "detail": "Family home shows profiles, daily progress and four destinations. Keys: Red 403, Green 404, Yellow 405, Blue 406. Owner-confirmed on the LG remote on 2026-10-31 with app 1.0.74: all four destinations work; keys do not interrupt PIN entry or task confirmation. Parent decisions are inaccessible in the tested child UI. OPEN: remaining dialog types.",
     },
     "login_code": {
         "section": "4. Detailed Login Information",
@@ -148,7 +148,7 @@ SCREENS = {
             ("4", "Wrong PIN leaves the protected profile inaccessible."),
             ("5", "Profile switch returns to the member selector."),
         ],
-        "detail": "Path: pairing > family home > profiles > parent PIN. Photos show profiles and LG keyboard; names are masked. Owner-confirmed on 2026-10-31 in app 1.0.74: wrong/empty PINs block access; correct PIN opens the parent area; Back returns to profiles without access; all four color keys leave PIN entry unchanged. OPEN: child-role protection and Magic Remote operation.",
+        "detail": "Path: pairing > family home > profiles > parent PIN. Photos show profiles and LG keyboard; names are masked. Owner-confirmed on 2026-10-31 in app 1.0.74: wrong/empty PINs block access; correct PIN opens parent area; Back exits PIN safely; color keys leave PIN unchanged; parent decisions are inaccessible in the tested child UI. OPEN: Magic Remote operation.",
         "placeholder": "IMAGES REQUIRED\nMember selection\nParent PIN dialog\nSynthetic profiles only",
     },
     "task_dialog": {

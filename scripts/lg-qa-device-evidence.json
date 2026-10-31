@@ -225,6 +225,19 @@
         "Session persistence during the interruption",
         "Interrupted writes or transactions"
       ]
+    },
+    {
+      "test": "child_profile_parent_decisions_not_accessible",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation while using a child profile on the physical TV.",
+      "scope": "The tested child-profile interface does not allow parent decisions, including approving others' tasks or marking rewards fulfilled.",
+      "not_covered": [
+        "Direct API authorization or manipulated requests",
+        "Every possible privilege-escalation path",
+        "Magic Remote operation"
+      ]
     }
   ]
 }
