@@ -19,6 +19,19 @@
     }
   ],
   "scope": "Device metadata, installed-version confirmation and the explicitly recorded owner-tested behaviors below only. No other functional test result is implied.",
+  "test_scope_policy": {
+    "agreed_date": "2026-10-31",
+    "shared_logic": "Reuse existing web/mobile test evidence for task and point rules when the same server implementation and applicable behavior are established. Identify the original test source and scope; do not label reused evidence as a physical-TV test.",
+    "tv_scope": "Focus physical-TV checks on input, action dispatch, displayed results, synchronization and platform behavior. The recorded positive task journey covers the basic TV integration, not every task variant.",
+    "no_blanket_pass": "This scope agreement adds no PASS results and supplies no missing web/mobile test evidence. Applicable cases without evidence remain unverified; missing evidence does not automatically require repeating the case on the TV.",
+    "walkthrough": "Do not repeat every recurrence, team or point-calculation variant on the TV solely to retest shared server logic. Check distinct TV interaction paths where needed.",
+    "remaining_tv_focus": [
+      "Network interruption and recovery",
+      "Language adoption and readability",
+      "Unverified TV-specific interaction paths, including reward and skin actions",
+      "Applicable remote, focus and stability checks"
+    ]
+  },
   "individual_test_results": [
     {
       "test": "family_home_remote_color_key_destinations",

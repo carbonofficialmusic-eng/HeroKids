@@ -44,3 +44,9 @@ Die aktuelle Geräteprüfung erfolgt mit einer Tastenfernbedienung ohne Scrollra
 **Why:** Am 2026-10-31 präzisierte der Nutzer „ich hab kein scrollrad - nur Tasten“, nachdem eine allgemeine Bestätigung irrtümlich als Zeigertest erfasst wurde.
 
 **How to apply:** Bestätigte Tastenbedienung erhalten. Zeiger-/Radtests offen lassen, bis sie ausdrücklich mit geeigneter Hardware geprüft sind; fehlende Hardware rechtfertigt kein N/A.
+
+Gemeinsame Aufgaben-/Punktelogik nicht für jede Variante erneut am TV abfragen. Vorhandene Web-/App-Testnachweise mit Quelle und Geltungsbereich übernehmen, wenn dieselbe Serverlogik und Anwendbarkeit feststehen; TV-Bedienung, ausgelöste Aktionen und Anzeige gesondert bewerten.
+
+**Why:** Der Nutzer bestätigte die Trennung ausdrücklich, um die Geräteprüfung nicht durch wiederholte Prüfungen derselben gemeinsamen Berechnungen unnötig zu verlängern.
+
+**How to apply:** Den bestätigten positiven TV-Aufgabenablauf als grundlegenden Integrationsnachweis verwenden. Weitere Gerätetests auf unterschiedliche TV-Interaktionen und Plattformrisiken konzentrieren. Die Scope-Vereinbarung selbst liefert keinen Testnachweis; keine pauschalen Pass-Ergebnisse und keine als Gerätetest umetikettierten Web-/App-Tests.

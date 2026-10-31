@@ -331,6 +331,7 @@ def prepare_presentation():
         ("Marker", "Meaning"),
         ("No. / description", "Numbered descriptions explain actual controls; numbers are explanatory, not test results."),
         ("Photo evidence", "25 real TV photos supplied on 31 Oct 2026. The six agreed UX image groups are covered."),
+        ("Shared logic evidence", "Reuse identified web/mobile tests only for the same applicable server rules; not a physical-TV Pass. TV checks focus on input, action dispatch and displayed results. Scope agreement alone adds no Pass."),
         ("Privacy masks", "Opaque blocks hide names, pairing code and private proof content. Original UI is not redrawn. EXIF is removed."),
         ("Physical-TV photo", "Photographed device view, not a direct screenshot or guaranteed store asset. Device data: see history; app version is owner-confirmed, not visually verified."),
         ("OPEN / blank result", "Test or information is incomplete. Not a Pass and not ready for final QA submission."),
@@ -498,6 +499,15 @@ WAS NOCH FEHLT
    Das schräge TV-Foto ist Dokumentationsmaterial, kein garantierter Store-Screenshot.
 
 ERGEBNISSE VERVOLLSTÄNDIGEN
+Gemeinsame Serverlogik und TV-Integration getrennt bewerten:
+- Vorhandene Web-/App-Tests für dieselben Aufgaben-/Punkteregeln mit Quelle
+  und Geltungsbereich übernehmen, nicht als am TV getestet ausgeben.
+- Nicht jede Wiederholungs-, Team- und Berechnungsvariante am TV wiederholen.
+  Am TV stehen Bedienung, ausgelöste Aktion, Anzeige und Plattformverhalten im Fokus.
+- Der bestätigte Aufgabenablauf mit exakt +10 und Erhalt nach erneutem App-Start
+  belegt die grundlegende TV-Integration, nicht automatisch jede Variante.
+- Ohne konkreten Testnachweis bleibt ein Fall ungeprüft. Diese Scope-Änderung
+  setzt keine zusätzlichen Ergebnisse auf Pass und begründet kein N/A.
 In Blatt „Self-Checklist_Input Required“ stehen Ergebnisse in N und Kommentare in O.
 In „Other Check Points“ stehen Ergebnisse in G und Kommentare in H.
 Leere Ergebniszellen bedeuten OFFEN, nicht bestanden und auch nicht N/A.
