@@ -265,6 +265,20 @@
         "Network interruption during pairing",
         "Dedicated LG reviewer-family access"
       ]
+    },
+    {
+      "test": "german_ui_readability_and_unclipped_controls",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation from the physical TV using the buttons-only remote.",
+      "scope": "German family home, profiles, tasks, skins, rewards, family goals and their dialogs are readable with no clipped controls; longer content remains reachable with buttons.",
+      "not_covered": [
+        "Other UI languages",
+        "Every possible user-generated text length",
+        "Other TV models or display configurations",
+        "Magic Remote scrolling"
+      ]
     }
   ]
 }

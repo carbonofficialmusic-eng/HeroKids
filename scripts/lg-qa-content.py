@@ -2,11 +2,11 @@
 
 MAIN_COMMENTS = {
     1: "OPEN - On 2026-10-31 the owner confirmed app 1.0.74 is installed. Settings photos IMG_3285/3286 show model series UN71006LB and firmware 04.64.00. The complete model including screen size and the webOS version number are not shown. Confirm launch of the final IPK from the LG launcher; no full installation/launch test Pass is inferred from the metadata.",
-    2: "OPEN - Photos show welcome, pairing, family home, profiles/PIN, tasks, skins, rewards, approvals and goals. Verify loading, overscan, clipping and edges at 1920x1080 on the final installed build; photos do not establish the complete result.",
+    2: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed the German family home, profiles, tasks, skins, rewards, family goals and their dialogs are readable with no clipped controls, with longer content reachable using buttons on the physical TV in app 1.0.74. OPEN: remaining languages, display configurations and loading/error states; photos alone do not establish these results.",
     3: "PARTIALLY VERIFIED - On 2026-10-31 the owner separately confirmed pairing persists without new phone approval after app relaunch and after TV power off/on using the remote (standby) in app 1.0.74. OPEN: applicable cold-reboot cases. Remote standby is not evidence of a full cold reboot.",
     4: "N/A - The TV app has no in-app advertisements or advertisement landing pages.",
-    5: "OPEN - Check every screen and dialog at 1920x1080 on webOS 5. Verify aspect ratio, long content, PIN entry and layouts; a browser capture is not a hardware test.",
-    6: "OPEN - Check text, wrapping, clipping and CJK glyphs in every offered language. Include long member names, task titles and shopping lists using non-private test data.",
+    5: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed readable, unclipped German layouts and button access to longer content in the specified screens/dialogs on the physical TV in app 1.0.74. OPEN: remaining languages, extreme user-generated content lengths and other display configurations.",
+    6: "PARTIALLY VERIFIED - Owner confirmed readable German text and no clipped controls in the specified screens/dialogs on 2026-10-31 with app 1.0.74. OPEN: text, wrapping, clipping and CJK glyphs in the remaining offered languages, plus extreme member/task/shopping-list text lengths using non-private data.",
     7: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed arrows/OK navigation with visible selection across family home, profiles, tasks, skins, rewards, chest, goals and their dialogs in app 1.0.74. The owner clarified the available remote has buttons only. OPEN: Magic Remote pointer states are unverified.",
     8: "OPEN - Navigate tasks, skins and rewards repeatedly on the actual TV. Check flicker, stale content and memory-pressure restarts.",
     9: "N/A - No video playback or full-screen video viewing is provided.",
