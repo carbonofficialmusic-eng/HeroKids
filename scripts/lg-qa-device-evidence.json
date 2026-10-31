@@ -34,6 +34,51 @@
   },
   "individual_test_results": [
     {
+      "test": "tv_task_rejection",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner explicitly confirmed 'Aufgabe ablehnen. funktioniert' in response to the remaining TV-function checklist.",
+      "scope": "Task rejection works in the observed TV workflow.",
+      "not_covered": ["Exact point balances", "Specific post-rejection task state", "Duplicate or concurrent decisions", "Photo-specific decision gating"]
+    },
+    {
+      "test": "tv_shopping_list_full_submission",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner explicitly confirmed 'Einkaufsliste vollständig abgeben. funktioniert'.",
+      "scope": "Full shopping-list submission works on TV, extending the earlier navigation-only test.",
+      "not_covered": ["Exact point payout or parent approval", "Shared-list variants", "Duplicate or concurrent submissions"]
+    },
+    {
+      "test": "tv_skin_reveal_and_star_discovery",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner explicitly confirmed 'Skin aufdecken beziehungsweise Sternfund. funktioniert'.",
+      "scope": "Skin reveal/star-discovery workflow works on the physical TV as reported.",
+      "not_covered": ["Exact counter changes", "Every reveal variant", "Duplicate requests", "Persistence after relaunch"]
+    },
+    {
+      "test": "tv_parent_reward_fulfillment",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner explicitly confirmed 'Belohnung als Elternteil erfüllen. funktioniert'.",
+      "scope": "Marking a reward fulfilled in the TV parent profile works in the observed workflow.",
+      "not_covered": ["Every shared-reward variant", "Other sessions' updates", "Exact focus retention", "Duplicate decisions"]
+    },
+    {
+      "test": "tv_family_goal_actual_deposit",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner explicitly confirmed 'Tatsächliche Einzahlung in ein Familienziel. funktioniert'.",
+      "scope": "An actual family-goal deposit works on TV, extending the earlier confirmation-and-return test.",
+      "not_covered": ["Exact deposited amount or before/after totals", "Duplicate or concurrent deposits", "Persistence after relaunch"]
+    },
+    {
       "test": "parent_photo_proof_open_load_close_and_back",
       "date": "2026-10-31",
       "app_version": "1.0.74",
