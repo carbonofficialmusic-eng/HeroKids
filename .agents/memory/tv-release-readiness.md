@@ -26,3 +26,9 @@ Legacy-Office-Konvertierung gilt erst nach erneutem Öffnen und visueller Kontro
 **Why:** Bei der alten LG-PowerPoint-Vorlage meldete der Konverter zunächst einen erfolgreichen Prozessabschluss, obwohl die nachbearbeitete Datei wegen Paket-Metadatenproblemen nicht geladen werden konnte.
 
 **How to apply:** Nicht nur den Exitcode prüfen: erwartete Ausgabedateien, eindeutige ZIP-Teile und gerenderte Seiten kontrollieren. Dokumentierte Gerätebelege und Bilder nie allein wegen einer erfolgreichen Dateierzeugung als geprüft behandeln.
+
+Die LG-Bilderliste muss die tatsächlich angebotenen TV-Abläufe dokumentieren, nicht zusätzliche Dialoge voraussetzen. Die Skin-Detailansicht links neben dem Kartenraster zählt als Detailansicht. Für die Belohnungserfüllung ist der Eltern-Dialog maßgeblich; keinen zusätzlichen Einlösen-Dialog aus der Kinder-Schatzkiste verlangen.
+
+**Why:** Der Nutzer hat beide zusätzlichen Bildanforderungen korrigiert: Die Skin-Details waren bereits im Galeriefoto enthalten, und nur Eltern bestätigen, dass eine Belohnung erfüllt ist.
+
+**How to apply:** Vor weiteren Bildanforderungen vorhandene Ansichten und Rollen prüfen. Eingebettete Detailbereiche anerkennen und keine Screenshots nicht existierender Dialoge anfordern.
