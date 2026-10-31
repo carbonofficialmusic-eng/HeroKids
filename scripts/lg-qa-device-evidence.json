@@ -34,6 +34,19 @@
   },
   "individual_test_results": [
     {
+      "test": "photo_required_task_phone_notice_and_back",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner answered 'ja funktioniert' to the requested photo-required-task TV check and noted that the notice had already been supplied as a screenshot/photo.",
+      "scope": "Attempting submission of a photo-required task on TV shows the instruction to use the phone, does not complete the task without photo proof and allows normal navigation again via Back. Existing documentation includes the phone-photo notice; no additional screenshot was requested.",
+      "not_covered": [
+        "Taking or uploading photo proof on the phone",
+        "Subsequent parent photo review or approval",
+        "Direct API enforcement of photo requirements"
+      ]
+    },
+    {
       "test": "skin_equip_task_display_and_profile_switch_persistence",
       "date": "2026-10-31",
       "app_version": "1.0.74",
