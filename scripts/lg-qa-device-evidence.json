@@ -34,6 +34,20 @@
   },
   "individual_test_results": [
     {
+      "test": "shopping_list_remote_navigation_toggle_and_back",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner confirmed completing the requested shopping-list remote-control test: 'ja hab ich getestet. funktioniert'.",
+      "scope": "All tested shopping-list entries, including those further down, are reachable with arrow keys; OK checks and unchecks an entry; Back returns to the task overview. The instruction excluded completing the entire list.",
+      "not_covered": [
+        "Full shopping-list submission, approval or points payout",
+        "Persistence of checklist changes after relaunch",
+        "Concurrent checklist edits",
+        "Every list length or remote hardware"
+      ]
+    },
+    {
       "test": "photo_required_task_phone_notice_and_back",
       "date": "2026-10-31",
       "app_version": "1.0.74",
