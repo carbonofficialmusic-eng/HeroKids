@@ -81,17 +81,17 @@ Sind nur beendete Abstimmungen vorhanden und ist keine Nachanzeige mehr aktiv, e
 
 **How to apply:** Ergebnisse bleiben auf der Familienziele-Seite; offene Abstimmungskarten weiterhin direkt auf dem Dashboard anzeigen.
 
-Der sofortige Abstimmungsabschluss und das Ausblenden sind getrennte Produktentscheidungen: Eine bereits offen angezeigte Dashboard-Karte zeigt das vollständige Endergebnis noch acht Sekunden ab Empfang des Abschlusses; die Stimmensperre gilt sofort.
+Der sofortige Abstimmungsabschluss und das Ausblenden sind getrennte Produktentscheidungen: Eine bereits offen angezeigte Dashboard-Karte zeigt das vollständige Endergebnis noch vier Sekunden ab Empfang des Abschlusses; die Stimmensperre gilt sofort.
 
-**Why:** Die letzte Stimme und das Endergebnis sollen lesbar bleiben, auch wenn ein anderes Gerät die Abstimmung abschließt, ohne weitere Stimmenänderungen zu erlauben.
+**Why:** Die letzte Stimme und das Endergebnis sollen lesbar bleiben, auch wenn ein anderes Gerät die Abstimmung abschließt, ohne weitere Stimmenänderungen zu erlauben. Der Nutzer hat die Nachanzeige ausdrücklich von acht auf vier Sekunden verkürzt.
 
 **How to apply:** Nur lokal beobachtete Übergänge nachanzeigen, keine historischen Ergebnisse beim Seitenaufruf. Die Ergebnislink-Tagesregel und die dauerhafte Familienziele-Übersicht bleiben unverändert.
 
-Nach dem ersten Anklicken bleibt der Ergebnislink nur bis zum Ende dieses Kalendertags sichtbar. Ab dem Folgetag ist er verborgen, bis eine weitere Abstimmung endet. Ungelesene Ergebnisse verfallen nicht automatisch.
+Nach dem ersten Anklicken bleibt der Ergebnislink nur bis zum Ende dieses Kalendertags sichtbar. Ab dem Folgetag ist er verborgen, bis eine weitere Abstimmung endet. Ungelesene Ergebnisse begründen die Dashboard-Verlinkung nur bis 120 Stunden nach Abschluss. Jede Abstimmung hat ihre eigene Frist; mindestens ein noch relevantes Ergebnis hält den Link sichtbar. Ein rechtzeitig angesehenes Ergebnis bleibt bis Tagesende sichtbar, auch wenn seine 120 Stunden vorher enden.
 
-**Why:** Der Nutzer hat ausdrücklich bestätigt, dass der Button am Folgetag verschwinden und erst beim nächsten Abstimmungsergebnis wieder erscheinen soll.
+**Why:** Der Nutzer hat ausdrücklich bestätigt, dass der Button am Folgetag verschwinden und erst beim nächsten Abstimmungsergebnis wieder erscheinen soll, und anschließend die Fünf-Tage-Grenze für ungelesene Ergebnisse ergänzt.
 
-**How to apply:** Den ersten Aufruftag je abgeschlossenem Ergebnis und aktivem Profil speichern, bei erneutem Anklicken nicht verlängern. Die aktuelle Umsetzung ist eine lokale Geräte-Einstellung pro Profil; die Ergebnisse selbst bleiben serverseitig erhalten und jederzeit über die Familienziele-Seite verfügbar.
+**How to apply:** Den ersten Aufruftag über den Dashboard-Ergebnislink je abgeschlossenem Ergebnis und aktivem Profil speichern, bei erneutem Anklicken nicht verlängern. Abgelaufene ungelesene Ergebnisse beim Aufruf neuer Ergebnisse nicht wiederbeleben. Die Erfassung bleibt lokal pro Gerät und Profil; Ergebnisse selbst bleiben serverseitig erhalten und jederzeit über die Familienziele-Seite verfügbar.
 
 Der Ergebnislink soll dezent zu den Karten passen, nicht als große leuchtend türkise Fläche erscheinen.
 

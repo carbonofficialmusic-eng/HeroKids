@@ -5,6 +5,8 @@ type SeenResults = Record<string, string>;
 const changeEvent = "lc-poll-results-viewed";
 const storageKey = (memberId: string) => `lc-poll-results-viewed:${memberId}`;
 const resultKey = (poll: FamilyPollView) => `${poll.id}:${poll.closedAt}`;
+const UNVIEWED_RESULT_MS = 5 * 24 * 60 * 60 * 1000;
+const unreadDeadline = (poll: FamilyPollView) => Date.parse(poll.closedAt!) + UNVIEWED_RESULT_MS;
 
 /** Calendar day on this device, not a rolling 24-hour window or a UTC date. */
 function localDay(date = new Date()) {
@@ -29,30 +31,40 @@ export function usePollResultsNotice(memberId: string, polls: readonly FamilyPol
   const closed = polls.filter(poll => poll.closedAt);
   const seen = enabled ? readSeen(memberId) : {};
   const today = localDay();
-  const visible = closed.some(poll => !seen[resultKey(poll)] || seen[resultKey(poll)] >= today);
+  const now = Date.now();
+  const visible = enabled && closed.some(poll => {
+    const viewedDay = seen[resultKey(poll)];
+    return viewedDay ? viewedDay >= today : now < unreadDeadline(poll);
+  });
   const hasClosed = closed.length > 0;
 
   useEffect(() => {
     if (!enabled || !hasClosed) return;
     let timer: ReturnType<typeof setTimeout>;
-    const scheduleMidnight = () => {
+    const scheduleNextChange = () => {
       clearTimeout(timer);
       const now = new Date();
       const midnight = new Date(now);
       midnight.setHours(24, 0, 0, 0);
+      const currentSeen = readSeen(memberId);
+      const unreadDeadlines = closed
+        .filter(poll => !currentSeen[resultKey(poll)])
+        .map(unreadDeadline)
+        .filter(deadline => deadline > now.getTime());
+      const nextChange = Math.min(midnight.getTime() + 50, ...unreadDeadlines);
       timer = setTimeout(() => {
         refresh(value => value + 1);
-        scheduleMidnight();
-      }, midnight.getTime() - now.getTime() + 50);
+        scheduleNextChange();
+      }, nextChange - now.getTime());
     };
     const update = () => {
       refresh(value => value + 1);
-      scheduleMidnight();
+      scheduleNextChange();
     };
     const onStorage = (event: StorageEvent) => {
       if (event.key === storageKey(memberId) || event.key === null) update();
     };
-    scheduleMidnight();
+    scheduleNextChange();
     window.addEventListener("storage", onStorage);
     window.addEventListener(changeEvent, update);
     window.addEventListener("focus", update);
@@ -64,14 +76,18 @@ export function usePollResultsNotice(memberId: string, polls: readonly FamilyPol
       window.removeEventListener("focus", update);
       document.removeEventListener("visibilitychange", update);
     };
-  }, [memberId, enabled, hasClosed]);
+  }, [memberId, enabled, hasClosed, polls]);
 
   const markViewed = () => {
     if (!enabled) return;
     const next = readSeen(memberId);
     const day = localDay();
+    const now = Date.now();
     // Repeated clicks never postpone the first-view deadline.
-    for (const poll of closed) next[resultKey(poll)] ??= day;
+    // Viewing newer results must not revive already expired, unread results.
+    for (const poll of closed) {
+      if (now < unreadDeadline(poll)) next[resultKey(poll)] ??= day;
+    }
     try {
       localStorage.setItem(storageKey(memberId), JSON.stringify(next));
       window.dispatchEvent(new Event(changeEvent));

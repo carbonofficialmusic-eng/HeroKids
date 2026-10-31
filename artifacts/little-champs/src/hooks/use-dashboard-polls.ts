@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { FamilyPollView } from "@shared/family-polls";
 
-const RESULT_DISPLAY_MS = 8_000;
+const RESULT_DISPLAY_MS = 4_000;
 
 interface DisplayState {
   scope: string;

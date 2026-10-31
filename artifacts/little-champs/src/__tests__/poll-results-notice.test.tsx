@@ -23,6 +23,53 @@ it("keeps unviewed results visible even several days later", () => {
   expect(result.current.visible).toBe(true);
 });
 
+it("expires unread results exactly 120 hours after closure, including after reload", () => {
+  vi.setSystemTime(new Date(closed.closedAt!));
+  const first = renderHook(() => usePollResultsNotice("parent", [closed], true));
+  act(() => vi.advanceTimersByTime(5 * 24 * 60 * 60 * 1000 - 1));
+  expect(first.result.current.visible).toBe(true);
+  act(() => vi.advanceTimersByTime(1));
+  expect(first.result.current.visible).toBe(false);
+  first.unmount();
+  const second = renderHook(() => usePollResultsNotice("parent", [closed], true));
+  expect(second.result.current.visible).toBe(false);
+});
+
+it("keeps results viewed before the five-day deadline until the end of that day", () => {
+  vi.setSystemTime(new Date(Date.parse(closed.closedAt!) + 5 * 24 * 60 * 60 * 1000 - 1_000));
+  const { result } = renderHook(() => usePollResultsNotice("parent", [closed], true));
+  act(() => result.current.markViewed());
+  act(() => vi.advanceTimersByTime(1_000));
+  expect(result.current.visible).toBe(true);
+  act(() => {
+    const tomorrow = new Date();
+    tomorrow.setHours(24, 0, 0, 100);
+    vi.advanceTimersByTime(tomorrow.getTime() - Date.now());
+  });
+  expect(result.current.visible).toBe(false);
+});
+
+it("tracks each unread deadline independently without reviving expired results on click", () => {
+  vi.setSystemTime(new Date(Date.parse(closed.closedAt!) + 5 * 24 * 60 * 60 * 1000));
+  const { result, rerender } = renderHook(({ polls }) => usePollResultsNotice("parent", polls, true), {
+    initialProps: { polls: [closed, next] },
+  });
+  expect(result.current.visible).toBe(true);
+  act(() => result.current.markViewed());
+  expect(JSON.parse(localStorage.getItem("lc-poll-results-viewed:parent")!)[`${closed.id}:${closed.closedAt}`]).toBeUndefined();
+  rerender({ polls: [closed] });
+  expect(result.current.visible).toBe(false);
+});
+
+it("rechecks unread expiration when a sleeping browser resumes", () => {
+  const { result } = renderHook(() => usePollResultsNotice("child", [closed], true));
+  act(() => {
+    vi.setSystemTime(new Date(Date.parse(closed.closedAt!) + 5 * 24 * 60 * 60 * 1000));
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  expect(result.current.visible).toBe(false);
+});
+
 it("keeps the button on the first-view day, then hides it at local midnight", () => {
   const { result } = renderHook(() => usePollResultsNotice("parent", [closed], true));
   act(() => result.current.markViewed());

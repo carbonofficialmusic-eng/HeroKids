@@ -28,7 +28,7 @@ describe.each(["parent", "kid"] as const)("%s dashboard result grace period", (v
     results: { totalVotes: 1, counts: { yes: 1, no: 0 } },
   };
   const closed: FamilyPollView = {
-    ...open, closedAt: "2026-01-02T00:00:00Z", canVote: false,
+    ...open, closedAt: "2026-10-30T09:00:00Z", canVote: false,
     results: { totalVotes: 2, counts: { yes: 1, no: 1 } },
   };
   function setup(initial: FamilyPollView[], initialMember = member) {
@@ -49,7 +49,7 @@ describe.each(["parent", "kid"] as const)("%s dashboard result grace period", (v
     localStorage.clear();
   });
 
-  it("shows the last remote vote, final own selection and outcome immediately for exactly eight seconds", () => {
+  it("shows the last remote vote, final own selection and outcome immediately for exactly four seconds", () => {
     const { update } = setup([open]);
     // Simulate receipt of a completed state from another device, long after closedAt.
     update([closed]);
@@ -60,7 +60,7 @@ describe.each(["parent", "kid"] as const)("%s dashboard result grace period", (v
     expect(screen.getByTestId("text-poll-outcome-p1").textContent).toContain("familyPolls.tie");
     expect((screen.getByTestId("button-vote-p1-no") as HTMLButtonElement).disabled).toBe(true);
     expect(screen.queryByTestId(`link-poll-results-${variant}`)).toBeNull();
-    act(() => vi.advanceTimersByTime(7_999));
+    act(() => vi.advanceTimersByTime(3_999));
     expect(screen.getByTestId("card-poll-p1")).toBeTruthy();
     act(() => vi.advanceTimersByTime(1));
     expect(screen.queryByTestId("card-poll-p1")).toBeNull();
@@ -83,11 +83,11 @@ describe.each(["parent", "kid"] as const)("%s dashboard result grace period", (v
   it("uses fresh closed data without extending the deadline on repeated updates", () => {
     const { update } = setup([open]);
     update([closed]);
-    act(() => vi.advanceTimersByTime(4_000));
+    act(() => vi.advanceTimersByTime(2_000));
     update([{ ...closed, results: { totalVotes: 2, counts: { yes: 2, no: 0 } } }]);
     expect(screen.getByTestId("text-poll-count-p1-yes").textContent).toContain('"count":2');
     expect(screen.getByTestId("text-poll-outcome-p1").textContent).toContain("familyPolls.winner");
-    act(() => vi.advanceTimersByTime(3_999));
+    act(() => vi.advanceTimersByTime(1_999));
     update([{ ...closed }]);
     expect(screen.getByTestId("card-poll-p1")).toBeTruthy();
     act(() => vi.advanceTimersByTime(1));
@@ -103,7 +103,7 @@ describe.each(["parent", "kid"] as const)("%s dashboard result grace period", (v
     update([closed, second, third]);
     act(() => vi.advanceTimersByTime(3_000));
     update([closed, { ...closed, id: "p2" }, third]);
-    act(() => vi.advanceTimersByTime(5_000));
+    act(() => vi.advanceTimersByTime(1_000));
     expect(screen.queryByTestId("card-poll-p1")).toBeNull();
     expect(screen.getByTestId("card-poll-p2")).toBeTruthy();
     expect(screen.getByTestId("card-poll-p3")).toBeTruthy();
@@ -154,7 +154,7 @@ describe.each(["parent", "kid"] as const)("%s dashboard result grace period", (v
     const { update } = setup([open]);
     update([closed]);
     expect(screen.getByTestId("card-poll-p1")).toBeTruthy();
-    act(() => vi.advanceTimersByTime(8_000));
+    act(() => vi.advanceTimersByTime(4_000));
     expect(screen.queryByTestId(`section-family-polls-${variant}`)).toBeNull();
   });
 });
@@ -175,7 +175,7 @@ describe("family polls UI", () => {
   });
 
   it.each(["kid", "parent"] as const)("replaces the %s heading row with a results link when all polls are closed", (variant) => {
-    wrap(createElement(FamilyPollsSection, { member: parent, polls: [{ ...poll, closedAt: "2026-01-02T00:00:00Z" }], variant }));
+    wrap(createElement(FamilyPollsSection, { member: parent, polls: [{ ...poll, closedAt: new Date().toISOString() }], variant }));
     expect(screen.getByTestId(`link-poll-results-${variant}`).getAttribute("href")).toBe("/family-goals");
     expect(screen.getByText("familyPolls.showResults")).toBeTruthy();
     expect(screen.queryByText("familyPolls.sectionTitle")).toBeNull();
@@ -199,9 +199,25 @@ describe("family polls UI", () => {
     const { rerender } = render(view([closed, { ...poll, id: "second" }]));
     rerender(view([closed, { ...closed, id: "second" }]));
     expect(vi.getTimerCount()).toBe(0);
-    act(() => vi.advanceTimersByTime(60_000));
+    act(() => vi.advanceTimersByTime(6 * 24 * 60 * 60 * 1000));
     expect(screen.getByTestId("card-poll-p1")).toBeTruthy();
     expect(screen.getByTestId("card-poll-second")).toBeTruthy();
+  });
+
+  it.each(["parent", "kid"] as const)("hides unread %s results after 120 hours and restores the link for a new result", (variant) => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-10-27T09:00:00Z"));
+    const closedPoll = { ...poll, closedAt: new Date().toISOString() };
+    const client = new QueryClient({ defaultOptions: { queries: { gcTime: Infinity } } });
+    const view = (polls: FamilyPollView[]) => createElement(QueryClientProvider, { client },
+      createElement(FamilyPollsSection, { member: parent, polls, variant }));
+    const { rerender } = render(view([closedPoll]));
+    act(() => vi.advanceTimersByTime(5 * 24 * 60 * 60 * 1000 - 1));
+    expect(screen.getByTestId(`link-poll-results-${variant}`)).toBeTruthy();
+    act(() => vi.advanceTimersByTime(1));
+    expect(screen.queryByTestId(`section-family-polls-${variant}`)).toBeNull();
+    rerender(view([closedPoll, { ...closedPoll, id: "new-result", closedAt: new Date().toISOString() }]));
+    expect(screen.getByTestId(`link-poll-results-${variant}`)).toBeTruthy();
   });
 
   it.each(["parent", "kid"] as const)("hides the %s results link the day after clicking, then restores it for new results", (variant) => {
