@@ -322,6 +322,20 @@
       ]
     },
     {
+      "test": "chinese_and_spanish_family_language_switch",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner additionally confirmed testing Chinese and Spanish in the ongoing automatic family-language-switch test.",
+      "scope": "Family-language switching on the physical TV also tested in Chinese and Spanish. Confirmation is limited to switching; no explicit report of typography, clipping or user-authored text preservation was supplied.",
+      "not_covered": [
+        "Chinese and Spanish glyph rendering, layout and readability",
+        "User-authored content preservation during language change",
+        "Switching back to German",
+        "Other supported languages"
+      ]
+    },
+    {
       "test": "phone_created_test_task_visible_on_tv",
       "date": "2026-10-31",
       "app_version": "1.0.74",
