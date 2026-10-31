@@ -111,7 +111,7 @@ SCREENS = {
             ("4", "TV: approval opens the family home; choose a profile/destination."),
             ("5", "Expired code: request a new code; do not reuse old codes."),
         ],
-        "detail": "Physical-TV pairing photo supplied; code masked. Owner-confirmed in app 1.0.74: creator-phone approval after logout automatically opens the correct family/profiles. Owner supplied a proposed reviewer account; credentials are deliberately excluded here and access has not been tested. OPEN: verify synthetic review family, creator permission, entitlements, parent-PIN access and reviewer instructions; expired/invalid codes. Final credentials belong only in LG's protected access fields.",
+        "detail": "Physical-TV pairing photo supplied; code masked. Owner-confirmed in app 1.0.74: creator-phone approval after logout automatically opens the correct family/profiles. Owner supplied a reviewer account and confirmed a separate test-only family with that account as family creator. Credentials are excluded. OPEN: practical login/pairing using this specific account, entitlements, parent-PIN access and reviewer instructions; expired/invalid codes. Final credentials belong only in LG's protected access fields.",
         "placeholder": "IMAGE REQUIRED\nActual TV pairing-code screen\nand phone approval instructions\n(no household credentials)",
     },
     "start": {

@@ -313,7 +313,7 @@ def prepare_presentation():
         ("Paid content", "No payment transaction on TV; web/mobile account entitlements may apply"),
         ("Service URL", ORIGIN),
         ("Test URL / package", f"Production service above; submit final {VERSION} IPK via Seller Lounge TestIPK"),
-        ("Reviewer account", "Owner supplied a proposed account; credentials excluded. OPEN: verify synthetic family, creator permission, entitlements, phone approval instructions and parent-PIN access. Final credentials only in LG's protected access fields."),
+        ("Reviewer account", "Owner confirmed a separate test-only family and reviewer account as family creator; credentials excluded. OPEN: practical login/pairing with this account, entitlements, instructions and parent-PIN access. Final credentials only in LG's protected access fields."),
     ], .43, 12)
     text(original[2], .3, 6.35, 10.1, .48, DEVICE_SUMMARY, 11, True)
 
@@ -492,8 +492,10 @@ WAS NOCH FEHLT
 3. Reale Tests mit normaler Fernbedienung und Magic Remote, Back/Home, Neustart,
    Netzwerkunterbrechung, Sprache, Bestätigen/Abbrechen und Abmeldung.
 4. Getrennte Testfamilie mit synthetischen Inhalten und passenden Berechtigungen.
-   Ein vorgesehenes Reviewer-Konto wurde genannt; Zugang und Familieneinrichtung
-   sind noch nicht geprüft. Keine Kontokennung oder Zugangsdaten hier gespeichert.
+   Der Nutzer bestätigt eine separate Familie nur mit Testdaten und das
+   Reviewer-Konto als Familienersteller. Praktischer Login/Kopplung mit diesem
+   Konto, Berechtigungsumfang und Eltern-PIN-Zugang bleiben zu prüfen.
+   Keine Kontokennung oder Zugangsdaten hier gespeichert.
    Zugangsdaten/PIN nur über die vorgesehenen sicheren LG-Felder bereitstellen.
    Keine privaten Haushaltskonten verwenden; keine Geheimnisse in diese Dateien schreiben.
 5. Rechtlicher Anbietername/Kontakt, Bild-/Markenrechte, Länder und Altersfreigabe.

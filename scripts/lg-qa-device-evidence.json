@@ -11,8 +11,13 @@
   "installed_version_evidence": "Explicit owner confirmation; not displayed in the supplied settings photographs.",
   "remote_available": "Owner clarified on 2026-10-31: buttons only, no scroll wheel. Magic Remote pointer/wheel tests are not established by this test session.",
   "reviewer_access_preparation": {
-    "status": "Owner supplied a proposed reviewer account; no credentials or account identifier are retained in this evidence file.",
-    "verification": "Not signed in or tested by the agent. Isolated synthetic family, creator permission for TV approval, required entitlements and reviewer parent-PIN access remain unconfirmed.",
+    "status": "Owner supplied a reviewer account and explicitly confirmed a separate test-only family with that account as family creator. No credentials or account identifier are retained in this evidence file.",
+    "owner_confirmed_setup": {
+      "separate_family": true,
+      "synthetic_data_only": true,
+      "reviewer_account_is_family_creator": true
+    },
+    "verification": "Setup is owner-confirmed, not independently inspected. Login and TV pairing with this specific reviewer account have not been practically verified; required entitlements and reviewer parent-PIN access remain unconfirmed.",
     "secure_handoff": "Enter final credentials and parent PIN only in LG's protected reviewer-access fields, not in public metadata or general exported documents. Owner advised to change the chat-disclosed password before submission."
   },
   "photos": [
