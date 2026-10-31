@@ -199,6 +199,18 @@
         "Actual task completion or points accounting",
         "Magic Remote operation"
       ]
+    },
+    {
+      "test": "home_button_family_home_subpage_and_confirmation",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation on the physical TV using the buttons-only remote.",
+      "scope": "Home opens the LG home screen/launcher from the family home, a subpage and an open confirmation dialog, without unintentionally confirming an action.",
+      "not_covered": [
+        "Home from every other dialog or exceptional state",
+        "Magic Remote operation"
+      ]
     }
   ]
 }
