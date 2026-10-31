@@ -211,6 +211,20 @@
         "Home from every other dialog or exceptional state",
         "Magic Remote operation"
       ]
+    },
+    {
+      "test": "network_interruption_and_recovery",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "OPEN",
+      "source": "Owner explicitly answered that this test has not yet been performed.",
+      "scope": "Pending: briefly interrupt only the TV connection while no action is pending, restore it and verify content loading and family pairing without a crash.",
+      "not_covered": [
+        "Network interruption",
+        "Recovery after connection restoration",
+        "Session persistence during the interruption",
+        "Interrupted writes or transactions"
+      ]
     }
   ]
 }

@@ -14,7 +14,7 @@ MAIN_COMMENTS = {
     11: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed Back closes dialogs, returns correctly from subpages without unintended confirmation/logout, and leaves the family home for LG home/TV picture in app 1.0.74 using the buttons-only remote. OPEN: comparison with every on-screen Back/Cancel action.",
     12: "PARTIALLY VERIFIED - No separate generic Exit control. On 2026-10-31 the owner confirmed Back on the family home leaves app 1.0.74 for LG home/TV picture. Separately, Home opens LG home/launcher from the family home, a subpage and a confirmation dialog without confirming an action. OPEN: logout and applicable remaining Exit requirements.",
     13: "OPEN - Run repeated task/skin/reward navigation on the physical TV; confirm no hangs, lockups or TV restarts. Do not infer stability from a still image.",
-    14: "OPEN - Test normal use and network interruption/recovery. Check request failures, retries and session recovery without abnormal termination.",
+    14: "OPEN - On 2026-10-31 the owner explicitly stated network interruption/recovery has not yet been tested. Verify request failures, retries, restored content and session recovery without abnormal termination; no result is inferred from the other successful tests.",
     15: "OPEN - Verify parental PIN entry with the real on-screen/input mechanism, correct and wrong PINs, empty input, focus movement and remote Back.",
     16: "OPEN - Verify supported PIN characters and submitted values on the actual TV. Check actual input restrictions before deciding which keyboard subcases are N/A.",
     17: "OPEN - Check applicable LG virtual keyboard controls and remote behavior for PIN entry. Determine applicability on the actual firmware.",
