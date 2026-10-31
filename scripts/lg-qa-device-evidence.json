@@ -34,6 +34,22 @@
   },
   "individual_test_results": [
     {
+      "test": "purchased_reward_cancellation_refund",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner reported that points were returned and everything worked, then explicitly clarified that the reward had first been purchased and subsequently cancelled.",
+      "scope": "Observed TV walkthrough: purchase a reward, subsequently cancel the acquired reward and receive a points refund. No numeric amount, exact balance comparison or specific reward type was collected.",
+      "not_covered": [
+        "Cancelling the purchase confirmation before any purchase",
+        "Exact refund amount or duplicate-refund prevention",
+        "Focus location after cancellation",
+        "Shared reward variants",
+        "Parent fulfillment",
+        "Persistence after app relaunch"
+      ]
+    },
+    {
       "test": "unused_number_and_program_keys_no_action",
       "date": "2026-10-31",
       "app_version": "1.0.74",
