@@ -7,6 +7,7 @@
   "webos_version_shown": null,
   "installed_app_version": "1.0.74",
   "installed_version_evidence": "Explicit owner confirmation; not displayed in the supplied settings photographs.",
+  "remote_available": "Owner clarified on 2026-10-31: buttons only, no scroll wheel. Magic Remote pointer/wheel tests are not established by this test session.",
   "photos": [
     {
       "path": "attached_assets/IMG_3285_1793456542383.jpeg",
@@ -55,8 +56,8 @@
       "test": "magic_remote_pointer_highlight_and_ok",
       "date": "2026-10-31",
       "app_version": "1.0.74",
-      "result": "PASS",
-      "source": "Explicit owner confirmation from the physical TV: pointer, selection highlight and OK selection work in all specified areas.",
+      "result": "OPEN",
+      "source": "Earlier general affirmative answer is not valid pointer-test evidence: the owner subsequently clarified the remote has buttons only and no scroll wheel. Pointer and wheel operation remain unverified, not N/A.",
       "scope": "Family home, profile selection, tasks, skins, rewards, chest, family goals and their dialogs, following the preceding directional-navigation test.",
       "not_covered": [
         "Magic Remote wheel scrolling",

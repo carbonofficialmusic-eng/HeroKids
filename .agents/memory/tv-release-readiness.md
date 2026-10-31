@@ -38,3 +38,9 @@ Den aktuellen Einstieg im LG-Bericht zusammenhängend als Willkommen → Kopplun
 **Why:** Verstreute Einstiegsfotos wirkten für den Nutzer wie nicht verwendete aktuelle Bilder. Er hat den Plan bestätigt, die fünf Aufnahmen als zusammenhängenden Ablauf mit Fotonummern zu ordnen.
 
 **How to apply:** Bei späteren Dokumentaktualisierungen diese Folge zusammenhalten; aktuelle Gerätefotos nicht durch alte Browseransichten ersetzen. Farbtasten-Zuordnung auf der Familien-Startseite mit erklären.
+
+Die aktuelle Geräteprüfung erfolgt mit einer Tastenfernbedienung ohne Scrollrad; Magic-Remote-Zeiger und Scrollrad sind nicht als bestanden belegt.
+
+**Why:** Am 2026-10-31 präzisierte der Nutzer „ich hab kein scrollrad - nur Tasten“, nachdem eine allgemeine Bestätigung irrtümlich als Zeigertest erfasst wurde.
+
+**How to apply:** Bestätigte Tastenbedienung erhalten. Zeiger-/Radtests offen lassen, bis sie ausdrücklich mit geeigneter Hardware geprüft sind; fehlende Hardware rechtfertigt kein N/A.
