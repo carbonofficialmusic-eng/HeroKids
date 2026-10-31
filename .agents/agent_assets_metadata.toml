@@ -1204,3 +1204,17 @@ mtime_ms = 1793456171551
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/c1bb855c-dec2-4792-b9bb-9b77e6806e0d/a91a3a21-0eb0-49cf-99b4-ef0aa6a222ce"
 storage_version_token = "1793456182481449"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "RbNPORUhONyRZOA9nHEkB"
+uri = "file://generated-artifacts/lg-store/1.0.74/little-champs-tv-store-icon-512-white.png"
+type = "image"
+title = "Little Champs TV – LG-Store-Icon"
+description = "512 × 512 Pixel, PNG mit deckendem weißem Hintergrund. Passende App Tile Color: #FFFFFF. Aus dem vorhandenen Logo erstellt."
+logical_id = "5d113ef3-9c66-4120-9903-789c7aef7638"
+content_hash = "sha256:e4edd3a8e70a37eea3d727a5d63b5b330ab749d4b114c0851fed0caf9ca10044"
+size = 201249
+mtime_ms = 1793486115474
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/5d113ef3-9c66-4120-9903-789c7aef7638/795ba089-f3e0-4e6a-be9b-e7d4399aea2c"
+storage_version_token = "1793486126420437"
+content_type = "image/png"
