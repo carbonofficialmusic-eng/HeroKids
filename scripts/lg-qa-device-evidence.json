@@ -146,6 +146,20 @@
         "Child-role authorization outside this PIN entry test",
         "Color-key suppression during PIN entry"
       ]
+    },
+    {
+      "test": "parent_pin_empty_denies_access",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation on the physical TV: leaving the PIN field empty does not grant parent access. No PIN value was collected.",
+      "scope": "The parent area remains protected with an empty PIN; whether confirmation was disabled or the entry was rejected was not distinguished.",
+      "not_covered": [
+        "Repeated-attempt handling",
+        "PIN cancellation",
+        "Child-role authorization outside this PIN entry test",
+        "Color-key suppression during PIN entry"
+      ]
     }
   ]
 }
