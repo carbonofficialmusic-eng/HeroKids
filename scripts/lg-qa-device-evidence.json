@@ -173,6 +173,19 @@
         "Repeated-attempt handling",
         "Magic Remote operation"
       ]
+    },
+    {
+      "test": "parent_pin_suppresses_remote_color_keys",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation on the physical TV using the buttons-only remote, pressing red, green, yellow and blue while the parent PIN prompt is open without entering a PIN.",
+      "scope": "All four color keys leave the PIN prompt in place; none changes destination or grants parent access.",
+      "not_covered": [
+        "Color-key suppression in other dialogs",
+        "Child-role authorization outside this PIN entry test",
+        "Magic Remote operation"
+      ]
     }
   ]
 }

@@ -32,7 +32,7 @@ MAIN_COMMENTS = {
     29: "OPEN - Pointing at controls and selecting with Magic Remote OK remain unverified. Confirmed arrows/OK button navigation is a separate test, not pointer evidence.",
     30: "OPEN - Available remote has no scroll wheel. Verify Magic Remote wheel scrolling with suitable hardware in long lists and scrollable dialogs. Lack of test hardware is not N/A.",
     31: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed every selectable element is reachable with arrows/OK and the selection is visible across the specified screens/dialogs in app 1.0.74. OPEN: explicitly verify focus retention after an item disappears; no dynamic-action result is inferred.",
-    32: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed on the physical TV (app 1.0.74): RED = Tasks, GREEN = Rewards, YELLOW = Family goals, BLUE = Character Skins all open the correct destination. OPEN: separately verify role/profile/PIN protection and shortcut suppression during dialogs or PIN entry. The complete checklist result remains open.",
+    32: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed on the physical TV (app 1.0.74): RED = Tasks, GREEN = Rewards, YELLOW = Family goals, BLUE = Character Skins all open the correct destination. In a separate test all four keys leave the open parent PIN prompt unchanged, without navigation or parent access. OPEN: suppression in other dialogs and child-role protection outside PIN entry.",
     33: "OPEN - Verify ordinary remote OK activates the focused control exactly once; include task and reward confirmation dialogs.",
     34: "N/A - The app is not Magic-Remote-only; it supports ordinary directional navigation and OK as well as pointer input. General remote behavior is tested under items 26/31/33/36-40.",
     35: "N/A - The prerequisite 'Magic remote control only' does not apply. The app intentionally supports ordinary remote navigation.",
@@ -99,7 +99,7 @@ SCREENS = {
             ("4", "BLUE / Blau: Character Skins."),
             ("5", "Use arrows + OK, pointer, or the matching remote color key."),
         ],
-        "detail": "After pairing, the family home shows profiles, daily progress and four colored destination tiles. Keys: Red 403, Green 404, Yellow 405, Blue 406. On 2026-10-31 the owner confirmed all four destinations work on the real LG remote with app 1.0.74. OPEN: verify profile/PIN protection and suppression during open dialogs or PIN entry separately.",
+        "detail": "Family home shows profiles, daily progress and four destinations. Keys: Red 403, Green 404, Yellow 405, Blue 406. Owner-confirmed on the real LG remote on 2026-10-31 with app 1.0.74: all four destinations work; all four keys are suppressed during parent PIN entry, without access or navigation. OPEN: other dialogs and child-role protection outside PIN entry.",
     },
     "login_code": {
         "section": "4. Detailed Login Information",
@@ -148,7 +148,7 @@ SCREENS = {
             ("4", "Wrong PIN leaves the protected profile inaccessible."),
             ("5", "Profile switch returns to the member selector."),
         ],
-        "detail": "Path: pairing > family home > profile selection > parent PIN. Photos show profiles and LG keyboard; names are masked. Owner-confirmed on 2026-10-31 in app 1.0.74: wrong/empty PINs block access; correct PIN after a wrong attempt opens the parent area; Back returns to profiles without access. OPEN: child-role protection, PIN color-key suppression and Magic Remote operation.",
+        "detail": "Path: pairing > family home > profiles > parent PIN. Photos show profiles and LG keyboard; names are masked. Owner-confirmed on 2026-10-31 in app 1.0.74: wrong/empty PINs block access; correct PIN opens the parent area; Back returns to profiles without access; all four color keys leave PIN entry unchanged. OPEN: child-role protection and Magic Remote operation.",
         "placeholder": "IMAGES REQUIRED\nMember selection\nParent PIN dialog\nSynthetic profiles only",
     },
     "task_dialog": {
