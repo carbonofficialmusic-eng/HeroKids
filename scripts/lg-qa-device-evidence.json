@@ -34,6 +34,24 @@
   },
   "individual_test_results": [
     {
+      "test": "repeated_navigation_stability",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner confirmed completing the requested repeated-navigation walkthrough and reported normal operation except occasional slight stutter during repeated scrolling, notably in the skin gallery.",
+      "scope": "Requested walkthrough between tasks, skins, reward shop, chest, home and profiles, including scrolling and opening/cancelling dialogs. No hangs, persistently missing images, strong flicker or app/TV restarts were reported. Exact duration was not independently measured. PASS applies to observed functional stability, not uniformly smooth scrolling.",
+      "observations": [
+        "Occasional slight scrolling stutter in the skin gallery.",
+        "The owner suspects older TV hardware/processor limitations; the cause has not been measured or established."
+      ],
+      "not_covered": [
+        "Long-duration soak testing",
+        "Measured frame rate, CPU or memory usage",
+        "Other TV hardware",
+        "Task submission, purchases or points accounting during this navigation test"
+      ]
+    },
+    {
       "test": "family_home_remote_color_key_destinations",
       "date": "2026-10-31",
       "app_version": "1.0.74",
