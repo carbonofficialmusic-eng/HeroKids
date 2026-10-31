@@ -251,6 +251,20 @@
         "Successful new pairing after logout",
         "Logout while offline"
       ]
+    },
+    {
+      "test": "new_pairing_after_logout_creator_phone_approval",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation after approving a new TV code on the phone with the family-creator account following the logout test. No code or credentials were collected.",
+      "scope": "The TV automatically opens the correct family home and expected profiles after phone approval, without a manual reload.",
+      "not_covered": [
+        "Expired or invalid pairing codes",
+        "Approval by an unauthorized account",
+        "Network interruption during pairing",
+        "Dedicated LG reviewer-family access"
+      ]
     }
   ]
 }

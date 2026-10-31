@@ -20,7 +20,7 @@ MAIN_COMMENTS = {
     17: "OPEN - Check applicable LG virtual keyboard controls and remote behavior for PIN entry. Determine applicability on the actual firmware.",
     18: "OPEN - Confirm required privacy/terms disclosures and the reviewer-access route. Do not assume legal-policy compliance from the absence of a TV registration form.",
     19: "N/A - Account and family creation are not offered in the TV app. An existing web/mobile family account approves the TV pairing code.",
-    20: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed pairing persists after app relaunch and remote power off/on (standby); wrong/empty PINs block access, correct PIN after a wrong attempt opens the parent area; logout followed by relaunch blocks the previous family and requires new pairing in app 1.0.74. OPEN: new/expired codes, creator-phone approval, cold reboot, migration and direct token-revocation verification. Tokens use AES-256-GCM ciphertext and a separate non-exportable CryptoKey in IndexedDB, no plaintext fallback; software protection, not hardware-backed. Prepare an isolated reviewer family.",
+    20: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed pairing persists after app relaunch and remote power off/on (standby); wrong/empty PINs block access; correct PIN opens the parent area; logout and relaunch block the old family; approving a new code on the creator's phone automatically opens the correct family/profiles in app 1.0.74. OPEN: expired/invalid codes, unauthorized approval, cold reboot, migration and direct token-revocation verification. Tokens use AES-256-GCM ciphertext and a separate non-exportable CryptoKey in IndexedDB, no plaintext fallback; software protection, not hardware-backed. Prepare an isolated reviewer family.",
     21: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed that after TV logout and relaunch of app 1.0.74, the previous family/profiles are inaccessible and new pairing is required. OPEN: direct API reuse of a revoked token and offline logout; no server-side revocation test is inferred from the UI result.",
     22: "N/A - No search field or search feature is provided in the TV app.",
     23: "N/A - This family task/reward app does not provide adult-content access. The parental PIN protects administrative profiles; it is not adult-content verification.",
@@ -111,7 +111,7 @@ SCREENS = {
             ("4", "TV: approval opens the family home; choose a profile/destination."),
             ("5", "Expired code: request a new code; do not reuse old codes."),
         ],
-        "detail": "Physical-TV pairing photo supplied; the temporary code is masked. OPEN: prepare a dedicated reviewer family with synthetic data, suitable entitlements, child/parent profiles, parent PIN and tested creator-phone approval instructions. Credentials belong only in LG's designated secure fields, not this document.",
+        "detail": "Physical-TV pairing photo supplied; code masked. Owner-confirmed on 2026-10-31 in app 1.0.74: after logout, approving a new code on the creator's phone automatically opens the correct family/profiles without reload. OPEN: dedicated reviewer family with synthetic data, entitlements and secure access instructions; expired/invalid codes. Credentials belong only in LG's secure fields.",
         "placeholder": "IMAGE REQUIRED\nActual TV pairing-code screen\nand phone approval instructions\n(no household credentials)",
     },
     "start": {
