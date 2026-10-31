@@ -1260,3 +1260,17 @@ mtime_ms = 1793487315181
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/19540b69-c3f1-4137-b153-28a6cf54536e/c579a680-cebe-4eea-a518-09d9ded83fa0"
 storage_version_token = "1793487328425937"
 content_type = "image/png"
+
+[[outputs]]
+id = "0q5J4-efn4O1Ku7wjYWnT"
+uri = "file://generated-artifacts/lg-store/1.0.74/little-champs-tv-splash-1920x1080.png"
+type = "image"
+title = "Little Champs TV – Splashscreen für LG"
+description = "1920 × 1080 Pixel, RGB-PNG, ca. 2,85 MB. Vorhandener TV-Hintergrund mit Little-Champs-Logo, ohne Bedienelemente."
+logical_id = "0cca9ddb-2daa-492c-8bee-f088828a7120"
+content_hash = "sha256:0c9d3947a7f39b8986586b6d5b62391ff6f480d92a7ec4302a3ac7fe2f997f9c"
+size = 2851483
+mtime_ms = 1793487485550
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/0cca9ddb-2daa-492c-8bee-f088828a7120/c5b411ea-5a4a-4e36-a57b-c380d77c9e17"
+storage_version_token = "1793487493478136"
+content_type = "image/png"
