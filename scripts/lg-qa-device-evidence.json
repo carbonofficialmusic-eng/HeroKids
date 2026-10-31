@@ -34,6 +34,19 @@
   },
   "individual_test_results": [
     {
+      "test": "reward_purchase_confirmation_back",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner clarified that the confirmation offers only 'Zurück' and 'Kauf bestätigen', confirmed that 'Zurück' works and identified 'Kauf bestätigen' as the path used for the previously recorded purchase/cancellation test.",
+      "scope": "The on-screen Zurück control works as the non-purchase return path from reward purchase confirmation. No separate Abbrechen button exists in this dialog. This confirmation does not separately establish numeric balances, chest contents or precise focus location.",
+      "not_covered": [
+        "Explicit point-balance and chest-content comparison for this return action",
+        "Exact focus location after returning",
+        "Remote Back versus the on-screen Zurück control"
+      ]
+    },
+    {
       "test": "purchased_reward_cancellation_refund",
       "date": "2026-10-31",
       "app_version": "1.0.74",

@@ -33,6 +33,12 @@ Die LG-Bilderliste muss die tatsächlich angebotenen TV-Abläufe dokumentieren, 
 
 **How to apply:** Vor weiteren Bildanforderungen vorhandene Ansichten und Rollen prüfen. Eingebettete Detailbereiche anerkennen und keine Screenshots nicht existierender Dialoge anfordern.
 
+Bei Testanleitungen die vom Nutzer genannten tatsächlichen Bedienelemente verwenden und Zurück vor einer Transaktion von einer späteren Stornierung mit Rückerstattung unterscheiden.
+
+**Why:** In der Geräteprüfung wurde ein zusätzlicher „Abbrechen“-Button verlangt, obwohl der Nutzer für die Kaufbestätigung nur „Zurück“ und „Kauf bestätigen“ vorfand. Der zuvor gemeldete Rückfluss von Punkten gehörte zu einem bereits getätigten Kauf.
+
+**How to apply:** Keine zusätzliche Abbruchaktion verlangen, wenn der vorhandene Zurück-Weg bereits bestätigt ist. Ergebnisse eng am beobachteten Ablauf dokumentieren; daraus keine separat nicht bestätigten numerischen Kontostände ableiten.
+
 Den aktuellen Einstieg im LG-Bericht zusammenhängend als Willkommen → Kopplungscode → Familien-Startseite → Profilauswahl → Eltern-PIN zeigen und Fotos eindeutig zuordnen.
 
 **Why:** Verstreute Einstiegsfotos wirkten für den Nutzer wie nicht verwendete aktuelle Bilder. Er hat den Plan bestätigt, die fünf Aufnahmen als zusammenhängenden Ablauf mit Fotonummern zu ordnen.
