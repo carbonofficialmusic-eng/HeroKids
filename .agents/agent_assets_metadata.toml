@@ -1218,3 +1218,45 @@ mtime_ms = 1793486115474
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/5d113ef3-9c66-4120-9903-789c7aef7638/795ba089-f3e0-4e6a-be9b-e7d4399aea2c"
 storage_version_token = "1793486126420437"
 content_type = "image/png"
+
+[[outputs]]
+id = "BEqbggnr7vu0KYZp4712t"
+uri = "file://generated-artifacts/lg-store/1.0.74/screenshots/little-champs-tv-01-tasks-1920x1080.png"
+type = "image"
+title = "1. Aufgaben – LG-Store-Screenshot"
+description = "1920 × 1080 Pixel, PNG, unter 5 MB. Originalaufnahme proportional verkleinert und seitlich leicht auf 16:9 beschnitten; keine Inhalte ergänzt."
+logical_id = "b9fe1e06-a3c3-4c4b-8c1a-f876a421d67b"
+content_hash = "sha256:cc49661cf96872f2b12ea39650510bd2e5308e3b83d4e329e505527b267cdb28"
+size = 2464069
+mtime_ms = 1793487303477
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/b9fe1e06-a3c3-4c4b-8c1a-f876a421d67b/7916a97b-4f6b-4eed-87c5-967cd49828f9"
+storage_version_token = "1793487326108770"
+content_type = "image/png"
+
+[[outputs]]
+id = "-sukgOcafBRI5Vp5BYKgh"
+uri = "file://generated-artifacts/lg-store/1.0.74/screenshots/little-champs-tv-02-skins-1920x1080.png"
+type = "image"
+title = "2. Skins – LG-Store-Screenshot"
+description = "1920 × 1080 Pixel, PNG, unter 5 MB. Originalaufnahme proportional verkleinert und seitlich leicht auf 16:9 beschnitten; keine Inhalte ergänzt."
+logical_id = "230331f3-e2e0-4a6e-bef1-569d8df3d04d"
+content_hash = "sha256:367eec6eafeb2464b651365b9e19c3348acd1df23e32a571009baada102abbe4"
+size = 2067299
+mtime_ms = 1793487309605
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/230331f3-e2e0-4a6e-bef1-569d8df3d04d/7d417675-cae2-4c47-98e5-6e7931282b94"
+storage_version_token = "1793487327263711"
+content_type = "image/png"
+
+[[outputs]]
+id = "lIuAlQoXbPE5MRA09_ncA"
+uri = "file://generated-artifacts/lg-store/1.0.74/screenshots/little-champs-tv-03-rewards-1920x1080.png"
+type = "image"
+title = "3. Belohnungen – LG-Store-Screenshot"
+description = "1920 × 1080 Pixel, PNG, unter 5 MB. Originalaufnahme proportional verkleinert und seitlich leicht auf 16:9 beschnitten; keine Inhalte ergänzt."
+logical_id = "19540b69-c3f1-4137-b153-28a6cf54536e"
+content_hash = "sha256:1b19c76c5ab98f59018cfd98a16af33c7cc22e50431ed7dcd8ba81bf8eb542ea"
+size = 2569265
+mtime_ms = 1793487315181
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/19540b69-c3f1-4137-b153-28a6cf54536e/c579a680-cebe-4eea-a518-09d9ded83fa0"
+storage_version_token = "1793487328425937"
+content_type = "image/png"
