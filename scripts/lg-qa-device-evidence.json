@@ -105,6 +105,18 @@
         "Cold reboot",
         "Credential revocation or logout"
       ]
+    },
+    {
+      "test": "pairing_persistence_after_remote_power_cycle",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation after turning the TV off and on using the remote and reopening Little Champs TV.",
+      "scope": "Family pairing persists after remote power off/on (standby); no new pairing-code approval on the phone is required.",
+      "not_covered": [
+        "Cold reboot or power disconnection",
+        "Credential revocation or logout"
+      ]
     }
   ]
 }
