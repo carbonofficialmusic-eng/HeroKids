@@ -238,6 +238,19 @@
         "Every possible privilege-escalation path",
         "Magic Remote operation"
       ]
+    },
+    {
+      "test": "tv_logout_blocks_previous_family_after_relaunch",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation after TV logout and reopening Little Champs TV on the physical device.",
+      "scope": "The previous family is inaccessible after logout and app relaunch; a new pairing is required.",
+      "not_covered": [
+        "Direct API reuse of a revoked token",
+        "Successful new pairing after logout",
+        "Logout while offline"
+      ]
     }
   ]
 }
