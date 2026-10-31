@@ -279,6 +279,21 @@
         "Other TV models or display configurations",
         "Magic Remote scrolling"
       ]
+    },
+    {
+      "test": "english_language_switch_and_readability",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "OPEN",
+      "source": "Owner explicitly answered that this test has not yet been performed.",
+      "scope": "Pending: change the family language on the phone to English and verify automatic TV adoption without manual reload or new pairing, readable system text and unchanged user-authored content.",
+      "not_covered": [
+        "Automatic English language adoption",
+        "English layouts and system-text readability",
+        "User-authored content preservation during language change",
+        "Switching back to German",
+        "Other supported languages"
+      ]
     }
   ]
 }
