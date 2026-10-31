@@ -322,6 +322,20 @@
         "Duplicate submission prevention",
         "Repeat or team task behavior"
       ]
+    },
+    {
+      "test": "test_task_tv_parent_approval_exact_ten_point_payout",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation after switching to the parent profile on the TV, approving the pending test task once and checking the child profile.",
+      "scope": "The test task is completed after approval and the child's available balance is exactly ten points above the noted original balance. No numeric total balance was collected.",
+      "not_covered": [
+        "Persistence after app relaunch",
+        "Duplicate submission or approval attempts",
+        "Rejection handling",
+        "Repeat or team task behavior"
+      ]
     }
   ]
 }
