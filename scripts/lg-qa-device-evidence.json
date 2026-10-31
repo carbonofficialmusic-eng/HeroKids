@@ -34,6 +34,19 @@
   },
   "individual_test_results": [
     {
+      "test": "unused_number_and_program_keys_no_action",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner answered 'ja es passiert nichts' after the instruction to press available number and programme +/- keys on family home and in a child profile, without an open confirmation.",
+      "scope": "The tested available keys cause no visible app action in the requested views. No unintended submission, approval or redemption was reported. Exact key numbers and hardware availability were not individually enumerated.",
+      "not_covered": [
+        "Every unsupported key",
+        "Key behavior in open confirmations or PIN input",
+        "Other remote hardware"
+      ]
+    },
+    {
       "test": "repeated_navigation_stability",
       "date": "2026-10-31",
       "app_version": "1.0.74",
