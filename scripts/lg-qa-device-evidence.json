@@ -34,6 +34,20 @@
   },
   "individual_test_results": [
     {
+      "test": "skin_equip_task_display_and_profile_switch_persistence",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner answered 'ja funktioniert' after the instruction to equip a different already-unlocked skin on TV, check it in the task view and switch to another profile and back.",
+      "scope": "Equipping an already-unlocked skin on the physical TV updates the task-view appearance and remains selected after switching away from the profile and back.",
+      "not_covered": [
+        "Persistence after app relaunch or TV reboot",
+        "Skin reveal, star discovery or counter changes",
+        "Exact focus retention",
+        "Every skin or other TV hardware"
+      ]
+    },
+    {
       "test": "reward_purchase_confirmation_back",
       "date": "2026-10-31",
       "app_version": "1.0.74",
