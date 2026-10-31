@@ -34,6 +34,20 @@
   },
   "individual_test_results": [
     {
+      "test": "parent_photo_proof_open_load_close_and_back",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner answered 'funktioniert' after the instruction to open a submitted task's proof photo in the TV parent profile, verify visible loading, close it and go back without deciding.",
+      "scope": "The proof photo opens and visibly loads in the parent view, can be closed and allows return navigation. No approval or rejection was requested in this test.",
+      "not_covered": [
+        "Approval/rejection of this photo-backed submission",
+        "Decision gating before photo loading or after an image-load failure",
+        "Other sessions' updates after a decision",
+        "Every photo format or size"
+      ]
+    },
+    {
       "test": "family_goal_deposit_confirmation_back_no_change",
       "date": "2026-10-31",
       "app_version": "1.0.74",
