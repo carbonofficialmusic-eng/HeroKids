@@ -32,3 +32,9 @@ Die LG-Bilderliste muss die tatsächlich angebotenen TV-Abläufe dokumentieren, 
 **Why:** Der Nutzer hat beide zusätzlichen Bildanforderungen korrigiert: Die Skin-Details waren bereits im Galeriefoto enthalten, und nur Eltern bestätigen, dass eine Belohnung erfüllt ist.
 
 **How to apply:** Vor weiteren Bildanforderungen vorhandene Ansichten und Rollen prüfen. Eingebettete Detailbereiche anerkennen und keine Screenshots nicht existierender Dialoge anfordern.
+
+Den aktuellen Einstieg im LG-Bericht zusammenhängend als Willkommen → Kopplungscode → Familien-Startseite → Profilauswahl → Eltern-PIN zeigen und Fotos eindeutig zuordnen.
+
+**Why:** Verstreute Einstiegsfotos wirkten für den Nutzer wie nicht verwendete aktuelle Bilder. Er hat den Plan bestätigt, die fünf Aufnahmen als zusammenhängenden Ablauf mit Fotonummern zu ordnen.
+
+**How to apply:** Bei späteren Dokumentaktualisierungen diese Folge zusammenhalten; aktuelle Gerätefotos nicht durch alte Browseransichten ersetzen. Farbtasten-Zuordnung auf der Familien-Startseite mit erklären.

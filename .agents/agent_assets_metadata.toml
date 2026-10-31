@@ -1162,3 +1162,45 @@ mtime_ms = 1793455852428
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/1a279880-adf5-4c2a-8887-bd85f54cc3f0/b580798a-3bf5-4f2d-b84a-5538328ff11b"
 storage_version_token = "1793455880030950"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "Xoi03PlKc82xl8Uvtppj-"
+uri = "file://generated-artifacts/lg-qa/1.0.74/aktueller-start/Little_Champs_TV_1.0.74_UX_Scenario_Aktueller_Start_DRAFT.pdf"
+type = "pdf"
+title = "LG-Bericht – aktueller Einstieg"
+description = "Aktualisierte PDF: Die fünf aktuellen Fotos aus Punkt 1 stehen auf Seiten 6–10 direkt hintereinander, mit Fotonummern und Farbtasten-Erklärung auf Seite 8."
+logical_id = "41fc02ec-62b7-40fe-b75a-b6f51dd1813f"
+content_hash = "sha256:01ef167a4c07da755d1a36f92a19ba506df0a6c4fff8b6892207b53e2d7b84fc"
+size = 4615495
+mtime_ms = 1793456133499
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/41fc02ec-62b7-40fe-b75a-b6f51dd1813f/1e66a388-d006-4285-8e80-4755ccfa99ef"
+storage_version_token = "1793456179424299"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "IXLCx9wbv5LbvUK0KGcvu"
+uri = "file://generated-artifacts/lg-qa/1.0.74/aktueller-start/Little_Champs_TV_1.0.74_UX_Scenario_Aktueller_Start_DRAFT.pptx"
+type = "slides"
+title = "LG-Bericht – bearbeitbare PowerPoint"
+description = "Aktualisierter Bericht mit zusammenhängendem Einstieg. Alle 25 anonymisierten Fotos bleiben enthalten."
+logical_id = "294577ee-1a9b-4364-8acf-4cc6c2846a47"
+content_hash = "sha256:fc08c544a42672a8ad816ab991470fdbbabfc68fa2c11665eb4e6cac5c44b7f8"
+size = 6250562
+mtime_ms = 1793456128844
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/294577ee-1a9b-4364-8acf-4cc6c2846a47/a38bfec5-cc46-4e18-b518-12c9cc8b1b6b"
+storage_version_token = "1793456180819196"
+content_type = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+
+[[outputs]]
+id = "j_a3XJIO_3tDiTltdTGpE"
+uri = "file://generated-artifacts/lg-qa/1.0.74/aktueller-start/Little_Champs_TV_1.0.74_LG_QA_Aktueller_Start.zip"
+type = "unspecified"
+title = "LG-Gesamtpaket – aktueller Einstieg"
+description = "Aktuelle PDF, PPTX und PPT, Excel-Checkliste, anonymisierte Fotos und Hinweise. Ersetzt das zuvor bereitgestellte Gesamtpaket."
+logical_id = "c1bb855c-dec2-4792-b9bb-9b77e6806e0d"
+content_hash = "sha256:9f7a75e705c57e27bc74abdb8687c6363346430bc2ec480e897b6e67ab2eb343"
+size = 21201788
+mtime_ms = 1793456171551
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/c1bb855c-dec2-4792-b9bb-9b77e6806e0d/a91a3a21-0eb0-49cf-99b4-ef0aa6a222ce"
+storage_version_token = "1793456182481449"
+content_type = "application/octet-stream"
