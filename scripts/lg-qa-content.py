@@ -1,7 +1,7 @@
 """Reviewer-facing draft text. No credentials or private household information."""
 
 MAIN_COMMENTS = {
-    1: "OPEN - On 2026-10-31 the owner confirmed app 1.0.74 is installed. Settings photos IMG_3285/3286 show model series UN71006LB and firmware 04.64.00. The complete model including screen size and the webOS version number are not shown. Confirm launch of the final IPK from the LG launcher; no full installation/launch test Pass is inferred from the metadata.",
+    1: "OPEN - On 2026-10-31 the owner confirmed app 1.0.74 is installed and the UN71006LB TV has a 55-inch screen. Settings photos IMG_3285/3286 show model series UN71006LB and firmware 04.64.00. The complete model-label identifier and numeric webOS version remain unconfirmed; 'webOS TV UN71006LB' is a device name, not an OS version. Confirm final-IPK installation details; metadata alone is not an installation test Pass.",
     2: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed the German family home, profiles, tasks, skins, rewards, family goals and their dialogs are readable with no clipped controls, with longer content reachable using buttons on the physical TV in app 1.0.74. OPEN: remaining languages, display configurations and loading/error states; photos alone do not establish these results.",
     3: "PARTIALLY VERIFIED - On 2026-10-31 the owner separately confirmed pairing persists without new phone approval after app relaunch and after TV power off/on using the remote (standby) in app 1.0.74. OPEN: applicable cold-reboot cases. Remote standby is not evidence of a full cold reboot.",
     4: "N/A - The TV app has no in-app advertisements or advertisement landing pages.",

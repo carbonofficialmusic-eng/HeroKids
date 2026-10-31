@@ -2,6 +2,8 @@
   "confirmation_date": "2026-10-31",
   "tv_name_shown": "[LG] webOS TV UN71006LB",
   "model_series": "UN71006LB",
+  "screen_size_inches": 55,
+  "screen_size_evidence": "Explicit owner confirmation: TV UN71006LB, 55 Zoll. No complete model label or numeric webOS version was supplied in this confirmation.",
   "full_model_including_screen_size": null,
   "firmware": "04.64.00",
   "webos_version_shown": null,

@@ -32,7 +32,7 @@ evidence_spec.loader.exec_module(evidence)
 ORIGIN = "https://herokids.app"  # Verified via deployment metadata for this preparation.
 DEVICE = json.loads((ROOT / "scripts/lg-qa-device-evidence.json").read_text())
 DEVICE_SUMMARY = (
-    f"LG {DEVICE['model_series']} (series shown in TV name); firmware {DEVICE['firmware']}. "
+    f"LG {DEVICE['model_series']} (series shown in TV name), {DEVICE['screen_size_inches']}-inch screen (owner-confirmed); firmware {DEVICE['firmware']}. "
     f"Owner confirmed app {DEVICE['installed_app_version']} installed on {DEVICE['confirmation_date']}."
 )
 OUT.mkdir(parents=True, exist_ok=True)
@@ -421,7 +421,7 @@ def prepare_presentation():
     frame(original[14], "Appendix", "Items required before LG submission")
     table(original[14], .3, 1.2, [2.65, 7.55], [
         ("Outstanding item", "Required action"),
-        ("Real device metadata", f"{DEVICE_SUMMARY} OPEN: full model/screen size, webOS version, individual test dates and tester."),
+        ("Real device metadata", f"{DEVICE_SUMMARY} OPEN: complete model-label identifier, numeric webOS version and tester details. Screen size is confirmed."),
         ("Reviewer access", "Prepare a separate synthetic review family, enabled entitlements, phone approval route and parent PIN via LG's secure submission fields."),
         ("UX photos supplied", "All six agreed groups are covered by 25 anonymized TV photos. No additional skin-detail or child-chest dialog photo is requested. Store assets remain OPEN."),
         ("Hardware self-check", "Complete applicable remote, reboot, cancellation, network, localization, stability and sign-out tests. Fill blank results only after testing."),
@@ -478,13 +478,14 @@ DATEIEN
 
 BESTÄTIGTE GERÄTEDATEN ({DEVICE['confirmation_date']})
 - Gerätename: {DEVICE['tv_name_shown']} (Foto IMG_3285).
+- Bildschirmgröße: {DEVICE['screen_size_inches']} Zoll, vom Nutzer bestätigt.
 - Firmware: {DEVICE['firmware']} (Foto IMG_3286; keine webOS-Versionsnummer).
 - Installierte App: {DEVICE['installed_app_version']}, ausdrücklich vom Nutzer bestätigt.
   Die App-Version ist auf den Einstellungsfotos nicht sichtbar.
 - Das Datum gilt für diese Bestätigung, nicht automatisch für jeden Funktionstest.
 
 WAS NOCH FEHLT
-1. Vollständige Modellnummer einschließlich Zollgröße, genaue webOS-Version
+1. Vollständige Modellkennung vom Typenschild und genaue webOS-Version
    sowie tatsächliche Ergebnisse/Datum der einzelnen Funktionstests.
 2. Zuordnung der UX-Fotos zur final einzureichenden Fassung bestätigen.
    Fotoempfang und Versionsbestätigung sind kein pauschaler Testnachweis.
