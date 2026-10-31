@@ -64,6 +64,34 @@
         "Back/Home behavior",
         "Completing purchases or redemptions"
       ]
+    },
+    {
+      "test": "back_button_dialogs_and_subpages",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation from the physical TV using the buttons-only remote.",
+      "scope": "Back closes dialogs and returns from subpages to the previous view without unintended confirmation or logout.",
+      "not_covered": [
+        "Back on the app entry screen",
+        "Home button behavior",
+        "Comparison with every on-screen Back/Cancel control",
+        "Magic Remote testing"
+      ]
+    },
+    {
+      "test": "back_button_family_home_exit",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation from the physical TV using the buttons-only remote.",
+      "scope": "With no open dialog, pressing Back on the family home before profile selection leaves the app and shows the LG home screen or TV picture. The owner selected this combined outcome; the specific destination was not distinguished.",
+      "not_covered": [
+        "Home button behavior",
+        "Pairing persistence after reopening",
+        "Cold reboot behavior",
+        "Magic Remote testing"
+      ]
     }
   ]
 }
