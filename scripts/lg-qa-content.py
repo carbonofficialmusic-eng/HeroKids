@@ -20,7 +20,7 @@ MAIN_COMMENTS = {
     17: "OPEN - Check applicable LG virtual keyboard controls and remote behavior for PIN entry. Determine applicability on the actual firmware.",
     18: "OPEN - Confirm required privacy/terms disclosures and the reviewer-access route. Do not assume legal-policy compliance from the absence of a TV registration form.",
     19: "N/A - Account and family creation are not offered in the TV app. An existing web/mobile family account approves the TV pairing code.",
-    20: "OPEN - Test new/expired pairing codes, creator-phone approval, persistent login, restart, wrong parent PIN and revoked sessions. Tokens use AES-256-GCM ciphertext and a separate non-exportable CryptoKey in IndexedDB, with no plaintext fallback; this is software, not hardware-backed protection. Record physical-TV migration/restart/logout tests. Prepare an isolated reviewer family.",
+    20: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed pairing persists after app relaunch and remote power off/on (standby), and one incorrect parent PIN is visibly rejected with parent access blocked in app 1.0.74. OPEN: new/expired codes, creator-phone approval, correct/empty PIN, cold reboot, migration and revocation/logout. Tokens use AES-256-GCM ciphertext and a separate non-exportable CryptoKey in IndexedDB, no plaintext fallback; software protection, not hardware-backed. Prepare an isolated reviewer family.",
     21: "OPEN - Use TV logout, confirm revocation and return to pairing, then relaunch and verify the previous family/profiles cannot be accessed.",
     22: "N/A - No search field or search feature is provided in the TV app.",
     23: "N/A - This family task/reward app does not provide adult-content access. The parental PIN protects administrative profiles; it is not adult-content verification.",
@@ -148,7 +148,7 @@ SCREENS = {
             ("4", "Wrong PIN leaves the protected profile inaccessible."),
             ("5", "Profile switch returns to the member selector."),
         ],
-        "detail": "Path: pairing > family home > profile selection > parent PIN where required. Profile-selection and empty PIN-entry photos are supplied; identifying names are masked. The PIN photo includes the LG on-screen keyboard. OPEN: correct/wrong/empty PIN, cancel/Back and both remote types; verify child profiles cannot access parent controls.",
+        "detail": "Path: pairing > family home > profile selection > parent PIN. Photos show profile selection and the empty PIN entry with LG keyboard; names are masked. On 2026-10-31 the owner confirmed one wrong PIN is rejected and parent access stays blocked in app 1.0.74. OPEN: correct/empty PIN, PIN cancel/Back, child-role protection and Magic Remote operation.",
         "placeholder": "IMAGES REQUIRED\nMember selection\nParent PIN dialog\nSynthetic profiles only",
     },
     "task_dialog": {

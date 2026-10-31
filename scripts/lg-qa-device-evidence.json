@@ -117,6 +117,21 @@
         "Cold reboot or power disconnection",
         "Credential revocation or logout"
       ]
+    },
+    {
+      "test": "parent_pin_incorrect_rejected",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation after one deliberately incorrect parent PIN on the physical TV with the buttons-only remote. No PIN value was collected.",
+      "scope": "Incorrect PIN is visibly rejected and access to the parent area remains blocked.",
+      "not_covered": [
+        "Correct PIN access",
+        "Empty PIN or repeated-attempt handling",
+        "PIN cancellation",
+        "Child-role authorization outside this PIN entry test",
+        "Color-key suppression during PIN entry"
+      ]
     }
   ]
 }
