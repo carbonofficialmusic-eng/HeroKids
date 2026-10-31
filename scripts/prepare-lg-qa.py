@@ -303,7 +303,7 @@ def prepare_presentation():
     frame(original[2], "1. Basic Information")
     table(original[2], .28, .94, [2.25, 7.98], [
         ("LG template field", "Little Champs TV"),
-        ("App title / category", "Little Champs TV / Lifestyle — final store category to be confirmed"),
+        ("App title / category", "Little Champs TV / Life — owner-selected category; final Seller Lounge selection not yet verified"),
         ("File type / resolution", "Web app packaged as IPK / 1920 x 1080, 16:9"),
         ("Platform / baseline", "LG webOS TV; hardware baseline webOS 5 / Chromium 68"),
         ("Service area / geo-block", "Owner requests worldwide release: all LG-selectable countries, subject to approval/regional requirements. OPEN: final country selection, regional service availability, actual geo-block configuration and reviewer access."),
@@ -502,7 +502,8 @@ WAS NOCH FEHLT
    Registrierung sowie rechtlicher Anbietername/Kontakt direkt bei LG prüfen.
    Länderziel: weltweit, in allen für diese App bei LG auswählbaren Ländern.
    Tatsächliche Auswahl, regionale Anforderungen und Verfügbarkeit noch prüfen.
-   Bild-/Markenrechte, Kategorie und Altersfreigabe bleiben offen.
+   Kategorie: Life, vom Nutzer festgelegt; endgültige Auswahl bei LG prüfen.
+   Bild-/Markenrechte und Altersfreigabe bleiben offen.
    Punkte gegen familieninterne Belohnungen nicht unbesehen als N/A für LG-Richtlinien werten.
 6. Finale Store-Bilder gemäß den beim Upload angezeigten Anforderungen.
    Das schräge TV-Foto ist Dokumentationsmaterial, kein garantierter Store-Screenshot.

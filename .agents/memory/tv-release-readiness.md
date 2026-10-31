@@ -62,3 +62,9 @@ Das gewünschte LG-Veröffentlichungsgebiet für Little Champs TV ist weltweit, 
 **Why:** Auf die Frage nach den gewünschten Ländern antwortete der Nutzer ausdrücklich „weltweit“.
 
 **How to apply:** Alle für die App in der Seller Lounge auswählbaren Länder als Ziel vorbereiten; tatsächliche Auswahl, regionale Anforderungen und LG-Freigabe getrennt prüfen. Die Absicht ist keine bestätigte globale Verfügbarkeit.
+
+Die gewünschte LG-Store-Kategorie ist Life.
+
+**Why:** Der Nutzer hat Life als Kategorie für Little Champs TV ausdrücklich ausgewählt; Familienorganisation ist der Schwerpunkt.
+
+**How to apply:** Life in Einreichungsentwürfen verwenden. Nicht ohne Rückfrage auf Education oder Game umstellen; die tatsächliche Auswahl im aktuellen LG-Formular bleibt zu bestätigen.
