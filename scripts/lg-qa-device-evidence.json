@@ -298,13 +298,10 @@
       "date": "2026-10-31",
       "app_version": "1.0.74",
       "result": "OPEN",
-      "source": "Owner subsequently confirmed automatic language adoption in response to the requested English-switch test. The remaining combined checks have not been confirmed.",
-      "scope": "Automatic language adoption is separately recorded as PASS below. This combined test remains OPEN for English readability, preservation of user-authored text and switching back to German.",
+      "source": "Owner confirmed automatic language adoption, then readability and successful return to German. Preservation of user-authored text was not explicitly confirmed.",
+      "scope": "Automatic language adoption, readability and return to German are separately recorded as PASS below. This combined test remains OPEN only for preservation of user-authored text.",
       "not_covered": [
-        "English layouts and system-text readability",
-        "User-authored content preservation during language change",
-        "Switching back to German",
-        "Other supported languages"
+        "User-authored content preservation during language change"
       ]
     },
     {
@@ -313,11 +310,9 @@
       "app_version": "1.0.74",
       "result": "PASS",
       "source": "Explicit owner confirmation: the language changed automatically, following the instruction to change the family language on the phone to English while the TV app remained open.",
-      "scope": "Automatic adoption of the requested family-language change on the physical TV. No manual reload was reported; exact timing was not measured.",
+      "scope": "Automatic adoption of the requested family-language change on the physical TV. No manual reload was reported; exact timing was not measured. Readability and return to German are covered by the separate subsequent result.",
       "not_covered": [
-        "English layouts and system-text readability",
         "User-authored content preservation during language change",
-        "Switching back to German",
         "Other supported languages"
       ]
     },
@@ -327,12 +322,24 @@
       "app_version": "1.0.74",
       "result": "PASS",
       "source": "Owner additionally confirmed testing Chinese and Spanish in the ongoing automatic family-language-switch test.",
-      "scope": "Family-language switching on the physical TV also tested in Chinese and Spanish. Confirmation is limited to switching; no explicit report of typography, clipping or user-authored text preservation was supplied.",
+      "scope": "Family-language switching on the physical TV also tested in Chinese and Spanish. Readability and return to German were subsequently confirmed and are covered by the separate result below.",
       "not_covered": [
-        "Chinese and Spanish glyph rendering, layout and readability",
         "User-authored content preservation during language change",
-        "Switching back to German",
         "Other supported languages"
+      ]
+    },
+    {
+      "test": "english_chinese_spanish_readability_and_return_to_german",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Owner answered 'Ja, beides funktioniert' when asked whether text was readable and the return to German succeeded, following the English, Chinese and Spanish switching tests.",
+      "scope": "Text was readable in the tested English, Chinese and Spanish views, and switching back to German succeeded on the physical TV.",
+      "not_covered": [
+        "User-authored content preservation during language change",
+        "Every screen, glyph or extreme text length in these languages",
+        "Other supported languages",
+        "Device-language selection before pairing and fallback"
       ]
     },
     {
