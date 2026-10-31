@@ -294,6 +294,20 @@
         "Switching back to German",
         "Other supported languages"
       ]
+    },
+    {
+      "test": "phone_created_test_task_visible_on_tv",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation following the requested phone-created test-task setup and TV visibility check.",
+      "scope": "The new LG-QA test task appears in the assigned child profile on the TV. Requested setup: 10 points, one child, parent approval, no recurrence, photo requirement, shopping list or team mode; no manual reload requested.",
+      "not_covered": [
+        "Task submission",
+        "Parent approval",
+        "Points before and after submission or approval",
+        "Duplicate action prevention"
+      ]
     }
   ]
 }
