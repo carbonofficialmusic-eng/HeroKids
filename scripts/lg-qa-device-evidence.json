@@ -132,6 +132,20 @@
         "Child-role authorization outside this PIN entry test",
         "Color-key suppression during PIN entry"
       ]
+    },
+    {
+      "test": "parent_pin_correct_after_incorrect_attempt",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation on the physical TV: entering the correct PIN after the preceding incorrect attempt opens the parent area. No PIN value was collected.",
+      "scope": "Correct PIN grants access to the protected parent area after an incorrect attempt.",
+      "not_covered": [
+        "Empty PIN or repeated-attempt handling",
+        "PIN cancellation",
+        "Child-role authorization outside this PIN entry test",
+        "Color-key suppression during PIN entry"
+      ]
     }
   ]
 }
