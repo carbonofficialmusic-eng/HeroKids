@@ -36,6 +36,20 @@
         "Profile/PIN protection",
         "Other navigation or pointer behavior"
       ]
+    },
+    {
+      "test": "directional_navigation_and_visible_focus",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation from the physical TV: all selectable elements are reachable with arrows and OK and the current selection is visible.",
+      "scope": "Family home, profile selection, tasks, skins, rewards, chest, family goals and their dialogs, as specified in the test question.",
+      "not_covered": [
+        "Magic Remote pointer and wheel behavior",
+        "Back/Home behavior",
+        "Focus retention after an item disappears",
+        "Completing purchases or redemptions"
+      ]
     }
   ]
 }
