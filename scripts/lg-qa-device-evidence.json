@@ -186,6 +186,19 @@
         "Child-role authorization outside this PIN entry test",
         "Magic Remote operation"
       ]
+    },
+    {
+      "test": "task_confirmation_suppresses_remote_color_keys",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation on the physical TV using the buttons-only remote, pressing red, green, yellow and blue while a task-completion confirmation is open.",
+      "scope": "All four color keys leave the task confirmation unchanged, without navigating elsewhere or confirming the task.",
+      "not_covered": [
+        "Color-key suppression in other dialog types",
+        "Actual task completion or points accounting",
+        "Magic Remote operation"
+      ]
     }
   ]
 }
