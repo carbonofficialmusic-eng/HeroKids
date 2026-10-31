@@ -32,7 +32,7 @@ MAIN_COMMENTS = {
     29: "OPEN - Point at each interactive control and press OK. Include PIN dialog, confirmation/cancel controls and long lists.",
     30: "OPEN - Verify Magic Remote wheel scrolling in long task, skin, reward and approval lists and inside scrollable dialogs.",
     31: "OPEN - Verify directional navigation without lost focus; include category headers, card actions and focus retention after an item disappears.",
-    32: "OPEN - Family-home tiles advertise remote color-key shortcuts: RED = Tasks, GREEN = Rewards, YELLOW = Family goals, BLUE = Character Skins (LG codes 403/404/405/406). Verify each on the real remote, with role/profile/PIN handling intact; shortcuts must not navigate away during dialogs or PIN entry.",
+    32: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed on the physical TV (app 1.0.74): RED = Tasks, GREEN = Rewards, YELLOW = Family goals, BLUE = Character Skins all open the correct destination. OPEN: separately verify role/profile/PIN protection and shortcut suppression during dialogs or PIN entry. The complete checklist result remains open.",
     33: "OPEN - Verify ordinary remote OK activates the focused control exactly once; include task and reward confirmation dialogs.",
     34: "N/A - The app is not Magic-Remote-only; it supports ordinary directional navigation and OK as well as pointer input. General remote behavior is tested under items 26/31/33/36-40.",
     35: "N/A - The prerequisite 'Magic remote control only' does not apply. The app intentionally supports ordinary remote navigation.",
@@ -99,7 +99,7 @@ SCREENS = {
             ("4", "BLUE / Blau: Character Skins."),
             ("5", "Use arrows + OK, pointer, or the matching remote color key."),
         ],
-        "detail": "After pairing, the family home shows profiles, daily progress and four colored destination tiles. The matching remote keys are Red 403, Green 404, Yellow 405 and Blue 406. Profile/PIN requirements remain in effect. Shortcuts do not interrupt open dialogs or PIN entry. OPEN: record actual four-color-key tests on the LG remote.",
+        "detail": "After pairing, the family home shows profiles, daily progress and four colored destination tiles. Keys: Red 403, Green 404, Yellow 405, Blue 406. On 2026-10-31 the owner confirmed all four destinations work on the real LG remote with app 1.0.74. OPEN: verify profile/PIN protection and suppression during open dialogs or PIN entry separately.",
     },
     "login_code": {
         "section": "4. Detailed Login Information",

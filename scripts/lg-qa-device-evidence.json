@@ -17,6 +17,25 @@
       "evidence": "TV software-update settings show firmware 04.64.00, not a webOS version number."
     }
   ],
-  "scope": "Device metadata and installed-version confirmation only. No individual functional test result is implied.",
-  "individual_test_results": []
+  "scope": "Device metadata, installed-version confirmation and the explicitly recorded owner-tested behaviors below only. No other functional test result is implied.",
+  "individual_test_results": [
+    {
+      "test": "family_home_remote_color_key_destinations",
+      "date": "2026-10-31",
+      "app_version": "1.0.74",
+      "result": "PASS",
+      "source": "Explicit owner confirmation from the physical TV: all four remote color keys open the correct destination.",
+      "destinations": {
+        "red": "Tasks",
+        "green": "Rewards",
+        "yellow": "Family goals",
+        "blue": "Character Skins"
+      },
+      "not_covered": [
+        "Shortcut suppression while a dialog or PIN input is open",
+        "Profile/PIN protection",
+        "Other navigation or pointer behavior"
+      ]
+    }
+  ]
 }
