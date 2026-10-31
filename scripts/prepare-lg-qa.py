@@ -30,6 +30,11 @@ evidence_spec = importlib.util.spec_from_file_location("qa_evidence", ROOT / "sc
 evidence = importlib.util.module_from_spec(evidence_spec)
 evidence_spec.loader.exec_module(evidence)
 ORIGIN = "https://herokids.app"  # Verified via deployment metadata for this preparation.
+DEVICE = json.loads((ROOT / "scripts/lg-qa-device-evidence.json").read_text())
+DEVICE_SUMMARY = (
+    f"LG {DEVICE['model_series']} (series shown in TV name); firmware {DEVICE['firmware']}. "
+    f"Owner confirmed app {DEVICE['installed_app_version']} installed on {DEVICE['confirmation_date']}."
+)
 OUT.mkdir(parents=True, exist_ok=True)
 NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 Q = lambda name: f"{{{NS}}}{name}"
@@ -278,7 +283,7 @@ def prepare_presentation():
         ("App version / ID", f"{VERSION} / net.littlechamps.app.tv"),
         ("Submission date", "OPEN — enter the actual submission date"),
         ("Developer / contact", "Little Champs — legal seller name and support email must be confirmed"),
-        ("Document status", "Draft. All six requested photo groups supplied; reviewer access, device metadata and actual tests remain OPEN."),
+        ("Document status", "Draft. All six requested photo groups supplied. Device series/firmware documented and installed version owner-confirmed; reviewer access and functional tests remain OPEN."),
     ], .53, 14)
     text(original[0], .7, 6.04, 9.2, .65, "Prepared from the supplied LG UX Scenario 4.3 template. This is not an LG approval, a completed checklist or permission to submit.", 14, color="B14D00")
 
@@ -310,15 +315,16 @@ def prepare_presentation():
         ("Test URL / package", f"Production service above; submit final {VERSION} IPK via Seller Lounge TestIPK"),
         ("Reviewer account", "OPEN — isolated review family, phone approval instructions and parent PIN required"),
     ], .43, 12)
-    text(original[2], .3, 6.35, 10.1, .48, "Final hardware model, firmware, country selection and reviewer access must be confirmed before submission.", 12, True, "B14D00")
+    text(original[2], .3, 6.35, 10.1, .48, DEVICE_SUMMARY, 11, True)
 
     frame(original[3], "2. Document History")
     table(original[3], .3, 1.1, [1.4, 1.0, 2.6, 5.2], [
         ("Prepared", "App ver.", "Document", "Contents / status"),
         (DATE, VERSION, "Updated UX draft", "25 owner-supplied TV photos added with opaque privacy masks; family home, role-specific rewards, goal deposits and encrypted credentials documented."),
-        ("OPEN", VERSION, "Final submission", "Record actual physical-device test results; confirm installed build, reviewer access, device metadata and seller details."),
+        (DEVICE["confirmation_date"], VERSION, "Device confirmation", f"Settings: LG {DEVICE['model_series']}, firmware {DEVICE['firmware']}. Installed app version confirmed by owner, not visible in settings photos."),
+        ("OPEN", VERSION, "Final submission", "Record individual physical-device test results; confirm reviewer access, full model/webOS version and seller details."),
     ], .9, 13)
-    text(original[3], .4, 4.55, 9.9, 1.5, "All six requested UX photo groups are covered. The document targets 1.0.74; the installed version is not readable in the photos and still needs confirmation. No Pass, TV model, firmware, submission date or reviewer credentials have been invented.", 18)
+    text(original[3], .4, 4.55, 9.9, 1.5, f"{DEVICE_SUMMARY} Settings photos IMG_3285/3286 support the device data, not the app version. The confirmation date does not establish a Pass or test date for every checklist item. All six UX photo groups are covered.", 16)
 
     frame(original[4], "3. Page Description Convention", "How to read this preparation")
     table(original[4], .3, 1.3, [2.25, 7.95], [
@@ -326,7 +332,7 @@ def prepare_presentation():
         ("No. / description", "Numbered descriptions explain actual controls; numbers are explanatory, not test results."),
         ("Photo evidence", "25 real TV photos supplied on 31 Oct 2026. The six agreed UX image groups are covered."),
         ("Privacy masks", "Opaque blocks hide names, pairing code and private proof content. Original UI is not redrawn. EXIF is removed."),
-        ("Physical-TV photo", "Photographed device view, not a direct screenshot or guaranteed store asset. Installed version/model/firmware remain OPEN."),
+        ("Physical-TV photo", "Photographed device view, not a direct screenshot or guaranteed store asset. Device data: see history; app version is owner-confirmed, not visually verified."),
         ("OPEN / blank result", "Test or information is incomplete. Not a Pass and not ready for final QA submission."),
         ("N/A", "A genuinely absent feature with an explicit reason; not a way to hide an untested applicable item."),
     ], .65, 13)
@@ -372,7 +378,7 @@ def prepare_presentation():
             ("Evidence", f"Photo IMG_{photo['photo']}"),
             ("Source", "Physical LG TV; supplied 31 Oct 2026"),
             ("Privacy", "Opaque masks; no EXIF; no UI reconstruction"),
-            ("Build / device", "OPEN: confirm installed version, model and firmware"),
+            ("Build / device", f"{DEVICE['model_series']}; FW {DEVICE['firmware']}. App {DEVICE['installed_app_version']}: owner-confirmed."),
             ("Test result", "OPEN: a still photo does not prove full behavior"),
         ]
         table(slide, 7.94, 1.27, [.83, 1.78], notes, .94, 10)
@@ -414,7 +420,7 @@ def prepare_presentation():
     frame(original[14], "Appendix", "Items required before LG submission")
     table(original[14], .3, 1.2, [2.65, 7.55], [
         ("Outstanding item", "Required action"),
-        ("Real device metadata", f"OPEN — confirm TV model, webOS/firmware, installed {VERSION} package, actual test dates and tester."),
+        ("Real device metadata", f"{DEVICE_SUMMARY} OPEN: full model/screen size, webOS version, individual test dates and tester."),
         ("Reviewer access", "Prepare a separate synthetic review family, enabled entitlements, phone approval route and parent PIN via LG's secure submission fields."),
         ("UX photos supplied", "All six agreed groups are covered by 25 anonymized TV photos. No additional skin-detail or child-chest dialog photo is requested. Store assets remain OPEN."),
         ("Hardware self-check", "Complete applicable remote, reboot, cancellation, network, localization, stability and sign-out tests. Fill blank results only after testing."),
@@ -469,11 +475,18 @@ DATEIEN
   Rot = Aufgaben, Grün = Belohnungen, Gelb = Familienziele, Blau = Character Skins.
 - UX_Scenario_DRAFT.pdf: Lese-/Kontrollfassung; kein Ersatz für das verlangte Editierformat.
 
+BESTÄTIGTE GERÄTEDATEN ({DEVICE['confirmation_date']})
+- Gerätename: {DEVICE['tv_name_shown']} (Foto IMG_3285).
+- Firmware: {DEVICE['firmware']} (Foto IMG_3286; keine webOS-Versionsnummer).
+- Installierte App: {DEVICE['installed_app_version']}, ausdrücklich vom Nutzer bestätigt.
+  Die App-Version ist auf den Einstellungsfotos nicht sichtbar.
+- Das Datum gilt für diese Bestätigung, nicht automatisch für jeden Funktionstest.
+
 WAS NOCH FEHLT
-1. Genaues TV-Modell, Firmware/webOS, tatsächlich installierte Paketversion und Testdatum.
-2. Bestätigen, dass die fotografierten Ansichten der einzureichenden Version entsprechen.
-   Die Zielversion dieser Unterlagen ist {VERSION}; die installierte Version ist auf den
-   Fotos nicht sichtbar. Empfangsdatum der Fotos ist 2026-10-31, nicht automatisch Testdatum.
+1. Vollständige Modellnummer einschließlich Zollgröße, genaue webOS-Version
+   sowie tatsächliche Ergebnisse/Datum der einzelnen Funktionstests.
+2. Zuordnung der UX-Fotos zur final einzureichenden Fassung bestätigen.
+   Fotoempfang und Versionsbestätigung sind kein pauschaler Testnachweis.
 3. Reale Tests mit normaler Fernbedienung und Magic Remote, Back/Home, Neustart,
    Netzwerkunterbrechung, Sprache, Bestätigen/Abbrechen und Abmeldung.
 4. Getrennte Testfamilie mit synthetischen Inhalten und passenden Berechtigungen.

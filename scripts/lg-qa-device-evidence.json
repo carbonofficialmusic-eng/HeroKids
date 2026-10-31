@@ -1,0 +1,22 @@
+{
+  "confirmation_date": "2026-10-31",
+  "tv_name_shown": "[LG] webOS TV UN71006LB",
+  "model_series": "UN71006LB",
+  "full_model_including_screen_size": null,
+  "firmware": "04.64.00",
+  "webos_version_shown": null,
+  "installed_app_version": "1.0.74",
+  "installed_version_evidence": "Explicit owner confirmation; not displayed in the supplied settings photographs.",
+  "photos": [
+    {
+      "path": "attached_assets/IMG_3285_1793456542383.jpeg",
+      "evidence": "TV settings show the device name and model series."
+    },
+    {
+      "path": "attached_assets/IMG_3286_1793456542384.jpeg",
+      "evidence": "TV software-update settings show firmware 04.64.00, not a webOS version number."
+    }
+  ],
+  "scope": "Device metadata and installed-version confirmation only. No individual functional test result is implied.",
+  "individual_test_results": []
+}

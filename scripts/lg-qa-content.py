@@ -1,7 +1,7 @@
 """Reviewer-facing draft text. No credentials or private household information."""
 
 MAIN_COMMENTS = {
-    1: "OPEN - Confirm installation and launch of the final 1.0.74 IPK from the LG launcher. The 25 supplied TV photos cover all six agreed UX groups, but the installed build/model/firmware are not readable and the full test is not independently verified.",
+    1: "OPEN - On 2026-10-31 the owner confirmed app 1.0.74 is installed. Settings photos IMG_3285/3286 show model series UN71006LB and firmware 04.64.00. The complete model including screen size and the webOS version number are not shown. Confirm launch of the final IPK from the LG launcher; no full installation/launch test Pass is inferred from the metadata.",
     2: "OPEN - Photos show welcome, pairing, family home, profiles/PIN, tasks, skins, rewards, approvals and goals. Verify loading, overscan, clipping and edges at 1920x1080 on the final installed build; photos do not establish the complete result.",
     3: "OPEN - Test exit/relaunch, remote power off/on, and the checklist's applicable reboot cases. Confirm the paired family is restored securely. Record actual results; no reboot pass inferred from the photo.",
     4: "N/A - The TV app has no in-app advertisements or advertisement landing pages.",
