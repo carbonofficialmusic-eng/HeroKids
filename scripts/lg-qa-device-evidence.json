@@ -229,13 +229,13 @@
       "test": "network_interruption_and_recovery",
       "date": "2026-10-31",
       "app_version": "1.0.74",
-      "result": "OPEN",
-      "source": "Owner explicitly answered that this test has not yet been performed.",
-      "scope": "Pending: briefly interrupt only the TV connection while no action is pending, restore it and verify content loading and family pairing without a crash.",
+      "result": "PASS",
+      "source": "Explicit owner confirmation from the physical TV after the requested connection interruption and restoration test.",
+      "scope": "Offline, the app remains at profile selection: choosing a profile has no visible effect and tasks cannot be reached, but Back still returns to the start page. After restoring the internet connection, profile selection works again and normal use resumes. No app restart or new pairing was reported. This confirms recovery for the observed path, not offline task access or visible error feedback.",
       "not_covered": [
-        "Network interruption",
-        "Recovery after connection restoration",
-        "Session persistence during the interruption",
+        "Visible offline/error message or retry control",
+        "Connection loss after a task page is already open",
+        "Offline app launch or cold reboot",
         "Interrupted writes or transactions"
       ]
     },
