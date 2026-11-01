@@ -5299,3 +5299,46 @@ html:not(.dark) .lc-active-rewards-page .lc-reward-page-card[data-reward-visual-
   }
 }
 
+
+/* Rejected task state: explicit, opaque and clearly actionable. Applies only
+   to cards marked data-task-visual-state="rejected" (the member's own status). */
+[data-task-visual-state="rejected"] {
+  color: #fff7f2;
+  border-color: #ff8a4c !important;
+  background: linear-gradient(145deg, #4a1d1a 0%, #3a1718 55%, #2a1116 100%) !important;
+  box-shadow: 0 8px 20px rgba(40, 8, 8, .35), inset 0 1px rgba(255,255,255,.08) !important;
+  opacity: 1 !important;
+}
+[data-task-visual-state="rejected"] .text-white { color: #fff7f2 !important; }
+[data-task-visual-state="rejected"] :is(.text-muted-foreground, .text-white\/70) { color: #f5cfc0 !important; }
+[data-task-visual-state="rejected"] .lc-rejected-icon-well { background: rgba(255, 138, 76, .22); }
+[data-task-visual-state="rejected"] .lc-rejected-icon-well svg { color: #ffc691 !important; }
+[data-task-visual-state="rejected"] .lc-rejected-points { color: #ffd9c2; }
+.lc-rejected-label {
+  display: inline-flex; align-items: center; gap: .3rem;
+  padding: .2rem .65rem; border-radius: 999px;
+  font-size: .75rem; font-weight: 800; letter-spacing: .02em;
+  color: #fff; background: #b83224; border: 1px solid #ff9a7a;
+}
+.lc-rejected-retry {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  width: 100%; padding: .55rem 1rem; border-radius: 999px;
+  font-weight: 800; color: #3a1500;
+  background: linear-gradient(135deg, #ffb13b, #ff7a1f);
+  border: 1px solid #ffd08a;
+  box-shadow: 0 4px 0 #a8460a, 0 6px 14px rgba(0,0,0,.25);
+}
+.lc-rejected-retry-compact {
+  width: auto; padding: .2rem .6rem; font-size: .75rem;
+  box-shadow: 0 2px 0 #a8460a;
+}
+html:not(.dark) [data-task-visual-state="rejected"] {
+  color: #4a1a10 !important;
+  border-color: #f08a5d !important;
+  background: #fff4ee !important;
+  box-shadow: 0 6px 16px rgba(120, 40, 20, .14) !important;
+}
+html:not(.dark) [data-task-visual-state="rejected"] .text-white { color: #4a1a10 !important; text-shadow: none !important; }
+html:not(.dark) [data-task-visual-state="rejected"] :is(.text-muted-foreground, .text-white\/70) { color: #775348 !important; }
+html:not(.dark) [data-task-visual-state="rejected"] .lc-rejected-icon-well svg { color: #a44324 !important; }
+html:not(.dark) [data-task-visual-state="rejected"] .lc-rejected-points { color: #8a3a1c; }

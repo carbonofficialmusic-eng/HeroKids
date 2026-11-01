@@ -656,6 +656,9 @@ function TaskCard({
   // NOT actionable if: pending, approved, has completion without status, inactive, no slots, not assigned to shared task, all members completed, due date not yet reached, due date expired, or weekday-only task on a weekend
   const isActionable = (neverAttempted && !hasCompletedWithoutStatus || isRejected) && !isInactive && !hasNoSlots && !isSharedTaskNotAssigned && !isNotAssignedToCurrentMember && !allMembersCompleted && !dueDateInfo.notYet && !dueDateInfo.expired && !isWeekendUnavailable;
   const showDueTodayHighlight = isDueToday && isActionable && !isRejected;
+  // Rejected tasks get their own explicit, opaque visual state so they never
+  // fade into the skin background. Only this member's own status is used.
+  const showAsRejected = isRejected && !showAsApproved && !allMembersCompleted;
   
   const TaskIcon = getTaskIcon(task.title);
 
@@ -735,7 +738,7 @@ function TaskCard({
         <div
           className={`rounded-2xl border transition-colors min-w-0 w-full cursor-pointer ${borderColor}`}
           style={{ background: cardBg }}
-          data-task-visual-state={showAsPending || showAsSubmitted ? "submitted" : showAsApproved ? "approved" : "open"}
+          data-task-visual-state={showAsRejected ? "rejected" : showAsPending || showAsSubmitted ? "submitted" : showAsApproved ? "approved" : "open"}
           data-testid={`task-card-${task.id}`}
           onClick={() => setShoppingListExpanded(v => !v)}
         >
@@ -750,6 +753,20 @@ function TaskCard({
             <ChevronDown className={`h-4 w-4 text-white/70 flex-shrink-0 transition-transform ${shoppingListExpanded ? "rotate-180" : ""}`} />
           </div>
           {/* Progress row */}
+          {showAsRejected && (
+            <div className="px-2.5 pb-2.5 flex flex-col items-start gap-2">
+              <div className="lc-rejected-label" data-testid={`status-rejected-${task.id}`}>
+                <AlertTriangle className="h-3 w-3" />
+                {t("tasks.memberStatusRejected")}
+              </div>
+              {isActionable && (
+                <span className="lc-rejected-retry lc-rejected-retry-compact" data-testid={`button-retry-task-${task.id}`}>
+                  <RefreshCw className="h-3 w-3" />
+                  {t("kidDashboard.tryAgain")}
+                </span>
+              )}
+            </div>
+          )}
           <KidAvailabilityBadge taskId={task.id} text={availabilityText} compact />
           <div className="px-2.5 pb-2.5">
             <KidShoppingListSection
@@ -765,8 +782,6 @@ function TaskCard({
 
   // Standard compact card (non-shopping-list tasks)
   if (compact) {
-    const isTransparentState = showAsApproved || allSharedMembersCompleted || showAsPending || showAsSubmitted || isRejected || dueDateInfo.expired;
-
     const borderColor = showAsApproved || allSharedMembersCompleted
       ? "border-green-500/50"
       : showAsPending || showAsSubmitted
@@ -781,8 +796,8 @@ function TaskCard({
       ? "rgba(34,197,94,0.20)"
       : showAsPending || showAsSubmitted
       ? "linear-gradient(135deg, rgba(120,80,5,0.92) 0%, rgba(92,60,3,0.95) 55%, rgba(70,45,2,0.97) 100%)"
-      : isRejected
-      ? "rgba(59,130,246,0.15)"
+      : showAsRejected
+      ? undefined
       : dueDateInfo.expired
       ? undefined
       : "linear-gradient(135deg, rgba(51,65,85,0.88) 0%, rgba(30,41,59,0.92) 55%, rgba(15,23,42,0.95) 100%)";
@@ -792,7 +807,7 @@ function TaskCard({
         <div
           className={`relative p-2.5 rounded-2xl border transition-colors min-w-0 w-full ${borderColor} ${showDueTodayHighlight ? "lc-task-due-today" : ""} ${isActionable ? "cursor-pointer" : ""} ${!isActionable && !showAsApproved && !allSharedMembersCompleted && !showAsPending && !showAsSubmitted && !isRejected && !dueDateInfo.expired && !dueDateInfo.notYet ? "opacity-70" : ""}`}
           style={cardBg ? { background: cardBg } : undefined}
-          data-task-visual-state={showAsPending || showAsSubmitted ? "submitted" : showAsApproved || allSharedMembersCompleted ? "approved" : "open"}
+          data-task-visual-state={showAsRejected ? "rejected" : showAsPending || showAsSubmitted ? "submitted" : showAsApproved || allSharedMembersCompleted ? "approved" : "open"}
           data-testid={`task-card-${task.id}`}
           onClick={isActionable ? handleComplete : undefined}
         >
@@ -820,10 +835,21 @@ function TaskCard({
               <CheckCircle2 className="h-4 w-4 text-amber-400 flex-shrink-0 mt-0.5" />
             )}
           </div>
+          {showAsRejected && (
+            <div className="lc-rejected-label mt-1.5" data-testid={`status-rejected-${task.id}`}>
+              <AlertTriangle className="h-3 w-3" />
+              {t("tasks.memberStatusRejected")}
+            </div>
+          )}
           {/* Points / status row */}
           <div className="mt-1.5 flex items-center gap-1">
             {isCompleting ? (
               <Loader2 className="h-3 w-3 animate-spin text-primary" />
+            ) : showAsRejected && isActionable ? (
+              <span className="lc-rejected-retry lc-rejected-retry-compact" data-testid={`button-retry-task-${task.id}`}>
+                <RefreshCw className="h-3 w-3" />
+                {statusMessage}
+              </span>
             ) : statusMessage ? (
               <p className={`text-xs leading-tight truncate ${statusColor}`}>{statusMessage}</p>
             ) : (
@@ -855,8 +881,8 @@ function TaskCard({
         className={`relative p-5 transition-colors border-2 rounded-2xl min-w-0 w-full ${showDueTodayHighlight ? "lc-task-due-today" : ""} ${
           isActionable && !isRejected 
             ? "cursor-pointer border-blue-500/30 shadow-lg" 
-            : isActionable && isRejected 
-            ? "cursor-pointer border-blue-400/40 shadow-md shadow-blue-900/15" 
+            : showAsRejected
+            ? `lc-task-rejected ${isActionable ? "cursor-pointer" : ""}`
             : showAsApproved 
             ? "border-green-500/20" 
             : showAsSubmitted 
@@ -875,8 +901,8 @@ function TaskCard({
           background:
             isActionable && !isRejected
               ? "linear-gradient(135deg, rgba(51,65,85,0.88) 0%, rgba(30,41,59,0.92) 55%, rgba(15,23,42,0.95) 100%)"
-              : isActionable && isRejected
-              ? "rgba(59,130,246,0.2)"
+              : showAsRejected
+              ? undefined
               : showAsApproved || allSharedMembersCompleted
               ? "rgba(34,197,94,0.20)"
               : showAsSubmitted || showAsPending
@@ -887,7 +913,7 @@ function TaskCard({
               ? "linear-gradient(135deg, rgba(14,116,144,0.42) 0%, rgba(15,67,92,0.72) 52%, rgba(15,23,42,0.90) 100%)"
               : "linear-gradient(135deg, rgba(51,65,85,0.88) 0%, rgba(30,41,59,0.92) 55%, rgba(15,23,42,0.95) 100%)"
         }}
-        data-task-visual-state={showAsSubmitted || showAsPending ? "submitted" : showAsApproved || allSharedMembersCompleted ? "approved" : "open"}
+        data-task-visual-state={showAsRejected ? "rejected" : showAsSubmitted || showAsPending ? "submitted" : showAsApproved || allSharedMembersCompleted ? "approved" : "open"}
         data-testid={`task-card-${task.id}`}
         onClick={(task as any).isShoppingList
           ? () => setShoppingListExpanded(v => !v)
@@ -916,7 +942,7 @@ function TaskCard({
             showAsApproved ? "bg-green-500/25" : 
             showAsSubmitted ? "bg-amber-500/50" :
             showAsPending ? "bg-amber-500/50" :
-            isRejected ? "bg-blue-500/20" :
+            showAsRejected ? "lc-rejected-icon-well" :
             hasNoSlots ? "bg-amber-500/15" :
             allSharedMembersCompleted ? "bg-green-500/25" :
             isActionable ? "bg-gradient-to-br from-primary/25 to-primary/15 shadow-primary/15" :
@@ -1155,6 +1181,23 @@ function TaskCard({
             <div className="flex items-center justify-center gap-1.5">
               <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
               <span className="text-sm font-bold text-muted-foreground">{task.points}</span>
+            </div>
+          ) : showAsRejected ? (
+            <div className="space-y-2 w-full flex flex-col items-center">
+              <div className="lc-rejected-label" data-testid={`status-rejected-${task.id}`}>
+                <AlertTriangle className="h-4 w-4" />
+                {t("tasks.memberStatusRejected")}
+              </div>
+              {isActionable ? (
+                <div className="lc-rejected-retry" data-testid={`button-retry-task-${task.id}`}>
+                  <RefreshCw className="h-4 w-4" />
+                  {statusMessage}
+                </div>
+              ) : null}
+              <div className="flex items-center justify-center gap-1.5">
+                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                <span className="text-sm font-bold lc-rejected-points">{task.points}</span>
+              </div>
             </div>
           ) : statusMessage ? (
             <div className="space-y-1.5 w-full">

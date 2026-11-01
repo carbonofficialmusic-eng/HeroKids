@@ -5,6 +5,8 @@ description: Theme boundary and visual direction for future Little Champs interf
 
 All further interface design changes must be scoped exclusively to Light Mode. The approved Dark Mode must remain visually and functionally unchanged.
 
+Exception: rejected task cards must remain opaque and clearly distinguish rejection from completed/inactive tasks in both themes. See [Rejected task presentation](rejected-task-presentation.md). Do not alter other Dark Mode states.
+
 Light Mode follows a friendly premium family-app direction: lightly warm off-white backgrounds, white rounded surfaces with subtle soft shadows, dark navy text and icons, clear blue primary actions, restrained pastel secondary surfaces, and warm gold family-tier accents.
 
 Active-reward cards use explicit Light Mode state colors on the child dashboard and related pages: green when ready to claim, orange while points are still missing. Bonus rewards use a separate friendly light-purple treatment.

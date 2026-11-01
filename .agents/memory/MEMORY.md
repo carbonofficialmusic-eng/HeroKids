@@ -14,6 +14,7 @@
 - [Skip CI Convention](skip-ci-convention.md) — `[skip ci]` documents intent but does not reliably stop Xcode Cloud; workflow filters or manual cancellation are required
 - [RevenueCat downgrade verification](revenuecat-downgrade-verification.md) — verify live entitlements before any expiration/billing event removes paid access
 - [Light-only interface design](light-only-interface-design.md) — future visual changes target only Light Mode; the approved Dark Mode must remain unchanged
+- [Abgelehnte Aufgaben sichtbar halten](rejected-task-presentation.md) — deckende Karten, klare Ablehnung und aktive Wiederholung in beiden Themes; andere Dark-Mode-Zustände unverändert.
 - [Familienziele im Rastermodus](family-goals-grid-scope.md) — kompakte Karten wie Belohnungen nur im gewählten Raster; Liste unverändert, Theme-Farben erhalten.
 - [Kinderboard-Raster und Mitmachen](joinable-rewards-layout.md) — gemeinsamer Schalter oben steuert alle Kartenbereiche; Mitmachen bleibt vollständig ohne Unterseite.
 - [Legacy hero visual direction](legacy-hero-visual-direction.md) — approved modern hero style keeps the logo’s turquoise, gold-orange, and deep navy palette
