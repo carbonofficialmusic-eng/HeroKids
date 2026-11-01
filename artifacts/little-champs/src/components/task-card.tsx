@@ -21,6 +21,8 @@ import { formatAppointmentTime } from "@/lib/appointment-time";
 import { visibleTaskParticipants } from "@/lib/task-participants";
 import { TaskParticipantToggle } from "@/components/task-participant-toggle";
 import { CompactTaskParticipantNames } from "@/components/compact-task-participant-names";
+import { getParentTaskRejection } from "@/lib/parent-task-rejection";
+import { ParentTaskRejectionNotice } from "@/components/parent-task-rejection-notice";
 
 
 interface TaskCardProps {
@@ -363,11 +365,25 @@ export function TaskCard({
   const isVisuallyApproved = hasExplicitAssignees
     ? allAssigneesCompleted
     : task.status === "completed" || isCompletedByMember;
-  const taskVisualState = hasPendingApproval
-    ? "submitted"
-    : isVisuallyApproved
-      ? "approved"
-      : "open";
+  const rejection = getParentTaskRejection({
+    members: assignedMembers,
+    currentMemberId,
+    currentMemberStatus,
+    hasPendingApproval,
+    isVisuallyApproved,
+    canComplete: Boolean(onComplete) && !(task as any).isShoppingList
+      && !isGrayedOut && !isTaskNotAssigned,
+  });
+  const { taskVisualState } = rejection;
+  const rejectionNotice = rejection.showNotice ? (
+    <ParentTaskRejectionNotice
+      taskId={task.id}
+      names={rejection.rejectedMembers.map(member => member.displayName)}
+      compact={compact}
+      onRetry={rejection.canRetry ? () => onComplete?.(task.id) : undefined}
+      isCompleting={isCompleting}
+    />
+  ) : null;
   const showDueTodayHighlight = isDueToday
     && taskVisualState === "open"
     && !isGrayedOut
@@ -431,12 +447,13 @@ export function TaskCard({
           className={`relative p-2 transition-all h-full flex flex-col ${
             taskVisualState === 'approved' ? 'backdrop-blur-none' : 'backdrop-blur-md'
           } ${
-            isGrayedOut ? 'bg-card/20' : 'bg-card/80 lc-task-card-open'
+            isGrayedOut ? 'bg-card/20' : `bg-card/80 ${taskVisualState === "open" ? "lc-task-card-open" : ""}`
           } ${isWeekendUnavailable ? 'lc-task-card-weekend-unavailable' : ''} ${showDueTodayHighlight ? 'lc-task-due-today' : ''} hover-elevate active-elevate-2 cursor-pointer`}
           data-task-visual-state={taskVisualState}
           data-testid={`card-task-${task.id}`}
           onClick={() => (task as any).isShoppingList ? setShoppingListExpanded(v => !v) : onClick?.(task)}
         >
+          {rejectionNotice}
           {showDueTodayHighlight && (
             <div className="lc-due-today-badge lc-due-today-badge-compact" data-testid={`badge-due-today-${task.id}`}>
               <CalendarDays className="h-3 w-3" />
@@ -650,12 +667,13 @@ export function TaskCard({
         className={`relative p-4 transition-all min-h-[140px] h-full flex flex-col ${
           taskVisualState === 'approved' ? 'backdrop-blur-none' : 'backdrop-blur-md'
         } ${
-          isGrayedOut ? 'bg-card/20' : 'bg-card/80 lc-task-card-open'
+          isGrayedOut ? 'bg-card/20' : `bg-card/80 ${taskVisualState === "open" ? "lc-task-card-open" : ""}`
         } ${isWeekendUnavailable ? 'lc-task-card-weekend-unavailable' : ''} ${showDueTodayHighlight ? 'lc-task-due-today' : ''} ${onClick ? 'hover-elevate active-elevate-2 cursor-pointer' : ''}`}
         data-task-visual-state={taskVisualState}
         data-testid={`card-task-${task.id}`}
         onClick={() => onClick?.(task)}
       >
+        {rejectionNotice}
         {showDueTodayHighlight && (
           <div className="lc-due-today-badge" data-testid={`badge-due-today-${task.id}`}>
             <CalendarDays className="h-4 w-4" />

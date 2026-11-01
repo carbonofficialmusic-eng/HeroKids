@@ -5342,3 +5342,28 @@ html:not(.dark) [data-task-visual-state="rejected"] .text-white { color: #4a1a10
 html:not(.dark) [data-task-visual-state="rejected"] :is(.text-muted-foreground, .text-white\/70) { color: #775348 !important; }
 html:not(.dark) [data-task-visual-state="rejected"] .lc-rejected-icon-well svg { color: #a44324 !important; }
 html:not(.dark) [data-task-visual-state="rejected"] .lc-rejected-points { color: #8a3a1c; }
+
+/* Mixed participant outcomes keep the card's aggregate state. Only this
+   named notice uses rejection styling, so pending/approved members stay clear. */
+.lc-parent-rejected-notice {
+  background: #482019;
+  color: #fff1e8;
+  border: 1px solid #ff8a4c;
+  border-radius: 12px;
+  flex-shrink: 0;
+  text-shadow: none;
+}
+html:not(.dark) .lc-parent-rejected-notice {
+  background: #fff4ee;
+  color: #4a1a10;
+  border-color: #f08a5d;
+}
+.lc-parent-rejected-notice .lc-rejected-retry {
+  height: auto;
+  min-height: 36px;
+  white-space: normal;
+}
+.lc-parent-rejected-notice .lc-rejected-retry:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
