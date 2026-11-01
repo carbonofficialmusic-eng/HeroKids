@@ -124,7 +124,7 @@ SCREENS = {
             ("", "Remote: arrows move focus; OK activates the selected control."),
             ("", "Back on this entry screen hands control to webOS Home."),
         ],
-        "detail": "Actual LG TV photo of the illustrated welcome screen. Connect TV opens the code screen; returning paired families use the family home. Before pairing the UI follows device language, afterwards family language. OPEN: confirm installed build/model/firmware and actual remote/Back tests.",
+        "detail": "Actual LG TV photo of the illustrated welcome screen. Connect TV opens the code screen; returning paired families use the family home. Owner confirmed app 1.0.74 on LG UN71006LB, 55-inch, firmware 04.64.00 and ordinary remote/Back/Home behavior. Before pairing the UI follows device language, afterwards family language. OPEN: full model label, numeric webOS version, pre-pairing language fallback and Magic Remote.",
     },
     "tasks": {
         "section": "5. Main Page Description",
@@ -136,7 +136,7 @@ SCREENS = {
             ("4", "Task card: title, points, recurrence and per-member progress."),
             ("5", "Erledigt / Done opens the task's applicable confirmation flow."),
         ],
-        "detail": "Actual TV photo received 31 Oct 2026; names are opaquely masked. Supplemental photos show confirmation, green Done state, shopping list, phone-photo notice and appointment. The document targets 1.0.74; installed build/model/firmware and complete test results remain OPEN.",
+        "detail": "Actual TV photo received 31 Oct 2026; names are opaquely masked. App 1.0.74 installed: owner-confirmed; LG UN71006LB, 55-inch, firmware 04.64.00. Supplemental photos show confirmation, green Done state, shopping list, phone-photo notice and appointment. Owner confirmed normal submission, pending without points, approval with exactly +10 and persistence after relaunch. Special variants, duplicate actions and exhaustive coverage remain open.",
     },
     "parent": {
         "section": "6. Sub Page Description",

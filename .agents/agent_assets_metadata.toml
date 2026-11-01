@@ -1274,3 +1274,31 @@ mtime_ms = 1793487485550
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/0cca9ddb-2daa-492c-8bee-f088828a7120/c5b411ea-5a4a-4e36-a57b-c380d77c9e17"
 storage_version_token = "1793487493478136"
 content_type = "image/png"
+
+[[outputs]]
+id = "uY5jKRLLxLkJKCSA1Myo8"
+uri = "file://generated-artifacts/lg-qa/1.0.74/aktualisiert-2026-11-01/Little_Champs_TV_1.0.74_UX_Scenario_DRAFT.pptx"
+type = "slides"
+title = "LG UX Scenario – aktualisierte PPTX"
+description = "Stand 01.11.2026 für Little Champs TV 1.0.74. 39 Seiten, ca. 6,26 MB. Offizielle Vorlage, 25 anonymisierte Gerätefotos, bestätigte Abläufe und ausdrücklich offene Prüfpunkte. Aktualisierte Prüffassung, keine finale QA-Freigabe."
+logical_id = "3a75e1cb-d7ae-454d-b029-d105ee159b9f"
+content_hash = "sha256:76de6acc5754216583e3e31a51bd3f82c4a742a1c56f3883b3f83a1905a1f409"
+size = 6259479
+mtime_ms = 1793491689589
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/3a75e1cb-d7ae-454d-b029-d105ee159b9f/e16f23c1-a892-4c1b-9cfc-6a7c3fa1bf58"
+storage_version_token = "1793491713026146"
+content_type = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+
+[[outputs]]
+id = "bhAUf3jp5_DDllQpYD6YY"
+uri = "file://generated-artifacts/lg-qa/1.0.74/aktualisiert-2026-11-01/Little_Champs_TV_1.0.74_UX_Scenario_DRAFT.pdf"
+type = "pdf"
+title = "LG UX Scenario – PDF zur Kontrolle"
+description = "Gleicher Stand wie die PPTX: 39 Seiten, ca. 4,65 MB. Export wieder geöffnet und visuell kontrolliert; alle Folientexte im PDF vorhanden. Zugangsdaten sind nicht enthalten."
+logical_id = "e5fbcea5-78f0-4f36-9b85-f71caae6b933"
+content_hash = "sha256:d33411f8a5014fc2744d1c1c91ff27ed7f7b4ec823060b336edda4fcbaad2760"
+size = 4649880
+mtime_ms = 1793491694325
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/e5fbcea5-78f0-4f36-9b85-f71caae6b933/ff13ec98-895a-4bc2-b4e4-342aeb3e8385"
+storage_version_token = "1793491714414788"
+content_type = "application/pdf"

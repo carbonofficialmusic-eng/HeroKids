@@ -23,7 +23,7 @@ LEGACY_OUT = ROOT / "generated-artifacts/lg-qa"
 spec = importlib.util.spec_from_file_location("qa_content", ROOT / "scripts/lg-qa-content.py")
 content = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(content)
-DATE = "2026-10-31"
+DATE = "2026-11-01"
 VERSION = json.loads((ROOT / "artifacts/little-champs-tv/webos/appinfo.json").read_text())["version"]
 OUT = LEGACY_OUT / VERSION
 evidence_spec = importlib.util.spec_from_file_location("qa_evidence", ROOT / "scripts/lg-qa-evidence.py")
@@ -283,9 +283,9 @@ def prepare_presentation():
         ("App version / ID", f"{VERSION} / net.littlechamps.app.tv"),
         ("Submission date", "OPEN — enter the actual submission date"),
         ("Developer / contact", "Individual Seller (owner-selected). Legal seller/contact details and registration must be verified directly in LG Seller Lounge; no private details included here."),
-        ("Document status", "Draft. All six requested photo groups supplied. Device series/firmware documented and installed version owner-confirmed; reviewer access and functional tests remain OPEN."),
+        ("Document status", "Updated review copy. Named physical-TV journeys are owner-confirmed; see evidence summary. Magic Remote, cold reboot and dedicated reviewer access remain unverified."),
     ], .53, 14)
-    text(original[0], .7, 6.04, 9.2, .65, "Prepared from the supplied LG UX Scenario 4.3 template. This is not an LG approval, a completed checklist or permission to submit.", 14, color="B14D00")
+    text(original[0], .7, 6.42, 9.2, .55, "Prepared from the supplied LG UX Scenario 4.3 template. This is not an LG approval, a completed checklist or permission to submit.", 12, color="B14D00")
 
     frame(original[1], "Table of Contents")
     text(original[1], .6, 1.2, 9.5, 5.5, "\n".join([
@@ -303,7 +303,7 @@ def prepare_presentation():
     frame(original[2], "1. Basic Information")
     table(original[2], .28, .94, [2.25, 7.98], [
         ("LG template field", "Little Champs TV"),
-        ("App title / category", "Little Champs TV / Life — owner-selected category; final Seller Lounge selection not yet verified"),
+        ("App title / category", "Little Champs TV / Life > Productivity (listing choice discussed; verify final saved metadata)"),
         ("File type / resolution", "Web app packaged as IPK / 1920 x 1080, 16:9"),
         ("Platform / baseline", "LG webOS TV; hardware baseline webOS 5 / Chromium 68"),
         ("Service area / geo-block", "Owner requests worldwide release: all LG-selectable countries, subject to approval/regional requirements. OPEN: final country selection, regional service availability, actual geo-block configuration and reviewer access."),
@@ -311,20 +311,21 @@ def prepare_presentation():
         ("SDK / build tools", "Web app (not a native SDK app); @webos-tools/cli packager / Vite chrome68 build target"),
         ("In-app ad / sound", "No banner/video advertisements; no BGM, sound effects or audio playback"),
         ("Paid content", "No payment transaction on TV; web/mobile account entitlements may apply"),
-        ("Service URL", ORIGIN),
+        ("Service URL", f"{ORIGIN}/tv/ (companion TV interface; phone/web account setup required)"),
         ("Test URL / package", f"Production service above; submit final {VERSION} IPK via Seller Lounge TestIPK"),
         ("Reviewer account", "Owner confirmed a separate test-only family and reviewer account as family creator; credentials excluded. OPEN: practical login/pairing with this account, entitlements, instructions and parent-PIN access. Final credentials only in LG's protected access fields."),
-    ], .43, 12)
-    text(original[2], .3, 6.35, 10.1, .48, DEVICE_SUMMARY, 11, True)
+    ], .41, 11)
+    text(original[2], .3, 6.55, 10.1, .28,
+         f"Owner-confirmed: LG {DEVICE['model_series']}, {DEVICE['screen_size_inches']}-inch; firmware {DEVICE['firmware']}; installed app {VERSION} ({DEVICE['confirmation_date']}).", 10, True)
 
     frame(original[3], "2. Document History")
     table(original[3], .3, 1.1, [1.4, 1.0, 2.6, 5.2], [
         ("Prepared", "App ver.", "Document", "Contents / status"),
-        (DATE, VERSION, "Updated UX draft", "25 owner-supplied TV photos added with opaque privacy masks; family home, role-specific rewards, goal deposits and encrypted credentials documented."),
+        (DATE, VERSION, "Updated UX review copy", "Existing LG template and 25 masked TV photos retained. Latest owner-confirmed journeys incorporated; three evidence-summary pages added. No new device tests performed."),
         (DEVICE["confirmation_date"], VERSION, "Device confirmation", f"Settings: LG {DEVICE['model_series']}, firmware {DEVICE['firmware']}. Installed app version confirmed by owner, not visible in settings photos."),
-        ("OPEN", VERSION, "Final submission", "Record individual physical-device test results; confirm reviewer access, full model/webOS version and seller details."),
+        ("OPEN", VERSION, "Final submission", "Resolve applicable gaps: dedicated reviewer access, Magic Remote, cold reboot, full model/webOS details and final listing/policy checks."),
     ], .9, 13)
-    text(original[3], .4, 4.55, 9.9, 1.5, f"{DEVICE_SUMMARY} Settings photos IMG_3285/3286 support the device data, not the app version. The confirmation date does not establish a Pass or test date for every checklist item. All six UX photo groups are covered.", 16)
+    text(original[3], .4, 5.3, 9.9, 1.2, f"{DEVICE_SUMMARY} Settings photos IMG_3285/3286 support the device data, not the app version. The confirmation date does not establish a Pass or test date for every checklist item. All six UX photo groups are covered.", 14)
 
     frame(original[4], "3. Page Description Convention", "How to read this preparation")
     table(original[4], .3, 1.3, [2.25, 7.95], [
@@ -353,7 +354,7 @@ def prepare_presentation():
         ("Logout", "Confirm TV logout > revoke family session > return to pairing"),
     ]
     table(original[8], .35, 1.25, [2.0, 8.1], [("Location", "Next state / expected operation")] + paths, .66, 14)
-    text(original[8], .4, 6.1, 10.0, .6, "Hardware checks remain open for all transition details. Review ordinary remote, Magic Remote pointer, focus retention and cancellation separately.", 13)
+    text(original[8], .4, 6.1, 10.0, .6, "Owner confirmed ordinary arrows/OK, visible focus, Back/Home and named confirmation paths on 2026-10-31. Magic Remote pointer/wheel, exact dynamic focus and remaining exceptional states are still open.", 13)
     screen(original[9], {**content.SCREENS["parent"], "section": entry_section, "title": "4. Current profile selection / parent protection"}, photo_path("parent"))
     screen(original[10], content.SCREENS["task_dialog"], photo_path("task_dialog"))
     extras = []
@@ -393,7 +394,7 @@ def prepare_presentation():
     table(security, .35, 1.25, [2.2, 7.9], [
         ("Topic", "Implementation / verification boundary"),
         ("TV credentials", "AES-256-GCM ciphertext in IndexedDB; separate non-exportable CryptoKey. No fixed bundled encryption key and no plaintext fallback."),
-        ("Security limitation", "Software encryption, not hardware-backed protection on webOS 5. OPEN: verify persistence, migration, restart, revocation and logout on the physical device."),
+        ("Security limitation", "Software encryption, not hardware-backed protection on webOS 5. Owner confirmed pairing after relaunch/standby and logout blocking old access. OPEN: cold reboot, migration and direct token-revocation tests."),
         ("Skin details", "The detail / fitting preview is displayed to the left of the gallery; it is included in the gallery photo. Ordinary equip/reveal actions stay quiet unless a star is found."),
         ("Reward fulfillment", "Shop redemption uses earned household points. Acquired rewards appear in the chest; only parents confirm fulfillment. No additional child-chest fulfillment dialog is required."),
         ("Family-goal deposits", "Owner-confirmed on 2026-10-31 in app 1.0.74: confirmation and return without balance/progress changes; subsequently an actual deposit also confirmed working. OPEN: exact amount/totals, duplicate/retry behavior and precise focus; no specific return-button label was collected."),
@@ -422,17 +423,51 @@ def prepare_presentation():
     table(original[14], .3, 1.2, [2.65, 7.55], [
         ("Outstanding item", "Required action"),
         ("Real device metadata", f"{DEVICE_SUMMARY} OPEN: complete model-label identifier, numeric webOS version and tester details. Screen size is confirmed."),
-        ("Reviewer access", "Prepare a separate synthetic review family, enabled entitlements, phone approval route and parent PIN via LG's secure submission fields."),
-        ("UX photos supplied", "All six agreed groups are covered by 25 anonymized TV photos. No additional skin-detail or child-chest dialog photo is requested. Store assets remain OPEN."),
-        ("Hardware self-check", "Complete applicable remote, reboot, cancellation, network, localization, stability and sign-out tests. Fill blank results only after testing."),
-        ("Store / policy review", "Confirm legal seller/contact, asset rights, supported countries, store imagery, age rating and household reward/points policy treatment."),
-        ("Final packaging", f"Attach the final {VERSION} IPK and the completed official checklist/UX documents. These draft files are not submission-ready."),
+        ("Reviewer access", "Separate synthetic family and creator account are owner-confirmed. OPEN: verify this account's login, pairing, entitlements and parent PIN; supply credentials only in protected LG fields."),
+        ("UX / store images", "25 masked physical-TV photos retained. Store icon, three browser screenshots and splash prepared separately; asset creation does not establish final LG acceptance."),
+        ("Hardware self-check", "Named ordinary-remote, cancellation, network recovery, nine-language and logout paths are owner-confirmed. OPEN: Magic Remote, cold reboot and listed exceptional cases; do not repeat all shared server-rule variants."),
+        ("Store / policy review", "Publication rights are owner-declared, not independently audited. Confirm saved metadata/countries, content rating, privacy disclosures and reward/points policy classification."),
+        ("Final packaging", f"App {VERSION}; this is an updated UX review copy, not a completed self-checklist or LG approval. Resolve applicable OPEN items before final submission."),
     ], .77, 12)
+    summaries = [
+        ("Owner-confirmed device journeys: access and remote", [
+            ("Ordinary remote", "Arrows/OK and visible focus work in the specified pages/dialogs. Back returns/closes; Home opens LG launcher without confirming. Tested number/programme keys cause no action."),
+            ("Color shortcuts", "RED tasks; GREEN rewards; YELLOW goals; BLUE skins. All four keys leave PIN entry and task confirmation unchanged. Other dialog types remain open."),
+            ("Parent protection", "Wrong/empty PINs deny access; correct PIN opens parent functions; Back returns safely. Tested child UI excludes parent decisions. Direct API authorization not tested here."),
+            ("Pairing persistence", "Family pairing survives leaving/reopening the app and remote power off/on (standby). This is not a cold-reboot or power-disconnection test."),
+            ("Logout / new pairing", "After logout/relaunch, old family access is blocked. Creator-phone approval of a new code automatically opens the correct family/profiles. Dedicated reviewer-account access remains open."),
+        ]),
+        ("Owner-confirmed device journeys: tasks and skins", [
+            ("Normal 10-point task", "Phone-created task visible on TV; submit once -> pending, no points yet; parent TV approval -> exactly +10. Completed state and +10 persist after app relaunch. No duplicate/concurrent test."),
+            ("Rejection / shopping", "Task rejection works. Shopping-list arrows reach lower entries; OK checks/unchecks; Back returns. Full list submission separately confirmed. Exact list payout and shared variants not established."),
+            ("Photo-required tasks", "TV shows the phone-submission notice without completing the task; Back works. Parent can open/load/close proof and return. Photo-backed decision gating/approval remains unverified."),
+            ("Skin equip / discovery", "An unlocked skin applies in tasks and survives profile switches. Reveal/star discovery works. Exact counters, every reveal variant and relaunch persistence remain open."),
+            ("Evidence boundary", "These are owner observations on the physical TV, not automated reruns. Existing photos illustrate the paths; a still photo alone is not a functional pass. Shared server rules require their own identified evidence."),
+        ]),
+        ("Owner-confirmed device journeys: rewards and reliability", [
+            ("Rewards", "Zuruck / Back leaves purchase confirmation. A reward was purchased, cancelled and points returned; parent fulfillment also works. Exact refund amount, duplicate refunds and shared variants remain open."),
+            ("Family goals", "Deposit confirmation opens; return without paying leaves balance/progress unchanged. An actual deposit was subsequently confirmed. Exact amount/totals and concurrent requests remain open."),
+            ("Nine languages", "DE EN FR ES PT SV JA ZH KO switching/readability tested; return to German confirmed. User-authored text preservation, every glyph/layout and pre-pairing language fallback remain open."),
+            ("Connection recovery", "Offline profile choice has no visible effect; tasks cannot be opened, but Back works. Restoring connection restores normal use without reported restart/re-pairing. Offline feedback and interrupted writes unverified."),
+            ("Navigation stability", "Repeated task/skin/reward/chest/profile navigation works without reported hangs or restarts. Occasional slight skin-gallery scroll stutter observed. Cause unmeasured; no smoothness certification or long soak test."),
+        ]),
+    ]
+    summary_slides = []
+    for heading, rows in summaries:
+        slide = prs.slides.add_slide(original[10].slide_layout)
+        frame(slide, "Appendix: Device Evidence", heading)
+        table(slide, .3, 1.18, [2.0, 8.2],
+              [("Test group", "Confirmed scope and remaining limits")] + rows,
+              row_height=.88, size=11)
+        text(slide, .35, 6.55, 10.0, .35,
+             f"Source: explicit owner confirmations on {DEVICE['confirmation_date']}; app {VERSION}; {DEVICE['model_series']}, firmware {DEVICE['firmware']}. No fresh test run.", 10)
+        summary_slides.append(slide)
     # Keep LG's section sequence while showing all five current entry photos
     # together in their actual welcome -> pairing -> home -> profile -> PIN order.
     ordered = (original[:5]
                + [original[6], original[5], entry_slides["family_home"], original[9], entry_slides["pin"]]
-               + [original[7], original[8], original[10]] + extras + original[11:])
+               + [original[7], original[8], original[10]] + extras + original[11:14]
+               + summary_slides + [original[14]])
     ids = {s.slide_id: node for s, node in zip(prs.slides, list(prs.slides._sldIdLst))}
     ordered_nodes = [ids[slide.slide_id] for slide in ordered]
     for node in list(prs.slides._sldIdLst):
@@ -441,11 +476,12 @@ def prepare_presentation():
         prs.slides._sldIdLst.append(node)
     props = prs.core_properties
     props.title = f"Little Champs TV {VERSION} - UX Scenario DRAFT"
-    props.subject = "LG template 4.3; preparation only; outstanding real-device tests"
+    props.subject = "LG template 4.3; updated owner-confirmed device evidence and explicit verification gaps"
     props.author = "Little Champs"
     props.last_modified_by = "Little Champs"
     props.keywords = "LG, webOS, UX scenario, DRAFT"
-    props.created = props.modified = datetime(2026, 10, 31, 8, 0, 0)
+    props.created = datetime(2026, 10, 31, 8, 0, 0)
+    props.modified = datetime(2026, 11, 1, 0, 0, 0)
     target = OUT / f"Little_Champs_TV_{VERSION}_UX_Scenario_DRAFT.pptx"
     prs.save(target)
     return target
@@ -544,10 +580,20 @@ https://seller.lgappstv.com/seller/support/RetrieveSelfCheckSample.lge
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ux-only", action="store_true", help="Update UX presentation without changing checklist outputs.")
+    parser.add_argument("--output-dir", type=Path, help="Separate output folder; existing deliverables remain untouched.")
+    args = parser.parse_args()
+    if args.output_dir:
+        OUT = args.output_dir.resolve()
+        OUT.mkdir(parents=True, exist_ok=True)
     evidence.prepare_photos(OUT)
-    checklist, report = prepare_checklist()
+    if not args.ux_only:
+        checklist, report = prepare_checklist()
     deck = prepare_presentation()
-    readme(report)
-    print(checklist)
     print(deck)
-    print(f"Checklist rows: {len(report)}; N/A: {sum(r['result'] == 'N/A' for r in report)}; Pass: 0")
+    if not args.ux_only:
+        readme(report)
+        print(checklist)
+        print(f"Checklist rows: {len(report)}; N/A: {sum(r['result'] == 'N/A' for r in report)}; Pass: 0")
