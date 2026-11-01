@@ -58,6 +58,13 @@ export function TvTaskCard({ task, memberId, memberName, onComplete }: {task:TvT
       {task.recurrenceDays && due && <span className="task-label tv-custom-recurrence">{recurrenceLabel(task)}</span>}
       {familyDailyProgress && <DailyProgress name={tvText('Familie')} completed={dailyProgress} total={dailyTarget} testId={`daily-progress-family-${task.id}`}/>}
     </div>
+    {familyDailyProgress && !task.isShoppingList && !task.sharedMemberIds?.length && !!task.dailyContributors?.length && (
+      <div className="task-people" data-testid={`daily-contributors-${task.id}`}>
+        {task.dailyContributors.map(person => <span key={person.memberId} data-testid={`daily-contributor-${task.id}-${person.memberId}`}>
+          {person.memberName} · {person.executions}/{dailyTarget}{person.points !== null ? ` · ${person.points} ${tvText('Punkte')}` : ''}
+        </span>)}
+      </div>
+    )}
     {people.length>0 && <div className="task-people"><span>{state.isTeamTask?'Team':'Zugewiesen'}:</span>{people.map(person=><span key={person.memberId} className={`person-state ${person.status||'open'}`}>{person.displayName} · {progressLabel(person,task)}</span>)}</div>}
     {dailyMulti && state.hasExplicitAssignees && (people.length>0 || !notAssigned) && <div className="task-people tv-daily-progress-list" aria-label="Tagesfortschritt je Person">
       {people.length>0

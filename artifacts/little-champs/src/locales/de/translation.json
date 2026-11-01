@@ -381,6 +381,7 @@
     "shoppingListLockedDesc": "Upgrade auf Family, um Einkaufslisten-Aufgaben zu erstellen.",
     "shoppingItems": "Artikel",
     "shoppingItemsDone": "Artikel erledigt",
+    "contributorPointsAfterCompletion": "Punkteanteile nach vollständiger Abgabe",
     "dailyTarget": "Ausführungen pro Tag",
     "dailyTargetOption": "{{count}}-mal täglich",
     "dailyTargetDesc": "Punkte und Genehmigung werden erst nach der letzten Ausführung ausgelöst.",

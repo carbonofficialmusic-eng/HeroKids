@@ -2553,6 +2553,50 @@ export class DatabaseStorage implements IStorage {
     return progressRows.find(row => row.memberId === memberId)?.executionCount || 0;
   }
 
+  async getUnassignedDailyContributors(task: Task) {
+    if (task.recurrence !== "daily" || (task.dailyTarget || 1) <= 1
+      || task.isShoppingList || (task.isSharedTask && task.sharedMemberIds?.length)) return undefined;
+    const [assignment] = await db.select({ memberId: taskAssignments.memberId })
+      .from(taskAssignments).where(eq(taskAssignments.taskId, task.id)).limit(1);
+    if (assignment) return undefined;
+    const [family] = await db.select({ timezone: families.timezone }).from(families)
+      .where(eq(families.familyName, task.familyName));
+    const timezone = family?.timezone || "Europe/Berlin";
+    const localDate = formatInTimeZone(new Date(), timezone, "yyyy-MM-dd");
+    const contributions = await db.select({
+      memberId: dailyTaskProgress.memberId,
+      memberName: familyMembers.displayName,
+      executions: dailyTaskProgress.executionCount,
+      firstExecutedAt: dailyTaskProgress.updatedAt,
+    }).from(dailyTaskProgress)
+      .innerJoin(familyMembers, eq(familyMembers.id, dailyTaskProgress.memberId))
+      .where(and(eq(dailyTaskProgress.taskId, task.id),
+        eq(dailyTaskProgress.localDate, localDate), gt(dailyTaskProgress.executionCount, 0)))
+      .orderBy(dailyTaskProgress.updatedAt, dailyTaskProgress.memberId);
+    // Before the final execution there is no final allocation. Once submitted,
+    // display the immutable payout snapshot, never recalculate from task.points.
+    const complete = contributions.reduce((sum, row) => sum + row.executions, 0) >= (task.dailyTarget || 1);
+    const nextDate = new Date(Date.parse(`${localDate}T12:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+    const snapshots = complete ? await db.select({
+      memberId: taskCompletions.memberId,
+      executions: taskCompletions.dailyExecutionCount,
+      points: taskCompletions.pointsEarned,
+      roundId: taskCompletions.dailyRoundId,
+    }).from(taskCompletions).where(and(
+      eq(taskCompletions.taskId, task.id), isNotNull(taskCompletions.dailyRoundId),
+      inArray(taskCompletions.status, ["pending", "approved"]),
+      gte(taskCompletions.completedAt, fromZonedTime(`${localDate}T00:00:00`, timezone)),
+      lt(taskCompletions.completedAt, fromZonedTime(`${nextDate}T00:00:00`, timezone)),
+    )).orderBy(desc(taskCompletions.completedAt)).limit(3) : [];
+    const roundId = snapshots[0]?.roundId;
+    return contributions.map(row => {
+      const share = snapshots.find(snapshot => snapshot.roundId === roundId
+        && snapshot.memberId === row.memberId && snapshot.executions === row.executions);
+      return { memberId: row.memberId, memberName: row.memberName,
+        executions: row.executions, points: share?.points ?? null };
+    });
+  }
+
   async submitDailyTaskExecution(completionData: InsertTaskCompletion): Promise<{ executionCount: number; target: number; completed: boolean; completion?: TaskCompletion }> {
     return db.transaction(async (tx) => {
       const [task] = await tx.select().from(tasks).where(eq(tasks.id, completionData.taskId)).for("update");

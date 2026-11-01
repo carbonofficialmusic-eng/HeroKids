@@ -381,6 +381,7 @@
     "shoppingListLockedDesc": "Upgrade to Family to create shopping list tasks.",
     "shoppingItems": "Items",
     "shoppingItemsDone": "items done",
+    "contributorPointsAfterCompletion": "Point shares after all executions are submitted",
     "dailyTarget": "Completions per day",
     "dailyTargetOption": "{{count}} times daily",
     "dailyTargetDesc": "Points and approval are triggered only after the final completion.",

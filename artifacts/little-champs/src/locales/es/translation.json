@@ -375,6 +375,7 @@
     "shoppingListLockedDesc": "Actualiza a Family para crear tareas de lista de compras.",
     "shoppingItems": "Artículos",
     "shoppingItemsDone": "artículos hechos",
+    "contributorPointsAfterCompletion": "Reparto de puntos al completar todas las ejecuciones",
     "dailyTarget": "Veces por día",
     "dailyTargetOption": "{{count}} veces al día",
     "dailyTargetDesc": "Los puntos y la aprobación se activan solo tras la última vez.",

@@ -375,6 +375,7 @@
     "shoppingListLockedDesc": "買い物リストタスクを作成するにはFamilyにアップグレードしてください。",
     "shoppingItems": "アイテム",
     "shoppingItemsDone": "アイテム完了",
+    "contributorPointsAfterCompletion": "すべての実行を提出した後にポイントを配分",
     "dailyTarget": "1日の実行回数",
     "dailyTargetOption": "1日{{count}}回",
     "dailyTargetDesc": "ポイントと承認は最後の実行後にのみ発生します。",

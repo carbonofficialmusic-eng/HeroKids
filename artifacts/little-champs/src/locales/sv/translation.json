@@ -380,6 +380,7 @@
     "shoppingListLockedDesc": "Uppgradera till Family för att skapa inköpslisteuppgifter.",
     "shoppingItems": "Artiklar",
     "shoppingItemsDone": "artiklar klara",
+    "contributorPointsAfterCompletion": "Poängfördelning när alla utföranden har lämnats in",
     "dailyTarget": "Utföranden per dag",
     "dailyTargetOption": "{{count}} gånger dagligen",
     "dailyTargetDesc": "Poäng och godkännande utlöses först efter sista utförandet.",

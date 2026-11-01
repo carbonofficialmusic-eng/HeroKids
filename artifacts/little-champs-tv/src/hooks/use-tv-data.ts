@@ -48,6 +48,7 @@ export interface TvTask {
   memberHasCompleted?: boolean; memberCompletionStatus?: 'pending' | 'approved' | 'rejected' | null;
   memberNextAvailableDate?: string | null; nextAvailableDate?: string | null;
   remainingSlots?: number | null; dailyTarget?: number; dailyProgress?: number;
+  dailyContributors?: Array<{ memberId: string; memberName: string; executions: number; points: number | null }>;
 }
 export interface TvTaskCompletionResponse {
   partial?: boolean;

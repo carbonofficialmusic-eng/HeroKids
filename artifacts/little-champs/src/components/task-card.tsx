@@ -23,10 +23,12 @@ import { TaskParticipantToggle } from "@/components/task-participant-toggle";
 import { CompactTaskParticipantNames } from "@/components/compact-task-participant-names";
 import { getParentTaskRejection } from "@/lib/parent-task-rejection";
 import { ParentTaskRejectionNotice } from "@/components/parent-task-rejection-notice";
+import { DailyTaskContributors, type DailyTaskContributor } from "@/components/daily-task-contributors";
 
 
 interface TaskCardProps {
   task: Task & {
+    dailyContributors?: DailyTaskContributor[];
     remainingSlots?: number | null;
     memberHasCompleted?: boolean;
     memberCompletionStatus?: "pending" | "approved" | "rejected" | null;
@@ -522,6 +524,7 @@ export function TaskCard({
                     total={unassignedDailyTarget}
                     testId={`daily-progress-${task.id}`}
                   />
+                  <DailyTaskContributors task={task} compact />
                 </div>
               )}
               {assignedMembers && assignedMembers.length > 0 && (
@@ -764,6 +767,7 @@ export function TaskCard({
                   total={unassignedDailyTarget}
                   testId={`daily-progress-${task.id}`}
                 />
+                <DailyTaskContributors task={task} />
               </div>
             )}
             

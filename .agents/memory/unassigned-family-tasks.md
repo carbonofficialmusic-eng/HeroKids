@@ -20,3 +20,9 @@ Die Gesamtpunktzahl bleibt bei der Rundung exakt erhalten. Zunächst alle Anteil
 **Why:** Der Nutzer hat diese Regel ausdrücklich für alle Apps bestätigt, einschließlich nicht durch drei teilbarer Punktzahlen.
 
 **How to apply:** Einen dauerhaft gespeicherten Verteilungs-Snapshot für die gemeinsame Runde nutzen, damit spätere Änderungen an Aufgaben oder Zuweisungen keine bereits berechneten Anteile überschreiben. Wiederholte Freigaben dürfen nicht erneut auszahlen; eine Ablehnung betrifft den gesamten Versuch.
+
+Die Karten sollen alle Beteiligten mit ihrer Anzahl an Ausführungen und ihrem Punkteanteil zeigen, ausdrücklich nur bei Mehrfachaufgaben ohne Zuweisung.
+
+**Why:** Der Nutzer beanstandete die Anzeige nur eines Namens und bestätigte die gemeinsame Beitragsanzeige mit dieser engen Einschränkung.
+
+**How to apply:** Bereits während der Bearbeitung die tatsächlichen Beiträge nennen. Endgültige Punkteanteile erst nach vollständiger Abgabe aus dem gespeicherten Verteilungs-Snapshot anzeigen. Zugewiesene Aufgaben und andere Aufgabentypen nicht dadurch umgestalten.

@@ -2794,6 +2794,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       const allTasks = await storage.getTasksByFamily(member.familyName);
+      // Add read-only contribution metadata before the role-specific responses.
+      // Assigned tasks never receive this property.
+      await Promise.all(allTasks.map(async task => {
+        const contributors = await storage.getUnassignedDailyContributors(task);
+        if (contributors !== undefined) (task as any).dailyContributors = contributors;
+      }));
       
       // For children: filter and enhance tasks based on Multi-Completion mode
       if (member.role === "child") {

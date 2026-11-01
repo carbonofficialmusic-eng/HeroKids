@@ -15,6 +15,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useMidnightRefresh } from "@/hooks/useMidnightRefresh";
 import { useWebSocket } from "@/hooks/useWebSocket";
 import { DailyProgressBadge } from "@/components/daily-progress-badge";
+import { DailyTaskContributors, type DailyTaskContributor } from "@/components/daily-task-contributors";
 import { KidAvailabilityBadge } from "@/components/kid-availability-badge";
 import { format, isToday, isTomorrow, parseISO, addDays } from "date-fns";
 import { filterKidTasksByDate as filterKidTasksByDateUtil, getKidRecurringAvailabilityDate, formatKidAvailabilityDate } from "@/lib/task-filters";
@@ -121,6 +122,7 @@ interface TaskWithMeta extends Task {
   remainingSlots?: number | null;
   memberCompletionStatus?: "pending" | "approved" | "rejected" | null;
   dailyProgress?: number;
+  dailyContributors?: DailyTaskContributor[];
   sharedMemberCompletions?: Array<{
     memberId: string;
     displayName: string;
@@ -768,6 +770,7 @@ function TaskCard({
             </div>
           )}
           <KidAvailabilityBadge taskId={task.id} text={availabilityText} compact />
+          <DailyTaskContributors task={task} compact />
           <div className="px-2.5 pb-2.5">
             <KidShoppingListSection
               taskId={task.id}
@@ -862,7 +865,7 @@ function TaskCard({
           {dailyTarget > 1 && (
             <div className="mt-1">
               <DailyProgressBadge
-                displayName={member.displayName}
+                displayName={task.dailyContributors !== undefined ? undefined : member.displayName}
                 completed={dailyProgress}
                 total={dailyTarget}
                 testId={`daily-progress-${task.id}`}
@@ -926,12 +929,13 @@ function TaskCard({
           </div>
         )}
         <div className="text-center space-y-3">
+          <DailyTaskContributors task={task} />
           {dailyTarget > 1 &&
             !task.assignedMemberCompletions?.length &&
             !task.sharedMemberCompletions?.length && (
             <>
               <DailyProgressBadge
-                displayName={member.displayName}
+                displayName={task.dailyContributors !== undefined ? undefined : member.displayName}
                 completed={dailyProgress}
                 total={dailyTarget}
                 testId={`daily-progress-${task.id}`}

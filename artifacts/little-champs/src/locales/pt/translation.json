@@ -381,6 +381,7 @@
     "shoppingListLockedDesc": "Upgrade para Família para criar listas de compras.",
     "shoppingItems": "Itens",
     "shoppingItemsDone": "itens concluídos",
+    "contributorPointsAfterCompletion": "Distribuição dos pontos após todas as execuções",
     "dailyTarget": "Conclusões por dia",
     "dailyTargetOption": "{{count}} vezes por dia",
     "dailyTargetDesc": "Os pontos e a aprovação só são acionados após a última conclusão.",

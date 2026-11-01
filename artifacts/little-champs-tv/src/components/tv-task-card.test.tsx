@@ -57,6 +57,25 @@ afterEach(() => {
 });
 
 describe('TV task card assignment and daily progress', () => {
+  it('shows all unassigned daily contributors and saved point shares', () => {
+    renderCard({ ...baseTask, recurrence: 'daily', dailyTarget: 3, dailyProgress: 3,
+      dailyContributors: [
+        { memberId: 'child', memberName: 'Mia', executions: 2, points: 3 },
+        { memberId: 'other', memberName: 'Leo', executions: 1, points: 2 },
+      ],
+    });
+    expect(screen.getByTestId('daily-contributor-task-child').textContent).toContain('Mia · 2/3 · 3 Punkte');
+    expect(screen.getByTestId('daily-contributor-task-other').textContent).toContain('Leo · 1/3 · 2 Punkte');
+  });
+
+  it('does not show family shares on an assigned task even with stale contributor data', () => {
+    renderCard({ ...baseTask, recurrence: 'daily', dailyTarget: 3,
+      assignedMemberCompletions: [{ memberId: child.id, displayName: child.displayName, hasCompleted: false, status: null }],
+      dailyContributors: [{ memberId: 'child', memberName: 'Mia', executions: 2, points: 3 }],
+    });
+    expect(screen.queryByTestId('daily-contributors-task')).toBeNull();
+  });
+
   it('lets a parent act on a task assigned to that parent', () => {
     renderCard({
       ...baseTask,

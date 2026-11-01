@@ -375,6 +375,7 @@
     "shoppingListLockedDesc": "Passez à Family pour créer des tâches de liste de courses.",
     "shoppingItems": "Articles",
     "shoppingItemsDone": "articles faits",
+    "contributorPointsAfterCompletion": "Répartition des points après toutes les exécutions",
     "dailyTarget": "Exécutions par jour",
     "dailyTargetOption": "{{count}} fois par jour",
     "dailyTargetDesc": "Les points et l’approbation ne sont déclenchés qu’après la dernière exécution.",
