@@ -1162,6 +1162,7 @@
       "newPassword": "새 비밀번호",
       "savePassword": "비밀번호 저장",
       "loginFailed": "로그인 실패.",
+      "appleSignInFailed": "지금은 Apple 로그인을 완료할 수 없습니다. 다시 시도해 주세요.",
       "registerFailed": "회원가입 실패.",
       "accountCreated": "계정이 생성되었습니다",
       "verificationSent": "확인 이메일을 보냈습니다.",

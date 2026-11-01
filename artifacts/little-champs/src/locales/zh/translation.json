@@ -1119,6 +1119,7 @@
       "newPassword": "新密码",
       "savePassword": "保存密码",
       "loginFailed": "登录失败。",
+      "appleSignInFailed": "目前无法完成 Apple 登录。请重试。",
       "registerFailed": "注册失败。",
       "accountCreated": "账户已创建",
       "verificationSent": "我们已向您发送确认邮件。",

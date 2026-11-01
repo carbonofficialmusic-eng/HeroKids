@@ -1166,6 +1166,7 @@
       "newPassword": "New password",
       "savePassword": "Save password",
       "loginFailed": "Login failed.",
+      "appleSignInFailed": "Apple sign-in could not be completed right now. Please try again.",
       "registerFailed": "Registration failed.",
       "accountCreated": "Account created",
       "verificationSent": "We sent you a confirmation email.",

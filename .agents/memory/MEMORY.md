@@ -96,3 +96,4 @@
 - [Deployment image budget](deployment-image-budget.md) — successful builds can still exceed image limits; exclude development archives without deleting app assets.
 - [Generierte Bildoriginale](generated-image-originals.md) — fehlende Code-Verweise und andere Prüfsummen beweisen keine Nichtnutzung; aktive Skins verwenden teils zugeschnittene Quellen.
 - [TV adventure entry](tv-adventure-entry.md) — illustrated first-time pairing; returning families see avatars, real daily progress and a shared-round entry instead.
+- [Apple-Login nativ prüfen](apple-sign-in-native-verification.md) — Fehler 1000 beweist keine Ursache; kein automatischer zweiter Dialog, native Änderungen am iPhone bestätigen.

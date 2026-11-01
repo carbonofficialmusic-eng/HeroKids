@@ -1119,6 +1119,7 @@
       "newPassword": "Nueva contraseña",
       "savePassword": "Guardar contraseña",
       "loginFailed": "Error al iniciar sesión.",
+      "appleSignInFailed": "No se ha podido completar el inicio de sesión con Apple en este momento. Inténtalo de nuevo.",
       "registerFailed": "Error en el registro.",
       "accountCreated": "Cuenta creada",
       "verificationSent": "Te enviamos un correo de confirmación.",

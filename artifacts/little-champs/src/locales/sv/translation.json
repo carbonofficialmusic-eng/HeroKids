@@ -1151,6 +1151,7 @@
       "newPassword": "Nytt lösenord",
       "savePassword": "Spara lösenord",
       "loginFailed": "Inloggning misslyckades.",
+      "appleSignInFailed": "Inloggningen med Apple kunde inte slutföras just nu. Försök igen.",
       "registerFailed": "Registrering misslyckades.",
       "accountCreated": "Konto skapat",
       "verificationSent": "Vi skickade ett bekräftelsemail.",

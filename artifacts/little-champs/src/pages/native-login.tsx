@@ -12,6 +12,7 @@ import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient, storeDevToken } from "@/lib/queryClient";
 import { isNativePlatform } from "@/lib/platform";
+import { classifyAppleSignInError } from "@/lib/apple-sign-in-error";
 import { trackEvent } from "@/lib/analytics";
 import logoUrl from "@assets/littlechamps_logo_opt.webp";
 
@@ -124,6 +125,7 @@ export default function NativeLoginScreen() {
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const scrollRef = useRef<HTMLDivElement>(null);
+  const appleSignInRunning = useRef(false);
 
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [formMessage, setFormMessage] = useState<string | null>(null);
@@ -235,7 +237,8 @@ export default function NativeLoginScreen() {
   };
 
   const handleAppleSignIn = async () => {
-    if (!isNativePlatform()) return;
+    if (!isNativePlatform() || isSubmitting || appleSignInRunning.current) return;
+    appleSignInRunning.current = true;
     setIsSubmitting(true);
     setFormMessage(null);
     try {
@@ -256,12 +259,16 @@ export default function NativeLoginScreen() {
         setFormMessage(t("landing.auth.loginFailed", "Anmeldung fehlgeschlagen."));
       }
     } catch (e: any) {
-      if (e?.message?.includes("SIGN_IN_CANCELLED") || e?.code === "1001") {
+      const errorKind = classifyAppleSignInError(e);
+      if (errorKind === "cancelled") {
         // user cancelled — no error message
+      } else if (errorKind === "native") {
+        setFormMessage(t("landing.auth.appleSignInFailed"));
       } else {
-        setFormMessage(e.message || t("landing.auth.loginFailed", "Apple-Anmeldung fehlgeschlagen."));
+        setFormMessage(e?.message || t("landing.auth.loginFailed", "Apple-Anmeldung fehlgeschlagen."));
       }
     } finally {
+      appleSignInRunning.current = false;
       setIsSubmitting(false);
     }
   };
@@ -366,9 +373,11 @@ export default function NativeLoginScreen() {
                 type="button"
                 data-testid="button-apple-signin"
                 onClick={handleAppleSignIn}
+                disabled={isSubmitting}
+                aria-busy={isSubmitting}
                 style={{
                   display: "flex", alignItems: "center", justifyContent: "center", gap: "0.6rem",
-                  width: "100%", padding: "0.7rem 1rem", borderRadius: 12, cursor: "pointer",
+                  width: "100%", padding: "0.7rem 1rem", borderRadius: 12, cursor: isSubmitting ? "wait" : "pointer",
                   background: "#000", border: "1px solid #000",
                   color: "#fff", fontFamily: "'Nunito', sans-serif", fontWeight: 600, fontSize: "0.9rem",
                 }}
@@ -427,7 +436,7 @@ export default function NativeLoginScreen() {
           {/* form message */}
           {formMessage && (
             <Alert data-testid="status-auth-message" style={{ background: "rgba(248,107,28,0.12)", border: "1px solid rgba(248,107,28,0.3)", borderRadius: 10 }}>
-              <AlertDescription style={{ color: C.fg, fontSize: "0.85rem" }}>{formMessage}</AlertDescription>
+              <AlertDescription style={{ color: C.fg, fontSize: "0.85rem", overflowWrap: "anywhere" }}>{formMessage}</AlertDescription>
             </Alert>
           )}
 

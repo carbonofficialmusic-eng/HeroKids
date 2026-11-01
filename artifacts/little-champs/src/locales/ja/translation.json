@@ -1119,6 +1119,7 @@
       "newPassword": "新しいパスワード",
       "savePassword": "パスワードを保存",
       "loginFailed": "ログインに失敗しました。",
+      "appleSignInFailed": "現在、Appleでのサインインを完了できませんでした。もう一度お試しください。",
       "registerFailed": "登録に失敗しました。",
       "accountCreated": "アカウントが作成されました",
       "verificationSent": "確認メールをお送りしました。",

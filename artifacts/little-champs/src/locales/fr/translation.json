@@ -1119,6 +1119,7 @@
       "newPassword": "Nouveau mot de passe",
       "savePassword": "Enregistrer",
       "loginFailed": "Connexion échouée.",
+      "appleSignInFailed": "La connexion avec Apple n’a pas pu être effectuée pour le moment. Veuillez réessayer.",
       "registerFailed": "Inscription échouée.",
       "accountCreated": "Compte créé",
       "verificationSent": "Nous vous avons envoyé un e-mail de confirmation.",

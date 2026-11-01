@@ -1169,6 +1169,7 @@
       "newPassword": "Neues Passwort",
       "savePassword": "Passwort speichern",
       "loginFailed": "Login fehlgeschlagen.",
+      "appleSignInFailed": "Die Apple-Anmeldung konnte gerade nicht abgeschlossen werden. Bitte versuche es erneut.",
       "registerFailed": "Registrierung fehlgeschlagen.",
       "accountCreated": "Konto erstellt",
       "verificationSent": "Wir haben dir eine Bestätigungsmail gesendet.",
