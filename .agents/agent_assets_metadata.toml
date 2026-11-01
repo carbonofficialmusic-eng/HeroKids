@@ -1302,3 +1302,17 @@ mtime_ms = 1793491694325
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/e5fbcea5-78f0-4f36-9b85-f71caae6b933/9084905b-db2e-4c7c-8f38-f927a0870818"
 storage_version_token = "1793492392034094"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "YnMbbsLxmvqmyxz_Vq0Qy"
+uri = "file://generated-artifacts/lg-qa/1.0.74/aktualisiert-2026-11-01/Little_Champs_TV_1.0.74_UX_PPTX_PDF_unter_10MB.zip"
+type = "unspecified"
+title = "LG UX – PPTX und PDF als ZIP unter 10 MB"
+description = "7,85 MB. Enthält genau die aktualisierte PPTX und PDF. Bilder in der PPTX platzsparend komprimiert; alle 39 Seiten und Texte erhalten. PDF unverändert. ZIP-Integrität und enthaltene PPTX geprüft. Offene Prüfpunkte bleiben gekennzeichnet."
+logical_id = "f9d5229c-0633-479a-b298-759f079c5c54"
+content_hash = "sha256:35a3e24512d04fa3890f538821cbb2e4384df5cffbb43ceb11447e4986d4439d"
+size = 7851608
+mtime_ms = 1793492559893
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/f9d5229c-0633-479a-b298-759f079c5c54/4ff0b4ba-8a8f-4d79-a054-ab628f8cdd1a"
+storage_version_token = "1793492575094663"
+content_type = "application/octet-stream"
