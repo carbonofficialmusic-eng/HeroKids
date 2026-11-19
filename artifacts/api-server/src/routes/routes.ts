@@ -8813,7 +8813,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Create a portal session
       const session = await stripe.billingPortal.sessions.create({
         customer: family.billingCustomerId,
-        return_url: `${baseUrl}/settings`,
+        // Return to the app entry; signed-in members are routed to their dashboard.
+        return_url: `${baseUrl}/`,
       });
 
       res.json({ url: session.url });
