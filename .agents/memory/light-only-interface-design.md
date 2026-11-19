@@ -5,6 +5,12 @@ description: Theme boundary and visual direction for future Little Champs interf
 
 All further interface design changes must be scoped exclusively to Light Mode. The approved Dark Mode must remain visually and functionally unchanged.
 
+Exception: the user explicitly requested the settings reorganization from their 2026-11-19 specification for both Light and Dark Mode. The settings structure and compact detail controls may change in both themes, while retaining their established palettes and all existing permissions, saved values and confirmation safeguards.
+
+**Why:** The new settings request explicitly covers both working theme states; the earlier light-only rule must not leave different settings locations or navigation behavior between themes.
+
+**How to apply:** Apply settings information-architecture changes consistently in both themes. This exception does not authorize visual redesigns of other Dark Mode screens.
+
 Exception: rejected task cards must remain opaque and clearly distinguish rejection from completed/inactive tasks in both themes. See [Rejected task presentation](rejected-task-presentation.md). Do not alter other Dark Mode states.
 
 Light Mode follows a friendly premium family-app direction: lightly warm off-white backgrounds, white rounded surfaces with subtle soft shadows, dark navy text and icons, clear blue primary actions, restrained pastel secondary surfaces, and warm gold family-tier accents.

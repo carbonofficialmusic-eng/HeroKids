@@ -40,6 +40,14 @@ it.each(languages)("%s has every settings translation and preserves interpolatio
       expect(translated.achievements[key]).not.toBe(english.achievements[key]);
     }
   }
+  for (const group of ["group", "v2"]) {
+    for (const [key, source] of Object.entries(english.settings[group])) {
+      const value = translated.settings[group]?.[key];
+      expect(typeof value, `${language}.settings.${group}.${key}`).toBe("string");
+      expect(value.trim()).not.toBe("");
+      expect(placeholders(value)).toEqual(placeholders(source as string));
+    }
+  }
 });
 
 it("renders the TV instructions and controls in all nine languages without remounting", async () => {
