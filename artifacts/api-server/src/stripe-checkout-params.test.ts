@@ -33,4 +33,10 @@ describe("Stripe Checkout dashboard-managed payment methods", () => {
       metadata: { familyName: input.familyName, tier: "family", billingCycle: "monthly" },
     });
   });
+
+  it("returns both completed and cancelled onboarding payments to the dashboard", () => {
+    const params = buildStripeCheckoutParams({ ...input, onboarding: true });
+    expect(params.success_url).toBe("https://example.test/dashboard?subscription=success&session_id={CHECKOUT_SESSION_ID}");
+    expect(params.cancel_url).toBe("https://example.test/dashboard?canceled=true");
+  });
 });

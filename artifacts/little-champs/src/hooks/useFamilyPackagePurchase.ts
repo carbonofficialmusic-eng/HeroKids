@@ -141,7 +141,7 @@ export function useFamilyPackagePurchase({ active, familyName, onCompleted, befo
         });
         completedRef.current?.();
       } else {
-        const res = await apiRequest("POST", "/api/create-checkout-session", { tier: "family", billingCycle });
+        const res = await apiRequest("POST", "/api/create-checkout-session", { tier: "family", billingCycle, onboarding: true });
         const data = await res.json();
         if (!data.url) throw new Error("No checkout URL");
         if (!live(scope)) return;

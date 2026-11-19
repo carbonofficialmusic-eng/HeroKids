@@ -8,6 +8,7 @@ import crypto from "crypto";
 import bcrypt from "bcrypt";
 import Stripe from "stripe";
 import { buildStripeCheckoutParams } from "../stripe-checkout-params";
+import { createIsolatedFamily, FamilyNameTakenError } from "../create-isolated-family";
 import { formatInTimeZone, fromZonedTime, toZonedTime } from "date-fns-tz";
 import { storage } from "../storage";
 import { InsufficientRewardSharingPointsError } from "../rewardSharingError";
@@ -22,7 +23,7 @@ import { taskCompletions as tvOverviewCompletions, familyMembers as tvOverviewMe
 import { resolveTvManagementParent } from "../tvParentManagement";
 import { sendPushToMembers, queueChatPush, cancelQueuedChatPush, isChildPushQuietHours } from "../apns";
 import { db } from "../db";
-import { setupAuth, isAuthenticated, isDev, setDevTokenActingAs, resolveWsUserId } from "../replitAuth";
+import { setupAuth, isAuthenticated, isDev, setDevTokenActingAs, resolveWsUserId, deleteDevTokensForUser } from "../replitAuth";
 import { generateTokenPair, refreshAccessToken, revokeRefreshToken, registerPushToken, unregisterPushToken } from "../mobileAuth";
 import { ObjectStorageService, ObjectNotFoundError } from "../objectStorage";
 import { shouldKeepCustomPhotoWhenSelectingSkin } from "../shared/avatar-preferences";
@@ -1222,14 +1223,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!req.user?.claims?.sub) return res.status(403).json({ message: "Account required" });
       const userId = req.user.claims.sub;
 
-      // Detach user from any family member record (preserves family/member data)
-      await db.update(familyMembers).set({ userId: null }).where(eq(familyMembers.userId, userId));
-
-      // Delete the user account
-      await db.delete(users).where(eq(users.id, userId));
-
-      // Destroy session
-      req.session?.destroy?.(() => {});
+      // Preserve family progress, but remove the login and its links atomically.
+      await db.transaction(async tx => {
+        await tx.update(familyMembers).set({ userId: null }).where(eq(familyMembers.userId, userId));
+        await tx.delete(users).where(eq(users.id, userId));
+      });
+      deleteDevTokensForUser(userId);
+      await new Promise<void>((resolve, reject) => {
+        if (!req.session) return resolve();
+        req.session.destroy((error: unknown) => error ? reject(error) : resolve());
+      });
       res.json({ ok: true });
     } catch (error) {
       console.error("Error deleting account:", error);
@@ -2348,25 +2351,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Initial setup - creating first member for this user
         const parsed = insertFamilyMemberSchema.parse(req.body);
         
-        // Check if family exists, create if not
-        let family = await storage.getFamily(parsed.familyName);
-        let isNewFamily = false;
-        if (!family) {
-          // Generate a cryptographically secure join code for the family.
-          // Uses a 32-character alphanumeric set (no visually ambiguous chars like 0/O/1/I/L).
-          // 32^6 ≈ 1 billion possible codes — ~63× stronger than the prior hex scheme.
-          const crypto = await import('crypto');
-          const JOIN_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-          const joinCodeBytes = crypto.randomBytes(6);
-          const joinCode = Array.from(joinCodeBytes).map(b => JOIN_CODE_CHARS[b % 32]).join('').substring(0, 6);
-          
-          family = await storage.createFamily({
-            familyName: parsed.familyName,
-            joinCode,
-            subscriptionTier: "free",
-          });
-          isNewFamily = true;
-        }
+        // Existing households require the explicit join-code route. A name is not authorization.
+        const family = await createIsolatedFamily(storage, parsed.familyName);
+        const isNewFamily = true;
 
         if (getLockedSelection(family)) {
           return res.status(403).json({ message: "Member selection is locked. New profiles can be added after the selection period ends.", code: "MEMBER_SELECTION_LOCKED" });
@@ -2415,6 +2402,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         res.json(member);
       }
     } catch (error: any) {
+      if (error instanceof FamilyNameTakenError) {
+        return res.status(error.status).json({ message: error.message, code: error.code });
+      }
       console.error("Error creating family member:", error);
       res.status(400).json({ message: error.message || "Failed to create family member" });
     }
@@ -8605,7 +8595,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/create-checkout-session", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { tier, billingCycle = "monthly" } = req.body;
+      const { tier, billingCycle = "monthly", onboarding } = req.body;
       
       if (!tier || !["family", "family_hero"].includes(tier)) {
         return res.status(400).json({ message: "Invalid subscription tier" });
@@ -8720,6 +8710,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         baseUrl,
         familyName: family.familyName,
         tier,
+        onboarding: onboarding === true,
       }));
       
       console.log("✅ Checkout session created:", {

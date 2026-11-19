@@ -1,12 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import express from "express";
 import type { Server } from "node:http";
-import { setupAuth } from "../../../api-server/src/replitAuth";
+import { setupAuth, createDevToken, getDevTokenEntry, deleteDevTokensForUser } from "../../../api-server/src/replitAuth";
 
 const authMocks = vi.hoisted(() => ({
   getUserByEmail: vi.fn(),
   getUserByPasswordResetToken: vi.fn(),
   getUser: vi.fn(),
+  createLocalUser: vi.fn(),
   updateUserLastLogin: vi.fn(),
   updateUserAuthFields: vi.fn(),
   incrementAuthRateLimit: vi.fn(),
@@ -32,6 +33,7 @@ vi.mock("../../../api-server/src/storage", () => ({
     getUserByEmail: authMocks.getUserByEmail,
     getUserByPasswordResetToken: authMocks.getUserByPasswordResetToken,
     getUser: authMocks.getUser,
+    createLocalUser: authMocks.createLocalUser,
     updateUserLastLogin: authMocks.updateUserLastLogin,
     updateUserAuthFields: authMocks.updateUserAuthFields,
     incrementAuthRateLimit: authMocks.incrementAuthRateLimit,
@@ -170,5 +172,32 @@ describe("account auth session state", () => {
       headers: { Cookie: readCookie(resetResponse) || cookie, ...secureProxyHeaders },
     });
     expect(await sessionResponse.json()).toMatchObject({ actingAsMemberId: null });
+  });
+
+  it("issues a fresh preview identity when registering a new account", async () => {
+    authMocks.getUserByEmail.mockResolvedValue(undefined);
+    authMocks.createLocalUser.mockResolvedValue({ ...testUser, id: "brand-new-user" });
+    const response = await fetch(`${server!.baseUrl}/api/auth/register`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...secureProxyHeaders },
+      body: JSON.stringify({ email: "fresh@example.com", password: "password123", firstName: "Fresh" }),
+    });
+    expect(response.status).toBe(201);
+    const body = await response.json();
+    expect(body.user.id).toBe("brand-new-user");
+    expect(body.devToken).toEqual(expect.any(String));
+    expect(getDevTokenEntry(body.devToken)?.user.claims.sub).toBe("brand-new-user");
+    deleteDevTokensForUser("brand-new-user");
+  });
+
+  it("invalidates every preview token for a deleted account, but not other accounts", () => {
+    const first = createDevToken({ claims: { sub: "deleted-test-user" } });
+    const second = createDevToken({ claims: { sub: "deleted-test-user" } });
+    const unrelated = createDevToken({ claims: { sub: "unrelated-test-user" } });
+    deleteDevTokensForUser("deleted-test-user");
+    expect(getDevTokenEntry(first)).toBeUndefined();
+    expect(getDevTokenEntry(second)).toBeUndefined();
+    expect(getDevTokenEntry(unrelated)).toBeDefined();
+    deleteDevTokensForUser("unrelated-test-user");
   });
 });

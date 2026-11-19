@@ -105,3 +105,13 @@ export const queryClient = new QueryClient({
     },
   },
 });
+
+/** Discard the previous household without disconnecting mounted query observers. */
+export async function replaceAuthenticatedSession(user: unknown): Promise<void> {
+  await queryClient.cancelQueries();
+  // clear()/removeQueries() would detach the app's live auth observer, leaving
+  // a successful login on the landing page when its URL has not changed.
+  await queryClient.resetQueries({ predicate: query => query.queryKey[0] !== "/api/auth/user" });
+  queryClient.setQueryData(["/api/auth/user"], user);
+  await queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+}

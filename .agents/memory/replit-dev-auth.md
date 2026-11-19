@@ -39,3 +39,11 @@ When bundling `connect-pg-simple` for an isolated development session table, inc
 **How to apply:** Keep the development session template and its constraint/index names isolated whenever changing the backend build or session-store configuration. Confirm an authenticated request still works after restarting the built server.
 
 **How to apply:** This is purely additive dev-only code. Production is not affected — `isDev` guards all token logic server-side, and `import.meta.env.DEV` guards client-side. Any future development-token state required across requests must survive backend hot reloads; never persist raw token values.
+
+## Authentication transitions and mounted observers
+
+Switching accounts must discard the previous household's cached data without removing the mounted authentication query.
+
+**Why:** Clearing the entire query cache after a successful login detached the app's auth observer. A login submitted from the landing page then stayed there, despite a valid server session, because navigating to the same URL did not remount the app.
+
+**How to apply:** Preserve active query subscriptions when resetting authenticated state. Check same-URL login transitions in addition to registration redirects, and apply the same household boundary to web and native sign-in.

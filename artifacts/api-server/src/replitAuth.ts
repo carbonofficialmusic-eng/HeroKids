@@ -256,6 +256,13 @@ export function deleteDevToken(token: string): void {
   persistDevTokenStore();
 }
 
+export function deleteDevTokensForUser(userId: string): void {
+  for (const [key, entry] of devTokenStore) {
+    if (entry.user?.claims?.sub === userId) devTokenStore.delete(key);
+  }
+  persistDevTokenStore();
+}
+
 let _wsSessionStore: session.Store;
 
 export function getSession() {
@@ -617,7 +624,9 @@ export async function setupAuth(app: Express) {
         }
       }
 
-      res.status(201).json({ user: sanitizeUser(user), emailStatus });
+      const responseBody: any = { user: sanitizeUser(user), emailStatus };
+      if (isDev) responseBody.devToken = createDevToken(createSessionUser(user.id));
+      res.status(201).json(responseBody);
     } catch (error: any) {
       console.error("Register error:", error);
       res.status(400).json({ message: error?.message || "Registrierung fehlgeschlagen" });

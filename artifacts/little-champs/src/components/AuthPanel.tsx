@@ -12,7 +12,7 @@ import { Loader2, Mail, Lock, UserPlus, Eye, EyeOff } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
-import { apiRequest, queryClient, storeDevToken } from "@/lib/queryClient";
+import { apiRequest, queryClient, storeDevToken, replaceAuthenticatedSession } from "@/lib/queryClient";
 import { isNativePlatform } from "@/lib/platform";
 import { trackEvent } from "@/lib/analytics";
 
@@ -198,8 +198,7 @@ export function AuthPanel() {
   }, [resetToken]);
 
   const finishAuth = async (user: unknown, redirectPath = "/") => {
-    queryClient.setQueryData(["/api/auth/user"], user);
-    await queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+    await replaceAuthenticatedSession(user);
     setLocation(redirectPath);
   };
 
@@ -219,6 +218,7 @@ export function AuthPanel() {
     try {
       const res = await apiRequest("POST", "/api/auth/register", data);
       const result = await res.json();
+      if (result.devToken) storeDevToken(result.devToken);
       if (result.emailStatus?.status === "not_configured") {
         toast({ title: t('landing.auth.accountCreated'), description: result.emailStatus.message });
       } else if (result.emailStatus?.status === "failed") {

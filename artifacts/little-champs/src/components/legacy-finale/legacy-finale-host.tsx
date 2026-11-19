@@ -137,6 +137,7 @@ export function LegacyFinaleHost() {
             setIntroOpen(false);
             setIntroDismissed(true);
             setWizardBusy(false);
+            navigate("/dashboard", { replace: true });
           }}
         />
       )}

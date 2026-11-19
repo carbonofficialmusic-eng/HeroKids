@@ -10,7 +10,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Loader2, Eye, EyeOff, Smartphone } from "lucide-react";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
-import { apiRequest, queryClient, storeDevToken } from "@/lib/queryClient";
+import { apiRequest, queryClient, storeDevToken, replaceAuthenticatedSession } from "@/lib/queryClient";
 import { isNativePlatform } from "@/lib/platform";
 import { classifyAppleSignInError } from "@/lib/apple-sign-in-error";
 import { trackEvent } from "@/lib/analytics";
@@ -193,8 +193,7 @@ export default function NativeLoginScreen() {
   const forgotForm   = useForm<ForgotForm>({ resolver: zod4Resolver(forgotSchema), defaultValues: { email: "" } });
 
   const finishAuth = async (user: unknown, redirectPath = "/") => {
-    queryClient.setQueryData(["/api/auth/user"], user);
-    await queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+    await replaceAuthenticatedSession(user);
     setLocation(redirectPath);
   };
 
@@ -214,6 +213,7 @@ export default function NativeLoginScreen() {
     try {
       const res = await apiRequest("POST", "/api/auth/register", data);
       const result = await res.json();
+      if (result.devToken) storeDevToken(result.devToken);
       if (result.emailStatus?.status === "not_configured") {
         toast({ title: t("landing.auth.accountCreated"), description: result.emailStatus.message });
       } else {

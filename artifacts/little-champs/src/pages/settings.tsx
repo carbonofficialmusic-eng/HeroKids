@@ -19,7 +19,7 @@ import { DeviceLinkDialog } from "@/components/device-link-dialog";
 import { TvApproveDialog } from "@/components/tv-approve-dialog";
 import { ChevronLeft, ChevronRight, Trophy, UserPlus, Trash2, RotateCcw, Pencil, Key, Copy, Check, Languages, Smartphone, Tv, BarChart3, Users, Sparkles, CreditCard, ExternalLink, AlertTriangle, UserX, Tag, MapPin, Infinity, HelpCircle, Bell, BellOff, Mail, Globe2, Instagram, Lock, Link2 } from "lucide-react";
 import { useLocation, Link } from "wouter";
-import { apiRequest, queryClient, ApiError } from "@/lib/queryClient";
+import { apiRequest, queryClient, ApiError, clearDevToken } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { getMaxMembers, getMaxMembersForFamily } from "@shared/tier-config";
 import {
@@ -345,8 +345,11 @@ export default function Settings() {
     mutationFn: async () => {
       return await apiRequest("DELETE", "/api/auth/user/account", {});
     },
-    onSuccess: () => {
+    onSuccess: async () => {
       setShowDeleteAccountDialog(false);
+      clearDevToken();
+      await queryClient.cancelQueries();
+      queryClient.clear();
       window.location.href = "/";
     },
     onError: () => {
