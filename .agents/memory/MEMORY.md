@@ -100,3 +100,4 @@
 - [Statistiken in Familieneinstellungen](statistics-settings-placement.md) — ausschließlich unter Aufgaben & Motivation erklären und verlinken, nicht als direkten Elternboard-Menüpunkt.
 - [Optionales Legacy-Finale](legacy-finale-product-rule.md) — freigegeben: zunächst Aus, freiwilliger Familieneinstieg, erster regulärer Zwölfer-Abschluss gewinnt; Medaille bleibt bis zum Spielstandsreset.
 - [Gemeinsamer Familieneinstieg](family-onboarding-sequence.md) — nach Starter und Board-Tour ein gemeinsames Fenster für Familienbeitritt, Pakete und Legacy-Finale.
+- [PDF-Inhaltsprüfung](pdf-text-verification.md) — extrahierte Texte vor Inhaltsvergleichen normalisieren, damit typografische Ligaturen nicht als fehlende Wörter gelten.

@@ -183,9 +183,9 @@ def main() -> None:
         "Für Eltern und zum gemeinsamen Lesen mit Kindern.",
         fontname="Guide", fontsize=12, lineheight=1.55, color=NAVY,
     )
-    text(cover, 46, 660, "Ergänzt: Optionales Legacy-Finale", 12, True, TEAL)
+    text(cover, 46, 660, "Aktualisiert: Familieneinstieg & Legacy-Finale", 12, True, TEAL)
     text(cover, 46, 690, "DEUTSCHE AUSGABE", 9, True, TEAL)
-    text(cover, 46, 715, "Stand: 19. November 2026", 11)
+    text(cover, 46, 715, "Stand: 20. November 2026", 11)
     cover.insert_textbox(
         fitz.Rect(46, 737, 549, 795),
         "Beschreibt den bei der Erstellung vorhandenen Funktionsstand. "
@@ -220,7 +220,7 @@ def main() -> None:
     doc.set_metadata({
         "title": "Little Champs – Das Familienhandbuch",
         "author": "Little Champs",
-        "subject": "Ergänzte Ausgabe mit optionalem Legacy-Finale; Kinderboard, Elternboard, Einstellungen, TV und Google Kalender",
+        "subject": "Chronologischer Familieneinstieg, Paketauswahl und Legacy-Finale; Kinderboard, Elternboard, Einstellungen, TV und Google Kalender",
         "keywords": "Little Champs, Handbuch, Familie, Kinderboard, Elternboard, Google Kalender, LG TV",
     })
     doc.xref_set_key(doc.pdf_catalog(), "Lang", "(de-DE)")
@@ -232,7 +232,7 @@ def main() -> None:
         text(page, 180, 35, current[:71], 7.2, color=MUTED)
         page.draw_line((46, 44), (549, 44), color=(0.8, 0.87, 0.87), width=0.6)
         page.draw_line((46, 801), (549, 801), color=(0.8, 0.87, 0.87), width=0.6)
-        text(page, 46, 820, "Familienhandbuch · Legacy-Finale · Deutsch · 19.11.2026", 7.5, color=MUTED)
+        text(page, 46, 820, "Familienhandbuch · Deutsch · 20.11.2026", 7.5, color=MUTED)
         text(page, 474, 820, f"{page_number + 1} / {doc.page_count}", 8, color=MUTED)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     doc.save(OUTPUT, garbage=4, deflate=True)

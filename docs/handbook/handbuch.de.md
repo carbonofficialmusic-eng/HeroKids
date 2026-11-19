@@ -4,7 +4,7 @@
 
 Kinderboard · Elternboard · Menü & Einstellungen · Familien-TV · Google Kalender
 
-Stand: 19. November 2026
+Stand: 20. November 2026
 
 Ergänzte Ausgabe: Optionales Legacy-Finale. Die bisherige PDF-Ausgabe bleibt separat erhalten.
 
@@ -72,36 +72,83 @@ Bei vergessenem Login-Passwort verwende die Passwort-zurücksetzen-Funktion der 
 
 Wenn die Familie bereits existiert, wähle stattdessen **Familie beitreten** beziehungsweise **Bestehender Familie beitreten** und verwende deren Beitrittscode. Für ein schon angelegtes Kinderprofil ist die Geräteverknüpfung oft der passendere Weg; sie vermeidet ein zusätzliches Profil.
 
-## Schritt 3: Persönlichen Start-Skin wählen
+## Schritt 3: Erste Aufgabe erstellen und persönlichen Start-Skin wählen
 
-Neue Mitglieder erhalten beim Einstieg eine Auswahl von drei zufällig angebotenen Startkarten. Wähle deinen persönlichen Einstiegsskin und schließe den Startbildschirm vollständig. Die spätere Skin-Galerie bleibt unabhängig davon erreichbar.
+Im Eltern-Einstieg siehst du drei zufällig angebotene Startkarten. Die Auswahl ist zunächst gesperrt: Zuerst legst du eine erste Aufgabe an.
 
-Die Einführungstour erklärt anschließend wichtige Bereiche. Du kannst sie später über **Einstellungen → Hilfe & Infos → Einführungstour** erneut starten.
+1. Tippe auf **Erstelle eine erste Aufgabe** und fülle die Aufgabenerstellung aus.
+2. Speichere die Aufgabe erfolgreich. Erst dann wird die Wahl deiner Startkarte freigegeben.
+3. Wähle eine der drei angebotenen Karten, entdecke den persönlichen Start-Skin und aktiviere ihn.
+4. Warte, bis das Startbild verschwunden ist und dein normales Board mit dem gewählten Hintergrund sichtbar wird.
 
-### Freiwillige Wahl: mit oder ohne Legacy-Finale
+Die erste Aufgabe bleibt im Board erhalten. Die spätere Skin-Galerie ist unabhängig vom Start erreichbar. Das Kinderprofil hat seinen eigenen Einstieg; die erste Eltern-Aufgabe muss dort nicht noch einmal erstellt werden.
 
-Neue Familien erhalten nach abgeschlossenem Start-Skin und Einführung im berechtigten Elternprofil einmalig die Frage **Möchtet ihr mit einem Legacy-Finale spielen?** Zunächst ist der Winner-Modus ausgeschaltet.
+## Schritt 4: Die Einführungstour ansehen
 
-- **Mit Legacy-Finale:** Wer zuerst alle zwölf Legacy-Charaktere regulär freischaltet, gewinnt. Ihr könnt unmittelbar einen optionalen **Hauptpreis** eintragen.
-- **Ohne Legacy-Finale:** Ihr sammelt weiter, ohne zusätzlichen Gesamtsieger. Eure Bestenliste bleibt davon unberührt.
-- Bestätige die gewählte Option mit **Auswahl speichern**. **Später entscheiden** verschiebt die Entscheidung und aktiviert nichts.
+Erst nach dem vollständig abgeschlossenen Start-Skin folgt die separate **Einführungstour**. Sie erklärt wichtige Funktionen direkt auf dem Board. Schließe die Tour ab oder nutze deren angebotenen Abschluss, bevor du mit dem Familieneinstieg fortfährst.
 
-Die gespeicherte Auswahl gilt für die Familie, nicht nur für dieses Gerät. Bestehende Familien erhalten keinen zusätzlichen Einstiegsdialog. Ihr könnt die Einstellung später unter **Familieneinstellungen → Aufgaben & Motivation → Legacy-Finale** ändern; die vollständigen Regeln stehen in Kapitel 13.
+Du kannst die Tour später über **Einstellungen → Hilfe & Infos → Einführungstour** erneut starten. Die Board-Tour und der folgende dreiteilige Familieneinstieg sind unterschiedliche Abläufe.
 
-![Freiwillige Einstiegsauswahl zum Legacy-Finale. Aktuelle App-Komponente ohne echte Familiendaten.](images/legacy-finale/intro.png)
+## Schritt 5: Den gemeinsamen Familieneinstieg durchgehen
 
-## Schritt 4: Kinderprofile ergänzen
+Neue Familien sehen im berechtigten Elternprofil anschließend **ein gemeinsames Fenster mit drei Schritten**. Es verwendet die neue dunkelblaue Gestaltung mit türkisfarbenen und goldenen Akzenten. Oben zeigt **Schritt 1 von 3**, **Schritt 2 von 3** oder **Schritt 3 von 3**, wo du gerade bist. Es erscheinen nicht mehr drei voneinander unabhängige Einstiegsfenster.
+
+### Im Fenster: Schritt 1 von 3 – Familienmitglieder hinzufügen
+
+Hier werden die drei Zugangswege erklärt:
+
+- **Familiencode teilen:** Gib den angezeigten Code einer Person, die mit einer eigenen Anmeldung beitreten möchte. Über das Kopiersymbol kannst du ihn kopieren.
+- **Gerät verknüpfen:** Verknüpfe ein bereits vorhandenes Kinderprofil mit dem eigenen Gerät des Kindes.
+- **Direkt hinzufügen:** Lege ein Profil in den Familieneinstellungen an und nutze es über den Mitgliedswechsel.
+
+Dieser Schritt erklärt die Möglichkeiten; er legt nicht automatisch weitere Mitglieder an. Die eigentliche Einrichtung erfolgt in den Familieneinstellungen und wird in Kapitel 03 beschrieben. Mit **Weiter** gelangst du zur Paketauswahl.
+
+### Im Fenster: Schritt 2 von 3 – Pakete kennenlernen
+
+Vergleiche **Free** und **Family**. Über **Monatlich / Jährlich** wechselst du die angezeigte Abrechnung. Dann entscheidest du ausdrücklich, wie du fortfahren möchtest:
+
+| Auswahl | Was geschieht als Nächstes? |
+| --- | --- |
+| Mit Free weiter | Du gelangst direkt zu Schritt 3. Es wird weder ein Testabo gestartet noch ein Kauf ausgelöst. |
+| 14 Tage Family Trial starten | Nur wenn noch verfügbar: Nach erfolgreichem Start des Testzeitraums gelangst du automatisch zu Schritt 3. |
+| Auf Family upgraden – iPhone-App | Nach erfolgreicher Buchung und Bestätigung geht es automatisch zu Schritt 3. Ein Abbruch oder Fehler schließt die Paketauswahl nicht erfolgreich ab. |
+| Auf Family upgraden – Browser | Du wechselst zur Bezahlung. Nach erfolgreicher Zahlung und Rückkehr in die App wird Schritt 2 fortgesetzt. Sobald Family bestätigt ist, steht dort **Family ist aktiv**. Tippe auf **Weiter**, um Schritt 3 zu öffnen. |
+
+**Wichtig:** Ein Paket zu buchen überspringt die Auswahl zum Legacy-Finale nicht. Auch mit Free kannst du den gesamten Einstieg abschließen. Das bloße Öffnen der Paketauswahl, der Wechsel der Abrechnung oder **Zurück** startet keinen Kauf und keine Testphase.
+
+Ist Family bereits bezahlt oder eine Testphase noch aktiv, zeigt dieser Schritt den aktiven Family-Zugang und **Weiter** statt weiterer Kauf- oder Testabo-Buttons. Die Einzelheiten zu Paketen und Abonnements stehen in Kapitel 20.
+
+### Im Fenster: Schritt 3 von 3 – Mit oder ohne Legacy-Finale
+
+Zuletzt erscheint die freiwillige Frage **Möchtet ihr mit einem Legacy-Finale spielen?** Zunächst ist der Winner-Modus ausgeschaltet.
+
+1. Wähle **Mit Legacy-Finale** oder **Ohne Legacy-Finale**.
+2. Bei **Mit Legacy-Finale** kannst du einen optionalen **Hauptpreis** mit bis zu 140 Zeichen eintragen. Wer zuerst alle zwölf Legacy-Charaktere regulär freischaltet, gewinnt.
+3. Bei **Ohne Legacy-Finale** sammelt ihr ohne zusätzlichen Gesamtsieger weiter. Eure Bestenliste bleibt davon unberührt.
+4. Bestätige mit **Los geht’s**. Erst jetzt wird die Finale-Auswahl für die Familie gespeichert und der gemeinsame Einstieg geschlossen.
+
+Mit **Zurück** kannst du vorher noch einmal die Pakete ansehen. Das Wechseln zwischen den Schritten speichert oder aktiviert das Finale nicht. Schlägt das abschließende Speichern fehl, bleibt das Fenster mit einer Fehlermeldung offen; versuche den Abschluss erneut.
+
+Die gespeicherte Finale-Auswahl gilt für die Familie, nicht nur für dieses Gerät. Ihr könnt sie später unter **Familieneinstellungen → Aufgaben & Motivation → Legacy-Finale** ändern; die vollständigen Regeln stehen in Kapitel 13. Hat ein anderes berechtigtes Elternprofil die Entscheidung inzwischen gespeichert, zeigt Schritt 3 dies an; **Los geht’s** schließt den Einstieg dann ohne erneute Änderung.
+
+### Unterbrechen und später fortsetzen
+
+Über das **X** kannst du den gemeinsamen Einstieg vorläufig schließen, solange kein Kauf, Testabo-Start oder Speichern läuft. Dabei wird das Finale nicht automatisch aktiviert. Beim erneuten Öffnen der App beziehungsweise nach einem Neuladen wird der aktuelle Schritt für dieselbe Familie, Anmeldung und dasselbe Profil auf diesem Gerät wieder aufgenommen, sofern der Browser die Speicherung erlaubt und die Finale-Entscheidung noch offen ist. Eine noch nicht abgeschickte Finale-Auswahl samt Preis musst du nach einem vollständigen Neuladen gegebenenfalls erneut eingeben.
+
+Alte Hinweise einer anderen Familie auf demselben Gerät unterdrücken den Einstieg einer neu erstellten Familie nicht. Bestehende Familien erhalten durch diese Änderung keinen zusätzlichen Einstiegsdialog. Ein erneuter Start der Board-Tour öffnet nicht automatisch den bereits abgeschlossenen Familieneinstieg.
+
+## Schritt 6: Kinderprofile ergänzen
 
 Öffne **Profilmenü → Familieneinstellungen → Familie & Mitglieder**. Dort kannst du Mitglieder hinzufügen und die passenden Zugangswege einrichten. Kapitel 03 erklärt die Unterschiede.
 
-## Schritt 5: Elternzugang schützen
+## Schritt 7: Elternzugang schützen
 
 1. Öffne **Konto & Sicherheit → Eltern-PIN**.
 2. Aktiviere bei gemeinsamer Gerätenutzung den **Passwort-Schutz**.
 3. Lege für dein Elternprofil eine eigene vierstellige PIN fest.
 4. Prüfe, ob weitere Elternprofile ebenfalls eine PIN benötigen.
 
-## Schritt 6: Mit wenigen Regeln beginnen
+## Schritt 8: Mit wenigen Regeln beginnen
 
 Lege zunächst einige klare Aufgaben und erreichbare Belohnungen an. Besprecht gemeinsam, was „erledigt“ bedeutet und wann Eltern kontrollieren. Wähle die Familienzeitzone passend zu eurem Alltag.
 
