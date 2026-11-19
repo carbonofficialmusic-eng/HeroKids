@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { FamilySetup } from "@/components/family-setup";
-import { apiRequest, queryClient } from "@/lib/queryClient";
+import { apiRequest, queryClient, ApiError } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslation } from "react-i18next";
@@ -39,6 +39,7 @@ export default function AutoRedirect() {
       setLocation("/dashboard");
     },
     onError: (error: Error) => {
+      if (error instanceof ApiError && error.data?.code === "FAMILY_NAME_TAKEN") return;
       toast({
         variant: "destructive",
         title: "Error",
@@ -97,6 +98,7 @@ export default function AutoRedirect() {
   if (isError || !member) {
     return (
       <FamilySetup
+        familyNameError={createFamilyMutation.error instanceof ApiError && createFamilyMutation.error.data?.code === "FAMILY_NAME_TAKEN" ? createFamilyMutation.error : null}
         onComplete={(data) => createFamilyMutation.mutate(data)}
         onJoin={(data) => joinFamilyMutation.mutate(data)}
         isSubmitting={createFamilyMutation.isPending || joinFamilyMutation.isPending}

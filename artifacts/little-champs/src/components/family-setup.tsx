@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zod4Resolver } from "@/lib/zod4-resolver";
 import { z } from "zod/v4";
@@ -43,6 +43,7 @@ interface FamilySetupProps {
   isSubmitting?: boolean;
   initialDisplayName?: string;
   initialFamilyName?: string;
+  familyNameError?: Error | null;
 }
 
 export function FamilySetup({
@@ -51,8 +52,10 @@ export function FamilySetup({
   isSubmitting = false,
   initialDisplayName = "",
   initialFamilyName = "",
+  familyNameError = null,
 }: FamilySetupProps) {
   const { t } = useTranslation();
+  const familyNameInput = useRef<HTMLInputElement | null>(null);
   const logoutMutation = useMutation({
     mutationFn: async () => {
       await apiRequest("POST", "/api/auth/logout");
@@ -82,6 +85,12 @@ export function FamilySetup({
       displayName: initialDisplayName,
     },
   });
+
+  useEffect(() => {
+    if (!familyNameError) return;
+    createForm.setError("familyName", { type: "server", message: familyNameError.message }, { shouldFocus: true });
+    familyNameInput.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [familyNameError, createForm]);
 
   useEffect(() => {
     if (sessionStorage.getItem("herokids_registration_complete") === "true") {
@@ -261,10 +270,24 @@ export function FamilySetup({
                         <Input
                           placeholder={t('familySetup.familyNamePlaceholder')}
                           {...field}
+                          ref={(input) => {
+                            field.ref(input);
+                            familyNameInput.current = input;
+                          }}
+                          onChange={(event) => {
+                            if (createForm.getFieldState("familyName").error?.type === "server") {
+                              createForm.clearErrors("familyName");
+                            }
+                            field.onChange(event);
+                          }}
                           data-testid="input-family-name"
                         />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage
+                        role="alert"
+                        data-testid="error-family-name"
+                        className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-base leading-relaxed"
+                      />
                     </FormItem>
                   )}
                 />

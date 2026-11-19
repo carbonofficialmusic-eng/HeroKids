@@ -58,7 +58,7 @@ import { RewardIconDisplay } from "@/lib/reward-icon";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { isToday, isThisWeek, parseISO, startOfDay, addDays } from "date-fns";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { apiRequest, queryClient, getDevHeaders } from "@/lib/queryClient";
+import { apiRequest, queryClient, getDevHeaders, ApiError } from "@/lib/queryClient";
 import { scrollFieldIntoView } from "@/lib/keyboard-scroll";
 import { useToast } from "@/hooks/use-toast";
 import { Link, useLocation, useSearch } from "wouter";
@@ -1204,6 +1204,7 @@ export default function Dashboard() {
   if (!member) {
     return (
       <FamilySetup
+        familyNameError={setupMutation.error instanceof ApiError && setupMutation.error.data?.code === "FAMILY_NAME_TAKEN" ? setupMutation.error : null}
         onComplete={(data) => setupMutation.mutate(data)}
         onJoin={(data) => joinFamilyMutation.mutate(data)}
         isSubmitting={setupMutation.isPending || joinFamilyMutation.isPending}
