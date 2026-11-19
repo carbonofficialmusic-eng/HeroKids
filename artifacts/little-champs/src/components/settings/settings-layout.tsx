@@ -21,7 +21,7 @@ export function SettingsGroup({
   tone?: "default" | "danger";
 }) {
   return (
-    <section id={id} className="lc-settings-group space-y-2" data-testid={testId}>
+    <section id={id} className="lc-settings-group space-y-3 p-4 sm:p-5" data-testid={testId}>
       <div className="flex items-center gap-2 px-1">
         {Icon && <Icon className={`h-4 w-4 ${tone === "danger" ? "text-destructive" : "text-primary"}`} />}
         <h3 className={`text-sm font-bold uppercase tracking-wide ${tone === "danger" ? "text-destructive" : "text-muted-foreground"}`}>{title}</h3>
