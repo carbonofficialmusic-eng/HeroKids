@@ -222,8 +222,10 @@ export default function Settings() {
       });
     },
     onSuccess: (_data, settings) => {
-      // Category names already provide their own, more specific confirmation.
-      if (!settings.categoryNames) toast({ title: t('settings.settingsUpdated') });
+      // Language changes are silent; category names have their own confirmation.
+      if (!settings.categoryNames && settings.language === undefined) {
+        toast({ title: t('settings.settingsUpdated') });
+      }
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/families/settings"] });
