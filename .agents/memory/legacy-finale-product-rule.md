@@ -14,3 +14,9 @@ Der ausgeschaltete Winner-Modus bedeutet nicht „ohne Wettbewerb“: Die Besten
 **Why:** Der Nutzer hat die Formulierung „ganz ohne Wettbewerb“ ausdrücklich korrigiert, weil auch ohne Legacy-Gesamtsieger weiterhin etwas Wettbewerb durch das Leaderboard besteht.
 
 **How to apply:** Einstieg und Hilfetexte auf „mit/ohne Legacy-Finale“ beziehungsweise „ohne zusätzlichen Gesamtsieger“ begrenzen, nicht auf die Abschaffung jeglichen Wettbewerbs.
+
+Ab Gewinn soll beim Sieger eine kleine goldene Sternmedaille mit türkisfarbenem Band am unteren Profilbildrand für alle Familienmitglieder sichtbar sein. Das Profilbild muss größtenteils sichtbar bleiben.
+
+**Why:** Der Nutzer möchte neben der persönlichen Feier eine erkennbare Siegerauszeichnung für die ganze Familie und hat dafür das konkrete Medaillenmotiv geliefert.
+
+**How to apply:** Als profilgebundenes Abzeichen planen, nicht in Avatar oder Skin einarbeiten; die Anzeige darf nicht erst vom Schließen der persönlichen Feier abhängen.
