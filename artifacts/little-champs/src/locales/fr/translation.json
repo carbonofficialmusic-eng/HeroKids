@@ -719,6 +719,12 @@
     "errorLoadingChat": "Erreur lors du chargement du chat"
   },
   "settings": {
+    "handbook": {
+      "title": "Guide de la famille",
+      "description": "Téléchargez le guide complet dans la langue de votre application au format PDF pour le lire hors connexion.",
+      "download": "Télécharger le PDF",
+      "error": "Impossible d’ouvrir le guide. Veuillez réessayer."
+    },
     "deleteAccount": "Supprimer le compte de connexion",
     "deleteAccountDesc": "Supprime définitivement ton compte de connexion. Les membres de ta famille et leurs données seront conservés.",
     "deleteAccountConfirmDesc": "Ton compte de connexion sera définitivement supprimé. Tu ne pourras plus te connecter avec ce compte.",

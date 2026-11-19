@@ -101,3 +101,5 @@
 - [Optionales Legacy-Finale](legacy-finale-product-rule.md) — freigegeben: zunächst Aus, freiwilliger Familieneinstieg, erster regulärer Zwölfer-Abschluss gewinnt; Medaille bleibt bis zum Spielstandsreset.
 - [Gemeinsamer Familieneinstieg](family-onboarding-sequence.md) — nach Starter und Board-Tour ein gemeinsames Fenster für Familienbeitritt, Pakete und Legacy-Finale.
 - [PDF-Inhaltsprüfung](pdf-text-verification.md) — extrahierte Texte vor Inhaltsvergleichen normalisieren, damit typografische Ligaturen nicht als fehlende Wörter gelten.
+- [Handbuch-Downloads](family-handbook-distribution.md) — offizielle PDF-Originale serverseitig halten und unter App & Verbindungen automatisch der App-Sprache zuordnen.
+- [Orval-Namenskollisionen](orval-path-query-collisions.md) — kombinierte Pfad- und Query-Parameter können gleichnamige Validator- und Typ-Exporte erzeugen.

@@ -6,6 +6,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { registerRoutes } from "./routes/routes";
 import healthRouter from "./routes/health";
+import handbooksRouter from "./routes/handbooks";
 import kidStarterMediaRouter from "./routes/kid-starter-media";
 import { logger } from "./lib/logger";
 const log = (message: string) => logger.info(message);
@@ -39,6 +40,7 @@ app.use("/api", (req, res, next) =>
 );
 
 app.use("/api", healthRouter);
+app.use("/api", handbooksRouter);
 app.use("/api/kid-starter-media/v1", kidStarterMediaRouter);
 
 // Register both supported paths before the normal JSON parser.

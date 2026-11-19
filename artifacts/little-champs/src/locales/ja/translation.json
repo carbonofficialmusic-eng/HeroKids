@@ -719,6 +719,12 @@
     "errorLoadingChat": "チャットの読み込みエラー"
   },
   "settings": {
+    "handbook": {
+      "title": "家族のためのガイドブック",
+      "description": "アプリの表示言語で詳しいガイドをPDFとしてダウンロードし、オフラインで読むことができます。",
+      "download": "PDFをダウンロード",
+      "error": "ガイドブックを開けませんでした。もう一度お試しください。"
+    },
     "deleteAccount": "ログインアカウントを削除",
     "deleteAccountDesc": "ログインアカウントを完全に削除します。家族のメンバーとそのデータは保持されます。",
     "deleteAccountConfirmDesc": "ログインアカウントは完全に削除されます。このアカウントではログインできなくなります。",

@@ -59,6 +59,160 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
+export const getGetHandbookUrl = (language: 'de' | 'en' | 'es' | 'fr' | 'ja' | 'ko' | 'pt' | 'sv' | 'zh',) => {
+
+
+
+
+  return `/api/handbooks/${language}`
+}
+
+/**
+ * @summary Read the public family handbook in a supported app language
+ */
+export const getHandbook = async (language: 'de' | 'en' | 'es' | 'fr' | 'ja' | 'ko' | 'pt' | 'sv' | 'zh', options?: Parameters<typeof customFetch>[1]): Promise<Blob> => {
+
+  return customFetch<Blob>(getGetHandbookUrl(language),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetHandbookQueryKey = (language: 'de' | 'en' | 'es' | 'fr' | 'ja' | 'ko' | 'pt' | 'sv' | 'zh',) => {
+    return [
+    `/api/handbooks/${language}`
+    ] as const;
+    }
+
+
+export const getGetHandbookQueryOptions = <TData = Awaited<ReturnType<typeof getHandbook>>, TError = ErrorType<void>>(language: 'de' | 'en' | 'es' | 'fr' | 'ja' | 'ko' | 'pt' | 'sv' | 'zh', options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getHandbook>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetHandbookQueryKey(language);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getHandbook>>> = ({ signal }) => getHandbook(language, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: language !== null && language !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getHandbook>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetHandbookQueryResult = NonNullable<Awaited<ReturnType<typeof getHandbook>>>
+export type GetHandbookQueryError = ErrorType<void>
+
+
+/**
+ * @summary Read the public family handbook in a supported app language
+ */
+
+export function useGetHandbook<TData = Awaited<ReturnType<typeof getHandbook>>, TError = ErrorType<void>>(
+ language: 'de' | 'en' | 'es' | 'fr' | 'ja' | 'ko' | 'pt' | 'sv' | 'zh', options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getHandbook>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetHandbookQueryOptions(language,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getDownloadHandbookUrl = (language: 'de' | 'en' | 'es' | 'fr' | 'ja' | 'ko' | 'pt' | 'sv' | 'zh',) => {
+
+
+
+
+  return `/api/handbooks/${language}/download`
+}
+
+/**
+ * @summary Download the original public family handbook as a PDF attachment
+ */
+export const downloadHandbook = async (language: 'de' | 'en' | 'es' | 'fr' | 'ja' | 'ko' | 'pt' | 'sv' | 'zh', options?: Parameters<typeof customFetch>[1]): Promise<Blob> => {
+
+  return customFetch<Blob>(getDownloadHandbookUrl(language),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDownloadHandbookQueryKey = (language: 'de' | 'en' | 'es' | 'fr' | 'ja' | 'ko' | 'pt' | 'sv' | 'zh',) => {
+    return [
+    `/api/handbooks/${language}/download`
+    ] as const;
+    }
+
+
+export const getDownloadHandbookQueryOptions = <TData = Awaited<ReturnType<typeof downloadHandbook>>, TError = ErrorType<void>>(language: 'de' | 'en' | 'es' | 'fr' | 'ja' | 'ko' | 'pt' | 'sv' | 'zh', options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof downloadHandbook>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDownloadHandbookQueryKey(language);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof downloadHandbook>>> = ({ signal }) => downloadHandbook(language, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: language !== null && language !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof downloadHandbook>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type DownloadHandbookQueryResult = NonNullable<Awaited<ReturnType<typeof downloadHandbook>>>
+export type DownloadHandbookQueryError = ErrorType<void>
+
+
+/**
+ * @summary Download the original public family handbook as a PDF attachment
+ */
+
+export function useDownloadHandbook<TData = Awaited<ReturnType<typeof downloadHandbook>>, TError = ErrorType<void>>(
+ language: 'de' | 'en' | 'es' | 'fr' | 'ja' | 'ko' | 'pt' | 'sv' | 'zh', options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof downloadHandbook>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getDownloadHandbookQueryOptions(language,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
 export const getGetLegacyFinaleUrl = () => {
 
 

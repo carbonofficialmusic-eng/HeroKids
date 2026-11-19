@@ -9,6 +9,26 @@ import * as zod from 'zod';
 
 
 /**
+ * @summary Read the public family handbook in a supported app language
+ */
+export const GetHandbookParams = zod.object({
+  "language": zod.enum(['de', 'en', 'es', 'fr', 'ja', 'ko', 'pt', 'sv', 'zh'])
+})
+
+export const GetHandbookResponse = zod.unknown()
+
+
+/**
+ * @summary Download the original public family handbook as a PDF attachment
+ */
+export const DownloadHandbookParams = zod.object({
+  "language": zod.enum(['de', 'en', 'es', 'fr', 'ja', 'ko', 'pt', 'sv', 'zh'])
+})
+
+export const DownloadHandbookResponse = zod.unknown()
+
+
+/**
  * @summary Read the active family's optional Legacy finale
  */
 export const GetLegacyFinaleResponse = zod.object({

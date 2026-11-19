@@ -719,6 +719,12 @@
     "errorLoadingChat": "Error al cargar el chat"
   },
   "settings": {
+    "handbook": {
+      "title": "Manual de la familia",
+      "description": "Descarga la guía completa en el idioma de tu aplicación en PDF para leerla sin conexión.",
+      "download": "Descargar PDF",
+      "error": "No se pudo abrir el manual. Inténtalo de nuevo."
+    },
     "deleteAccount": "Eliminar cuenta de acceso",
     "deleteAccountDesc": "Elimina permanentemente tu cuenta de acceso. Los miembros de tu familia y sus datos se conservarán.",
     "deleteAccountConfirmDesc": "Tu cuenta de acceso se eliminará permanentemente. Ya no podrás iniciar sesión con esta cuenta.",

@@ -42,6 +42,7 @@ import { FEEDBACK_MAILTO } from "@/lib/feedback";
 import { isValidFactoryResetConfirmation } from "@shared/factory-reset";
 import { SettingsGroup, SettingsRow, SettingsDisclosure } from "@/components/settings/settings-layout";
 import { GoogleCalendarSettings } from "@/components/google-calendar-settings";
+import { HandbookDownload } from "@/components/settings/handbook-download";
 
 type FamilyMemberWithLimit = FamilyMember & { isOverLimit?: boolean; accountEmail?: string | null; hasActiveDeviceSessions?: boolean };
 
@@ -1317,6 +1318,8 @@ export default function Settings() {
                   </SettingsRow>
                 </div>
               </SettingsGroup>
+
+              <HandbookDownload />
 
               <SettingsGroup title={t('settings.v2.connectionsTitle')} icon={Link2} testId="group-connections">
                 <SettingsDisclosure

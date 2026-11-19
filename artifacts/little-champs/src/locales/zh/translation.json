@@ -719,6 +719,12 @@
     "errorLoadingChat": "加载聊天时出错"
   },
   "settings": {
+    "handbook": {
+      "title": "家庭使用手册",
+      "description": "下载与应用语言对应的完整PDF指南，离线也能阅读。",
+      "download": "下载PDF",
+      "error": "无法打开手册，请重试。"
+    },
     "deleteAccount": "删除登录账号",
     "deleteAccountDesc": "永久删除你的登录账号。家庭成员及其数据将予以保留。",
     "deleteAccountConfirmDesc": "你的登录账号将被永久删除。之后将无法再使用此账号登录。",

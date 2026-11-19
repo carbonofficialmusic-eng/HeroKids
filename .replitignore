@@ -25,3 +25,6 @@ generated-artifacts
 
 # Local reference screenshot, not an application resource.
 /attached_assets/IMG_3100_1792821260896.png
+
+# The nine original handbook uploads are stored in App Storage, not in app images.
+/attached_assets/*179512621920*.pdf

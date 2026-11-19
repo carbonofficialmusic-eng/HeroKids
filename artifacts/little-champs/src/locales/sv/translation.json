@@ -747,6 +747,12 @@
     "errorLoadingChat": "Fel vid laddning av chatt"
   },
   "settings": {
+    "handbook": {
+      "title": "Familjehandboken",
+      "description": "Ladda ner hela guiden på appens språk som PDF och läs den offline.",
+      "download": "Ladda ner PDF",
+      "error": "Handboken kunde inte öppnas. Försök igen."
+    },
     "deleteAccount": "Radera inloggningskonto",
     "deleteAccountDesc": "Radera ditt inloggningskonto permanent. Dina familjemedlemmar och deras data finns kvar.",
     "deleteAccountConfirmDesc": "Ditt inloggningskonto raderas permanent. Du kommer inte längre att kunna logga in med det här kontot.",

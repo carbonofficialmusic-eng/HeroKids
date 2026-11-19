@@ -11,6 +11,56 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /handbooks/{language}:
+    get:
+      operationId: getHandbook
+      summary: Read the public family handbook in a supported app language
+      parameters:
+        - name: language
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [de, en, es, fr, ja, ko, pt, sv, zh]
+      responses:
+        "200":
+          description: Original handbook PDF for the browser's PDF viewer
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        "400":
+          description: Unsupported language
+        "404":
+          description: Handbook file not found
+        "503":
+          description: File storage temporarily unavailable
+  /handbooks/{language}/download:
+    get:
+      operationId: downloadHandbook
+      summary: Download the original public family handbook as a PDF attachment
+      parameters:
+        - name: language
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [de, en, es, fr, ja, ko, pt, sv, zh]
+      responses:
+        "200":
+          description: Original PDF with an attachment filename
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        "400":
+          description: Unsupported language
+        "404":
+          description: Handbook file not found
+        "503":
+          description: File storage temporarily unavailable
   /legacy-finale:
     get:
       operationId: getLegacyFinale

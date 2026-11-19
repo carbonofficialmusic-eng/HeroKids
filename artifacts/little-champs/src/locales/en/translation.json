@@ -761,6 +761,12 @@
     "button": "Send feedback by email"
   },
   "settings": {
+    "handbook": {
+      "title": "Family handbook",
+      "description": "Download the complete guide in your app language as a PDF to read offline.",
+      "download": "Download PDF",
+      "error": "The handbook could not be opened. Please try again."
+    },
     "deleteAccount": "Delete login account",
     "deleteAccountDesc": "Permanently delete your login account. Your family members and their data will be kept.",
     "deleteAccountConfirmDesc": "Your login account will be permanently deleted. You will no longer be able to sign in with this account.",
