@@ -1330,3 +1330,17 @@ mtime_ms = 1795085826166
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/d222097b-fa41-4adf-b61f-edab6ed2ba31/e6dbe61d-c4f9-4c31-ac97-3646b0dc53f8"
 storage_version_token = "1795090837556982"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "K6dLdAJi0AzJMCKgx27Bn"
+uri = "file://generated-artifacts/handbook/Little-Champs-Familienhandbuch-DE-Legacy-Finale.pdf"
+type = "pdf"
+title = "Familienhandbuch Deutsch – mit Legacy-Finale"
+description = "Ergänzte Ausgabe mit 51 Seiten, allen 22 Kapiteln und fünf aktuellen Komponenten-Abbildungen mit synthetischen Beispieldaten. Die bisherige PDF bleibt unverändert erhalten."
+logical_id = "a343a540-522d-44d9-8259-0b427d019246"
+content_hash = "sha256:96d66f69abb1e271f2504ba4d841fd48333b860ff1ad6a72274a47ef7b389bac"
+size = 1530804
+mtime_ms = 1795090781151
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/a343a540-522d-44d9-8259-0b427d019246/616b0574-0446-4311-8fd4-bed6292d6f17"
+storage_version_token = "1795090798939468"
+content_type = "application/pdf"

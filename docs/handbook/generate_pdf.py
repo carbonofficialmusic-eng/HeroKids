@@ -9,7 +9,7 @@ import pymupdf as fitz
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = Path(__file__).with_name("handbuch.de.md")
-OUTPUT = ROOT / "generated-artifacts/handbook/Little-Champs-Familienhandbuch-DE.pdf"
+OUTPUT = ROOT / "generated-artifacts/handbook/Little-Champs-Familienhandbuch-DE-Legacy-Finale.pdf"
 SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 NAVY = (0.07, 0.15, 0.23)
@@ -28,11 +28,15 @@ ul, ol { margin: 3pt 0 10pt; padding-left: 19pt; }
 li { margin-bottom: 5pt; }
 table { border-collapse: collapse; width: 100%; margin: 8pt 0 12pt; font-size: 9pt; }
 td, th { border: 0.5pt solid #d2e0e2; padding: 6pt; text-align: left; vertical-align: top; }
-th { background-color: #e4f1f1; color: #123846; font-weight: bold; }
+/* MuPDF repeats colored table-header backgrounds on subsequent pages even
+   after the table ends. Bold, unfilled headers avoid those stray bands. */
+th { color: #123846; font-weight: bold; }
 blockquote { margin: 12pt 0; padding: 10pt 12pt; background-color: #eef5f4; border-left: 3pt solid #00838a; }
 blockquote p { margin: 0; }
 code { font-family: monospace; font-size: 8pt; }
 a { color: #00676d; }
+.figure { page-break-inside: avoid; margin: 12pt 0; text-align: center; }
+.caption { font-size: 8pt; line-height: 1.3; color: #526773; margin: 5pt 0 0; }
 """
 
 
@@ -50,6 +54,23 @@ def markdown(text: str) -> str:
     while index < len(lines):
         line = lines[index].strip()
         if not line:
+            index += 1
+            continue
+        image = re.fullmatch(r"!\[([^]]+)\]\(([^)]+)\)", line)
+        if image:
+            asset = SOURCE.parent / image[2]
+            if not asset.is_file():
+                raise FileNotFoundError(asset)
+            # Explicit dimensions keep screenshots readable without filling an
+            # entire page. The medal is a compact detail, not a full screen.
+            pix = fitz.Pixmap(asset)
+            width = 110 if asset.stem == "medal" else 320
+            height = width * pix.height / pix.width
+            out.append(
+                f'<div class="figure"><img src="{html.escape(image[2], quote=True)}" '
+                f'style="width:{width}pt;height:{height:.2f}pt">'
+                f'<p class="caption">{inline(image[1])}</p></div>'
+            )
             index += 1
             continue
         heading = re.match(r"^(#{1,3}) (.+)$", line)
@@ -118,7 +139,7 @@ def chapter_pdf(source: str) -> fitz.Document:
     # MuPDF honors explicit breaks but does not reliably keep headings with
     # their following paragraph. Move any isolated end-of-page heading.
     for _ in range(8):
-        story = fitz.Story(html=rendered, user_css=CSS)
+        story = fitz.Story(html=rendered, user_css=CSS, archive=fitz.Archive(str(SOURCE.parent)))
         result = story.write_with_links(rectfn)
         isolated = []
         for page in result:
@@ -162,6 +183,7 @@ def main() -> None:
         "Für Eltern und zum gemeinsamen Lesen mit Kindern.",
         fontname="Guide", fontsize=12, lineheight=1.55, color=NAVY,
     )
+    text(cover, 46, 660, "Ergänzt: Optionales Legacy-Finale", 12, True, TEAL)
     text(cover, 46, 690, "DEUTSCHE AUSGABE", 9, True, TEAL)
     text(cover, 46, 715, "Stand: 19. November 2026", 11)
     cover.insert_textbox(
@@ -198,7 +220,7 @@ def main() -> None:
     doc.set_metadata({
         "title": "Little Champs – Das Familienhandbuch",
         "author": "Little Champs",
-        "subject": "Kinderboard, Elternboard, Einstellungen, Familien-TV und Google Kalender",
+        "subject": "Ergänzte Ausgabe mit optionalem Legacy-Finale; Kinderboard, Elternboard, Einstellungen, TV und Google Kalender",
         "keywords": "Little Champs, Handbuch, Familie, Kinderboard, Elternboard, Google Kalender, LG TV",
     })
     doc.xref_set_key(doc.pdf_catalog(), "Lang", "(de-DE)")
@@ -210,7 +232,7 @@ def main() -> None:
         text(page, 180, 35, current[:71], 7.2, color=MUTED)
         page.draw_line((46, 44), (549, 44), color=(0.8, 0.87, 0.87), width=0.6)
         page.draw_line((46, 801), (549, 801), color=(0.8, 0.87, 0.87), width=0.6)
-        text(page, 46, 820, "Familienhandbuch · Deutsch · 19.11.2026", 7.5, color=MUTED)
+        text(page, 46, 820, "Familienhandbuch · Legacy-Finale · Deutsch · 19.11.2026", 7.5, color=MUTED)
         text(page, 474, 820, f"{page_number + 1} / {doc.page_count}", 8, color=MUTED)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     doc.save(OUTPUT, garbage=4, deflate=True)

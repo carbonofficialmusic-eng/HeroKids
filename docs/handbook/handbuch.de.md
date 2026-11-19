@@ -6,6 +6,8 @@ Kinderboard · Elternboard · Menü & Einstellungen · Familien-TV · Google Kal
 
 Stand: 19. November 2026
 
+Ergänzte Ausgabe: Optionales Legacy-Finale. Die bisherige PDF-Ausgabe bleibt separat erhalten.
+
 Dieses Handbuch beschreibt den bei der Erstellung vorhandenen Funktionsstand. Je nach veröffentlichtem App-Stand, Gerät, Anmeldung und Familienpaket können einzelne Funktionen noch fehlen oder anders angeordnet sein. Maßgeblich sind die tatsächlich angezeigten Freigaben und Bestätigungen.
 
 Für Eltern geschrieben, mit einem eigenen Kapitel zum gemeinsamen Lesen mit Kindern. Die Schritte beziehen sich auf die deutsche Oberfläche.
@@ -75,6 +77,18 @@ Wenn die Familie bereits existiert, wähle stattdessen **Familie beitreten** bez
 Neue Mitglieder erhalten beim Einstieg eine Auswahl von drei zufällig angebotenen Startkarten. Wähle deinen persönlichen Einstiegsskin und schließe den Startbildschirm vollständig. Die spätere Skin-Galerie bleibt unabhängig davon erreichbar.
 
 Die Einführungstour erklärt anschließend wichtige Bereiche. Du kannst sie später über **Einstellungen → Hilfe & Infos → Einführungstour** erneut starten.
+
+### Freiwillige Wahl: mit oder ohne Legacy-Finale
+
+Neue Familien erhalten nach abgeschlossenem Start-Skin und Einführung im berechtigten Elternprofil einmalig die Frage **Möchtet ihr mit einem Legacy-Finale spielen?** Zunächst ist der Winner-Modus ausgeschaltet.
+
+- **Mit Legacy-Finale:** Wer zuerst alle zwölf Legacy-Charaktere regulär freischaltet, gewinnt. Ihr könnt unmittelbar einen optionalen **Hauptpreis** eintragen.
+- **Ohne Legacy-Finale:** Ihr sammelt weiter, ohne zusätzlichen Gesamtsieger. Eure Bestenliste bleibt davon unberührt.
+- Bestätige die gewählte Option mit **Auswahl speichern**. **Später entscheiden** verschiebt die Entscheidung und aktiviert nichts.
+
+Die gespeicherte Auswahl gilt für die Familie, nicht nur für dieses Gerät. Bestehende Familien erhalten keinen zusätzlichen Einstiegsdialog. Ihr könnt die Einstellung später unter **Familieneinstellungen → Aufgaben & Motivation → Legacy-Finale** ändern; die vollständigen Regeln stehen in Kapitel 13.
+
+![Freiwillige Einstiegsauswahl zum Legacy-Finale. Aktuelle App-Komponente ohne echte Familiendaten.](images/legacy-finale/intro.png)
 
 ## Schritt 4: Kinderprofile ergänzen
 
@@ -645,6 +659,38 @@ Beim Aufdecken regulärer Skins können Sterne gefunden werden. Die Sterne-Samml
 
 Nicht jede entdeckte Karte enthält einen Stern. Eine Entdeckung ohne Stern ist deshalb kein Fehler.
 
+## Optionales Legacy-Finale: Wer gewinnt?
+
+Wenn eure Eltern den **Winner-Modus** aktivieren, erhält das Sammeln ein zusätzliches Familienfinale. Teilnehmen dürfen **alle aktiven Mitglieder, die regulär Legacy sammeln können – auch Eltern**. Ein Ausschluss aus der Bestenliste oder deren ausgeblendete Kinderansicht schließt niemanden vom Legacy-Finale aus. Bestehende Paket-, Skin- und Mitgliedsgrenzen gelten weiter; der Modus schaltet keine zusätzlichen Skins frei.
+
+**Genau ein Mitglied gewinnt:** das erste, dessen reguläre Freischaltung aller **zwölf unterschiedlichen Little-Champs-Legacy-Charaktere** von der App verbindlich bestätigt wurde. Zwölf beliebige Skins, ein hoher Punktestand oder ein Sternzähler allein reichen nicht.
+
+**Beispiel:** Mila hat elf Legacy und erhält nach einer Aufgabengenehmigung weitere Punkte und eine Sammelkarte. Das ist noch kein Sieg. Muss sie die Karte erst entdecken und dadurch den letzten benötigten Stern beziehungsweise den zwölften Legacy freischalten, zählt erst dieser tatsächliche letzte Unlock. Eine zusätzliche Eltern-Genehmigung des Sieges ist nicht nötig.
+
+Bereits vor dem Einschalten vollständige Sammlungen gewinnen **nicht rückwirkend**. Die App weist beim Aktivieren darauf hin; vorhandene Fortschritte bleiben erhalten. Auch während ausgeschaltetem Modus vervollständigte Sammlungen gewinnen nach erneutem Einschalten nicht nachträglich. Test-, Cheat- oder Reparaturfreischaltungen sind kein regulärer Sieg.
+
+## Die persönliche Gewinnerfeier
+
+Das Gewinnerprofil sieht **Du hast gewonnen!**, seinen Namen, **12 / 12 Legacy freigeschaltet** und – falls vereinbart – den gewonnenen Hauptpreis. Die Feier folgt erst nach einer laufenden Stern-/Legacy-Sequenz. Bei einer Genehmigung im Elternprofil erscheint nicht die Feier des Kindes. War das Gewinnerprofil gerade nicht geöffnet, wird die Meldung beim nächsten Öffnen oder Profilwechsel in dieses Profil in Web oder iOS nachgeholt, solange der Modus eingeschaltet ist.
+
+![Persönliche Gewinnerfeier im aktuellen App-Dialog. Mila und der Freizeitpark-Preis sind frei erfundene Beispieldaten.](images/legacy-finale/winner.png)
+
+Mit **Juhuuu!** bestätigt das Gewinnerprofil die Feier. Erst wenn die Bestätigung erfolgreich gespeichert ist, gilt sie **geräteübergreifend** als gesehen: Auf einem anderen Gerät muss dieselbe Feier nicht erneut bestätigt werden. Bei einem Fehler erneut versuchen. Ein App-Abbruch bestätigt den Sieg nicht und verliert die offene Meldung nicht; ein Tippen neben das Fenster schließt es nicht.
+
+Alle können anschließend normal weiterspielen; niemand erhält eine Verloren-Meldung. Den echten Hauptpreis übergebt ihr selbst: Der Sieg löst weder eine automatische Punktegutschrift noch einen Shop-Kauf oder eine Erfüllungsbestätigung aus.
+
+## Die Profilmedaille bleibt
+
+Ab dem gespeicherten Sieg trägt das Gewinnerprofil eine **goldene Sternmedaille mit türkisfarbenem Band** am unteren Profilbildrand. Andere Familienmitglieder sehen sie ebenfalls. Sie erscheint unabhängig davon, ob die persönliche Feier schon geöffnet oder bestätigt wurde.
+
+![Detail der aktuellen Profilmedaillen-Komponente mit dem synthetischen Beispielprofil Mila.](images/legacy-finale/medal.png)
+
+Die Medaille gehört zum Profil, nicht zum ausgerüsteten Skin. Sie bleibt bei Bild-/Skinwechsel, erneutem Login, auf weiteren Geräten und auch bei ausgeschaltetem Winner-Modus erhalten.
+
+> Wichtig: An → Aus → An startet keine neue Runde. Ein gespeicherter Sieg und sein damaliger Hauptpreis bleiben bestehen; eine noch unbestätigte Feier kann nach erneutem Aktivieren wieder erscheinen. Erst **Familiendaten zurücksetzen** entfernt den Sieg samt Medaille und Anzeigezustand des zurückgesetzten Spielstands. Das ist ein umfassender, nicht rückgängig zu machender Familienreset – kein eigener Finale-Neustart.
+
+Reguläre Freischaltungen am Familien-TV zählen bei der zentralen Gewinnerermittlung mit. Die persönliche Feier wird in Web/iOS angezeigt, nicht in einem zusätzlichen TV-Gewinnerfenster. Die TV-Anzeige der Medaille setzt einen passenden aktuellen TV-App-Stand voraus.
+
 ## Grenzen und häufige Fragen
 
 - **Keine Karte verfügbar:** zunächst weitere Punkte verdienen.
@@ -662,6 +708,8 @@ Die Bestenliste vergleicht den Punktefortschritt im gewählten Zeitraum. Wähle 
 Das Ranking eines Zeitraums ist nicht identisch mit dem aktuellen Guthaben. Wer Punkte für Belohnungen ausgibt, verliert dadurch nicht einfach seinen bisher erarbeiteten Gesamtfortschritt.
 
 Eltern können die Kinderansicht der Bestenliste ausblenden und einzelne Mitglieder von der Teilnahme ausschließen. Ausgeschlossene Mitglieder können weiter Aufgaben erledigen und Punkte verdienen.
+
+**Unabhängig vom Legacy-Finale:** Wochen-/Monatsranking, Teilnehmendenauswahl und Bestenlisten-Preise bleiben eigenständig. „Ohne Legacy-Finale“ bedeutet ohne zusätzlichen Gesamtsieger, nicht ohne Bestenliste oder jeglichen Wettbewerb.
 
 ## Preise für die Bestenliste
 
@@ -724,7 +772,7 @@ Google-Termine stammen aus den zugeordneten Google-Kalendern. Titel und zeitlich
 | Bereich | Enthält |
 | --- | --- |
 | Familie & Mitglieder | Mitglieder, Zugänge, Familiencode und Familienreset |
-| Aufgaben & Motivation | Kategorien, Sammelkarten, Bestenliste und Statistik-Einstieg |
+| Aufgaben & Motivation | Kategorien, Sammelkarten, optionales Legacy-Finale, Bestenliste und Statistik-Einstieg |
 | Benachrichtigungen | Push-Themen und Kinder-Ruhezeiten |
 | App & Verbindungen | Sprache, Familienzeitzone, Google Kalender, Familien-TV |
 | Konto & Sicherheit | Paket, Testphase, eigene Anmeldedaten, Eltern-PIN und Login-Konto löschen |
@@ -752,6 +800,8 @@ Die Bestätigung nennt unter anderem Aufgaben, Belohnungsanfragen, Punkte, freig
 
 Du musst zur Bestätigung den angezeigten Familiennamen eingeben. Lies die gesamte Liste, bevor du bestätigst. Ein solcher Reset ist nicht rückgängig zu machen. Termine bei Google selbst werden dadurch nicht gelöscht.
 
+Auch ein gespeicherter **Legacy-Finale-Sieg**, der gewonnene Hauptpreis und die Profilmedaille gehören zum zurückgesetzten Spielstand. Zum bloßen Ausschalten des Finales verwende stattdessen dessen Winner-Schalter; dieser löscht keinen Sieg.
+
 ## Aufgaben & Motivation
 
 ### Kategorienamen anpassen
@@ -761,6 +811,26 @@ Trage eigene Namen für **Haushalt**, **Schule & Lernen**, **Körperpflege** und
 ### Avatare & Sammelkarten
 
 Der Regler **Punkte pro Sammelkarte** reicht von 40 bis 80 in Fünferschritten. Niedrigere Werte geben schneller neue Karten, höhere verteilen die Entdeckungen über mehr verdiente Punkte. Die neue Einstellung wird nach Abschluss der Regleränderung gespeichert.
+
+### Legacy-Finale einrichten
+
+1. Öffne als berechtigtes Elternkonto **Familieneinstellungen → Aufgaben & Motivation**.
+2. Suche den Abschnitt **Legacy-Finale**.
+3. Schalte **Winner-Modus** nach eurer Absprache an oder aus.
+4. Bei eingeschaltetem Modus kannst du unter **Hauptpreis** einen mehrzeiligen Preistext mit höchstens **140 Zeichen** eintragen, zum Beispiel „Ein Tag im Freizeitpark“. Das Feld darf leer bleiben; auch ohne Preis funktioniert das Finale vollständig.
+5. Wähle **Speichern** und prüfe die Bestätigung **Legacy-Finale gespeichert**.
+
+![Legacy-Finale in Aufgaben & Motivation, eingeschaltet und bereits gespeichert. Der Hauptpreis ist ein synthetisches Beispiel.](images/legacy-finale/settings.png)
+
+Nur berechtigte Elternkonten dürfen die familienweite Einstellung ändern. Falls die App auf bereits vollständige Sammlungen hinweist, lies den Hinweis vor **Trotzdem aktivieren**: Diese Profile gewinnen nicht nachträglich, ihre Fortschritte werden aber nicht gelöscht. **Abbrechen** lässt die Aktivierung ungespeichert.
+
+Im Free-Tarif ist die Zahl freischaltbarer Skins begrenzt; auch eine Testphase hebt die Skin-Grenze nicht automatisch auf. Der Winner-Modus umgeht diese Grenzen nicht.
+
+Nach einem Sieg zeigt derselbe Abschnitt **Gewonnen von …**, das Datum und gegebenenfalls den damals gewonnenen Hauptpreis. Eine spätere Änderung des Preisfelds überschreibt diesen gespeicherten Gewinn nicht.
+
+![Gespeichertes Ergebnis in den Finale-Einstellungen. Beispielgewinnerin Mila und Hauptpreis sind frei erfunden.](images/legacy-finale/result.png)
+
+**An/Aus ist kein Rundenreset.** Sieg und Medaille bleiben bestehen. Zum umfassenden Familienreset siehe **Familie & Mitglieder → Familiendaten zurücksetzen**; die Spiel- und Bestätigungsregeln erklärt Kapitel 13.
 
 ### Bestenlisten-Einstellungen
 
@@ -1218,6 +1288,7 @@ Keine Passwörter, PINs, gültigen Verknüpfungscodes oder privaten Kalenderinha
 | Eine Belohnung als erfüllt markieren | Elternboard → Belohnungen |
 | Eine Abstimmung erstellen | Familienziele → Erstellen-Auswahl → Abstimmung |
 | Einen Skin wechseln | Profilmenü → Charakter-Skins |
+| Legacy-Finale oder Hauptpreis einstellen | Einstellungen → Aufgaben & Motivation → Legacy-Finale |
 | Bestenliste ausblenden | Einstellungen → Aufgaben & Motivation → Bestenlisten-Einstellungen |
 | Die Familienzeitzone ändern | Einstellungen → App & Verbindungen → Sprache & Zeit |
 | Google Kalender einrichten | Einstellungen → App & Verbindungen → Verbindungen → Google Kalender |
@@ -1239,6 +1310,7 @@ Keine Passwörter, PINs, gültigen Verknüpfungscodes oder privaten Kalenderinha
 | Einlösung abbrechen | Konkreten Kauf stornieren und Punkte zurückerstatten |
 | Google-Verbindung trennen | Import beenden und verknüpfte Aufgaben archivieren; Google-Termine bleiben |
 | Aufgabe zurücksetzen | Erledigungen und Zähler dieser Aufgabe zurücksetzen |
+| Winner-Modus an-/ausschalten | Finale aktivieren/pausieren; vorhandenen Sieg und Medaille behalten, keine neue Runde |
 | Familiendaten zurücksetzen | Umfassenden Neustart gemäß Bestätigungsdialog ausführen |
 | Login-Konto löschen | Eigenen Anmeldezugang dauerhaft entfernen |
 | Abo kündigen | Verlängerung beim jeweiligen Zahlungsanbieter beenden |
