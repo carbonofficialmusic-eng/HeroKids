@@ -8,3 +8,9 @@ Gewünschte Fachregel: Ein optionaler familienweiter Winner-Modus mit optionalem
 **Why:** Der Nutzer versteht Little Champs ausdrücklich als Spiel und möchte einen optionalen abschließenden Gewinn, ohne die bestehende Sammlung mit bloßem Punktestand zu verwechseln.
 
 **How to apply:** Dies ist eine gewünschte Erweiterung, keine Aussage über bereits umgesetzte Funktionalität. Eine Aufgabengenehmigung allein reicht nicht, wenn anschließend erst eine Sammelkarte entdeckt werden muss. Vorgeschlagene Grundeinstellungen, Einstiegsauswahl und Randregeln erst nach Zustimmung als beschlossene Regeln behandeln.
+
+Der ausgeschaltete Winner-Modus bedeutet nicht „ohne Wettbewerb“: Die Bestenliste bleibt unabhängig davon Bestandteil des Spiels und behält ihre eigenen Einstellungen.
+
+**Why:** Der Nutzer hat die Formulierung „ganz ohne Wettbewerb“ ausdrücklich korrigiert, weil auch ohne Legacy-Gesamtsieger weiterhin etwas Wettbewerb durch das Leaderboard besteht.
+
+**How to apply:** Einstieg und Hilfetexte auf „mit/ohne Legacy-Finale“ beziehungsweise „ohne zusätzlichen Gesamtsieger“ begrenzen, nicht auf die Abschaffung jeglichen Wettbewerbs.
