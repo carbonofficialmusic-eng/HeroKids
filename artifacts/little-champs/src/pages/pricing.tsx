@@ -35,6 +35,16 @@ export default function Pricing() {
   const [billingCycle, setBillingCycle] = useState<BillingCycle>("monthly");
   const [processingTier, setProcessingTier] = useState<string | null>(null);
   const [processingStep, setProcessingStep] = useState<string>("");
+  const manageSubscriptionMutation = useMutation({
+    mutationFn: openStripeSubscriptionManagement,
+    onError: (error: Error) => {
+      toast({
+        title: t("errors.somethingWrong"),
+        description: error.message || t("settings.errorManageSubscription"),
+        variant: "destructive",
+      });
+    },
+  });
 
   // RevenueCat state (iOS only) — keyed by product identifier
   const [rcProducts, setRcProducts] = useState<Record<string, any> | null>(null);
@@ -731,12 +741,14 @@ export default function Pricing() {
                           if (isNativePlatform()) {
                             window.open("itms-apps://apps.apple.com/account/subscriptions", "_system");
                           } else {
-                            window.location.href = "/settings";
+                            manageSubscriptionMutation.mutate();
                           }
                         }}
+                        disabled={manageSubscriptionMutation.isPending}
                         className="w-full mt-1 py-2 text-sm text-muted-foreground hover:text-destructive border border-dashed border-muted-foreground/30 hover:border-destructive/50 rounded-lg transition-colors"
                         data-testid={`button-cancel-${tier.id}`}
                       >
+                        {manageSubscriptionMutation.isPending && <Loader2 className="inline-block w-4 h-4 mr-2 animate-spin" />}
                         {t("pricing.cancelSubscription")}
                         {isNativePlatform() && (
                           <span className="block text-xs opacity-60 mt-0.5">
