@@ -945,6 +945,7 @@ export default function Settings() {
 
           {activeSection === "motivation" && (
             <>
+              <LegacyFinaleSettings />
               <SettingsGroup title={t('settings.categoryNamesTitle')} description={t('settings.categoryNamesDesc')} icon={Tag} testId="group-categories">
                 <div className="px-4 py-3.5 space-y-3">
                   {(
@@ -1143,7 +1144,6 @@ export default function Settings() {
                 </span>
                 <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
               </button>
-              <LegacyFinaleSettings />
             </>
           )}
 
