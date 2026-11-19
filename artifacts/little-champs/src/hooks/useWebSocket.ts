@@ -155,8 +155,14 @@ export function useWebSocket(familyName: string | null, mobileToken?: string, op
               queryClient.invalidateQueries({ queryKey: ["/api/skins"] });
               break;
 
+            case "legacy-finale-changed":
+            case "legacy_finale_changed":
+              queryClient.invalidateQueries({ queryKey: ["/api/legacy-finale"] });
+              break;
+
             case "skin_discovered":
               // Invalidate skins and family members (for star discovery updates)
+              queryClient.invalidateQueries({ queryKey: ["/api/legacy-finale"] });
               queryClient.invalidateQueries({ queryKey: ["/api/skins"] });
               queryClient.invalidateQueries({ queryKey: ["/api/family-members"] });
               queryClient.invalidateQueries({ queryKey: ["/api/family-members/current"] });

@@ -2025,5 +2025,50 @@
       "unauthorized": "もう一度ログインしてください。"
     },
     "noOpenPolls": "現在受付中の投票はありません。"
+  },
+  "legacyFinale": {
+    "sectionTitle": "レガシー・フィナーレ",
+    "sectionDesc": "12体のレガシーキャラクターのための任意の家族フィナーレ。",
+    "switchLabel": "ウィナーモード",
+    "switchDesc": "12体のLittle Champsレガシーを最初にすべて解放した人が優勝です。",
+    "prizeLabel": "メイン賞品",
+    "prizePlaceholder": "例：遊園地で過ごす1日",
+    "prizeAfterWin": "すでに獲得された賞品はそのまま保存されます。",
+    "save": "保存",
+    "saved": "レガシー・フィナーレを保存しました",
+    "saveError": "設定を保存できませんでした。",
+    "loadError": "レガシー・フィナーレを読み込めませんでした。",
+    "retry": "再試行",
+    "parentOnly": "この設定は保護者のみ変更できます。",
+    "skinAccessLimited": "Freeプランでは解放できるスキンの数に上限があります。そのため12体のレガシー集めに時間がかかることがありますが、このモードは上限を変更しません。",
+    "existingTitle": "すでにコンプリート済みのコレクション",
+    "existingComplete": "{{names}} はすでに12体のレガシーをすべて持っています。以前のコレクションはさかのぼって優勝にはならず、何もリセットされません。",
+    "confirmEnable": "それでも有効にする",
+    "settingsWinner": "優勝：{{name}}",
+    "settingsWonAt": "{{date}}",
+    "medalAlt": "レガシー・フィナーレ優勝者",
+    "intro": {
+      "title": "レガシー・フィナーレで遊びますか？",
+      "body": "12体のレガシーキャラクター集めを、家族の優勝者1人でお祝いするかどうか決めてください。ランキングには影響しません。",
+      "withTitle": "レガシー・フィナーレあり",
+      "withDesc": "12体のレガシーキャラクターを最初に解放した人が優勝。メイン賞品を設定できます。",
+      "withoutTitle": "レガシー・フィナーレなし",
+      "withoutDesc": "レガシーキャラクター集めはそのまま続きます。総合優勝者はありません。",
+      "hint": "この選択は後から家族設定で変更できます。",
+      "save": "選択を保存",
+      "later": "あとで決める"
+    },
+    "winner": {
+      "kicker": "LITTLE CHAMPS LEGACY",
+      "title": "優勝おめでとう！",
+      "greeting": "よくやったね、{{name}}！",
+      "progress": "レガシー解放",
+      "body": "家族で最初に12体のLittle Champsレガシーをすべて解放しました。",
+      "prizeLabel": "あなたのメイン賞品",
+      "cta": "やったー！",
+      "footer": "冒険はまだまだ続くよ。",
+      "ackError": "うまくいきませんでした。もう一度試してね。",
+      "saving": "保存中"
+    }
   }
 }

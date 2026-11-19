@@ -2025,5 +2025,50 @@
       "unauthorized": "Reconnecte-toi."
     },
     "noOpenPolls": "Aucun sondage ouvert pour le moment."
+  },
+  "legacyFinale": {
+    "sectionTitle": "Finale Legacy",
+    "sectionDesc": "Finale familiale facultative pour les 12 personnages Legacy.",
+    "switchLabel": "Mode gagnant",
+    "switchDesc": "Le premier à débloquer les 12 Little Champs Legacy gagne.",
+    "prizeLabel": "Grand prix",
+    "prizePlaceholder": "Par exemple : une journée au parc d'attractions",
+    "prizeAfterWin": "Le prix déjà gagné reste enregistré tel quel.",
+    "save": "Enregistrer",
+    "saved": "Finale Legacy enregistrée",
+    "saveError": "Le réglage n'a pas pu être enregistré.",
+    "loadError": "Impossible de charger la Finale Legacy.",
+    "retry": "Réessayer",
+    "parentOnly": "Seuls les parents peuvent modifier ce réglage.",
+    "skinAccessLimited": "Avec l'offre Free, le nombre de skins débloquables est limité. Cela peut ralentir la collecte des 12 Legacy ; ce mode n'y change rien.",
+    "existingTitle": "Collections déjà complètes",
+    "existingComplete": "{{names}} possède déjà les 12 Legacy. Les collections antérieures ne gagnent pas rétroactivement ; rien n'est réinitialisé.",
+    "confirmEnable": "Activer quand même",
+    "settingsWinner": "Gagné par {{name}}",
+    "settingsWonAt": "Le {{date}}",
+    "medalAlt": "Gagnant de la Finale Legacy",
+    "intro": {
+      "title": "Voulez-vous jouer avec une Finale Legacy ?",
+      "body": "Décidez si la collecte des 12 personnages Legacy sera aussi célébrée par un gagnant commun. Votre classement reste inchangé.",
+      "withTitle": "Avec Finale Legacy",
+      "withDesc": "Le premier à débloquer les 12 personnages Legacy gagne. Vous pouvez fixer un grand prix.",
+      "withoutTitle": "Sans Finale Legacy",
+      "withoutDesc": "Vous continuez à collectionner les personnages Legacy – sans gagnant général supplémentaire.",
+      "hint": "Vous pourrez modifier ce choix plus tard dans les réglages de la famille.",
+      "save": "Enregistrer le choix",
+      "later": "Décider plus tard"
+    },
+    "winner": {
+      "kicker": "LITTLE CHAMPS LEGACY",
+      "title": "Tu as gagné !",
+      "greeting": "Bravo, {{name}} !",
+      "progress": "Legacy débloqués",
+      "body": "Tu es le premier membre de la famille à débloquer les 12 Little Champs Legacy.",
+      "prizeLabel": "TON GRAND PRIX",
+      "cta": "Youpiii !",
+      "footer": "Tes aventures continuent.",
+      "ackError": "Ça n'a pas marché. Réessaie, s'il te plaît.",
+      "saving": "Enregistrement"
+    }
   }
 }

@@ -2,6 +2,7 @@ import {
   users,
   authRateLimits,
   families,
+  legacyFinales,
   familyMembers,
   tasks,
   taskAssignments,
@@ -778,8 +779,11 @@ export class DatabaseStorage implements IStorage {
     const normalizedFamilyData = categoryNames === undefined
       ? familyDataWithoutCategoryNames
       : { ...familyDataWithoutCategoryNames, categoryNames };
-    const [family] = await db.insert(families).values(normalizedFamilyData).returning();
-    return family;
+    return db.transaction(async tx => {
+      const [family] = await tx.insert(families).values(normalizedFamilyData).returning();
+      await tx.insert(legacyFinales).values({ familyName: family.familyName, decisionPending: true });
+      return family;
+    });
   }
 
   async updateFamilyTier(
@@ -4109,6 +4113,11 @@ export class DatabaseStorage implements IStorage {
       await tx.select({ familyName: families.familyName }).from(families)
         .where(eq(families.familyName, familyName)).for("update");
       await tx.delete(familyPolls).where(eq(familyPolls.familyName, familyName));
+      // Keep the family's chosen mode/prize, but start a fresh game state.
+      await tx.update(legacyFinales).set({
+        winnerEventId: null, winnerMemberId: null, winnerDisplayName: null,
+        wonAt: null, winnerPrize: null, acknowledgedAt: null, excludedMemberIds: [],
+      }).where(eq(legacyFinales.familyName, familyName));
       const members = await tx
         .select()
         .from(familyMembers)

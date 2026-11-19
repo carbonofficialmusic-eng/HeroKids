@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { WinnerAvatar } from "@/components/legacy-finale/legacy-winner-medal";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   AlertDialog,
@@ -2409,12 +2410,14 @@ export default function KidDashboard() {
         <div className="container mx-auto max-w-7xl h-full flex items-center justify-between gap-4" style={{ paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
           <div className="flex items-center gap-3 flex-1 min-w-0">
             <div className="flex-shrink-0" data-testid="avatar-header-kid">
-              <Avatar className="h-10 w-10 header-avatar" style={{ borderWidth: "3px", borderStyle: "solid", borderColor: member.color }}>
-                <AvatarImage src={getAvatarUrl(member.activeSkinId, member.avatarUrl, member.useCustomAvatar, member.updatedAt)} />
-                <AvatarFallback style={{ backgroundColor: member.color }} className="text-white">
-                  {member.displayName[0]}
-                </AvatarFallback>
-              </Avatar>
+              <WinnerAvatar memberId={member.id}>
+                <Avatar className="h-10 w-10 header-avatar" style={{ borderWidth: "3px", borderStyle: "solid", borderColor: member.color }}>
+                  <AvatarImage src={getAvatarUrl(member.activeSkinId, member.avatarUrl, member.useCustomAvatar, member.updatedAt)} />
+                  <AvatarFallback style={{ backgroundColor: member.color }} className="text-white">
+                    {member.displayName[0]}
+                  </AvatarFallback>
+                </Avatar>
+              </WinnerAvatar>
             </div>
             <div className="min-w-0">
               <div className="text-sm text-muted-foreground truncate hidden sm:block header-secondary-text">{member.familyName}</div>
@@ -2502,12 +2505,14 @@ export default function KidDashboard() {
                   className="flex-shrink-0 rounded-full cursor-pointer hover-elevate"
                   data-testid="button-avatar-profile-large-kid"
                 >
-                  <Avatar className="h-20 w-20 shadow-lg" style={{ borderWidth: "4px", borderStyle: "solid", borderColor: member.color }}>
-                    <AvatarImage src={getAvatarUrl(member.activeSkinId, member.avatarUrl, member.useCustomAvatar, member.updatedAt)} />
-                    <AvatarFallback style={{ backgroundColor: member.color }} className="text-3xl font-bold text-white">
-                      {member.displayName[0]}
-                    </AvatarFallback>
-                  </Avatar>
+                  <WinnerAvatar memberId={member.id}>
+                    <Avatar className="h-20 w-20 shadow-lg" style={{ borderWidth: "4px", borderStyle: "solid", borderColor: member.color }}>
+                      <AvatarImage src={getAvatarUrl(member.activeSkinId, member.avatarUrl, member.useCustomAvatar, member.updatedAt)} />
+                      <AvatarFallback style={{ backgroundColor: member.color }} className="text-3xl font-bold text-white">
+                        {member.displayName[0]}
+                      </AvatarFallback>
+                    </Avatar>
+                  </WinnerAvatar>
                 </button>
                 {streak > 0 && (
                   <div className="flex items-center gap-2">

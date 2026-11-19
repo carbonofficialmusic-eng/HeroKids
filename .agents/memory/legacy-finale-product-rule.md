@@ -1,13 +1,13 @@
 ---
-name: Gewünschtes optionales Legacy-Finale
-description: Produktziel für den optionalen Gewinner-Modus; nicht mit einer bereits vorhandenen Funktion verwechseln.
+name: Optionales Legacy-Finale
+description: Freigegebene Produktregeln für Gewinner-Modus, Einstiegsauswahl und dauerhafte Siegermedaille.
 ---
 
-Gewünschte Fachregel: Ein optionaler familienweiter Winner-Modus mit optionalem finalem Preis. Gewinner ist, wer zuerst alle zwölf Little-Champs-Legacy-Figuren regulär freigespielt hat. Die persönliche Gewinnermeldung soll nach dem bestätigten entscheidenden Fortschritt erscheinen oder im Gewinnerprofil beim nächsten Öffnen nachgeholt werden.
+Freigegebene Fachregel: Ein optionaler familienweiter Winner-Modus mit optionalem finalem Preis. Gewinner ist, wer zuerst alle zwölf Little-Champs-Legacy-Figuren regulär freigespielt hat. Die persönliche Gewinnermeldung erscheint nach dem bestätigten entscheidenden Fortschritt oder wird im Gewinnerprofil beim nächsten Öffnen nachgeholt.
 
 **Why:** Der Nutzer versteht Little Champs ausdrücklich als Spiel und möchte einen optionalen abschließenden Gewinn, ohne die bestehende Sammlung mit bloßem Punktestand zu verwechseln.
 
-**How to apply:** Dies ist eine gewünschte Erweiterung, keine Aussage über bereits umgesetzte Funktionalität. Eine Aufgabengenehmigung allein reicht nicht, wenn anschließend erst eine Sammelkarte entdeckt werden muss. Vorgeschlagene Grundeinstellungen, Einstiegsauswahl und Randregeln erst nach Zustimmung als beschlossene Regeln behandeln.
+**How to apply:** Eine Aufgabengenehmigung allein reicht nicht, wenn anschließend erst eine Sammelkarte entdeckt werden muss. Der Nutzer hat am 19.11.2026 den Plan zur Umsetzung freigegeben: zunächst Aus; neue Familien wählen einmal freiwillig nach Starter und Tour; bestehende Familien erhalten keinen zusätzlichen Startdialog. Alle regulär sammelnden aktiven Mitglieder einschließlich Eltern nehmen unabhängig von der Bestenliste teil.
 
 Der ausgeschaltete Winner-Modus bedeutet nicht „ohne Wettbewerb“: Die Bestenliste bleibt unabhängig davon Bestandteil des Spiels und behält ihre eigenen Einstellungen.
 
@@ -19,4 +19,4 @@ Ab Gewinn soll beim Sieger eine kleine goldene Sternmedaille mit türkisfarbenem
 
 **Why:** Der Nutzer möchte neben der persönlichen Feier eine erkennbare Siegerauszeichnung für die ganze Familie und hat dafür das konkrete Medaillenmotiv geliefert.
 
-**How to apply:** Als profilgebundenes Abzeichen planen, nicht in Avatar oder Skin einarbeiten; die Anzeige darf nicht erst vom Schließen der persönlichen Feier abhängen.
+**How to apply:** Als profilgebundenes Abzeichen verwenden, nicht in Avatar oder Skin einarbeiten; die Anzeige darf nicht erst vom Schließen der persönlichen Feier abhängen. An/Aus startet keine neue Runde und entfernt keine verdiente Medaille. Nur der gemeinsame Familien-Spielstandsreset setzt auch den Sieg zurück. TV-Unlocks zählen, die erste persönliche Feier bleibt Web/iOS vorbehalten.

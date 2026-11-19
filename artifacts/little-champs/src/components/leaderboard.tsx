@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { WinnerAvatar } from "@/components/legacy-finale/legacy-winner-medal";
 import { Trophy, Medal, Award, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { FamilyMember } from "@shared/schema";
@@ -25,10 +26,12 @@ export function Leaderboard({ members, period = "week", weeklyPrize, monthlyPriz
   const title = period === "week" ? t("leaderboard.thisWeeksLeaderboard") : period === "month" ? t("leaderboard.thisMonthsLeaderboard") : t("leaderboard.allTimeLeaderboard");
 
   const avatar = (m: FamilyMember, size: string) => (
-    <Avatar className={`${size} lc-podium-avatar`} style={{ borderColor: m.color }}>
-      <AvatarImage src={getAvatarUrl(m.activeSkinId, m.avatarUrl, m.useCustomAvatar, m.updatedAt)} />
-      <AvatarFallback style={{ backgroundColor: m.color }} className="text-white font-bold">{m.displayName[0]}</AvatarFallback>
-    </Avatar>
+    <WinnerAvatar memberId={m.id}>
+      <Avatar className={`${size} lc-podium-avatar`} style={{ borderColor: m.color }}>
+        <AvatarImage src={getAvatarUrl(m.activeSkinId, m.avatarUrl, m.useCustomAvatar, m.updatedAt)} />
+        <AvatarFallback style={{ backgroundColor: m.color }} className="text-white font-bold">{m.displayName[0]}</AvatarFallback>
+      </Avatar>
+    </WinnerAvatar>
   );
 
   const podiumPerson = (m: FamilyMember, rank: 1 | 2 | 3) => (

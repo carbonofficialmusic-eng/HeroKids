@@ -20,12 +20,16 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AcknowledgeLegacyFinale200,
   FamilyPollActionResult,
   FamilyPollIdentity,
   FamilyPollInput,
   FamilyPollView,
   FamilyPollVoteInput,
-  HealthStatus
+  HealthStatus,
+  LegacyFinaleAcknowledgement,
+  LegacyFinaleConfiguration,
+  LegacyFinaleView
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -54,6 +58,259 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   }
   return result;
 };
+
+export const getGetLegacyFinaleUrl = () => {
+
+
+
+
+  return `/api/legacy-finale`
+}
+
+/**
+ * @summary Read the active family's optional Legacy finale
+ */
+export const getLegacyFinale = async ( options?: Parameters<typeof customFetch>[1]): Promise<LegacyFinaleView> => {
+
+  return customFetch<LegacyFinaleView>(getGetLegacyFinaleUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLegacyFinaleQueryKey = () => {
+    return [
+    `/api/legacy-finale`
+    ] as const;
+    }
+
+
+export const getGetLegacyFinaleQueryOptions = <TData = Awaited<ReturnType<typeof getLegacyFinale>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLegacyFinale>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLegacyFinaleQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLegacyFinale>>> = ({ signal }) => getLegacyFinale({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLegacyFinale>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetLegacyFinaleQueryResult = NonNullable<Awaited<ReturnType<typeof getLegacyFinale>>>
+export type GetLegacyFinaleQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Read the active family's optional Legacy finale
+ */
+
+export function useGetLegacyFinale<TData = Awaited<ReturnType<typeof getLegacyFinale>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getLegacyFinale>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetLegacyFinaleQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getConfigureLegacyFinaleUrl = () => {
+
+
+
+
+  return `/api/legacy-finale`
+}
+
+/**
+ * @summary Configure the finale as the real selected parent
+ */
+export const configureLegacyFinale = async (legacyFinaleConfiguration: LegacyFinaleConfiguration, options?: Parameters<typeof customFetch>[1]): Promise<LegacyFinaleView> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<LegacyFinaleView>(getConfigureLegacyFinaleUrl(),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(legacyFinaleConfiguration)
+  }
+);}
+
+
+
+
+
+export const getConfigureLegacyFinaleMutationKey = () => ['configureLegacyFinale'] as const;
+
+export const getConfigureLegacyFinaleMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof configureLegacyFinale>>, TError,ConfigureLegacyFinaleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof configureLegacyFinale>>, TError,ConfigureLegacyFinaleMutationVariables, TContext> => {
+
+const mutationKey = getConfigureLegacyFinaleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof configureLegacyFinale>>, ConfigureLegacyFinaleMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  configureLegacyFinale(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ConfigureLegacyFinaleMutationResult = NonNullable<Awaited<ReturnType<typeof configureLegacyFinale>>>
+    export type ConfigureLegacyFinaleMutationBody = BodyType<LegacyFinaleConfiguration>
+    export type ConfigureLegacyFinaleMutationError = ErrorType<void>
+    export type ConfigureLegacyFinaleMutationVariables = {data: BodyType<LegacyFinaleConfiguration>}
+
+    /**
+ * @summary Configure the finale as the real selected parent
+ */
+export const useConfigureLegacyFinale = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof configureLegacyFinale>>, TError,ConfigureLegacyFinaleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof configureLegacyFinale>>,
+        TError,
+        ConfigureLegacyFinaleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getConfigureLegacyFinaleMutationOptions(options));
+    }
+
+export const getAcknowledgeLegacyFinaleUrl = () => {
+
+
+
+
+  return `/api/legacy-finale/ack`
+}
+
+/**
+ * @summary Acknowledge the winner's own celebration across devices
+ */
+export const acknowledgeLegacyFinale = async (legacyFinaleAcknowledgement: LegacyFinaleAcknowledgement, options?: Parameters<typeof customFetch>[1]): Promise<AcknowledgeLegacyFinale200> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<AcknowledgeLegacyFinale200>(getAcknowledgeLegacyFinaleUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(legacyFinaleAcknowledgement)
+  }
+);}
+
+
+
+
+
+export const getAcknowledgeLegacyFinaleMutationKey = () => ['acknowledgeLegacyFinale'] as const;
+
+export const getAcknowledgeLegacyFinaleMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof acknowledgeLegacyFinale>>, TError,AcknowledgeLegacyFinaleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof acknowledgeLegacyFinale>>, TError,AcknowledgeLegacyFinaleMutationVariables, TContext> => {
+
+const mutationKey = getAcknowledgeLegacyFinaleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof acknowledgeLegacyFinale>>, AcknowledgeLegacyFinaleMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  acknowledgeLegacyFinale(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AcknowledgeLegacyFinaleMutationResult = NonNullable<Awaited<ReturnType<typeof acknowledgeLegacyFinale>>>
+    export type AcknowledgeLegacyFinaleMutationBody = BodyType<LegacyFinaleAcknowledgement>
+    export type AcknowledgeLegacyFinaleMutationError = ErrorType<unknown>
+    export type AcknowledgeLegacyFinaleMutationVariables = {data: BodyType<LegacyFinaleAcknowledgement>}
+
+    /**
+ * @summary Acknowledge the winner's own celebration across devices
+ */
+export const useAcknowledgeLegacyFinale = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof acknowledgeLegacyFinale>>, TError,AcknowledgeLegacyFinaleMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof acknowledgeLegacyFinale>>,
+        TError,
+        AcknowledgeLegacyFinaleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAcknowledgeLegacyFinaleMutationOptions(options));
+    }
 
 export const getListFamilyPollsUrl = () => {
 
@@ -125,6 +382,13 @@ export function useListFamilyPolls<TData = Awaited<ReturnType<typeof listFamilyP
 
   return withQueryKey(query, queryOptions.queryKey);
 }
+
+
+
+
+
+
+
 export const getCreateFamilyPollUrl = () => {
 
 
@@ -521,3 +785,10 @@ export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, 
 
   return withQueryKey(query, queryOptions.queryKey);
 }
+
+
+
+
+
+
+

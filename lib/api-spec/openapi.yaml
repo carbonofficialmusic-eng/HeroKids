@@ -11,6 +11,51 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /legacy-finale:
+    get:
+      operationId: getLegacyFinale
+      summary: Read the active family's optional Legacy finale
+      responses:
+        "200":
+          description: Family state; reading never creates a winner
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LegacyFinaleView" }
+    put:
+      operationId: configureLegacyFinale
+      summary: Configure the finale as the real selected parent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LegacyFinaleConfiguration" }
+      responses:
+        "200":
+          description: Updated state
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LegacyFinaleView" }
+        "409":
+          description: Already complete profiles require explicit acknowledgement
+  /legacy-finale/ack:
+    post:
+      operationId: acknowledgeLegacyFinale
+      summary: Acknowledge the winner's own celebration across devices
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LegacyFinaleAcknowledgement" }
+      responses:
+        "200":
+          description: Acknowledged, including an idempotent retry
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean }
   /family-polls:
     parameters:
       - $ref: "#/components/parameters/PollMember"
@@ -110,6 +155,47 @@ components:
       required: true
       schema: { type: string }
   schemas:
+    LegacyFinaleConfiguration:
+      type: object
+      required: [enabled, prize]
+      additionalProperties: false
+      properties:
+        enabled: { type: boolean }
+        prize: { type: string, maxLength: 140 }
+        confirmExisting: { type: boolean }
+    LegacyFinaleAcknowledgement:
+      type: object
+      required: [eventId]
+      additionalProperties: false
+      properties:
+        eventId: { type: string, format: uuid }
+    LegacyFinaleView:
+      type: object
+      required: [enabled, prize, decisionPending, canManage, currentMemberId, winner, completedMemberNames, skinAccessLimited]
+      properties:
+        enabled: { type: boolean }
+        prize: { type: string }
+        decisionPending: { type: boolean }
+        canManage: { type: boolean }
+        currentMemberId: { type: string }
+        completedMemberNames:
+          type: array
+          items: { type: string }
+        skinAccessLimited: { type: boolean }
+        winner:
+          anyOf:
+            - type: "null"
+            - type: object
+              required: [eventId, memberId, displayName, wonAt, prize, acknowledgedAt]
+              properties:
+                eventId: { type: string }
+                memberId: { type: string }
+                displayName: { type: string }
+                wonAt: { type: string, format: date-time }
+                prize: { type: string }
+                acknowledgedAt:
+                  type: [string, "null"]
+                  format: date-time
     FamilyPollInput:
       type: object
       additionalProperties: false

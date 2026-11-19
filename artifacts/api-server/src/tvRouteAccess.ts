@@ -13,6 +13,7 @@ const exactTvRoutes: Record<string, ReadonlySet<string>> = {
     "/api/families/current",
     "/api/appointments",
     "/api/family-goals",
+    "/api/legacy-finale",
   ]),
 };
 

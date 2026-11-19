@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { WinnerAvatar } from "@/components/legacy-finale/legacy-winner-medal";
 import { Check, User, Lock } from "lucide-react";
 import type { FamilyMember, Family } from "@shared/schema";
 import { getAvatarUrl } from "@/lib/skins";
@@ -93,12 +94,14 @@ export function SwitchMemberDialog({
                   }`}
                   data-testid={`button-select-member-${member.id}`}
                 >
-                  <Avatar className="h-10 w-10" style={{ borderWidth: "3px", borderStyle: "solid", borderColor: member.color }}>
-                    <AvatarImage src={getAvatarUrl(member.activeSkinId, member.avatarUrl, member.useCustomAvatar, member.updatedAt)} alt={member.displayName} />
-                    <AvatarFallback style={{ backgroundColor: member.color }}>
-                      <User className="h-5 w-5" />
-                    </AvatarFallback>
-                  </Avatar>
+                  <WinnerAvatar memberId={member.id}>
+                    <Avatar className="h-10 w-10" style={{ borderWidth: "3px", borderStyle: "solid", borderColor: member.color }}>
+                      <AvatarImage src={getAvatarUrl(member.activeSkinId, member.avatarUrl, member.useCustomAvatar, member.updatedAt)} alt={member.displayName} />
+                      <AvatarFallback style={{ backgroundColor: member.color }}>
+                        <User className="h-5 w-5" />
+                      </AvatarFallback>
+                    </Avatar>
+                  </WinnerAvatar>
                   
                   <div className="flex-1 text-left">
                     <div className={`font-medium flex items-center gap-2 ${member.isPaused ? "line-through text-muted-foreground" : ""}`}>

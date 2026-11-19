@@ -19,6 +19,7 @@ export interface TvMember {
 }
 export interface TvSession {
   authenticated: boolean;
+  winnerMemberId?: string | null;
   language?: string;
   familyName?: string;
   selectedMemberId?: string | null;

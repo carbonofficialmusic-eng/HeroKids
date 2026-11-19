@@ -2058,5 +2058,50 @@
       "unauthorized": "Logga in igen."
     },
     "noOpenPolls": "Inga öppna omröstningar just nu."
+  },
+  "legacyFinale": {
+    "sectionTitle": "Legacy-final",
+    "sectionDesc": "Valfri familjefinal för de 12 Legacy-figurerna.",
+    "switchLabel": "Vinnarläge",
+    "switchDesc": "Den som först låser upp alla 12 Little Champs Legacy vinner.",
+    "prizeLabel": "Huvudpris",
+    "prizePlaceholder": "Till exempel: En dag på nöjesparken",
+    "prizeAfterWin": "Det redan vunna priset sparas oförändrat.",
+    "save": "Spara",
+    "saved": "Legacy-final sparad",
+    "saveError": "Inställningen kunde inte sparas.",
+    "loadError": "Legacy-finalen kunde inte laddas.",
+    "retry": "Försök igen",
+    "parentOnly": "Bara föräldrar kan ändra den här inställningen.",
+    "skinAccessLimited": "Med Free-planen är antalet skins som kan låsas upp begränsat. Det kan göra det långsammare att samla alla 12 Legacy; läget ändrar inte det.",
+    "existingTitle": "Redan kompletta samlingar",
+    "existingComplete": "{{names}} har redan alla 12 Legacy. Tidigare samlingar vinner inte i efterhand; inget återställs.",
+    "confirmEnable": "Aktivera ändå",
+    "settingsWinner": "Vunnet av {{name}}",
+    "settingsWonAt": "Den {{date}}",
+    "medalAlt": "Legacy-finalens vinnare",
+    "intro": {
+      "title": "Vill ni spela med en Legacy-final?",
+      "body": "Bestäm om insamlingen av de 12 Legacy-figurerna även ska firas med en gemensam vinnare. Er topplista påverkas inte.",
+      "withTitle": "Med Legacy-final",
+      "withDesc": "Den som först låser upp alla 12 Legacy-figurer vinner. Ni kan bestämma ett huvudpris.",
+      "withoutTitle": "Utan Legacy-final",
+      "withoutDesc": "Ni fortsätter samla Legacy-figurer – utan extra totalvinnare.",
+      "hint": "Ni kan ändra beslutet senare i familjeinställningarna.",
+      "save": "Spara val",
+      "later": "Bestäm senare"
+    },
+    "winner": {
+      "kicker": "LITTLE CHAMPS LEGACY",
+      "title": "Du vann!",
+      "greeting": "Bra jobbat, {{name}}!",
+      "progress": "Legacy upplåsta",
+      "body": "Du är den första i familjen som har låst upp alla 12 Little Champs Legacy.",
+      "prizeLabel": "DITT HUVUDPRIS",
+      "cta": "Jippiii!",
+      "footer": "Dina äventyr fortsätter.",
+      "ackError": "Det gick inte. Försök igen.",
+      "saving": "Sparar"
+    }
   }
 }

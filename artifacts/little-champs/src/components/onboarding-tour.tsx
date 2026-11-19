@@ -138,7 +138,7 @@ export function OnboardingTour({ onClose }: OnboardingTourProps) {
   const RADIUS = 14;
 
   return (
-    <div
+    <div data-onboarding-tour=""
       className="fixed inset-0 z-[9999]"
       style={{ fontFamily: "Nunito, sans-serif" }}
     >

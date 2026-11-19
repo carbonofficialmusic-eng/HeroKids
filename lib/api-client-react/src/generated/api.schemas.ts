@@ -5,6 +5,38 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export interface LegacyFinaleConfiguration {
+  enabled: boolean;
+  /** @maxLength 140 */
+  prize: string;
+  confirmExisting?: boolean;
+}
+
+export interface LegacyFinaleAcknowledgement {
+  eventId: string;
+}
+
+export type LegacyFinaleViewWinner = {
+  eventId: string;
+  memberId: string;
+  displayName: string;
+  wonAt: string;
+  prize: string;
+  /** @nullable */
+  acknowledgedAt: string | null;
+} | null;
+
+export interface LegacyFinaleView {
+  enabled: boolean;
+  prize: string;
+  decisionPending: boolean;
+  canManage: boolean;
+  currentMemberId: string;
+  completedMemberNames: string[];
+  skinAccessLimited: boolean;
+  winner: LegacyFinaleViewWinner;
+}
+
 export type FamilyPollInputKind = typeof FamilyPollInputKind[keyof typeof FamilyPollInputKind];
 
 
@@ -112,3 +144,8 @@ export interface HealthStatus {
  * Expected active member; verified against session, never an identity override
  */
 export type PollMemberParameter = string;
+
+export type AcknowledgeLegacyFinale200 = {
+  ok: boolean;
+};
+

@@ -33,6 +33,8 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { WinnerAvatar } from "@/components/legacy-finale/legacy-winner-medal";
+import { LegacyFinaleSettings } from "@/components/legacy-finale/legacy-finale-settings";
 import { Badge } from "@/components/ui/badge";
 import type { FamilyMember, Family } from "@shared/schema";
 import { getAvatarUrl } from "@/lib/skins";
@@ -777,12 +779,14 @@ export default function Settings() {
                         data-testid={`member-item-${familyMember.id}`}
                       >
                         <div className="flex items-center gap-3 min-w-0 flex-1">
-                          <Avatar className={`h-10 w-10 flex-shrink-0 ${isOverLimit ? 'grayscale' : ''}`}>
-                            <AvatarImage src={getAvatarUrl(familyMember.activeSkinId, familyMember.avatarUrl, familyMember.useCustomAvatar, familyMember.updatedAt)} alt={familyMember.displayName} />
-                            <AvatarFallback style={{ backgroundColor: familyMember.color }}>
-                              {familyMember.displayName.slice(0, 2).toUpperCase()}
-                            </AvatarFallback>
-                          </Avatar>
+                          <WinnerAvatar memberId={familyMember.id}>
+                            <Avatar className={`h-10 w-10 flex-shrink-0 ${isOverLimit ? 'grayscale' : ''}`}>
+                              <AvatarImage src={getAvatarUrl(familyMember.activeSkinId, familyMember.avatarUrl, familyMember.useCustomAvatar, familyMember.updatedAt)} alt={familyMember.displayName} />
+                              <AvatarFallback style={{ backgroundColor: familyMember.color }}>
+                                {familyMember.displayName.slice(0, 2).toUpperCase()}
+                              </AvatarFallback>
+                            </Avatar>
+                          </WinnerAvatar>
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
                               <span className="font-medium truncate" data-testid={`member-name-${familyMember.id}`}>
@@ -1047,12 +1051,14 @@ export default function Settings() {
                           data-testid={`leaderboard-exclusion-${familyMember.id}`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <Avatar className="h-8 w-8">
-                              <AvatarImage src={getAvatarUrl(familyMember.activeSkinId, familyMember.avatarUrl, familyMember.useCustomAvatar, familyMember.updatedAt)} alt={familyMember.displayName} />
-                              <AvatarFallback style={{ backgroundColor: familyMember.color }}>
-                                {familyMember.displayName.slice(0, 2).toUpperCase()}
-                              </AvatarFallback>
-                            </Avatar>
+                            <WinnerAvatar memberId={familyMember.id}>
+                              <Avatar className="h-8 w-8">
+                                <AvatarImage src={getAvatarUrl(familyMember.activeSkinId, familyMember.avatarUrl, familyMember.useCustomAvatar, familyMember.updatedAt)} alt={familyMember.displayName} />
+                                <AvatarFallback style={{ backgroundColor: familyMember.color }}>
+                                  {familyMember.displayName.slice(0, 2).toUpperCase()}
+                                </AvatarFallback>
+                              </Avatar>
+                            </WinnerAvatar>
                             <div className="min-w-0">
                               <div className="font-medium text-sm truncate" data-testid={`leaderboard-member-name-${familyMember.id}`}>
                                 {familyMember.displayName}
@@ -1137,6 +1143,7 @@ export default function Settings() {
                 </span>
                 <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
               </button>
+              <LegacyFinaleSettings />
             </>
           )}
 
@@ -1466,12 +1473,14 @@ export default function Settings() {
                               data-testid={`pin-management-${parent.id}`}
                             >
                               <div className="flex items-center gap-3 min-w-0">
-                                <Avatar className="h-10 w-10">
-                                  <AvatarImage src={getAvatarUrl(parent.activeSkinId, parent.avatarUrl, parent.useCustomAvatar)} alt={parent.displayName} />
-                                  <AvatarFallback style={{ backgroundColor: parent.color }}>
-                                    {parent.displayName.slice(0, 2).toUpperCase()}
-                                  </AvatarFallback>
-                                </Avatar>
+                                <WinnerAvatar memberId={parent.id}>
+                                  <Avatar className="h-10 w-10">
+                                    <AvatarImage src={getAvatarUrl(parent.activeSkinId, parent.avatarUrl, parent.useCustomAvatar)} alt={parent.displayName} />
+                                    <AvatarFallback style={{ backgroundColor: parent.color }}>
+                                      {parent.displayName.slice(0, 2).toUpperCase()}
+                                    </AvatarFallback>
+                                  </Avatar>
+                                </WinnerAvatar>
                                 <div className="min-w-0">
                                   <div className="font-medium truncate">{parent.displayName}</div>
                                   <div className="text-sm text-muted-foreground">

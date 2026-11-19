@@ -18,6 +18,8 @@ import { BackgroundLayerContext } from "@/components/background-layer";
 import Dashboard from "@/pages/dashboard";
 import AutoRedirect from "@/pages/auto-redirect";
 import { AppLoadingScreen } from "@/components/app-loading-screen";
+import { LegacyFinaleHost } from "@/components/legacy-finale/legacy-finale-host";
+import { LegacyFinaleProvider } from "@/hooks/useLegacyFinale";
 
 // Keep the parent dashboard and initial redirect in the bundled app entry.
 // Only secondary routes load on demand; the first dashboard must not suspend.
@@ -589,6 +591,7 @@ function Router() {
   }
 
   return (
+    <LegacyFinaleProvider>
     <BackgroundWrapper>
       <Switch>
         <Route path="/" component={AutoRedirect} />
@@ -650,7 +653,9 @@ function Router() {
         </Route>
         <Route component={NotFound} />
       </Switch>
+      <LegacyFinaleHost />
     </BackgroundWrapper>
+    </LegacyFinaleProvider>
   );
 }
 

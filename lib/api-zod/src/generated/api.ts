@@ -9,6 +9,72 @@ import * as zod from 'zod';
 
 
 /**
+ * @summary Read the active family's optional Legacy finale
+ */
+export const GetLegacyFinaleResponse = zod.object({
+  "enabled": zod.boolean(),
+  "prize": zod.string(),
+  "decisionPending": zod.boolean(),
+  "canManage": zod.boolean(),
+  "currentMemberId": zod.string(),
+  "completedMemberNames": zod.array(zod.string()),
+  "skinAccessLimited": zod.boolean(),
+  "winner": zod.union([zod.null(),zod.object({
+  "eventId": zod.string(),
+  "memberId": zod.string(),
+  "displayName": zod.string(),
+  "wonAt": zod.coerce.date(),
+  "prize": zod.string(),
+  "acknowledgedAt": zod.coerce.date().nullable()
+})])
+})
+
+
+/**
+ * @summary Configure the finale as the real selected parent
+ */
+export const configureLegacyFinaleBodyPrizeMax = 140;
+
+
+
+export const ConfigureLegacyFinaleBody = zod.object({
+  "enabled": zod.boolean(),
+  "prize": zod.string().max(configureLegacyFinaleBodyPrizeMax),
+  "confirmExisting": zod.boolean().optional()
+})
+
+export const ConfigureLegacyFinaleResponse = zod.object({
+  "enabled": zod.boolean(),
+  "prize": zod.string(),
+  "decisionPending": zod.boolean(),
+  "canManage": zod.boolean(),
+  "currentMemberId": zod.string(),
+  "completedMemberNames": zod.array(zod.string()),
+  "skinAccessLimited": zod.boolean(),
+  "winner": zod.union([zod.null(),zod.object({
+  "eventId": zod.string(),
+  "memberId": zod.string(),
+  "displayName": zod.string(),
+  "wonAt": zod.coerce.date(),
+  "prize": zod.string(),
+  "acknowledgedAt": zod.coerce.date().nullable()
+})])
+})
+
+
+/**
+ * @summary Acknowledge the winner's own celebration across devices
+ */
+export const AcknowledgeLegacyFinaleBody = zod.object({
+  "eventId": zod.string().uuid()
+})
+
+export const AcknowledgeLegacyFinaleResponse = zod.object({
+  "ok": zod.boolean()
+})
+
+
+/**
  * @summary List polls for the authenticated active member
  */
 export const ListFamilyPollsHeader = zod.object({
@@ -130,3 +196,5 @@ export const DeleteFamilyPollResponse = zod.object({
 export const HealthCheckResponse = zod.object({
   "status": zod.string()
 })
+
+

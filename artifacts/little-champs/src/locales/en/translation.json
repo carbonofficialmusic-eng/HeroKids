@@ -2084,5 +2084,50 @@
       "unauthorized": "Please sign in again."
     },
     "noOpenPolls": "No open polls right now."
+  },
+  "legacyFinale": {
+    "sectionTitle": "Legacy Finale",
+    "sectionDesc": "Optional family finale for the 12 Legacy characters.",
+    "switchLabel": "Winner mode",
+    "switchDesc": "The first to unlock all 12 Little Champs Legacy wins.",
+    "prizeLabel": "Grand prize",
+    "prizePlaceholder": "For example: A day at the theme park",
+    "prizeAfterWin": "The prize already won stays saved unchanged.",
+    "save": "Save",
+    "saved": "Legacy Finale saved",
+    "saveError": "The setting could not be saved.",
+    "loadError": "Legacy Finale could not be loaded.",
+    "retry": "Try again",
+    "parentOnly": "Only parents can change this setting.",
+    "skinAccessLimited": "On the Free plan the number of unlockable skins is limited. This can slow down collecting all 12 Legacy; this mode does not change that.",
+    "existingTitle": "Collections already complete",
+    "existingComplete": "{{names}} already has all 12 Legacy. Earlier collections do not win retroactively; nothing is reset.",
+    "confirmEnable": "Enable anyway",
+    "settingsWinner": "Won by {{name}}",
+    "settingsWonAt": "On {{date}}",
+    "medalAlt": "Legacy Finale winner",
+    "intro": {
+      "title": "Do you want to play with a Legacy Finale?",
+      "body": "Decide whether collecting the 12 Legacy characters is also celebrated with one family winner. Your leaderboard stays unaffected.",
+      "withTitle": "With Legacy Finale",
+      "withDesc": "The first to unlock all 12 Legacy characters wins. You can set a grand prize.",
+      "withoutTitle": "Without Legacy Finale",
+      "withoutDesc": "You keep collecting Legacy characters – without an extra overall winner.",
+      "hint": "You can change this later in the family settings.",
+      "save": "Save choice",
+      "later": "Decide later"
+    },
+    "winner": {
+      "kicker": "LITTLE CHAMPS LEGACY",
+      "title": "You won!",
+      "greeting": "Well done, {{name}}!",
+      "progress": "Legacy unlocked",
+      "body": "You are the first family member to unlock all 12 Little Champs Legacy.",
+      "prizeLabel": "YOUR GRAND PRIZE",
+      "cta": "Woohoo!",
+      "footer": "Your adventures continue.",
+      "ackError": "That didn't work. Please try again.",
+      "saving": "Saving"
+    }
   }
 }

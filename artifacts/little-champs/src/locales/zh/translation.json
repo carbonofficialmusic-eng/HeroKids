@@ -2025,5 +2025,50 @@
       "unauthorized": "请重新登录。"
     },
     "noOpenPolls": "目前没有进行中的投票。"
+  },
+  "legacyFinale": {
+    "sectionTitle": "传奇终章",
+    "sectionDesc": "为12个传奇角色设置的可选家庭终章。",
+    "switchLabel": "冠军模式",
+    "switchDesc": "最先解锁全部12个Little Champs传奇角色的人获胜。",
+    "prizeLabel": "大奖",
+    "prizePlaceholder": "例如：去游乐园玩一天",
+    "prizeAfterWin": "已赢得的奖品将保持不变地保存。",
+    "save": "保存",
+    "saved": "传奇终章已保存",
+    "saveError": "无法保存该设置。",
+    "loadError": "无法加载传奇终章。",
+    "retry": "重试",
+    "parentOnly": "只有家长可以更改此设置。",
+    "skinAccessLimited": "免费方案可解锁的皮肤数量有限，这可能会延缓收集全部12个传奇角色；此模式不会改变该限制。",
+    "existingTitle": "已有完整收藏",
+    "existingComplete": "{{names}} 已拥有全部12个传奇角色。之前的收藏不会追溯获胜，也不会重置任何进度。",
+    "confirmEnable": "仍然启用",
+    "settingsWinner": "获胜者：{{name}}",
+    "settingsWonAt": "{{date}}",
+    "medalAlt": "传奇终章获胜者",
+    "intro": {
+      "title": "你们想开启传奇终章吗？",
+      "body": "决定收集12个传奇角色时是否额外评选一位家庭冠军。你们的排行榜不受影响。",
+      "withTitle": "开启传奇终章",
+      "withDesc": "最先解锁全部12个传奇角色的人获胜。你们可以设定一个大奖。",
+      "withoutTitle": "不开启传奇终章",
+      "withoutDesc": "你们继续收集传奇角色，但不设额外的总冠军。",
+      "hint": "之后可以在家庭设置中更改此决定。",
+      "save": "保存选择",
+      "later": "稍后决定"
+    },
+    "winner": {
+      "kicker": "LITTLE CHAMPS LEGACY",
+      "title": "你赢了！",
+      "greeting": "太棒了，{{name}}！",
+      "progress": "传奇角色已解锁",
+      "body": "你是家里第一个解锁全部12个Little Champs传奇角色的人。",
+      "prizeLabel": "你的大奖",
+      "cta": "耶耶耶！",
+      "footer": "你的冒险还在继续。",
+      "ackError": "没有成功，请再试一次。",
+      "saving": "正在保存"
+    }
   }
 }

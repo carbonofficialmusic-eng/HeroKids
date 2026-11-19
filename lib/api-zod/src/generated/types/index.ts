@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './acknowledgeLegacyFinale200';
 export * from './familyPollActionResult';
 export * from './familyPollIdentity';
 export * from './familyPollInput';
@@ -19,4 +20,8 @@ export * from './familyPollViewKind';
 export * from './familyPollViewResultsVisibility';
 export * from './familyPollVoteInput';
 export * from './healthStatus';
+export * from './legacyFinaleAcknowledgement';
+export * from './legacyFinaleConfiguration';
+export * from './legacyFinaleView';
+export * from './legacyFinaleViewWinner';
 export * from './pollMemberParameter';

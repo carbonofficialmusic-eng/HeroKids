@@ -12,6 +12,8 @@ import { formatInTimeZone, fromZonedTime, toZonedTime } from "date-fns-tz";
 import { storage } from "../storage";
 import { InsufficientRewardSharingPointsError } from "../rewardSharingError";
 import { registerFamilyPollRoutes } from "../family-polls";
+import { families, legacyFinales } from "@workspace/db";
+import { registerLegacyFinaleRoutes, discoverSkinWithFinale, FinaleError } from "../legacy-finale";
 import { chooseStartSkin, createFirstStartTask } from "../start-skin-onboarding";
 import { isStartPending } from "../start-skin-policy";
 import { verifyTvParentPin } from "../tvParentPin";
@@ -749,8 +751,10 @@ function tvTaskProofObjectPath(proofPhotoUrl: unknown): string | null {
   }
 }
 
-function tvSessionPayload(context: Awaited<ReturnType<typeof resolveTvSession>>) {
+async function tvSessionPayload(context: Awaited<ReturnType<typeof resolveTvSession>>) {
   if (!context) return { authenticated: false };
+  const [finale] = await db.select({ winnerMemberId: legacyFinales.winnerMemberId })
+    .from(legacyFinales).where(eq(legacyFinales.familyName, context.family.familyName));
   const serialize = (member: any) => {
     const avatarObjectPath = tvAvatarObjectPath(member.avatarUrl);
     return {
@@ -770,6 +774,7 @@ function tvSessionPayload(context: Awaited<ReturnType<typeof resolveTvSession>>)
   };
   return {
     authenticated: true,
+    winnerMemberId: finale?.winnerMemberId ?? null,
     familyName: context.family.familyName,
     language: context.family.language,
     selectedMemberId: context.member?.id,
@@ -798,6 +803,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   await setupAuth(app);
   registerGoogleCalendarRoutes(app);
   registerFamilyPollRoutes(app, isAuthenticated, getCurrentMemberFromRequest);
+  registerLegacyFinaleRoutes(app, isAuthenticated, getCurrentMemberFromRequest);
 
   // TV family pairing uses a short-lived display code and a separate high-entropy
   // polling secret. Neither credential is ever placed in a URL.
@@ -895,7 +901,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/tv/session", rateLimit(60, 60 * 1000), async (req: any, res) => {
     const context = await resolveTvSession(req);
-    res.json(tvSessionPayload(context));
+    res.json(await tvSessionPayload(context));
   });
 
   // A paired family TV may see shared counts before choosing a profile.
@@ -1105,7 +1111,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(409).json({ message: "TV member selection changed or expired; refresh the session and try again" });
       return;
     }
-    res.json(tvSessionPayload(await resolveTvSession(req)));
+    res.json(await tvSessionPayload(await resolveTvSession(req)));
   });
 
   app.post("/api/tv/logout", rateLimit(30, 60 * 1000), async (req: any, res) => {
@@ -6144,6 +6150,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const now = new Date();
 
       await db.transaction(async (tx) => {
+        // Same family-first lock order as regular discovery. Test grants can
+        // never become a winner, even if the mode is later toggled.
+        await tx.select({ name: families.familyName }).from(families)
+          .where(eq(families.familyName, member.familyName)).for("update");
+        await tx.insert(legacyFinales).values({ familyName: member.familyName }).onConflictDoNothing();
+        await tx.update(legacyFinales).set({
+          excludedMemberIds: sql`array_append(${legacyFinales.excludedMemberIds}, ${member.id})`,
+        }).where(eq(legacyFinales.familyName, member.familyName));
         await tx.update(familyMembers)
           .set({
             unlockedSkins: [...MIXED_SKIN_ORDER, ...LEGACY_SKIN_ORDER],
@@ -6203,53 +6217,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(409).json({ message: "Choose your start card first", code: "START_SKIN_REQUIRED" });
       }
       
-      // Get family to retrieve skinCardCost
-      const family = await storage.getFamily(member.familyName);
-      const skinCardCost = family?.skinCardCost ?? 60;
-      
-      const allSkins = await storage.getSkins();
-      const skin = allSkins.find(s => s.id === skinId);
-      
-      if (!skin) {
-        return res.status(404).json({ message: "Skin not found" });
-      }
-      
-      // Legacy skins cannot be discovered manually - they are unlocked via stars only
-      if (isLegacySkin(skinId)) {
-        return res.status(403).json({ message: "Legacy skins are unlocked through star collection, not discovery" });
-      }
-      
-      const discoveredSkinIds = member.discoveredSkinIds || [];
-      
-      // Check if already discovered
-      if (discoveredSkinIds.includes(skinId)) {
-        return res.status(400).json({ message: "Skin already discovered" });
-      }
-      
-      // Check tier skin limit — Free (including an active trial) allows five unlocks.
-      const maxSkins = getMaxSkins(family?.subscriptionTier ?? "free");
-      if (discoveredSkinIds.length >= maxSkins) {
-        return res.status(403).json({ 
-          message: "Skin limit reached for your subscription tier",
-          code: "SKIN_LIMIT_REACHED",
-          maxSkins,
-          currentSkins: discoveredSkinIds.length,
-        });
-      }
-      
-      // Check if skin can be unlocked using new position-based system with family's skinCardCost
-      if (!canUnlockSkin(skinId, member.totalEarned, discoveredSkinIds.length, skinCardCost)) {
-        return res.status(403).json({ message: "Not enough points to unlock this skin" });
-      }
-      
-      // Add skin to discovered list
-      const updatedDiscoveredSkins = [...discoveredSkinIds, skinId];
-      await storage.updateFamilyMember(member.id, {
-        discoveredSkinIds: updatedDiscoveredSkins,
-      });
-      
-      // Check for hidden star on this skin card
-      const starResult = await storage.markStarAsFound(member.id, skinId);
+      const discovery = await discoverSkinWithFinale(member, skinId);
+      const starResult = {
+        wasStarFound: discovery.starFound, totalStarsFound: discovery.totalStarsFound,
+        legacySkinAwarded: discovery.legacySkinAwarded,
+      };
 
       // Trigger star_collector achievement check if a star was found
       if (starResult.wasStarFound) {
@@ -6280,18 +6252,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         legacySkinAwarded: starResult.legacySkinAwarded,
       });
       
-      // Calculate remaining available cards after discovery (using family's skinCardCost)
-      const remainingCards = calculateAvailableCards(member.totalEarned, updatedDiscoveredSkins.length, skinCardCost);
-      
-      res.json({ 
-        message: "Skin discovered!", 
-        skinId,
-        availableCards: remainingCards,
-        starFound: starResult.wasStarFound,
-        totalStarsFound: starResult.totalStarsFound,
-        legacySkinAwarded: starResult.legacySkinAwarded,
-      });
+      if (discovery.winnerEventId) broadcastToFamily(member.familyName, { type: "legacy-finale-changed" });
+      res.json({ message: "Skin discovered!", ...discovery });
     } catch (error: any) {
+      if (error instanceof FinaleError) {
+        res.status(error.status).json({ message: error.code, code: error.code, ...error.extra });
+        return;
+      }
       console.error("Error discovering skin:", error);
       res.status(500).json({ message: "Failed to discover skin" });
     }

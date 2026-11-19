@@ -19,3 +19,4 @@
 
 export * from "./schema";
 export * from "./family-polls";
+export * from "./legacy-finale";

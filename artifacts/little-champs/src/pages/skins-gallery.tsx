@@ -23,6 +23,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { CachedImage } from "@/lib/image-cache";
 import { StartSkinChoice } from "@/components/start-skin-choice";
 import "./skins-gallery-mobile.css";
+import { useLegacyFinaleBlocker } from "@/hooks/useLegacyFinale";
 
 // Custom hook for sticky sidebar on desktop
 function useStickyPreview(isDesktop: boolean) {
@@ -304,6 +305,8 @@ export default function SkinsGallery() {
         });
       }
       
+      // A winning unlock is queued behind the star/skin celebration (blocker below).
+      if (result.winnerEventId) queryClient.invalidateQueries({ queryKey: ["/api/legacy-finale"] });
       queryClient.invalidateQueries({ queryKey: ["/api/skins"] });
       queryClient.invalidateQueries({ queryKey: ["/api/family-members/current"] });
       queryClient.invalidateQueries({ queryKey: ["/api/family-members"] });
@@ -395,6 +398,9 @@ export default function SkinsGallery() {
       });
     },
   });
+
+  // Queue the Legacy-Finale celebration behind the running star/legacy/skin reveal.
+  useLegacyFinaleBlocker(showStarAnimation || !!celebration || discoverSkinMutation.isPending);
 
   if (isLoading || memberLoading) {
     return (

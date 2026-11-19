@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import './components/tv-winner-medal.css';
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, CalendarDays, Camera, Check, ChevronRight, CircleHelp, Crown, Gamepad2, LockKeyhole, LogOut, RefreshCw, ShieldCheck, Sparkles, Star, Trophy, Users, X } from 'lucide-react';
 import { isLegacySkin, LEGACY_SKIN_ORDER, STARS_PER_LEGACY_AVATAR, TOTAL_HIDDEN_STARS } from '../../../lib/legacy-shared/src/skin-config';
@@ -25,7 +26,9 @@ const queryClient = new QueryClient({defaultOptions:{queries:{retry:1,refetchOnW
 function Empty({title,detail,action,onAction}:{title:string;detail:string;action?:string;onAction?:()=>void}) {
   return <div className="empty"><CircleHelp size={42}/><h2>{title}</h2><p>{detail}</p>{action && onAction && <button className="button" onClick={onAction} data-testid="button-empty-action">{action}</button>}</div>;
 }
+const WinnerMemberContext = createContext<string | null>(null);
 function Avatar({member}:{member:TvMember}) {
+  const winnerMemberId = useContext(WinnerMemberContext);
   const privatePath = member.useCustomAvatar && isPrivateTvAvatar(member.avatarUrl) ? member.avatarUrl : null;
   const [privateImage,setPrivateImage] = useState<string>();
   const [failedImage,setFailedImage] = useState<string>();
@@ -42,7 +45,7 @@ function Avatar({member}:{member:TvMember}) {
     return ()=>{cancelled=true;if(imageUrl) URL.revokeObjectURL(imageUrl);};
   },[privatePath]);
   const image = privateImage || memberAvatarUrl(member);
-  return <span className="avatar" style={{backgroundColor:member.color || undefined}}>{image && failedImage!==image ? <img src={image} alt="" onError={()=>setFailedImage(image)}/> : member.displayName.trim().slice(0,1).toLocaleUpperCase()}</span>;
+  return <span className="avatar tv-profile-avatar" style={{backgroundColor:member.color || undefined}}><span className="tv-profile-avatar-image">{image && failedImage!==image ? <img src={image} alt="" onError={()=>setFailedImage(image)}/> : member.displayName.trim().slice(0,1).toLocaleUpperCase()}</span>{winnerMemberId===member.id && <img className="tv-winner-medal" src="./brand/legacy-winner-medal.webp" alt="" data-testid={`tv-winner-medal-${member.id}`} aria-hidden="true"/>}</span>;
 }
 
 function TvApp() {
@@ -210,7 +213,7 @@ function TvApp() {
   const isFamilyGoals = !session.isLoading && !isPairing && (page==='goals' || page==='goal-contributions');
   const isAdventure = session.isLoading || isPairing || page==='home' || page==='member' || isFamilyGoals;
   const openFromHome=(intent:'tasks'|'rewards'|'goals'|'skins')=>{memberIntent.current=intent;setContributionGoal(undefined);setNotice('');setPage('member');};
-  return <div className={`tv dark ${activeBackground && !isAdventure ? 'has-skin-background' : ''}${isPairing && !isAdventure ? ' is-pairing' : ''}${isAdventure ? ' is-adventure' : ''}${page==='home' ? ' is-family-home' : ''}${isAdventure && !session.data?.authenticated ? ' is-welcome' : ''}`}>
+  return <WinnerMemberContext.Provider value={session.data?.winnerMemberId ?? null}><div className={`tv dark ${activeBackground && !isAdventure ? 'has-skin-background' : ''}${isPairing && !isAdventure ? ' is-pairing' : ''}${isAdventure ? ' is-adventure' : ''}${page==='home' ? ' is-family-home' : ''}${isAdventure && !session.data?.authenticated ? ' is-welcome' : ''}`}>
     {isAdventure && <img className={`tv-skin-background tv-adventure-background${isFamilyGoals?' tv-family-goals-background':''}`} src={isFamilyGoals?'./brand/tv-family-goals-background.jpg':'./brand/tv-adventure-background.jpg'} data-testid={isFamilyGoals?'tv-family-goals-background':undefined} alt="" aria-hidden="true"/>}
     {activeBackground && !isPairing && !isAdventure && <img className="tv-skin-background" src={activeBackground} alt="" aria-hidden="true"/>}
     <header className={`topbar ${member && !['pair','member','home'].includes(page) ? 'dashboard-topbar' : ''}`}>
@@ -301,7 +304,7 @@ function TvApp() {
       dialog.kind==='logout' ? <><span className="pill coral"><LogOut size={18}/> TV abmelden</span><h2 id="tv-dialog-title">Diesen Fernseher abmelden?</h2><p>Danach muss eure Familie den TV erneut per Handy freigeben.</p><div className="dialog-actions"><button className="button" onClick={()=>setDialog(null)} data-testid="button-cancel-unpair">Verbunden bleiben</button><button className="button primary" disabled={unpair.isPending} onClick={logout} data-testid="button-confirm-unpair">{unpair.isPending?'Wird abgemeldet…':'TV abmelden'}</button></div></> :
        <><span className="pill mint"><Gamepad2 size={18}/> Little Champs</span><h2 id="tv-dialog-title">{dialog.title}</h2>{dialog.message && <p>{dialog.message}</p>}<div className="dialog-actions"><button className="button primary" onClick={()=>setDialog(null)} data-testid="button-close-success">Weiter <ArrowRight size={19}/></button></div></>}
     </div></div>}
-  </div>;
+  </div></WinnerMemberContext.Provider>;
 }
 
 function App() { return <QueryClientProvider client={queryClient}><TvApp/></QueryClientProvider>; }

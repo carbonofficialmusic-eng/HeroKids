@@ -34,6 +34,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { WinnerAvatar } from "@/components/legacy-finale/legacy-winner-medal";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -1401,12 +1402,14 @@ export default function Dashboard() {
         <div className="container mx-auto max-w-7xl h-full flex items-center justify-between gap-4" style={{ paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
           <div className="flex items-center gap-3 flex-1 min-w-0">
             <div className="flex-shrink-0" data-testid="avatar-header-parent">
-              <Avatar className="h-10 w-10 header-avatar" style={{ borderWidth: "3px", borderStyle: "solid", borderColor: member.color }}>
-                <AvatarImage src={getAvatarUrl(member.activeSkinId, member.avatarUrl, member.useCustomAvatar)} />
-                <AvatarFallback style={{ backgroundColor: member.color }} className="text-white">
-                  {member.displayName[0]}
-                </AvatarFallback>
-              </Avatar>
+              <WinnerAvatar memberId={member.id}>
+                <Avatar className="h-10 w-10 header-avatar" style={{ borderWidth: "3px", borderStyle: "solid", borderColor: member.color }}>
+                  <AvatarImage src={getAvatarUrl(member.activeSkinId, member.avatarUrl, member.useCustomAvatar)} />
+                  <AvatarFallback style={{ backgroundColor: member.color }} className="text-white">
+                    {member.displayName[0]}
+                  </AvatarFallback>
+                </Avatar>
+              </WinnerAvatar>
             </div>
             <div className="min-w-0">
               <div className="text-sm text-muted-foreground truncate hidden sm:block header-secondary-text">{member.familyName}</div>
@@ -1550,12 +1553,14 @@ export default function Dashboard() {
                       className="flex-shrink-0 rounded-full cursor-pointer hover-elevate"
                       data-testid="button-avatar-profile-large"
                     >
-                      <Avatar className="h-16 w-16" style={{ borderWidth: "3px", borderStyle: "solid", borderColor: member.color }}>
-                        <AvatarImage src={getAvatarUrl(member.activeSkinId, member.avatarUrl, member.useCustomAvatar, member.updatedAt)} />
-                        <AvatarFallback style={{ backgroundColor: member.color }} className="text-2xl font-bold text-white">
-                          {member.displayName[0]}
-                        </AvatarFallback>
-                      </Avatar>
+                      <WinnerAvatar memberId={member.id}>
+                        <Avatar className="h-16 w-16" style={{ borderWidth: "3px", borderStyle: "solid", borderColor: member.color }}>
+                          <AvatarImage src={getAvatarUrl(member.activeSkinId, member.avatarUrl, member.useCustomAvatar, member.updatedAt)} />
+                          <AvatarFallback style={{ backgroundColor: member.color }} className="text-2xl font-bold text-white">
+                            {member.displayName[0]}
+                          </AvatarFallback>
+                        </Avatar>
+                      </WinnerAvatar>
                     </button>
                     <Link href="/skins" data-testid="link-stars-to-skins-parent" data-tour="tour-skins">
                       <div className="lc-star-chip flex items-center gap-2 bg-muted/60 px-3 py-1.5 rounded-xl border border-border cursor-pointer hover-elevate">
@@ -2796,12 +2801,14 @@ export default function Dashboard() {
                         }
                         className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg border text-left transition-colors ${selected ? "border-primary bg-primary/10" : "border-border bg-transparent hover-elevate"}`}
                       >
-                        <Avatar className="h-8 w-8 flex-shrink-0" style={{ borderWidth: "2px", borderColor: fm.color || "#14b8a6" }}>
-                          <AvatarImage src={getAvatarUrl(fm.activeSkinId, fm.avatarUrl, fm.useCustomAvatar, fm.updatedAt)} />
-                          <AvatarFallback style={{ backgroundColor: fm.color || "#14b8a6" }} className="text-white text-xs">
-                            {fm.displayName.slice(0, 2).toUpperCase()}
-                          </AvatarFallback>
-                        </Avatar>
+                        <WinnerAvatar memberId={fm.id}>
+                          <Avatar className="h-8 w-8 flex-shrink-0" style={{ borderWidth: "2px", borderColor: fm.color || "#14b8a6" }}>
+                            <AvatarImage src={getAvatarUrl(fm.activeSkinId, fm.avatarUrl, fm.useCustomAvatar, fm.updatedAt)} />
+                            <AvatarFallback style={{ backgroundColor: fm.color || "#14b8a6" }} className="text-white text-xs">
+                              {fm.displayName.slice(0, 2).toUpperCase()}
+                            </AvatarFallback>
+                          </Avatar>
+                        </WinnerAvatar>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium truncate">{fm.displayName}</p>
                           <p className="text-xs text-muted-foreground">{fm.role === "child" ? t("common.child", "Kind") : t("common.parent", "Elternteil")} · {fm.totalPoints} {t("dashboard.pointsLabel")}</p>
