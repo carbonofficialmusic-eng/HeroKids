@@ -2103,5 +2103,16 @@
       "ackError": "Det gick inte. Försök igen.",
       "saving": "Sparar"
     }
+  },
+  "onboardingWizard": {
+    "stepOf": "Steg {{current}} av {{total}}",
+    "back": "Tillbaka",
+    "next": "Nästa",
+    "letsGo": "Nu kör vi",
+    "later": "Senare",
+    "continueFree": "Fortsätt med Free",
+    "paidTitle": "Family är aktivt",
+    "paidBody": "Ert Family-paket är redan aktivt. Inget mer att köpa.",
+    "finaleDecided": "Er familj har redan valt finalen. Ni kan ändra den när som helst i inställningarna."
   }
 }

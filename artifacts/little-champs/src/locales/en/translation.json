@@ -2129,5 +2129,16 @@
       "ackError": "That didn't work. Please try again.",
       "saving": "Saving"
     }
+  },
+  "onboardingWizard": {
+    "stepOf": "Step {{current}} of {{total}}",
+    "back": "Back",
+    "next": "Next",
+    "letsGo": "Let’s go",
+    "later": "Later",
+    "continueFree": "Continue with Free",
+    "paidTitle": "Family is active",
+    "paidBody": "Your Family plan is already active. Nothing else to buy.",
+    "finaleDecided": "Your family has already chosen the finale. You can change it anytime in Settings."
   }
 }

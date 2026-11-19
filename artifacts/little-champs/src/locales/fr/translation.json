@@ -2070,5 +2070,16 @@
       "ackError": "Ça n'a pas marché. Réessaie, s'il te plaît.",
       "saving": "Enregistrement"
     }
+  },
+  "onboardingWizard": {
+    "stepOf": "Étape {{current}} sur {{total}}",
+    "back": "Retour",
+    "next": "Suivant",
+    "letsGo": "C’est parti",
+    "later": "Plus tard",
+    "continueFree": "Continuer avec Free",
+    "paidTitle": "Family est actif",
+    "paidBody": "Votre offre Family est déjà active. Rien d’autre à acheter.",
+    "finaleDecided": "Votre famille a déjà choisi la finale. Vous pouvez la modifier à tout moment dans les réglages."
   }
 }

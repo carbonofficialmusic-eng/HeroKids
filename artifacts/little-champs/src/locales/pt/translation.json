@@ -2118,5 +2118,16 @@
       "ackError": "Não funcionou. Tenta outra vez.",
       "saving": "A guardar"
     }
+  },
+  "onboardingWizard": {
+    "stepOf": "Passo {{current}} de {{total}}",
+    "back": "Voltar",
+    "next": "Seguinte",
+    "letsGo": "Vamos lá",
+    "later": "Mais tarde",
+    "continueFree": "Continuar com Free",
+    "paidTitle": "Family está ativo",
+    "paidBody": "O vosso plano Family já está ativo. Não há mais nada a comprar.",
+    "finaleDecided": "A vossa família já escolheu o final. Podem alterá-lo a qualquer momento nas Definições."
   }
 }

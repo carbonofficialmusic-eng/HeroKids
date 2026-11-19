@@ -2070,5 +2070,16 @@
       "ackError": "没有成功，请再试一次。",
       "saving": "正在保存"
     }
+  },
+  "onboardingWizard": {
+    "stepOf": "第 {{current}} 步，共 {{total}} 步",
+    "back": "返回",
+    "next": "下一步",
+    "letsGo": "开始吧",
+    "later": "稍后",
+    "continueFree": "继续使用 Free",
+    "paidTitle": "Family 已启用",
+    "paidBody": "你们的 Family 套餐已启用，无需再购买。",
+    "finaleDecided": "你们家庭已经选好了终局。可随时在设置中更改。"
   }
 }

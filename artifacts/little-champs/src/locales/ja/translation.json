@@ -2070,5 +2070,16 @@
       "ackError": "うまくいきませんでした。もう一度試してね。",
       "saving": "保存中"
     }
+  },
+  "onboardingWizard": {
+    "stepOf": "ステップ {{current}} / {{total}}",
+    "back": "戻る",
+    "next": "次へ",
+    "letsGo": "はじめよう",
+    "later": "あとで",
+    "continueFree": "Freeで続ける",
+    "paidTitle": "Familyは有効です",
+    "paidBody": "Familyプランはすでに有効です。追加の購入は不要です。",
+    "finaleDecided": "フィナーレはすでに家族で決まっています。設定からいつでも変更できます。"
   }
 }

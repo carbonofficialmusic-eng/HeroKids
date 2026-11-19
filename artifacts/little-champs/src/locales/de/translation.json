@@ -2132,5 +2132,16 @@
       "ackError": "Das hat nicht geklappt. Bitte versuche es noch einmal.",
       "saving": "Wird gespeichert"
     }
+  },
+  "onboardingWizard": {
+    "stepOf": "Schritt {{current}} von {{total}}",
+    "back": "Zurück",
+    "next": "Weiter",
+    "letsGo": "Los geht’s",
+    "later": "Später",
+    "continueFree": "Mit Free weiter",
+    "paidTitle": "Family ist aktiv",
+    "paidBody": "Euer Family-Paket ist bereits aktiv. Es ist nichts weiter zu kaufen.",
+    "finaleDecided": "Das Finale wurde in eurer Familie bereits festgelegt. Ihr könnt es jederzeit in den Einstellungen ändern."
   }
 }

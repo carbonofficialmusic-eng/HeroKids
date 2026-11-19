@@ -2085,5 +2085,16 @@
       "ackError": "잘 되지 않았어요. 다시 시도해 주세요.",
       "saving": "저장 중"
     }
+  },
+  "onboardingWizard": {
+    "stepOf": "{{total}}단계 중 {{current}}단계",
+    "back": "뒤로",
+    "next": "다음",
+    "letsGo": "시작하기",
+    "later": "나중에",
+    "continueFree": "Free로 계속",
+    "paidTitle": "Family 활성화됨",
+    "paidBody": "Family 플랜이 이미 활성화되어 있어요. 더 구매할 필요가 없어요.",
+    "finaleDecided": "가족이 이미 피날레를 정했어요. 설정에서 언제든 바꿀 수 있어요."
   }
 }

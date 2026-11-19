@@ -25,8 +25,6 @@ import { SuccessCelebration } from "@/components/success-celebration";
 import { StartSkinCelebration } from "@/components/start-skin-celebration";
 import { ProfileMenu } from "@/components/profile-menu";
 import { OnboardingTour } from "@/components/onboarding-tour";
-import { MemberOnboardingModal } from "@/components/member-onboarding-modal";
-import { FirstOpenPaywall } from "@/components/first-open-paywall";
 import { useAppReview } from "@/hooks/useAppReview";
 import { NotificationBell } from "@/components/notification-bell";
 import { Button } from "@/components/ui/button";
@@ -155,8 +153,6 @@ export default function Dashboard() {
   const [taskToComplete, setTaskToComplete] = useState<Task | null>(null);
   const [sendPointsOpen, setSendPointsOpen] = useState(false);
   const [showTour, setShowTour] = useState(false);
-  const [showPaywall, setShowPaywall] = useState(false);
-  const [showMemberOnboarding, setShowMemberOnboarding] = useState(false);
 
   // iOS/WKWebView can keep stale grid heights and backdrop-filter compositor
   // layers after rotating back to portrait. Remount only the task-list content
@@ -204,7 +200,7 @@ export default function Dashboard() {
   // Freeze #root scroll while any dialog is open, then restore exactly (iOS keyboard shifts viewport)
   const savedRootScrollRef = useRef(0);
   const anyDialogOpen = taskDialogOpen || rewardDialogOpen || requestRewardDialogOpen ||
-    editMemberDialogOpen || switchMemberDialogOpen || completionDialogOpen || sendPointsOpen || showMemberOnboarding || showPaywall;
+    editMemberDialogOpen || switchMemberDialogOpen || completionDialogOpen || sendPointsOpen;
   const prevAnyDialogOpenRef = useRef(false);
   useLayoutEffect(() => {
     const root = document.getElementById('root');
@@ -348,7 +344,6 @@ export default function Dashboard() {
   const start = useStartSkin(member);
   const [dashboardView, setDashboardView] = useMemberDashboardView(member?.id);
   useParentStartOcclusion(start.visible && isNativePlatform());
-  const startBlocksOverlays = !member || start.visible || (!!member.startSkinOptions && !user?.onboardingCompletedAt);
 
   useEffect(() => {
     if (!member || member.role !== "parent") return;
@@ -363,16 +358,14 @@ export default function Dashboard() {
 
   useEffect(() => {
     setShowTour(false);
-    setShowPaywall(false);
-    setShowMemberOnboarding(false);
   }, [member?.id]);
 
   useEffect(() => {
     if (!user || user.onboardingCompletedAt || member?.role !== "parent") return;
-    if (start.visible || !start.tourReady || showPaywall || showMemberOnboarding || anyDialogOpen) return;
+    if (start.visible || !start.tourReady || anyDialogOpen) return;
     const timer = setTimeout(() => setShowTour(true), 800);
     return () => clearTimeout(timer);
-  }, [user?.id, user?.onboardingCompletedAt, member?.id, member?.role, start.visible, start.tourReady, showPaywall, showMemberOnboarding, anyDialogOpen]);
+  }, [user?.id, user?.onboardingCompletedAt, member?.id, member?.role, start.visible, start.tourReady, anyDialogOpen]);
 
   // Fetch real user's member record (to determine permissions)
   const { data: realMember } = useQuery<FamilyMember>({
@@ -398,31 +391,14 @@ export default function Dashboard() {
   useMidnightRefresh();
 
   // Fetch all family members
-  const { data: familyMembers = [], isLoading: familyMembersLoading } = useQuery<FamilyMember[]>({
+  const { data: familyMembers = [] } = useQuery<FamilyMember[]>({
     queryKey: ["/api/family-members"],
     enabled: !!member,
     staleTime: 5 * 60 * 1000,
   });
 
-  // Show member-onboarding modal for parents who have no children yet.
-  // Fires SECOND in the onboarding sequence: after paywall is dismissed, before tour.
-  // Guard 1: only fires when member data is loaded and role is parent.
-  // Guard 2: only fires when familyMembers is loaded and contains no non-parent members.
-  // Guard 3: waits until the paywall is dismissed (no simultaneous overlays).
-  useEffect(() => {
-    if (!member || member.role !== "parent") return;
-    if (startBlocksOverlays) return;
-    if (familyMembersLoading) return;
-    if (showPaywall) return; // paywall takes precedence — wait until it's dismissed
-    // Skip if family already has at least one child member
-    if (familyMembers.some(m => m.role !== "parent")) return;
-    try {
-      if (localStorage.getItem("herokids_seen_member_onboarding")) return;
-    } catch { return; }
-    const timer = setTimeout(() => setShowMemberOnboarding(true), 800);
-    return () => clearTimeout(timer);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [member?.id, member?.role, familyMembersLoading, familyMembers.length, showPaywall, startBlocksOverlays]);
+  // Family-join explanation and package offer now live in the combined
+  // onboarding wizard (LegacyFinaleHost), orchestrated after starter + tour.
 
   // Fetch tasks
   const { data: tasks = [] } = useQuery<Task[]>({
@@ -518,21 +494,6 @@ export default function Dashboard() {
   }, [familyData?.subscriptionTier, familyData?.trialEndsAt]);
 
   // Fetch unread chat message count
-  // Show first-open paywall for parents on Free tier who haven't seen it yet.
-  // Fires FIRST in the onboarding sequence — no dependency on tour completion.
-  useEffect(() => {
-    if (!familyData) return; // wait until family data is loaded
-    if (startBlocksOverlays) return;
-    if (familyData.subscriptionTier !== "free") return; // already paid – skip
-    if (member?.role !== "parent") return; // only parents see the paywall
-    try {
-      if (localStorage.getItem("herokids_seen_paywall")) return;
-    } catch { return; }
-    const timer = setTimeout(() => setShowPaywall(true), 600);
-    return () => clearTimeout(timer);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [member?.id, member?.role, familyData?.subscriptionTier, startBlocksOverlays]);
-
   // Trigger native iOS review prompt once user has been on a paid tier for ≥30 days
   useAppReview({
     subscriptionTier: familyData?.subscriptionTier,
@@ -2880,31 +2841,6 @@ export default function Dashboard() {
       {/* Onboarding Tour */}
       {showTour && isParent && !start.visible && start.tourReady && (
         <OnboardingTour onClose={() => setShowTour(false)} />
-      )}
-
-      {/* First-Open Paywall — shown once after tour, only for Free-tier parents */}
-      {isParent && (
-        <FirstOpenPaywall
-          open={showPaywall}
-          familyName={familyData?.familyName}
-          trialStartedAt={familyData?.trialStartedAt}
-          onClose={() => {
-            try { localStorage.setItem("herokids_seen_paywall", "true"); } catch {}
-            setShowPaywall(false);
-          }}
-        />
-      )}
-
-      {/* Member Onboarding Modal — only shown after tour is done, never at the same time */}
-      {isParent && (
-        <MemberOnboardingModal
-          open={showMemberOnboarding}
-          joinCode={familyData?.joinCode}
-          onClose={() => {
-            try { localStorage.setItem("herokids_seen_member_onboarding", "true"); } catch {}
-            setShowMemberOnboarding(false);
-          }}
-        />
       )}
 
 
