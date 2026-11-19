@@ -291,22 +291,27 @@ export default function Dashboard() {
     debugTapTimeoutRef.current = setTimeout(() => setDebugTapCount(0), 2000);
   };
 
+  const verifyingCheckoutSession = useRef<string | null>(null);
   // Check for subscription=success in URL and verify checkout session
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const sessionId = params.get('session_id');
     
     if (params.get('subscription') === 'success' && sessionId) {
+      if (verifyingCheckoutSession.current === sessionId) return;
+      verifyingCheckoutSession.current = sessionId;
       setSubscriptionProcessing(true);
-      
-      // Remove query parameters from URL
-      window.history.replaceState({}, '', window.location.pathname);
       
       // Verify the checkout session with backend
       apiRequest("POST", "/api/verify-checkout-session", { sessionId })
         .then((res) => res.json())
         .then((data) => {
           console.log("✅ Checkout session verified:", data);
+          // Keep the reference on failure, so a reload can retry verification.
+          const remaining = new URLSearchParams(window.location.search);
+          remaining.delete("subscription");
+          remaining.delete("session_id");
+          window.history.replaceState({}, '', `${window.location.pathname}${remaining.size ? `?${remaining}` : ""}${window.location.hash}`);
           
           // Invalidate queries to fetch updated subscription
           queryClient.invalidateQueries({ queryKey: ["/api/families/current"] });
@@ -321,6 +326,7 @@ export default function Dashboard() {
         })
         .catch((error) => {
           console.error("❌ Error verifying checkout session:", error);
+          verifyingCheckoutSession.current = null;
           setSubscriptionProcessing(false);
           
           toast({

@@ -54,6 +54,13 @@ export function useWebSocket(familyName: string | null, mobileToken?: string, op
           const data = JSON.parse(event.data);
 
           switch (data.type) {
+            case "subscription-updated":
+              // A webhook may activate a purchase while the dashboard is open.
+              queryClient.invalidateQueries({ queryKey: ["/api/families/current"] });
+              queryClient.invalidateQueries({ queryKey: ["/api/family-members"] });
+              queryClient.invalidateQueries({ queryKey: ["/api/family-members/current"] });
+              break;
+
             case "factory_reset":
               // A factory reset replaces virtually all family/game state.
               // Remove every cached response and reload so other connected

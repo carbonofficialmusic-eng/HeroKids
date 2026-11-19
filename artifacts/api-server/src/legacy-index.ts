@@ -19,6 +19,8 @@ import { extendActiveLegacyFamilyTrials } from "./trial-duration";
 import { skins, familyMembers, starPlacements, achievementDefinitions } from "./shared/schema";
 import { sql, eq, and, notInArray } from "drizzle-orm";
 import Stripe from "stripe";
+import { getPaidCheckoutActivation, registerStripeWebhookEndpoints, verifyStripeWebhookRequest } from "./stripe-checkout-webhook";
+import { broadcastToFamily } from "./websocket";
 
 const app = express();
 
@@ -38,97 +40,56 @@ app.use("/api", (req, res, next) =>
 app.use("/api", healthRouter);
 app.use("/api/kid-starter-media/v1", kidStarterMediaRouter);
 
-// CRITICAL: Stripe webhook with custom raw body parser
-app.post("/api/stripe-webhook",
-  express.json({
-    verify: (req: any, _res, buf) => {
-      req.rawBody = buf.toString('utf8');
-    }
-  }),
+// Register both supported paths before the normal JSON parser.
+registerStripeWebhookEndpoints(app,
   async (req: Request, res: Response) => {
-    const sig = req.headers["stripe-signature"];
     const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
-    const rawBody = (req as any).rawBody;
-    
-    console.log("🔔 Webhook received:", { 
-      hasSignature: !!sig, 
-      hasSecret: !!webhookSecret,
-      hasRawBody: !!rawBody,
-      rawBodyLength: rawBody ? rawBody.length : 0,
-      secretPrefix: webhookSecret ? webhookSecret.substring(0, 8) : 'none',
-      signaturePreview: sig ? String(sig).substring(0, 50) + '...' : 'none'
-    });
     
     if (!webhookSecret) {
-      console.warn("STRIPE_WEBHOOK_SECRET not configured");
-      return res.status(400).send("Webhook secret not configured");
-    }
-    
-    if (!rawBody) {
-      console.error("No raw body for webhook");
-      return res.status(400).send("No raw body");
+      logger.error("Stripe webhook secret not configured");
+      return res.status(503).send("Webhook not configured");
     }
     
     let event: Stripe.Event;
     
     try {
-      console.log("🔍 Verifying webhook signature...");
-      event = stripe.webhooks.constructEvent(rawBody, sig as string, webhookSecret);
-      console.log("✅ Webhook event verified:", event.type);
-    } catch (err: any) {
-      console.error("❌ Webhook signature verification failed:", err.message);
-      console.error("Debug details:", {
-        errorType: err.constructor.name,
-        webhookSecretLength: webhookSecret.length,
-        rawBodyPreview: rawBody ? rawBody.substring(0, 100) : 'none'
-      });
-      return res.status(400).send(`Webhook Error: ${err.message}`);
+      event = verifyStripeWebhookRequest(req, stripe, webhookSecret);
+      logger.info({ eventType: event.type, eventId: event.id }, "Stripe webhook verified");
+    } catch {
+      logger.warn("Stripe webhook signature verification failed");
+      return res.status(400).send("Invalid webhook signature");
     }
     
     // Handle the event
     try {
       switch (event.type) {
-        case "checkout.session.completed": {
+        case "checkout.session.completed":
+        case "checkout.session.async_payment_succeeded": {
           const session = event.data.object as Stripe.Checkout.Session;
-          
-          console.log("🎯 Checkout Session Completed:", {
-            sessionId: session.id,
-            customer: session.customer,
-            subscription: session.subscription,
-            paymentStatus: session.payment_status,
-            metadata: session.metadata,
-          });
-          
-          const familyName = session.metadata?.familyName;
-          const tier = session.metadata?.tier as "free" | "family" | "family_plus" | "family_hero";
-          
-          if (!familyName || !tier) {
-            console.error("❌ Missing metadata in checkout session!", {
-              familyName,
-              tier,
-              sessionId: session.id,
-            });
+          const activation = await getPaidCheckoutActivation(session, stripe);
+          if (!activation) {
+            logger.info({ sessionId: session.id }, "Ignoring unpaid or inactive Checkout");
             break;
           }
-          
-          console.log(`📝 Updating database for family: ${familyName}, tier: ${tier}`);
+          const { familyName, tier, customerId, subscriptionId, isLifetime } = activation;
           
           const { eq } = await import("drizzle-orm");
           const { families } = await import("./shared/schema");
           
-          const isLifetime = session.metadata?.billingCycle === "lifetime";
-          await db.update(families)
+          const updated = await db.update(families)
             .set({
               subscriptionTier: tier,
               subscriptionStatus: "active",
               isAdminGranted: false, // legitimate Stripe purchase clears admin-granted flag
-              billingSubscriptionId: isLifetime ? null : (session.subscription as string),
+              billingSubscriptionId: subscriptionId,
               ...(isLifetime ? { isLifetimePurchase: true } : {}),
             })
-            .where(eq(families.familyName, familyName));
+            .where(and(eq(families.familyName, familyName), eq(families.billingCustomerId, customerId)))
+            .returning({ familyName: families.familyName });
+          if (!updated.length) throw new Error("Checkout family/customer association not found");
           
-          console.log(`✅ ${isLifetime ? "Lifetime purchase" : "Subscription"} activated for ${familyName}: ${tier}`);
+          logger.info({ sessionId: session.id, tier }, "Stripe purchase activated");
           
           // Auto-unpause members that now fit within the new tier's member limit
           try {
@@ -152,12 +113,13 @@ app.post("/api/stripe-webhook",
                 await db.update(familyMembers)
                   .set({ isPaused: false })
                   .where(inArray(familyMembers.id, toUnpauseIds));
-                console.log(`✅ Auto-unpaused ${toUnpause.length} member(s) for "${familyName}" after webhook upgrade to ${tier}`);
+                logger.info({ count: toUnpause.length }, "Unpaused members after Stripe upgrade");
               }
             }
           } catch (unpauseErr: any) {
-            console.error("⚠️ Auto-unpause failed (non-critical):", unpauseErr.message);
+            logger.error({ err: unpauseErr }, "Auto-unpause failed after Stripe upgrade");
           }
+          broadcastToFamily(familyName, { type: "subscription-updated", tier });
           break;
         }
         
@@ -229,11 +191,7 @@ app.post("/api/stripe-webhook",
       
       res.json({ received: true });
     } catch (error: any) {
-      console.error("❌ Error processing webhook:", {
-        error: error.message,
-        stack: error.stack,
-        eventType: event?.type,
-      });
+      logger.error({ err: error, eventType: event.type }, "Error processing Stripe webhook");
       res.status(500).send("Internal server error");
     }
     return undefined;

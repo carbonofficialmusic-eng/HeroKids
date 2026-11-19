@@ -791,7 +791,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // /skins belongs to the root web artifact. Its public assets are copied to
   // dist/public during the web build; the API's cwd is not that directory.
   // NOTE: Stripe webhook handler is in server/index.ts (MUST be before express.json())
-  // The webhook endpoint is /api/stripe-webhook (with hyphen, not slash)
+  // Both /api/stripe-webhook and /api/stripe/webhook are registered before JSON parsing.
 
   // Auth middleware
   await setupAuth(app);

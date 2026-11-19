@@ -7,6 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslation } from "react-i18next";
 import { AppLoadingScreen } from "@/components/app-loading-screen";
+import { dashboardRedirectTarget } from "@/lib/checkout-return";
 
 interface FamilyMember {
   id: string;
@@ -85,11 +86,7 @@ export default function AutoRedirect() {
 
   useEffect(() => {
     if (!isLoading && member) {
-      if (member.role === "parent") {
-        setLocation("/dashboard");
-      } else {
-        setLocation("/kid-dashboard");
-      }
+      setLocation(dashboardRedirectTarget(member.role, window.location.search));
     }
   }, [member, isLoading, setLocation]);
 
