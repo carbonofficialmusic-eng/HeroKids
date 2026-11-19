@@ -98,3 +98,4 @@
 - [TV adventure entry](tv-adventure-entry.md) — illustrated first-time pairing; returning families see avatars, real daily progress and a shared-round entry instead.
 - [Apple-Login nativ prüfen](apple-sign-in-native-verification.md) — Fehler 1000 beweist keine Ursache; kein automatischer zweiter Dialog, native Änderungen am iPhone bestätigen.
 - [Statistiken in Familieneinstellungen](statistics-settings-placement.md) — ausschließlich unter Aufgaben & Motivation erklären und verlinken, nicht als direkten Elternboard-Menüpunkt.
+- [Optionales Legacy-Finale](legacy-finale-product-rule.md) — gewünschtes Spielziel: erster regulärer Abschluss aller zwölf Legacy gewinnt; vorgeschlagene Grundeinstellung noch nicht beschlossen.
