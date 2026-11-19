@@ -45,6 +45,7 @@
     "selectionError": "Der Hintergrund konnte nicht aktiviert werden. Bitte wähle die Karte erneut."
   },
   "common": {
+    "gotIt": "Verstanden",
     "points": "Punkte",
     "loading": "Lädt...",
     "save": "Speichern",
@@ -760,6 +761,16 @@
     "button": "Feedback per E-Mail senden"
   },
   "settings": {
+    "deleteAccount": "Login-Konto löschen",
+    "deleteAccountDesc": "Dein Login-Konto dauerhaft löschen. Deine Familienmitglieder und deren Daten bleiben erhalten.",
+    "deleteAccountConfirmDesc": "Dein Login-Konto wird dauerhaft gelöscht. Danach kannst du dich mit diesem Konto nicht mehr anmelden.",
+    "deleteAccountDataKept": "Deine Familienmitglieder, Aufgaben und Punkte bleiben erhalten – nur der Zugang über dieses Konto wird entfernt.",
+    "deleteAccountCheckbox": "Ich verstehe, dass mein Login-Konto dauerhaft gelöscht wird.",
+    "errorDeleteAccount": "Dein Login-Konto konnte nicht gelöscht werden. Bitte versuche es erneut.",
+    "memberAddedTitle": "Familienmitglied hinzugefügt",
+    "memberAddedInstructions": "Das neue Profil ist angelegt. Teile den Einladungscode mit der Person, damit sie deiner Familie beitreten kann.",
+    "joinCodeLabel": "Einladungscode",
+    "joinCodeOnce": "Bewahre den Code sicher auf und teile ihn nur mit der eingeladenen Person.",
     "googleCalendar": "Google Calendar",
     "group": {
       "family": "Familie & Mitglieder",
@@ -1117,6 +1128,15 @@
     "enterPinFor": "Gib den PIN-Code für {{name}} ein"
   },
   "familySetup": {
+    "familyNameTaken": "Dieser Familienname ist bereits vergeben. Wähle einen anderen Namen oder tritt mit dem Familiencode bei.",
+    "registrationTitle": "Konto erstellt. Jetzt noch Familie einrichten.",
+    "registrationDescription": "Wir haben deinen Namen schon eingetragen. Lege jetzt deine Familie an oder tritt einer bestehenden Familie mit Einladungscode bei.",
+    "setupStep": "Schritt {{step}}",
+    "accountStep": "Konto erstellen",
+    "profileStep": "Familie und dein Profil einrichten",
+    "familyNameRequired": "Bitte gib einen Familiennamen ein.",
+    "displayNameRequired": "Bitte gib deinen Namen ein.",
+    "joinCodeLength": "Der Einladungscode muss 6 Zeichen lang sein.",
     "welcomeToHeroKids": "Willkommen bei Little Champs!",
     "setupProfile": "Nur noch ein Schritt: Erstelle deine Familie und dein Elternprofil.",
     "createFamily": "Familie erstellen",
@@ -1401,6 +1421,10 @@
     "alreadyUsed": "Der einmalige Family Trial wurde bereits gestartet oder ist für diesen Plan nicht verfügbar."
   },
   "pricing": {
+    "purchaseSuccessTitle": "Kauf erfolgreich",
+    "purchaseActivated": "Family ist jetzt aktiv!",
+    "purchaseSubscribed": "Dein Family-Abonnement wurde gekauft.",
+    "rcUnavailable": "In-App-Käufe sind vorübergehend nicht verfügbar. Bitte versuche es später erneut.",
     "title": "Wähle deinen Plan",
     "subtitle": "Wähle den perfekten Plan für die Bedürfnisse deiner Familie. Alle Pläne beinhalten grundlegende Aufgabenverwaltungsfunktionen.",
     "backToDashboard": "← Zurück zum Dashboard",

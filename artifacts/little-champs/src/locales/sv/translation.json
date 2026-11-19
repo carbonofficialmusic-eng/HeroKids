@@ -45,6 +45,7 @@
     "selectionError": "Bakgrunden kunde inte aktiveras. Välj kortet igen."
   },
   "common": {
+    "gotIt": "Jag förstår",
     "points": "Poäng",
     "loading": "Laddar...",
     "save": "Spara",
@@ -746,6 +747,16 @@
     "errorLoadingChat": "Fel vid laddning av chatt"
   },
   "settings": {
+    "deleteAccount": "Radera inloggningskonto",
+    "deleteAccountDesc": "Radera ditt inloggningskonto permanent. Dina familjemedlemmar och deras data finns kvar.",
+    "deleteAccountConfirmDesc": "Ditt inloggningskonto raderas permanent. Du kommer inte längre att kunna logga in med det här kontot.",
+    "deleteAccountDataKept": "Dina familjemedlemmar, uppgifter och poäng finns kvar – bara åtkomsten via det här kontot tas bort.",
+    "deleteAccountCheckbox": "Jag förstår att mitt inloggningskonto raderas permanent.",
+    "errorDeleteAccount": "Ditt inloggningskonto kunde inte raderas. Försök igen.",
+    "memberAddedTitle": "Familjemedlem tillagd",
+    "memberAddedInstructions": "Den nya profilen är klar. Dela inbjudningskoden med personen så att hen kan gå med i din familj.",
+    "joinCodeLabel": "Inbjudningskod",
+    "joinCodeOnce": "Förvara koden säkert och dela den bara med personen du bjudit in.",
     "googleCalendar": "Google Calendar",
     "group": {
       "family": "Familj och medlemmar",
@@ -1102,6 +1113,15 @@
     "enterPinFor": "Ange PIN-koden för {{name}}"
   },
   "familySetup": {
+    "familyNameTaken": "Det här familjenamnet används redan. Välj ett annat namn eller gå med med familjekoden.",
+    "registrationTitle": "Kontot är skapat. Ställ nu in din familj.",
+    "registrationDescription": "Vi har redan fyllt i ditt namn. Skapa din familj eller gå med i en befintlig familj med en inbjudningskod.",
+    "setupStep": "Steg {{step}}",
+    "accountStep": "Skapa konto",
+    "profileStep": "Ställ in din familj och din profil",
+    "familyNameRequired": "Ange ett familjenamn.",
+    "displayNameRequired": "Ange ditt namn.",
+    "joinCodeLength": "Inbjudningskoden måste bestå av 6 tecken.",
     "welcomeToHeroKids": "Välkommen till Little Champs!",
     "setupProfile": "Sista steget: skapa din familj och din föräldraprofil.",
     "createFamily": "Skapa familj",
@@ -1370,6 +1390,10 @@
     "alreadyUsed": "Engångstestperioden för Family har redan startats eller är inte tillgänglig för denna plan."
   },
   "pricing": {
+    "purchaseSuccessTitle": "Köpet genomfört",
+    "purchaseActivated": "Family är nu aktivt!",
+    "purchaseSubscribed": "Din Family-prenumeration har köpts.",
+    "rcUnavailable": "Köp i appen är tillfälligt inte tillgängliga. Försök igen senare.",
     "title": "Välj din plan",
     "subtitle": "Välj den perfekta planen för din familjs behov. Alla planer inkluderar grundläggande uppgiftshanteringsfunktioner.",
     "backToDashboard": "← Tillbaka till instrumentpanelen",

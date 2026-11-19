@@ -45,6 +45,7 @@
     "selectionError": "无法启用背景。请重新选择卡片。"
   },
   "common": {
+    "gotIt": "知道了",
     "points": "积分",
     "loading": "加载中...",
     "save": "保存",
@@ -718,6 +719,16 @@
     "errorLoadingChat": "加载聊天时出错"
   },
   "settings": {
+    "deleteAccount": "删除登录账号",
+    "deleteAccountDesc": "永久删除你的登录账号。家庭成员及其数据将予以保留。",
+    "deleteAccountConfirmDesc": "你的登录账号将被永久删除。之后将无法再使用此账号登录。",
+    "deleteAccountDataKept": "家庭成员、任务和积分都将保留，仅移除此账号的访问权限。",
+    "deleteAccountCheckbox": "我了解我的登录账号将被永久删除。",
+    "errorDeleteAccount": "无法删除你的登录账号，请重试。",
+    "memberAddedTitle": "已添加家庭成员",
+    "memberAddedInstructions": "新资料已创建。请将邀请码分享给对方，以便其加入你的家庭。",
+    "joinCodeLabel": "邀请码",
+    "joinCodeOnce": "请妥善保管此代码，仅与受邀人员分享。",
     "googleCalendar": "Google Calendar",
     "group": {
       "family": "家庭与成员",
@@ -1073,6 +1084,17 @@
     "enterPinFor": "请输入{{name}}的PIN码"
   },
   "familySetup": {
+    "familyNameTaken": "此家庭名称已被使用。请选择其他名称，或使用家庭代码加入。",
+    "registrationTitle": "账号已创建。接下来设置你的家庭。",
+    "registrationDescription": "我们已填好你的姓名。现在可以创建家庭，或使用邀请码加入现有家庭。",
+    "setupStep": "第 {{step}} 步",
+    "accountStep": "创建账号",
+    "profileStep": "设置家庭和个人资料",
+    "familyNameRequired": "请输入家庭名称。",
+    "displayNameRequired": "请输入你的姓名。",
+    "joinCodeLength": "邀请码必须为6个字符。",
+    "alreadyHaveAccount": "已经在其他设备上有账号？",
+    "linkExistingDevice": "关联设备",
     "welcomeToHeroKids": "Welcome to Little Champs!",
     "setupProfile": "最后一步：创建你的家庭和家长资料。",
     "createFamily": "Create Family",
@@ -1338,6 +1360,10 @@
     "alreadyUsed": "一次性 Family 试用已开始，或此方案不可使用。"
   },
   "pricing": {
+    "purchaseSuccessTitle": "购买成功",
+    "purchaseActivated": "Family 现已激活！",
+    "purchaseSubscribed": "已购买 Family 订阅。",
+    "rcUnavailable": "应用内购买暂时不可用，请稍后重试。",
     "title": "选择您的套餐",
     "subtitle": "为您的家庭需求选择完美的套餐。所有套餐都包含核心任务管理功能。",
     "backToDashboard": "← 返回仪表板",

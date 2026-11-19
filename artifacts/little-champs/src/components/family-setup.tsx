@@ -23,18 +23,18 @@ import { Link } from "wouter";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 
-const createFamilySchema = z.object({
-  familyName: z.string().min(1, "Family name is required"),
-  displayName: z.string().min(1, "Display name is required"),
+const createFamilySchema = (t: (key: string) => string) => z.object({
+  familyName: z.string().min(1, t("familySetup.familyNameRequired")),
+  displayName: z.string().min(1, t("familySetup.displayNameRequired")),
 });
 
-const joinFamilySchema = z.object({
-  joinCode: z.string().length(6, "Join code must be 6 characters"),
-  displayName: z.string().min(1, "Display name is required"),
+const joinFamilySchema = (t: (key: string) => string) => z.object({
+  joinCode: z.string().length(6, t("familySetup.joinCodeLength")),
+  displayName: z.string().min(1, t("familySetup.displayNameRequired")),
 });
 
-type CreateFamilyForm = z.infer<typeof createFamilySchema>;
-type JoinFamilyForm = z.infer<typeof joinFamilySchema>;
+type CreateFamilyForm = z.infer<ReturnType<typeof createFamilySchema>>;
+type JoinFamilyForm = z.infer<ReturnType<typeof joinFamilySchema>>;
 type FamilyMemberForm = CreateFamilyForm & { role: "parent" };
 
 interface FamilySetupProps {
@@ -71,7 +71,7 @@ export function FamilySetup({
   const [showRegistrationIntro, setShowRegistrationIntro] = useState(false);
 
   const createForm = useForm<CreateFamilyForm>({
-    resolver: zod4Resolver(createFamilySchema),
+    resolver: zod4Resolver(createFamilySchema(t)),
     defaultValues: {
       familyName: initialFamilyName,
       displayName: initialDisplayName,
@@ -79,7 +79,7 @@ export function FamilySetup({
   });
 
   const joinForm = useForm<JoinFamilyForm>({
-    resolver: zod4Resolver(joinFamilySchema),
+    resolver: zod4Resolver(joinFamilySchema(t)),
     defaultValues: {
       joinCode: "",
       displayName: initialDisplayName,
@@ -88,9 +88,9 @@ export function FamilySetup({
 
   useEffect(() => {
     if (!familyNameError) return;
-    createForm.setError("familyName", { type: "server", message: familyNameError.message }, { shouldFocus: true });
+    createForm.setError("familyName", { type: "server", message: t("familySetup.familyNameTaken") }, { shouldFocus: true });
     familyNameInput.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, [familyNameError, createForm]);
+  }, [familyNameError, createForm, t]);
 
   useEffect(() => {
     if (sessionStorage.getItem("herokids_registration_complete") === "true") {
@@ -208,7 +208,7 @@ export function FamilySetup({
             className="text-muted-foreground gap-2"
           >
             <LogOut className="h-4 w-4" />
-            {logoutMutation.isPending ? "..." : "Abmelden"}
+            {logoutMutation.isPending ? t("common.loading") : t("auth.logout")}
           </Button>
         </div>
         <div className="text-center mb-8">
@@ -226,22 +226,22 @@ export function FamilySetup({
         {showRegistrationIntro && (
           <Alert className="mb-6" data-testid="status-registration-next-step">
             <CheckCircle className="h-4 w-4" />
-            <AlertTitle>Konto erstellt. Jetzt noch Familie einrichten.</AlertTitle>
+            <AlertTitle>{t("familySetup.registrationTitle")}</AlertTitle>
             <AlertDescription>
-              Wir haben deinen Namen schon eingetragen. Lege jetzt deine Familie an oder tritt einer bestehenden Familie mit Einladungscode bei.
+              {t("familySetup.registrationDescription")}
             </AlertDescription>
           </Alert>
         )}
 
         <div className="mb-6 grid gap-3 rounded-md bg-muted/60 p-4 text-sm text-muted-foreground" data-testid="panel-setup-steps">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-foreground">Schritt 1</span>
-            <span>Konto erstellen</span>
+            <span className="font-semibold text-foreground">{t("familySetup.setupStep", { step: 1 })}</span>
+            <span>{t("familySetup.accountStep")}</span>
             <CheckCircle className="h-4 w-4 text-green-600 dark:text-green-400" />
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-foreground">Schritt 2</span>
-            <span>Familie und dein Profil einrichten</span>
+            <span className="font-semibold text-foreground">{t("familySetup.setupStep", { step: 2 })}</span>
+            <span>{t("familySetup.profileStep")}</span>
           </div>
         </div>
 

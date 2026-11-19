@@ -45,6 +45,7 @@
     "selectionError": "Le fond n’a pas pu être activé. Choisissez à nouveau la carte."
   },
   "common": {
+    "gotIt": "Compris",
     "points": "Points",
     "loading": "Chargement...",
     "save": "Enregistrer",
@@ -718,6 +719,16 @@
     "errorLoadingChat": "Erreur lors du chargement du chat"
   },
   "settings": {
+    "deleteAccount": "Supprimer le compte de connexion",
+    "deleteAccountDesc": "Supprime définitivement ton compte de connexion. Les membres de ta famille et leurs données seront conservés.",
+    "deleteAccountConfirmDesc": "Ton compte de connexion sera définitivement supprimé. Tu ne pourras plus te connecter avec ce compte.",
+    "deleteAccountDataKept": "Les membres de ta famille, les tâches et les points seront conservés : seul l’accès via ce compte sera supprimé.",
+    "deleteAccountCheckbox": "Je comprends que mon compte de connexion sera définitivement supprimé.",
+    "errorDeleteAccount": "Ton compte de connexion n’a pas pu être supprimé. Réessaie.",
+    "memberAddedTitle": "Membre de la famille ajouté",
+    "memberAddedInstructions": "Le nouveau profil est prêt. Partage le code d’invitation avec cette personne pour qu’elle puisse rejoindre ta famille.",
+    "joinCodeLabel": "Code d’invitation",
+    "joinCodeOnce": "Conserve ce code en lieu sûr et partage-le uniquement avec la personne invitée.",
     "googleCalendar": "Google Calendar",
     "group": {
       "family": "Famille et membres",
@@ -1073,6 +1084,17 @@
     "enterPinFor": "Entrez le code PIN pour {{name}}"
   },
   "familySetup": {
+    "familyNameTaken": "Ce nom de famille est déjà utilisé. Choisis un autre nom ou rejoins la famille avec son code.",
+    "registrationTitle": "Compte créé. Configure maintenant ta famille.",
+    "registrationDescription": "Nous avons déjà renseigné ton nom. Crée ta famille ou rejoins une famille existante avec un code d’invitation.",
+    "setupStep": "Étape {{step}}",
+    "accountStep": "Créer un compte",
+    "profileStep": "Configurer ta famille et ton profil",
+    "familyNameRequired": "Saisis un nom pour la famille.",
+    "displayNameRequired": "Saisis ton nom.",
+    "joinCodeLength": "Le code d’invitation doit comporter 6 caractères.",
+    "alreadyHaveAccount": "Tu as déjà un compte sur un autre appareil ?",
+    "linkExistingDevice": "Associer un appareil",
     "welcomeToHeroKids": "Welcome to Little Champs!",
     "setupProfile": "Dernière étape : créez votre famille et votre profil parent.",
     "createFamily": "Create Family",
@@ -1338,6 +1360,10 @@
     "alreadyUsed": "L'essai Family unique a déjà été lancé ou n'est pas disponible avec cette formule."
   },
   "pricing": {
+    "purchaseSuccessTitle": "Achat réussi",
+    "purchaseActivated": "Family est maintenant actif !",
+    "purchaseSubscribed": "Ton abonnement Family a été acheté.",
+    "rcUnavailable": "Les achats intégrés sont temporairement indisponibles. Réessaie plus tard.",
     "title": "Choisissez Votre Formule",
     "subtitle": "Sélectionnez la formule parfaite pour les besoins de votre famille. Toutes les formules incluent les fonctionnalités de gestion de tâches de base.",
     "backToDashboard": "← Retour au Tableau de Bord",

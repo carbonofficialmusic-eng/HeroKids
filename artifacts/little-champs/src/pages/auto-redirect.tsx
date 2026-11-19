@@ -42,7 +42,7 @@ export default function AutoRedirect() {
       if (error instanceof ApiError && error.data?.code === "FAMILY_NAME_TAKEN") return;
       toast({
         variant: "destructive",
-        title: "Error",
+        title: t("common.error"),
         description: error.message || "Failed to create family",
       });
     },
@@ -65,7 +65,7 @@ export default function AutoRedirect() {
     onError: (error: Error) => {
       toast({
         variant: "destructive",
-        title: "Error",
+        title: t("common.error"),
         description: error.message || "Failed to join family",
       });
     },

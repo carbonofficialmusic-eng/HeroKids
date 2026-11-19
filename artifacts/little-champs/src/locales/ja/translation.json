@@ -45,6 +45,7 @@
     "selectionError": "背景を設定できませんでした。もう一度カードを選んでください。"
   },
   "common": {
+    "gotIt": "わかりました",
     "points": "ポイント",
     "loading": "読み込み中...",
     "save": "保存",
@@ -718,6 +719,16 @@
     "errorLoadingChat": "チャットの読み込みエラー"
   },
   "settings": {
+    "deleteAccount": "ログインアカウントを削除",
+    "deleteAccountDesc": "ログインアカウントを完全に削除します。家族のメンバーとそのデータは保持されます。",
+    "deleteAccountConfirmDesc": "ログインアカウントは完全に削除されます。このアカウントではログインできなくなります。",
+    "deleteAccountDataKept": "家族のメンバー、タスク、ポイントは保持されます。このアカウントからのアクセスのみが削除されます。",
+    "deleteAccountCheckbox": "ログインアカウントが完全に削除されることを理解しました。",
+    "errorDeleteAccount": "ログインアカウントを削除できませんでした。もう一度お試しください。",
+    "memberAddedTitle": "家族のメンバーを追加しました",
+    "memberAddedInstructions": "新しいプロフィールを作成しました。この人が家族に参加できるよう、招待コードを共有してください。",
+    "joinCodeLabel": "招待コード",
+    "joinCodeOnce": "このコードは安全に保管し、招待した人にのみ共有してください。",
     "googleCalendar": "Google Calendar",
     "group": {
       "family": "家族とメンバー",
@@ -1073,6 +1084,17 @@
     "enterPinFor": "{{name}}のPINコードを入力してください"
   },
   "familySetup": {
+    "familyNameTaken": "この家族名はすでに使われています。別の名前を選ぶか、家族コードを使って参加してください。",
+    "registrationTitle": "アカウントを作成しました。次に家族を設定しましょう。",
+    "registrationDescription": "名前は入力済みです。家族を新しく作成するか、招待コードを使って既存の家族に参加してください。",
+    "setupStep": "ステップ{{step}}",
+    "accountStep": "アカウントを作成",
+    "profileStep": "家族とプロフィールを設定",
+    "familyNameRequired": "家族名を入力してください。",
+    "displayNameRequired": "名前を入力してください。",
+    "joinCodeLength": "招待コードは6文字で入力してください。",
+    "alreadyHaveAccount": "別の端末にアカウントをお持ちですか？",
+    "linkExistingDevice": "端末を連携",
     "welcomeToHeroKids": "Welcome to Little Champs!",
     "setupProfile": "最後のステップ: 家族と保護者プロフィールを作成しましょう。",
     "createFamily": "Create Family",
@@ -1338,6 +1360,10 @@
     "alreadyUsed": "一度限りのFamily体験はすでに開始済みか、このプランでは利用できません。"
   },
   "pricing": {
+    "purchaseSuccessTitle": "購入が完了しました",
+    "purchaseActivated": "Familyが有効になりました！",
+    "purchaseSubscribed": "Familyサブスクリプションを購入しました。",
+    "rcUnavailable": "現在、アプリ内購入をご利用いただけません。しばらくしてからもう一度お試しください。",
     "title": "プランを選択",
     "subtitle": "ご家族のニーズに最適なプランを選択してください。すべてのプランには基本的なタスク管理機能が含まれています。",
     "backToDashboard": "← ダッシュボードに戻る",

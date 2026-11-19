@@ -1209,7 +1209,7 @@ export default function Dashboard() {
         onJoin={(data) => joinFamilyMutation.mutate(data)}
         isSubmitting={setupMutation.isPending || joinFamilyMutation.isPending}
         initialDisplayName={[user?.firstName, user?.lastName].filter(Boolean).join(" ") || user?.email?.split("@")[0] || ""}
-        initialFamilyName={user?.lastName ? `Familie ${user.lastName}` : user?.firstName ? `${user.firstName}s Familie` : ""}
+        initialFamilyName={user?.lastName || user?.firstName ? t("familySetup.familyNameSuggestion", { name: user?.lastName || user?.firstName }) : ""}
       />
     );
   }

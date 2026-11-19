@@ -45,6 +45,7 @@
     "selectionError": "The background could not be activated. Please choose the card again."
   },
   "common": {
+    "gotIt": "Got it",
     "points": "Points",
     "loading": "Loading...",
     "save": "Save",
@@ -760,6 +761,16 @@
     "button": "Send feedback by email"
   },
   "settings": {
+    "deleteAccount": "Delete login account",
+    "deleteAccountDesc": "Permanently delete your login account. Your family members and their data will be kept.",
+    "deleteAccountConfirmDesc": "Your login account will be permanently deleted. You will no longer be able to sign in with this account.",
+    "deleteAccountDataKept": "Your family members, tasks, and points will be kept – only access through this account will be removed.",
+    "deleteAccountCheckbox": "I understand that my login account will be permanently deleted.",
+    "errorDeleteAccount": "Your login account could not be deleted. Please try again.",
+    "memberAddedTitle": "Family member added",
+    "memberAddedInstructions": "The new profile is ready. Share the invitation code with this person so they can join your family.",
+    "joinCodeLabel": "Invitation code",
+    "joinCodeOnce": "Keep this code safe and share it only with the person you invited.",
     "googleCalendar": "Google Calendar",
     "group": {
       "family": "Family & members",
@@ -1117,6 +1128,15 @@
     "enterPinFor": "Enter the PIN code for {{name}}"
   },
   "familySetup": {
+    "familyNameTaken": "This family name is already taken. Choose another name or join using the family code.",
+    "registrationTitle": "Account created. Now set up your family.",
+    "registrationDescription": "We have already filled in your name. Create your family now, or join an existing family using an invitation code.",
+    "setupStep": "Step {{step}}",
+    "accountStep": "Create account",
+    "profileStep": "Set up your family and profile",
+    "familyNameRequired": "Please enter a family name.",
+    "displayNameRequired": "Please enter your name.",
+    "joinCodeLength": "The invitation code must be 6 characters long.",
     "welcomeToHeroKids": "Welcome to Little Champs!",
     "setupProfile": "One last step: create your family and parent profile.",
     "createFamily": "Create Family",
@@ -1398,6 +1418,10 @@
     "alreadyUsed": "The one-time Family trial has already been started or is unavailable for this plan."
   },
   "pricing": {
+    "purchaseSuccessTitle": "Purchase successful",
+    "purchaseActivated": "Family is now active!",
+    "purchaseSubscribed": "Your Family subscription has been purchased.",
+    "rcUnavailable": "In-app purchases are temporarily unavailable. Please try again later.",
     "title": "Choose Your Plan",
     "subtitle": "Select the perfect plan for your family's needs. All plans include core task management features.",
     "backToDashboard": "← Back to Dashboard",

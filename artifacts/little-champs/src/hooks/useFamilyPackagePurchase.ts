@@ -136,14 +136,14 @@ export function useFamilyPackagePurchase({ active, familyName, onCompleted, befo
         recordPaidSince();
         if (!live(scope)) return;
         toast({
-          title: t("pricing.toastCheckoutError").replace("Fehler", "Erfolg").replace("Error", "Success"),
-          description: `Family ${grantedTier ? "aktiviert" : "abonniert"}!`,
+          title: t("pricing.purchaseSuccessTitle"),
+          description: t(grantedTier ? "pricing.purchaseActivated" : "pricing.purchaseSubscribed"),
         });
         completedRef.current?.();
       } else {
         const res = await apiRequest("POST", "/api/create-checkout-session", { tier: "family", billingCycle, onboarding: true });
         const data = await res.json();
-        if (!data.url) throw new Error("No checkout URL");
+        if (!data.url) throw new Error(t("pricing.toastCheckoutFailed"));
         if (!live(scope)) return;
         redirectRef.current?.();
         window.location.href = data.url;
