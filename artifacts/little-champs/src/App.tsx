@@ -614,7 +614,11 @@ function Router() {
         </Route>
         <Route path="/skins" component={SkinsGallery} />
         <Route path="/pricing" component={Pricing} />
-        <Route path="/analytics" component={Analytics} />
+        <Route path="/analytics">
+          <div className="lc-settings-background min-h-screen">
+            <Analytics />
+          </div>
+        </Route>
         <Route path="/chat" component={Chat} />
         <Route path="/approvals" component={Approvals} />
         <Route path="/rewards-board" component={RewardsBoard} />

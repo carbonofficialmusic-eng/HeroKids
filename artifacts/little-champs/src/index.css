@@ -2271,7 +2271,8 @@ html:not(.dark) .lc-task-dialog-actions button[type="button"] {
 /* Settings — the parent control room of the Little Champs universe.
    A calm, ink-blue foundation keeps a long admin page trustworthy; cyan,
    violet and warm gold mark the places where families make choices. */
-.lc-settings-page {
+.lc-settings-page,
+.lc-settings-background {
   --lc-settings-ink: #071326;
   --lc-settings-deep: #091a34;
   --lc-settings-panel: rgba(17, 35, 66, .94);
@@ -2290,7 +2291,8 @@ html:not(.dark) .lc-task-dialog-actions button[type="button"] {
     radial-gradient(circle at 94% 16%, rgba(131, 68, 218, .2), transparent 25rem),
     linear-gradient(160deg, #071326 0%, #0b1b35 52%, #08162c 100%);
 }
-.lc-settings-page::before {
+.lc-settings-page::before,
+.lc-settings-background::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -2300,7 +2302,8 @@ html:not(.dark) .lc-task-dialog-actions button[type="button"] {
   background-size: 19px 19px;
   mask-image: linear-gradient(to bottom, #000, transparent 75%);
 }
-.lc-settings-page > .lc-settings-shell {
+.lc-settings-page > .lc-settings-shell,
+.lc-settings-background > * {
   position: relative;
   z-index: 1;
 }
@@ -3403,6 +3406,7 @@ html:not(.dark) .lc-rewards-board-page,
 html:not(.dark) .lc-active-rewards-page,
 html:not(.dark) .lc-account-page,
 html:not(.dark) .lc-settings-page,
+html:not(.dark) .lc-settings-background,
 html:not(.dark) .lc-chat-page {
   color: #14253b;
   background: hsl(var(--background));
