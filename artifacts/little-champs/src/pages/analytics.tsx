@@ -1,9 +1,9 @@
+import type { ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
-import { TrendingUp, Users, Trophy, CheckCircle2, Lock, ArrowLeft } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { TrendingUp, Users, Trophy, CheckCircle2, Lock, ChevronLeft, BarChart3 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
@@ -33,9 +33,38 @@ interface AnalyticsData {
   };
 }
 
+function AnalyticsSettingsLayout({ children }: { children?: ReactNode }) {
+  const { t } = useTranslation();
+  return (
+    <div
+      className="lc-settings-shell container max-w-5xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6"
+      style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top))', paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}
+      data-testid="page-analytics"
+    >
+      <div className="lc-settings-header">
+        <Button asChild variant="ghost" className="lc-settings-mobile-back -ml-2 mb-4 gap-1" data-testid="button-back-settings">
+          <Link href="/settings">
+            <ChevronLeft className="h-4 w-4" />
+            {t("settings.v2.pageTitle")}
+          </Link>
+        </Button>
+        <div className="flex items-start gap-3">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+            <BarChart3 className="h-5 w-5" />
+          </span>
+          <div className="min-w-0">
+            <h1 className="text-3xl font-bold" data-testid="heading-analytics">{t("dashboard.analytics")}</h1>
+            <p className="text-muted-foreground">{t("analytics.trackProgress")}</p>
+          </div>
+        </div>
+      </div>
+      {children}
+    </div>
+  );
+}
+
 export default function Analytics() {
   const { user } = useAuth();
-  const { toast } = useToast();
   const { t } = useTranslation();
 
   const { data: analytics, isLoading, error } = useQuery<AnalyticsData>({
@@ -46,22 +75,11 @@ export default function Analytics() {
 
   if (isLoading) {
     return (
-      <div className="container mx-auto p-6" style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))', paddingLeft: 'max(1.5rem, env(safe-area-inset-left))', paddingRight: 'max(1.5rem, env(safe-area-inset-right))' }}>
-        <Link href="/">
-          <Button 
-            variant="outline" 
-            size="sm" 
-            className="mb-4 bg-background/30 backdrop-blur-sm border-border/40 hover:bg-background/60" 
-            data-testid="button-back-dashboard"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            {t("analytics.backToDashboard")}
-          </Button>
-        </Link>
+      <AnalyticsSettingsLayout>
         <div className="flex items-center justify-center min-h-[60vh]" data-testid="loading-analytics">
           <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
         </div>
-      </div>
+      </AnalyticsSettingsLayout>
     );
   }
 
@@ -71,18 +89,7 @@ export default function Analytics() {
     // Check if it's a tier restriction error
     if (errorMessage.includes("Family tier")) {
       return (
-        <div className="container mx-auto p-6 max-w-4xl" style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))', paddingLeft: 'max(1.5rem, env(safe-area-inset-left))', paddingRight: 'max(1.5rem, env(safe-area-inset-right))' }}>
-          <Link href="/">
-            <Button 
-              variant="outline" 
-              size="sm" 
-              className="mb-4 bg-background/30 backdrop-blur-sm border-border/40 hover:bg-background/60" 
-              data-testid="button-back-dashboard"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              {t("analytics.backToDashboard")}
-            </Button>
-          </Link>
+        <AnalyticsSettingsLayout>
           <Card className="border-2" data-testid="card-upgrade-prompt">
             <CardHeader className="text-center">
               <div className="mx-auto mb-4 w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
@@ -120,59 +127,29 @@ export default function Analytics() {
               </div>
             </CardContent>
           </Card>
-        </div>
+        </AnalyticsSettingsLayout>
       );
     }
 
     // Other errors - show error state
     return (
-      <div className="container mx-auto p-6" style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))', paddingLeft: 'max(1.5rem, env(safe-area-inset-left))', paddingRight: 'max(1.5rem, env(safe-area-inset-right))' }}>
-        <Link href="/">
-          <Button 
-            variant="outline" 
-            size="sm" 
-            className="mb-4 bg-background/30 backdrop-blur-sm border-border/40 hover:bg-background/60" 
-            data-testid="button-back-dashboard"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            {t("analytics.backToDashboard")}
-          </Button>
-        </Link>
+      <AnalyticsSettingsLayout>
         <Card className="border-destructive">
           <CardHeader>
             <CardTitle>{t("analytics.errorLoading")}</CardTitle>
             <CardDescription>{errorMessage}</CardDescription>
           </CardHeader>
         </Card>
-      </div>
+      </AnalyticsSettingsLayout>
     );
   }
 
   if (!analytics) {
-    return null;
+    return <AnalyticsSettingsLayout />;
   }
 
   return (
-    <div className="container mx-auto p-6 space-y-6" style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))', paddingLeft: 'max(1.5rem, env(safe-area-inset-left))', paddingRight: 'max(1.5rem, env(safe-area-inset-right))' }} data-testid="page-analytics">
-      <div>
-        <Link href="/">
-          <Button 
-            variant="outline" 
-            size="sm" 
-            className="mb-4 bg-background/30 backdrop-blur-sm border-border/40 hover:bg-background/60" 
-            data-testid="button-back-dashboard"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            {t("analytics.backToDashboard")}
-          </Button>
-        </Link>
-        <h1 className="text-3xl font-bold mb-2" data-testid="heading-analytics">
-          {t("analytics.title")}
-        </h1>
-        <p className="text-muted-foreground">
-          {t("analytics.trackProgress")}
-        </p>
-      </div>
+    <AnalyticsSettingsLayout>
 
       {/* Stats Grid */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -354,6 +331,6 @@ export default function Analytics() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </AnalyticsSettingsLayout>
   );
 }
