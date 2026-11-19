@@ -6,8 +6,10 @@ from datetime import datetime
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import zipfile
+from zoneinfo import ZoneInfo
 
 from lxml import etree as ET
 from openpyxl import load_workbook
@@ -23,13 +25,15 @@ LEGACY_OUT = ROOT / "generated-artifacts/lg-qa"
 spec = importlib.util.spec_from_file_location("qa_content", ROOT / "scripts/lg-qa-content.py")
 content = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(content)
-DATE = "2026-11-01"
+DATE = datetime.now(ZoneInfo("Australia/Melbourne")).date().isoformat()
 VERSION = json.loads((ROOT / "artifacts/little-champs-tv/webos/appinfo.json").read_text())["version"]
 OUT = LEGACY_OUT / VERSION
 evidence_spec = importlib.util.spec_from_file_location("qa_evidence", ROOT / "scripts/lg-qa-evidence.py")
 evidence = importlib.util.module_from_spec(evidence_spec)
 evidence_spec.loader.exec_module(evidence)
-ORIGIN = "https://herokids.app"  # Verified via deployment metadata for this preparation.
+ORIGIN = os.environ.get("LG_QA_ORIGIN", "").rstrip("/")
+if not ORIGIN.startswith("https://") or ".replit.dev" in ORIGIN:
+    raise ValueError("Set LG_QA_ORIGIN to the production origin verified from deployment metadata.")
 DEVICE = json.loads((ROOT / "scripts/lg-qa-device-evidence.json").read_text())
 DEVICE_SUMMARY = (
     f"LG {DEVICE['model_series']} (series shown in TV name), {DEVICE['screen_size_inches']}-inch screen (owner-confirmed); firmware {DEVICE['firmware']}. "
@@ -105,7 +109,9 @@ def prepare_checklist():
                 result = None
                 label = str(row[5].value or "")
             patch_cell(root, f"{result_col}{physical_row}", result)
-            patch_cell(root, f"{comment_col}{physical_row}", f"Little Champs TV {VERSION} draft ({DATE}). {comment}")
+            patch_cell(root, f"{comment_col}{physical_row}",
+                       f"Little Champs TV {VERSION} draft ({DATE}). No physical-TV test of this candidate. "
+                       f"Earlier owner-confirmed tests/photos refer to {DEVICE['installed_app_version']}, not {VERSION}. {comment}")
             if result is None:
                 highlight_open(root, f"{result_col}{physical_row}")
                 highlight_open(root, f"{comment_col}{physical_row}")
@@ -231,7 +237,7 @@ def screen(slide, data, image=None, dots=()):
             dot(slide, *point(a, b), n)
         if image.parent.name == "photos":
             number = image.stem.split("-")[0]
-            text(slide, .3, 5.29, 7.1, .2, f"Photo IMG_{number} | owner-supplied LG TV photograph | privacy masks applied where needed", 8, color="606B75")
+            text(slide, .3, 5.29, 7.1, .2, f"Historical photo IMG_{number} | app {DEVICE['installed_app_version']} | owner-supplied LG TV photo; privacy masks applied", 8, color="606B75")
     else:
         rectangle(slide, .28, 1.25, 7.15, 4.02)
         text(slide, .7, 2.05, 6.3, 2.2, data["placeholder"], 23, True, "697A86", PP_ALIGN.CENTER)
@@ -283,7 +289,7 @@ def prepare_presentation():
         ("App version / ID", f"{VERSION} / net.littlechamps.app.tv"),
         ("Submission date", "OPEN — enter the actual submission date"),
         ("Developer / contact", "Individual Seller (owner-selected). Legal seller/contact details and registration must be verified directly in LG Seller Lounge; no private details included here."),
-        ("Document status", "Updated review copy. Named physical-TV journeys are owner-confirmed; see evidence summary. Magic Remote, cold reboot and dedicated reviewer access remain unverified."),
+        ("Document status", f"Candidate {VERSION}: built without a TV; no new physical-TV results. Earlier journeys/photos concern {DEVICE['installed_app_version']}. Magic Remote, cold reboot and reviewer access remain open."),
     ], .53, 14)
     text(original[0], .7, 6.42, 9.2, .55, "Prepared from the supplied LG UX Scenario 4.3 template. This is not an LG approval, a completed checklist or permission to submit.", 12, color="B14D00")
 
@@ -303,7 +309,7 @@ def prepare_presentation():
     frame(original[2], "1. Basic Information")
     table(original[2], .28, .94, [2.25, 7.98], [
         ("LG template field", "Little Champs TV"),
-        ("App title / category", "Little Champs TV / Life > Productivity (listing choice discussed; verify final saved metadata)"),
+        ("App title / category", "Little Champs TV / Life (owner-selected; verify the available category and any subcategory in Seller Lounge)"),
         ("File type / resolution", "Web app packaged as IPK / 1920 x 1080, 16:9"),
         ("Platform / baseline", "LG webOS TV; hardware baseline webOS 5 / Chromium 68"),
         ("Service area / geo-block", "Owner requests worldwide release: all LG-selectable countries, subject to approval/regional requirements. OPEN: final country selection, regional service availability, actual geo-block configuration and reviewer access."),
@@ -316,13 +322,13 @@ def prepare_presentation():
         ("Reviewer account", "Owner confirmed a separate test-only family and reviewer account as family creator; credentials excluded. OPEN: practical login/pairing with this account, entitlements, instructions and parent-PIN access. Final credentials only in LG's protected access fields."),
     ], .41, 11)
     text(original[2], .3, 6.55, 10.1, .28,
-         f"Owner-confirmed: LG {DEVICE['model_series']}, {DEVICE['screen_size_inches']}-inch; firmware {DEVICE['firmware']}; installed app {VERSION} ({DEVICE['confirmation_date']}).", 10, True)
+         f"Historical device evidence: LG {DEVICE['model_series']}, {DEVICE['screen_size_inches']}-inch; FW {DEVICE['firmware']}; installed app {DEVICE['installed_app_version']} ({DEVICE['confirmation_date']}). Candidate {VERSION} not device-tested.", 10, True)
 
     frame(original[3], "2. Document History")
     table(original[3], .3, 1.1, [1.4, 1.0, 2.6, 5.2], [
         ("Prepared", "App ver.", "Document", "Contents / status"),
-        (DATE, VERSION, "Updated UX review copy", "Existing LG template and 25 masked TV photos retained. Latest owner-confirmed journeys incorporated; three evidence-summary pages added. No new device tests performed."),
-        (DEVICE["confirmation_date"], VERSION, "Device confirmation", f"Settings: LG {DEVICE['model_series']}, firmware {DEVICE['firmware']}. Installed app version confirmed by owner, not visible in settings photos."),
+        (DATE, VERSION, "Candidate / no TV", "Official template and 25 masked historical photos retained. Winner medal and shared daily contributors documented. No device results promoted to this candidate."),
+        (DEVICE["confirmation_date"], DEVICE["installed_app_version"], "Device confirmation", f"Settings: LG {DEVICE['model_series']}, firmware {DEVICE['firmware']}. Installed app version confirmed by owner, not visible in settings photos."),
         ("OPEN", VERSION, "Final submission", "Resolve applicable gaps: dedicated reviewer access, Magic Remote, cold reboot, full model/webOS details and final listing/policy checks."),
     ], .9, 13)
     text(original[3], .4, 5.3, 9.9, 1.2, f"{DEVICE_SUMMARY} Settings photos IMG_3285/3286 support the device data, not the app version. The confirmation date does not establish a Pass or test date for every checklist item. All six UX photo groups are covered.", 14)
@@ -331,7 +337,7 @@ def prepare_presentation():
     table(original[4], .3, 1.3, [2.25, 7.95], [
         ("Marker", "Meaning"),
         ("No. / description", "Numbered descriptions explain actual controls; numbers are explanatory, not test results."),
-        ("Photo evidence", "25 real TV photos supplied on 31 Oct 2026. The six agreed UX image groups are covered."),
+        ("Photo evidence", f"25 real TV photos supplied on 31 Oct 2026 for app {DEVICE['installed_app_version']}. Reference evidence only, not screenshots or proof of tests for {VERSION}."),
         ("Shared logic evidence", "Reuse identified web/mobile tests only for the same applicable server rules; not a physical-TV Pass. TV checks focus on input, action dispatch and displayed results. Scope agreement alone adds no Pass."),
         ("Privacy masks", "Opaque blocks hide names, pairing code and private proof content. Original UI is not redrawn. EXIF is removed."),
         ("Physical-TV photo", "Photographed device view, not a direct screenshot or guaranteed store asset. Device data: see history; app version is owner-confirmed, not visually verified."),
@@ -460,9 +466,21 @@ def prepare_presentation():
               [("Test group", "Confirmed scope and remaining limits")] + rows,
               row_height=.88, size=11)
         text(slide, .35, 6.55, 10.0, .35,
-             f"Source: explicit owner confirmations on {DEVICE['confirmation_date']}; app {VERSION}; {DEVICE['model_series']}, firmware {DEVICE['firmware']}. No fresh test run.", 10)
+             f"Historical source: owner confirmations on {DEVICE['confirmation_date']}; app {DEVICE['installed_app_version']}; {DEVICE['model_series']}, FW {DEVICE['firmware']}. Not re-tested for {VERSION}.", 10)
         summary_slides.append(slide)
-    # Keep LG's section sequence while showing all five current entry photos
+    update = prs.slides.add_slide(original[10].slide_layout)
+    frame(update, f"Candidate {VERSION}: changes and reviewer setup", "Prepared without access to a physical TV")
+    table(update, .35, 1.2, [2.1, 8.0], [
+        ("Area", "Expected behavior / verification boundary"),
+        ("Changes since 1.0.74", "TV source comparison: optional winner medal on member avatars; family-wide daily task cards show saved contributors, execution counts and point shares. No new TV payment or editor."),
+        ("Winner medal", "Configure the optional Legacy finale and create suitable test state using phone/web. If the TV session supplies a winner, that member's avatar shows a decorative medal. TV does not configure the finale. Real-TV rendering remains OPEN."),
+        ("Daily contributors", "Use an unassigned daily task with multiple executions and synthetic contributions. TV displays saved member counts/point shares; assigned tasks must not show stale family-wide shares. Real-TV readability/focus remains OPEN."),
+        ("Unchanged flows", "Welcome > pairing code > parent-phone approval > family home > profile > parent PIN where needed. Tasks, skins, rewards, approvals and goal deposits remain in the reviewer path."),
+        ("Evidence boundary", f"All 25 photos and earlier confirmations refer to {DEVICE['installed_app_version']}. They are retained as historical references, not relabelled as {VERSION} device results."),
+        ("Before submission", "Recheck changed visuals and key navigation on real hardware; reviewer account/pairing, cold reboot, pointer/wheel and remaining checklist gaps stay OPEN. Package validation and browser/unit tests do not replace this."),
+    ], .73, 11)
+    summary_slides.append(update)
+    # Keep LG's section sequence while showing all five historical entry photos
     # together in their actual welcome -> pairing -> home -> profile -> PIN order.
     ordered = (original[:5]
                + [original[6], original[5], entry_slides["family_home"], original[9], entry_slides["pin"]]
@@ -481,7 +499,7 @@ def prepare_presentation():
     props.last_modified_by = "Little Champs"
     props.keywords = "LG, webOS, UX scenario, DRAFT"
     props.created = datetime(2026, 10, 31, 8, 0, 0)
-    props.modified = datetime(2026, 11, 1, 0, 0, 0)
+    props.modified = datetime.fromisoformat(DATE)
     target = OUT / f"Little_Champs_TV_{VERSION}_UX_Scenario_DRAFT.pptx"
     prs.save(target)
     return target
@@ -492,6 +510,15 @@ def readme(report):
     na = sum(row["result"] == "N/A" for row in report)
     value = f"""LITTLE CHAMPS TV {VERSION} — LG-QA-VORBEREITUNG
 Stand: {DATE}. Diese Dateien sind Entwürfe, noch nicht zur Einreichung freigegeben.
+
+NEUE VERSION OHNE FERNSEHER
+- Kandidat {VERSION} wurde ohne neue Geräteprüfung vorbereitet.
+- Alle früher bestätigten Gerätetests und alle 25 Fotos beziehen sich auf
+  App {DEVICE['installed_app_version']} vom {DEVICE['confirmation_date']}, nicht auf diesen Kandidaten.
+- Seitdem ergänzt: optionale Sieger-Medaille am Profil und Beitrags-/Punkteanzeige
+  für familienweite, nicht zugewiesene tägliche Aufgaben. Am TV noch ungeprüft.
+- Die neun Familienhandbücher sind von dieser LG-Unterlagenaktualisierung ausgenommen.
+- Website nicht automatisch veröffentlichen und nichts automatisch bei LG einreichen.
 
 DATEIEN
 - Self_Checklist_DRAFT.xlsx: die originale LG-Excelvorlage 5.0 mit Kommentaren.

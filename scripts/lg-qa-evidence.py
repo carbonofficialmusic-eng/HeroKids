@@ -67,6 +67,7 @@ PHOTOS = [
 
 
 def prepare_photos(out):
+    device = json.loads((ROOT / "scripts/lg-qa-device-evidence.json").read_text())
     folder = out / "photos"
     folder.mkdir(parents=True, exist_ok=True)
     manifest = []
@@ -90,7 +91,8 @@ def prepare_photos(out):
             "file": f"photos/{target.name}", "privacy_masks": len(masks),
             "source_type": "Physical LG TV photograph supplied by the owner",
             "received": "2026-10-31",
-            "installed_version": "Not visible in photograph; owner confirmation pending",
+            "installed_version": device["installed_app_version"],
+            "installed_version_source": f"Owner confirmation dated {device['confirmation_date']}; version not visible in photos. Historical evidence, not a new-candidate device test.",
             "note": "Opaque privacy masks only; EXIF removed. Private proof-photo content masked where shown.",
         })
     (out / "photo-evidence.json").write_text(json.dumps(manifest, indent=2))

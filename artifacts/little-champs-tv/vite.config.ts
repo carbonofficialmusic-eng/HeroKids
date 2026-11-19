@@ -29,6 +29,8 @@ const packageName = `${webosInfo.id}_${webosInfo.version}_all.ipk`;
 const packageFile = path.resolve(import.meta.dirname, 'dist', packageName);
 const zipName = `${webosInfo.id}_${webosInfo.version}_all.zip`;
 const zipFile = path.resolve(import.meta.dirname, 'dist', zipName);
+const qaZipName = `Little_Champs_TV_${webosInfo.version}_LG_QA_Arbeitsstand.zip`;
+const qaZipFile = path.resolve(import.meta.dirname, '../../generated-artifacts/lg-qa', webosInfo.version, qaZipName);
 
 if (!basePath) {
   throw new Error(
@@ -49,6 +51,8 @@ export default defineConfig({
             ? { name: packageName, file: packageFile, type: 'application/octet-stream' }
             : requested === `/tv/download/${zipName}`
               ? { name: zipName, file: zipFile, type: 'application/zip' }
+              : requested === `/tv/download/${qaZipName}`
+                ? { name: qaZipName, file: qaZipFile, type: 'application/zip' }
               : null;
           if (!download) return next();
           if (req.method !== 'GET' && req.method !== 'HEAD') {

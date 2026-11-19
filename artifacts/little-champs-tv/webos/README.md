@@ -21,8 +21,9 @@ to register the TV with the CLI and obtain its key. Once an `.ipk` exists,
 install and launch it with `ares-install --device <device-name> <file.ipk>`
 and `ares-launch --device <device-name> net.littlechamps.app.tv`.
 
-Test on the real TV: startup from the local package, pairing with a child
-profile, arrows/OK/Back (including dialog and app exit), tasks, skins, image
+Test on the real TV: startup from the local package, family pairing approved
+by a signed-in parent on the phone, child/parent profile selection,
+arrows/OK/Back (including dialog and app exit), tasks, skins, image
 loads and reconnect after power cycling. webOS packaged apps may differ from
 the browser preview in their network Origin header; inspect CORS on-device
 before publishing. The development build does not publish anything.
@@ -32,6 +33,13 @@ the reviewer flow and unverified device checks; it is not a completed
 self-checklist.
 
 ## Seller Lounge release packages
+
+Current candidate: **1.0.75**, prepared without a new physical-TV test.
+Historical photographs and owner-confirmed device results refer to **1.0.74**
+on 31 October 2026. Do not relabel them as tests of the new candidate.
+New TV visuals since that baseline are the optional Legacy winner medal on
+avatars and saved contributor/count/point shares on unassigned daily tasks.
+The nine phone/web family-handbook PDFs are not part of the TV package.
 
 Obtain the verified production HTTPS origin from the deployment metadata.
 Build with `TV_RELEASE=1 VITE_TV_API_ORIGIN=<verified-production-origin> bash artifacts/little-champs-tv/scripts/package-webos.sh`.

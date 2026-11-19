@@ -21,6 +21,12 @@ Auch mit derselben Konfigurationsdatei können der Workspace-Root und das Web-Ar
 
 **How to apply:** Für vorhandene gemeinsame Web-/TV-Tests den Runner im Web-Paket ausführen; ein separater TV-Testkontext darf nur mit expliziter JSX-Transformation und konsistenter React-Auflösung eingesetzt werden. Vor Änderungen an Produktcode die tatsächlich aufgelöste Runner-Version und Transformation prüfen.
 
+Der richtige Runner allein reicht nicht: Die Konfiguration muss auch zur geprüften Oberfläche passen, insbesondere bei Übersetzungs-Makros und Build-Konstanten.
+
+**Why:** TV-Tests unter einer allgemeinen Web-Konfiguration scheiterten vor der eigentlichen Prüfung an fehlenden Übersetzungskonstanten und verschiedenen React-Instanzen. Mit dem passenden TV-Testkontext bestanden sie unverändert.
+
+**How to apply:** Vor artefaktübergreifenden Tests die bereits vorhandene Konfiguration der Zieloberfläche prüfen und ausdrücklich an den Runner übergeben; keine zweite Testkonfiguration oder Produktänderung als Umgehung anlegen.
+
 Ein React-Alias muss auch die JSX-Runtimes abdecken; gleiche Versionsnummern garantieren keine gemeinsame Modulinstanz.
 
 **Why:** Der Hook-Dispatcher war trotz React 18 auf beiden Seiten getrennt, weil pnpm- und Root-Installationen verschiedene Dateien auflösten. Anschließend erzeugte ein unberücksichtigter Entwicklungs-JSX-Runtime wieder Elemente einer anderen Hauptversion.

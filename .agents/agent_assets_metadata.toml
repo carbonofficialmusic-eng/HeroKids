@@ -1344,3 +1344,31 @@ mtime_ms = 1795094862104
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/a343a540-522d-44d9-8259-0b427d019246/10850335-43da-461f-8898-f5c7c6168063"
 storage_version_token = "1795094934582777"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "JKBQWVrX-Dlmhh9Y3Utu3"
+uri = "file://generated-artifacts/lg-qa/1.0.75/Little_Champs_TV_1.0.75_LG_QA_Arbeitsstand.zip"
+type = "unspecified"
+title = "LG 1.0.75 – IPK und aktualisierte Unterlagen"
+description = "ZIP mit IPK, offizieller Excel-Checkliste, PowerPoint/PDF, Reviewer-Anleitung und Prüfberichten. Ohne neue TV-Geräteprüfung; noch nicht zur Einreichung freigegeben."
+logical_id = "883e0bf0-1801-43d3-af7a-58f07579737b"
+content_hash = "sha256:cef57ea16624b6c0f7d7a27f3843ebf168ced61d2205e0a2b1e6ba25255dde5c"
+size = 45683465
+mtime_ms = 1795131160007
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/883e0bf0-1801-43d3-af7a-58f07579737b/55aeacc2-f44f-42b1-959f-d5021c9b3f94"
+storage_version_token = "1795131231294509"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "jNasAyoT0wqyckKXlANqd"
+uri = "file://generated-artifacts/lg-qa/1.0.75/Little_Champs_TV_1.0.75_UX_Scenario_DRAFT.pdf"
+type = "pdf"
+title = "LG-UX-Szenario 1.0.75 – PDF"
+description = "40-seitige englische Lesefassung. Frühere TV-Nachweise für 1.0.74 bleiben von offenen Prüfungen der neuen Fassung getrennt."
+logical_id = "9c45ad16-7937-4998-895d-32418edb15ef"
+content_hash = "sha256:7f1b5ff265de33b27bf50fc93e3703332b976bc564a4e4e97074ae5938aac29e"
+size = 4659841
+mtime_ms = 1795130829802
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/9c45ad16-7937-4998-895d-32418edb15ef/5213f6bd-5c69-4925-a61f-10fa97aa1730"
+storage_version_token = "1795131232724041"
+content_type = "application/pdf"
