@@ -7,6 +7,7 @@ import { z } from "zod/v4";
 import crypto from "crypto";
 import bcrypt from "bcrypt";
 import Stripe from "stripe";
+import { buildStripeCheckoutParams } from "../stripe-checkout-params";
 import { formatInTimeZone, fromZonedTime, toZonedTime } from "date-fns-tz";
 import { storage } from "../storage";
 import { InsufficientRewardSharingPointsError } from "../rewardSharingError";
@@ -8745,24 +8746,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         cancelUrl: `${baseUrl}/pricing?canceled=true`,
       });
       
-      const session = await stripe.checkout.sessions.create({
-        customer: customerId,
-        mode: billingCycle === "lifetime" ? "payment" : "subscription",
-        payment_method_types: ["card"],
-        line_items: [
-          {
-            price: stripePriceId,
-            quantity: 1,
-          },
-        ],
-        success_url: `${baseUrl}/?subscription=success&session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${baseUrl}/pricing?canceled=true`,
-        metadata: {
-          familyName: family.familyName,
-          tier: tier,
-          billingCycle: billingCycle,
-        },
-      });
+      const session = await stripe.checkout.sessions.create(buildStripeCheckoutParams({
+        customerId,
+        billingCycle,
+        stripePriceId,
+        baseUrl,
+        familyName: family.familyName,
+        tier,
+      }));
       
       console.log("✅ Checkout session created:", {
         sessionId: session.id,
