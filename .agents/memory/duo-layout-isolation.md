@@ -28,3 +28,9 @@ Beim Drehen des aufgeklappten Duo soll die Kopfzeile nicht um eine zusätzliche 
 **Why:** Der Nutzer zeigte im gedrehten Innendisplay einen vergrößerten oberen Leerbereich und sagte, diese Erweiterung werde beim Duo nicht benötigt.
 
 **How to apply:** Ausschließlich die offenen Duo-Boards anpassen; Headerhöhe und zugehörigen Inhaltsabstand gemeinsam berücksichtigen. Den globalen iPhone-Safe-Area-Cache nicht überschreiben, damit Zuklappen, andere Seiten und andere Geräte ihre normalen Insets behalten.
+
+Der Nutzer hat die getrennten Duo-Anpassungen nach den Simulator-Korrekturen insgesamt abgenommen: „ich glaube das wäre es dann mit Duo. sieht alles gut aus“.
+
+**Why:** Die native, gerätebegrenzte Anpassung der gemeinsamen Online-Oberfläche wurde im Simulator als passend bestätigt.
+
+**How to apply:** Diese Duo-Anordnung als freigegebenen Stand behandeln und nicht ungefragt weiter umgestalten. Die Abnahme ist kein Nachweis eines Tests auf physischer Duo-Hardware und keine Freigabe zum Veröffentlichen oder Auslösen von Cloud-Builds.
