@@ -67,7 +67,7 @@ def prepare(icon_path: Path, splash_path: Path) -> None:
     draw.text((24, 750), "App icon / 1024 px RGB / corners applied by iOS", fill="#17324d")
     preview.paste(icon.resize((200, 200), Image.Resampling.LANCZOS), (24, 780))
     preview.save(out / "ios-artwork-preview.jpg", quality=90)
-    print("Installed iOS-only icon and portrait splash; web and TV assets untouched.")
+    print("Installed iOS-only icon and splash; web and TV assets untouched.")
     print(f"Launch image: {splash.width} x {splash.height}; icon: 1024 x 1024 RGB.")
 
 
