@@ -9,6 +9,8 @@ import re
 import shutil
 import zipfile
 from zoneinfo import ZoneInfo
+from pptx import Presentation
+import pymupdf
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--tests-log", type=Path, required=True)
@@ -31,19 +33,23 @@ assert files and tests and files[1] == files[2] and tests[1] == tests[2]
 for name in ["REVIEWER-SETUP-EN.md", "SELLER-QA.md"]:
     shutil.copyfile(tv / "webos" / name, out / name)
 (out / "automated-tv-tests.txt").write_text(log)
+pages = len(Presentation(out / f"Little_Champs_TV_{version}_UX_Scenario_DRAFT.pptx").slides)
+with pymupdf.open(out / f"Little_Champs_TV_{version}_UX_Scenario_DRAFT.pdf") as pdf:
+    assert len(pdf) == pages, "PowerPoint/PDF page counts differ"
 status = f"""LITTLE CHAMPS TV {version} — PAKET UND LG-ARBEITSSTAND
 Stand: {datetime.now(ZoneInfo('Australia/Melbourne')).date().isoformat()}
 
 ENTHALTEN
 - IPK: mit der offiziellen LG-CLI gebaut und geprüft.
-- Englisches UX-Szenario als PowerPoint (.pptx und .ppt) und PDF, 40 Seiten.
+- Englisches UX-Szenario als PowerPoint (.pptx und .ppt) und PDF, {pages} Seiten.
 - Offizielle Excel-Selbstcheckliste; Originalbestandteile bleiben erhalten.
 - Deutsche Hinweise, englische Reviewer-Anleitung, Prüfberichte und Prüfsummen.
 
 TECHNISCH GEPRÜFT
-- TV-Typecheck erfolgreich; {tests[1]} automatisierte Tests in {files[1]} Dateien bestanden.
+- Vorheriger Paket-Prüflauf: TV-Typecheck und {tests[1]} Tests in {files[1]} Dateien bestanden.
+- Dieses Update betrifft nur Unterlagen; IPK und TV-Code sind unverändert.
 - IPK-Struktur, Versionsgleichheit, Produktionsadresse und lokale Medien geprüft.
-- PowerPoint/PDF wieder geöffnet; 40 Seiten auch nach .ppt-Rückkonvertierung.
+- PowerPoint/PDF wieder geöffnet; {pages} Seiten (Legacy-PPT separat erneut prüfen).
 - 25 maskierte historische Gerätefotos erhalten; keine unmaskierten Originale.
 - Excel enthält keine erfundenen Pass-Ergebnisse.
 
@@ -52,8 +58,15 @@ Neue Fassung {version} ohne Fernseher vorbereitet, nicht auf echtem Gerät gepr�
 Frühere Bestätigungen/Fotos betreffen 1.0.74 vom 31.10.2026.
 Noch offen: Geräteprüfung der neuen Medaille und täglichen Beitragsanzeige,
 Magic Remote, Kaltstart, vollständige Geräte-/webOS-Kennung, praktischer
-Reviewer-Login mit Kopplung/PIN sowie finale LG- und Store-Angaben.
+TV-Kopplung/PIN-Bedienung und Berechtigungen sowie finale LG- und Store-Angaben.
 Die genaue Abgrenzung steht in BITTE_ZUERST_LESEN.txt und den LG-Unterlagen.
+
+REVIEWER-TESTFAMILIE
+Vom Nutzer bestätigt: Login funktioniert; zwei Eltern und zwei Kinder;
+beide Eltern-PINs eingerichtet; Dad und Child 1 haben je 1.000 Startpunkte.
+Verschiedene Aufgaben und Belohnungen (100/200/300 Punkte) sind vorbereitet.
+LG verwendet die vorhandene Familie; keine Neuregistrierung erforderlich.
+PIN-Werte und Zugangsdaten bleiben ausschließlich in geschützten LG-Feldern.
 
 NICHT AUSGEFÜHRT
 Keine Website veröffentlicht. Nichts bei LG eingereicht.

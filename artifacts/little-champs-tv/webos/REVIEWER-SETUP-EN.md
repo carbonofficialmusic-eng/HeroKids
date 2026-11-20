@@ -5,15 +5,35 @@ This file contains no login credentials, PINs, live pairing codes or family IDs.
 Enter the dedicated reviewer credentials only in LG Seller Lounge's protected
 reviewer-access fields. Check that those fields are complete before submission.
 
-## Seller preparation before giving access to LG
+## Prepared test family — owner-confirmed 20 November 2026
+
+The seller confirmed that the supplied account login works and created the
+reviewer family. **Do not register again or create another family.**
+
+- Two parents: **Dad** and **Mum**; two children: **Child 1** and **Child 2**.
+- Both parent PINs are configured. Their values are supplied separately in
+  LG's protected reviewer fields, not in this document.
+- **Dad and Child 1 each have 1,000 starting household points.** These are
+  initial balances, not a promise of automatic replenishment after testing.
+- Tasks shown in companion-app screenshots: Shopping List (20 points, six
+  entries), Hausaufgaben machen (40, auto-approved), Put Away Toys (20),
+  Zimmer aufräumen (30, photo required for both children), Brush Teeth
+  (10, twice daily), and Dentist (50, future appointment).
+- Rewards: Ice Cream Trip (100), Movie night with snacks (200), New toy (300).
+  The initial 1,000-point profiles can afford all three, costing 600 in total.
+- These are owner-reported setup facts and companion-app screenshots, not a
+  successful TV pairing/PIN test or proof of every reward/approval variant.
+
+## Seller checks before giving access to LG
 
 - Use the existing separate test-only family and its real parent account,
   preferably the previously prepared family-creator account.
-- Confirm actual production login, parent PIN, TV approval and any necessary
-  subscription entitlement. Keep access valid throughout review; never require
+- Login and configured PINs are owner-confirmed. Verify actual TV approval,
+  PIN operation and any necessary subscription entitlement. Keep access valid throughout review; never require
   reviewers to buy a subscription or use a private household account.
-- Include synthetic child/parent profiles, tasks, points, shopping lists,
-  pending approvals, test rewards and a family goal. Do not use personal photos.
+- The profiles, tasks, starting points and rewards above are prepared.
+  Pending approvals and a family goal are not confirmed as prepared;
+  add suitable synthetic examples if these paths are included. Do not use personal photos.
 - Prepare an unassigned daily task with several executions/contributors for
   the changed contributor/count/point-share display.
 - If documenting the optional winner medal, configure the optional finale and
@@ -64,7 +84,7 @@ reviewer-access fields. Check that those fields are complete before submission.
 | Daily contributors | Saved counts/point shares visible on unassigned daily tasks; no stale family-wide shares on assigned tasks; long/CJK names remain readable. |
 | Input and dialogs | Visible focus; arrows/OK/Back; pointer and wheel on suitable hardware. |
 | Reopen and connectivity | Final-IPK relaunch, cold reboot where applicable, offline/reconnect, interrupted actions, encrypted credential migration/persistence and logout. |
-| Reviewer access | Actual independent production login → approval → profile/PIN route using the supplied test account. |
+| Reviewer access | Login is owner-confirmed; actual TV approval → profile/PIN route and applicable access entitlements remain open. |
 | Compatibility | Full model identifier, numeric webOS version and claimed additional platforms/countries. |
 
 Earlier owner-confirmed tests/photos refer to **1.0.74 on 31 October 2026**.

@@ -22,6 +22,13 @@ Packaging neither publishes the website nor submits anything to LG.
 
 ## English reviewer UX scenario
 
+Reviewer setup confirmed by the owner on 20 November 2026: working login;
+two parents (Dad, Mum), two children (Child 1, Child 2), both parent PINs
+configured, and 1,000 starting points each for Dad and Child 1. Multiple
+task types and rewards costing 100/200/300 points are prepared. No new-family
+setup is required. Values for login credentials and PINs remain private.
+Actual TV pairing/PIN operation and entitlements are still unverified.
+
 1. Launch the IPK. An unpaired TV shows Welcome / Connect TV, then an
    eight-character family pairing code. There is no TV password-entry form.
 2. On a phone/browser at the same production service, sign in with the
@@ -64,7 +71,7 @@ applicable item N/A or Pass.
 | Restart / connection | Earlier relaunch and standby confirmations are retained. Full cold reboot, interrupted writes, precise offline feedback and remaining recovery cases stay open. |
 | Languages | Historical switching/readability in all nine languages is confirmed, not exhaustive glyph/layout coverage for every screen or this candidate. Recheck changed strings and CJK layouts. |
 | Credentials | AES-256-GCM encrypted records in IndexedDB; a separate per-installation non-exportable CryptoKey; no fixed bundled key or plaintext fallback. This is software, not hardware-backed, protection. Earlier persistence/logout evidence does not prove every migration/cold-reboot case. |
-| Reviewer access | Confirm the dedicated account's actual login, entitlements, phone pairing and PIN access against production. Unauthenticated endpoint responses alone do not prove these flows. |
+| Reviewer access | Login, family setup, configured PINs and starting balances are owner-confirmed. Verify actual TV pairing/PIN operation and entitlements. Setup facts and companion-app screenshots do not prove these flows. |
 | Service / policy | Confirm full device/OS identifiers, worldwide country selection, Life category, age rating, privacy/support links, seller registration and point/reward policy classification. |
 
 No TV ads, media playback or real-money TV checkout are implemented. Only

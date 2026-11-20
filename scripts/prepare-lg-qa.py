@@ -319,7 +319,7 @@ def prepare_presentation():
         ("Paid content", "No payment transaction on TV; web/mobile account entitlements may apply"),
         ("Service URL", f"{ORIGIN}/tv/ (companion TV interface; phone/web account setup required)"),
         ("Test URL / package", f"Production service above; submit final {VERSION} IPK via Seller Lounge TestIPK"),
-        ("Reviewer account", "Owner confirmed a separate test-only family and reviewer account as family creator; credentials excluded. OPEN: practical login/pairing with this account, entitlements, instructions and parent-PIN access. Final credentials only in LG's protected access fields."),
+        ("Reviewer account", "Owner-confirmed 20 Nov 2026: login works; prepared family has 2 parents + 2 children; both parent PINs set; Dad and Child 1 each start with 1,000 points. No family setup required. Actual TV pairing/PIN access and entitlements remain OPEN. Credentials only in protected LG fields."),
     ], .41, 11)
     text(original[2], .3, 6.55, 10.1, .28,
          f"Historical device evidence: LG {DEVICE['model_series']}, {DEVICE['screen_size_inches']}-inch; FW {DEVICE['firmware']}; installed app {DEVICE['installed_app_version']} ({DEVICE['confirmation_date']}). Candidate {VERSION} not device-tested.", 10, True)
@@ -429,7 +429,7 @@ def prepare_presentation():
     table(original[14], .3, 1.2, [2.65, 7.55], [
         ("Outstanding item", "Required action"),
         ("Real device metadata", f"{DEVICE_SUMMARY} OPEN: complete model-label identifier, numeric webOS version and tester details. Screen size is confirmed."),
-        ("Reviewer access", "Separate synthetic family and creator account are owner-confirmed. OPEN: verify this account's login, pairing, entitlements and parent PIN; supply credentials only in protected LG fields."),
+        ("Reviewer access", "Owner confirmed working login, family with 2 parents/2 children, configured parent PINs and 1,000 points each for Dad/Child 1. Instructions updated. OPEN: actual TV pairing/PIN operation and entitlements. Secrets only in protected LG fields."),
         ("UX / store images", "25 masked physical-TV photos retained. Store icon, three browser screenshots and splash prepared separately; asset creation does not establish final LG acceptance."),
         ("Hardware self-check", "Named ordinary-remote, cancellation, network recovery, nine-language and logout paths are owner-confirmed. OPEN: Magic Remote, cold reboot and listed exceptional cases; do not repeat all shared server-rule variants."),
         ("Store / policy review", "Publication rights are owner-declared, not independently audited. Confirm saved metadata/countries, content rating, privacy disclosures and reward/points policy classification."),
@@ -480,10 +480,15 @@ def prepare_presentation():
         ("Before submission", "Recheck changed visuals and key navigation on real hardware; reviewer account/pairing, cold reboot, pointer/wheel and remaining checklist gaps stay OPEN. Package validation and browser/unit tests do not replace this."),
     ], .73, 11)
     summary_slides.append(update)
+    reviewer = prs.slides.add_slide(original[10].slide_layout)
+    frame(reviewer, "4. Detailed Login Information", "Prepared reviewer family — no family creation required")
+    table(reviewer, .3, 1.22, [2.0, 8.2],
+          [("Reviewer setup", "Available test data / evidence boundary")] + content.REVIEWER_SETUP,
+          row_height=.69, size=11)
     # Keep LG's section sequence while showing all five historical entry photos
     # together in their actual welcome -> pairing -> home -> profile -> PIN order.
     ordered = (original[:5]
-               + [original[6], original[5], entry_slides["family_home"], original[9], entry_slides["pin"]]
+               + [original[6], original[5], reviewer, entry_slides["family_home"], original[9], entry_slides["pin"]]
                + [original[7], original[8], original[10]] + extras + original[11:14]
                + summary_slides + [original[14]])
     ids = {s.slide_id: node for s, node in zip(prs.slides, list(prs.slides._sldIdLst))}
@@ -520,6 +525,18 @@ NEUE VERSION OHNE FERNSEHER
 - Die neun Familienhandbücher sind von dieser LG-Unterlagenaktualisierung ausgenommen.
 - Website nicht automatisch veröffentlichen und nichts automatisch bei LG einreichen.
 
+REVIEWER-TESTFAMILIE — VOM NUTZER AM 20.11.2026 BESTÄTIGT
+- Login funktioniert. Testfamilie mit zwei Eltern (Dad, Mum) und zwei Kindern
+  (Child 1, Child 2) ist eingerichtet; LG muss keine neue Familie anlegen.
+- Beide Eltern-PINs sind eingerichtet. Keine PIN-Werte in diesen Dateien.
+- Dad und Child 1 haben jeweils 1.000 Startpunkte; Kontostände ändern sich beim Testen.
+- Aufgaben: Einkaufsliste, normale/automatisch genehmigte Aufgabe, Fotoaufgabe,
+  zweimal tägliches Zähneputzen sowie ein zukünftiger Zahnarzttermin.
+- Belohnungen: Ice Cream Trip (100), Movie night with snacks (200), New toy (300).
+- Screenshots zeigen die Begleit-App, keine neue Prüfung auf einem LG-Fernseher.
+- Zugangsdaten und beide Eltern-PINs trägt der Anbieter in geschützte LG-Felder ein.
+- Praktische TV-Kopplung, PIN-Bedienung und Berechtigungen bleiben gesondert offen.
+
 DATEIEN
 - Self_Checklist_DRAFT.xlsx: die originale LG-Excelvorlage 5.0 mit Kommentaren.
   Beide Originalblätter, Formatierungen und eingebetteten Bestandteile bleiben erhalten.
@@ -554,10 +571,9 @@ WAS NOCH FEHLT
    Fotoempfang und Versionsbestätigung sind kein pauschaler Testnachweis.
 3. Reale Tests mit normaler Fernbedienung und Magic Remote, Back/Home, Neustart,
    Netzwerkunterbrechung, Sprache, Bestätigen/Abbrechen und Abmeldung.
-4. Getrennte Testfamilie mit synthetischen Inhalten und passenden Berechtigungen.
-   Der Nutzer bestätigt eine separate Familie nur mit Testdaten und das
-   Reviewer-Konto als Familienersteller. Praktischer Login/Kopplung mit diesem
-   Konto, Berechtigungsumfang und Eltern-PIN-Zugang bleiben zu prüfen.
+4. Testfamilie ist eingerichtet; Login, zwei Eltern-PINs und Startguthaben
+   sind vom Nutzer bestätigt (siehe oben). Noch zu prüfen sind praktische
+   TV-Kopplung, Berechtigungsumfang und Eltern-PIN-Bedienung am Fernseher.
    Keine Kontokennung oder Zugangsdaten hier gespeichert.
    Zugangsdaten/PIN nur über die vorgesehenen sicheren LG-Felder bereitstellen.
    Keine privaten Haushaltskonten verwenden; keine Geheimnisse in diese Dateien schreiben.

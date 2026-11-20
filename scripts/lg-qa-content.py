@@ -1,5 +1,15 @@
 """Reviewer-facing draft text. No credentials or private household information."""
 
+REVIEWER_SETUP = [
+    ("Preparation / source", "Owner-confirmed on 20 Nov 2026, with companion-app screenshots. Existing reviewer login works; a separate synthetic family has now been created. This is not a new TV-device test."),
+    ("Ready-made family", "Two parent profiles (Dad, Mum) and two child profiles (Child 1, Child 2). Reviewers use this existing family; no registration or family creation is required."),
+    ("PINs / start balances", "Both parent PINs are configured; values are supplied only in protected LG fields. Dad and Child 1 each started with 1,000 household points. Balances change during testing."),
+    ("Example tasks", "Shopping List (20 points, six entries); Hausaufgaben machen (40, auto-approved); Put Away Toys (20); Zimmer aufräumen (30, photo required, both children); Brush Teeth (10, twice daily); Dentist (50, future appointment)."),
+    ("Example rewards", "Ice Cream Trip: 100 points; Movie night with snacks: 200 points; New toy: 300 points. Child 1 or Dad has enough starting points for all three (600 total)."),
+    ("Reviewer entry", "Launch TV > Connect TV > sign in to the supplied account on phone/web > Settings > App & connections > Family TV > approve current TV code with parent PIN > choose profile on TV."),
+    ("Still OPEN / private fields", "Seller supplies email/password and both profile PINs in LG's protected fields only. Actual reviewer-account TV pairing/PIN operation, access entitlements and remaining hardware checks are not verified by this setup."),
+]
+
 MAIN_COMMENTS = {
     1: "OPEN - On 2026-10-31 the owner confirmed app 1.0.74 is installed and the UN71006LB TV has a 55-inch screen. Settings photos IMG_3285/3286 show model series UN71006LB and firmware 04.64.00. The complete model-label identifier and numeric webOS version remain unconfirmed; 'webOS TV UN71006LB' is a device name, not an OS version. Confirm final-IPK installation details; metadata alone is not an installation test Pass.",
     2: "PARTIALLY VERIFIED - On 2026-10-31 the owner confirmed the German family home, profiles, tasks, skins, rewards, family goals and their dialogs are readable with no clipped controls, with longer content reachable using buttons on the physical TV in app 1.0.74. OPEN: remaining languages, display configurations and loading/error states; photos alone do not establish these results.",
@@ -111,7 +121,7 @@ SCREENS = {
             ("4", "TV: approval opens the family home; choose a profile/destination."),
             ("5", "Expired code: request a new code; do not reuse old codes."),
         ],
-        "detail": "Physical-TV pairing photo supplied; code masked. Owner-confirmed in app 1.0.74: creator-phone approval after logout automatically opens the correct family/profiles. Owner supplied a reviewer account and confirmed a separate test-only family with that account as family creator. Credentials are excluded. OPEN: practical login/pairing using this specific account, entitlements, parent-PIN access and reviewer instructions; expired/invalid codes. Final credentials belong only in LG's protected access fields.",
+        "detail": "Historical pairing photo: app 1.0.74, code masked. Current reviewer setup, owner-confirmed 20 Nov 2026: login works; family has two parents and two children; both parent PINs are configured; Dad and Child 1 each start with 1,000 points. Use the prepared family, not new-family setup. See next page. Credentials/PIN values only in protected LG fields. OPEN: actual TV pairing/PIN access, entitlements and expired/invalid-code handling.",
         "placeholder": "IMAGE REQUIRED\nActual TV pairing-code screen\nand phone approval instructions\n(no household credentials)",
     },
     "start": {
