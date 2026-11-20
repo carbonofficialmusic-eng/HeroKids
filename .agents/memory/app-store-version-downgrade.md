@@ -11,6 +11,6 @@ Wenn bereits Builds einer höheren Marketing-Version in TestFlight vorhanden sin
 
 Die geplante Marketing-Version vor einem Release mit der Nutzerangabe abgleichen, statt aus einer bereits verwendeten Testversion automatisch die nächste Marketing-Version abzuleiten.
 
-**Why:** Der Nutzer stellte klar, dass der geplante Release 1.6 ist, während im App Store noch 1.5 liegt. Die zuvor vorbereitete 1.7 war nicht die gewünschte Release-Version.
+**Why:** Bei einer früheren Release-Vorbereitung war eine höhere Marketing-Version vorbereitet worden, obwohl der Nutzer zunächst die niedrigere veröffentlichen wollte. Spätere Release-Entscheidungen ersetzen dieses damalige Versionsziel; es ist keine dauerhafte Versionsvorgabe.
 
 **How to apply:** Projekt-Buildnummer und Marketing-Version getrennt behandeln. Eine neue Testiteration benötigt nicht automatisch eine neue Marketing-Version; Xcode Clouds laufende Build-Zählung ist ebenfalls keine Marketing-Version.
