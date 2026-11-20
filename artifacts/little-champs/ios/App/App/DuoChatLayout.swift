@@ -126,6 +126,59 @@ enum DuoChatLayout {
             ${B} > [data-app-header] > .container {
               padding-right: max(10rem, env(safe-area-inset-right)) !important;
             }
+            /* Podium sizes follow the card's column, not the whole display.
+               Remove desktop minimum widths rather than hiding the overflow. */
+            ${B} .lc-leaderboard-card {
+              container-type: inline-size;
+              display: block !important;
+              min-width: 0;
+              padding: 1rem !important;
+            }
+            ${B} .lc-leaderboard-card .lc-leaderboard-heading h2 {
+              font-size: clamp(1.15rem, 8cqi, 1.6rem) !important;
+              line-height: 1.25;
+              overflow-wrap: anywhere;
+            }
+            ${B} .lc-leaderboard-card .lc-podium {
+              display: flex !important;
+              width: 100%;
+              min-width: 0;
+              min-height: 0 !important;
+              gap: .5rem !important;
+              margin: 1rem 0 !important;
+              padding: .5rem .25rem 0 !important;
+            }
+            ${B} .lc-leaderboard-card .lc-podium-place {
+              flex: 1 1 0;
+              min-width: 0 !important;
+              max-width: 7rem;
+            }
+            ${B} .lc-leaderboard-card .lc-podium .lc-podium-avatar {
+              width: clamp(1.75rem, 16cqi, 4rem) !important;
+              height: clamp(1.75rem, 16cqi, 4rem) !important;
+            }
+            ${B} .lc-leaderboard-card .lc-podium-place-1 .lc-podium-avatar {
+              width: clamp(2rem, 20cqi, 4.75rem) !important;
+              height: clamp(2rem, 20cqi, 4.75rem) !important;
+            }
+            ${B} .lc-leaderboard-card .lc-podium-name {
+              min-width: 0;
+              max-width: 100%;
+              font-size: .8rem;
+            }
+            ${B} .lc-leaderboard-card .lc-podium-points {
+              max-width: 100%;
+              font-size: 1.125rem;
+              line-height: 1.3;
+              overflow-wrap: anywhere;
+            }
+            ${B} .lc-leaderboard-card .lc-podium-block {
+              width: 100% !important;
+              max-width: 100%;
+            }
+            ${B} .lc-leaderboard-card .lc-rank-row { min-width: 0; gap: .375rem; padding: .5rem; }
+            ${B} .lc-leaderboard-card .lc-rank-points { min-width: 0; max-width: 40%; overflow-wrap: anywhere; }
+            ${B} .lc-leaderboard-card .lc-prize > span { min-width: 0; overflow-wrap: anywhere; }
             /* Parent: full-width summary, then actions/tasks left and sidebar right. */
             ${P}.grid {
               grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important;

@@ -200,3 +200,43 @@ test("open Duo headers suppress only the inherited extra top inset and reserve s
     assert.match(source, /<header\s+data-app-header/);
   }
 });
+
+test("Duo podium sizing follows its card instead of keeping desktop minimum widths", () => {
+  const p = page();
+  p.run("unfoldedScript");
+  const css = postcss.parse(p.styles[0].textContent);
+  const rule = (suffix) => {
+    let found;
+    css.walkRules((node) => {
+      if (node.selector.endsWith(suffix)) {
+        found = Object.fromEntries(node.nodes.filter((decl) => decl.type === "decl").map((decl) => [decl.prop, decl.value]));
+      }
+    });
+    assert.ok(found, suffix);
+    return found;
+  };
+  assert.equal(rule(".lc-leaderboard-card")["container-type"], "inline-size");
+  const place = rule(".lc-leaderboard-card .lc-podium-place");
+  assert.equal(place["min-width"], "0");
+  assert.equal(place.flex, "1 1 0");
+  assert.equal(rule(".lc-leaderboard-card .lc-podium-block").width, "100%");
+  const winner = rule(".lc-leaderboard-card .lc-podium-place-1 .lc-podium-avatar");
+  assert.equal(winner.width, "clamp(2rem, 20cqi, 4.75rem)");
+  assert.equal(winner.height, winner.width);
+  // At representative narrow card widths, all three avatar rings still fit.
+  // CSS sizing arithmetic only; this does not replace native rendering.
+  for (const cardWidth of [210, 240, 260, 340, 400]) {
+    const content = cardWidth - 32; // Card padding: 1rem on each side.
+    const column = Math.min(112, (content - 8 - 16) / 3); // Podium padding + two gaps.
+    const winnerSize = Math.max(32, Math.min(content * .2, 76));
+    const otherSize = Math.max(28, Math.min(content * .16, 64));
+    assert.ok(winnerSize + 10 <= column, `Winner ring at ${cardWidth}px`);
+    assert.ok(otherSize + 8 <= column, `Other rings at ${cardWidth}px`);
+  }
+  const source = fs.readFileSync(new URL("../src/components/leaderboard.tsx", import.meta.url), "utf8");
+  for (const name of ["lc-podium", "lc-podium-place", "lc-podium-avatar", "lc-podium-block", "lc-podium-name", "lc-podium-points"]) {
+    assert.ok(source.includes(name), name);
+  }
+  assert.ok(source.indexOf("podiumPerson(top3[1], 2)") < source.indexOf("podiumPerson(top3[0], 1)"));
+  assert.ok(source.indexOf("podiumPerson(top3[0], 1)") < source.indexOf("podiumPerson(top3[2], 3)"));
+});
