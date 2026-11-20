@@ -1386,3 +1386,17 @@ mtime_ms = 1795155902222
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/896aa2bd-d73c-417f-a130-2196fdb6b390/f4cb347c-dc81-4a1c-a4e1-d03571fc0718"
 storage_version_token = "1795156034539546"
 content_type = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+
+[[outputs]]
+id = "i8F-wsiS8zLo_MUyaFAIs"
+uri = "file://generated-artifacts/ios-branding/ios-artwork-preview.jpg"
+type = "image"
+title = "iPhone- und iPad-Vorschau des neuen Splashscreens"
+description = "Berechnete Darstellung in Hoch- und Querformat; keine Aufnahme aus Xcode oder von einem echten Gerät."
+logical_id = "7f75a80a-5a76-47ed-85ff-b9f5f4d2c1e6"
+content_hash = "sha256:e73e917f73ffce8aa0aa0a7b5df15fbeeb75f35abfb057378513d450cf56f315"
+size = 137049
+mtime_ms = 1795162937157
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/7f75a80a-5a76-47ed-85ff-b9f5f4d2c1e6/76d06bfc-ead5-4aab-a6df-5c200576fa84"
+storage_version_token = "1795162977627313"
+content_type = "image/jpeg"
