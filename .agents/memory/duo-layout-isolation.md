@@ -22,3 +22,9 @@ Auf dem aufgeklappten Elternboard bleiben alle sechs Aktionsbuttons als Zweier-R
 **Why:** Der Nutzer lehnte nach dem Simulator-Test das über beide Inhaltsspalten laufende Dreier-Raster ab: Die nach rechts versetzten Buttons überzeugten nicht; stattdessen soll die Pinnwand höher stehen.
 
 **How to apply:** Buttonblock und Aufgaben links an denselben Spaltenkanten ausrichten. Die rechte Spalte neben Buttons und Aufgaben führen, nicht erst darunter. Kopfbereich und Kinderboard dadurch nicht umgestalten.
+
+Beim Drehen des aufgeklappten Duo soll die Kopfzeile nicht um eine zusätzliche obere Safe-Area-Zeile wachsen. Uhr und native Statussymbole müssen weiterhin sichtbar und von den App-Bedienelementen getrennt bleiben.
+
+**Why:** Der Nutzer zeigte im gedrehten Innendisplay einen vergrößerten oberen Leerbereich und sagte, diese Erweiterung werde beim Duo nicht benötigt.
+
+**How to apply:** Ausschließlich die offenen Duo-Boards anpassen; Headerhöhe und zugehörigen Inhaltsabstand gemeinsam berücksichtigen. Den globalen iPhone-Safe-Area-Cache nicht überschreiben, damit Zuklappen, andere Seiten und andere Geräte ihre normalen Insets behalten.

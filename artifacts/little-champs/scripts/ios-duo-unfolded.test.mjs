@@ -168,3 +168,35 @@ test("parent actions stay in the left column while the sidebar starts alongside 
   assert.equal(grid["grid-auto-flow"], "row dense");
   assert.equal(grid["grid-template-rows"], "auto min-content minmax(0, 1fr)");
 });
+
+test("open Duo headers suppress only the inherited extra top inset and reserve system-icon space", () => {
+  const p = page();
+  p.run("unfoldedScript");
+  const css = postcss.parse(p.styles[0].textContent);
+  let localInset;
+  let statusClearance;
+  css.walkDecls("--sat", (decl) => {
+    assert.equal(localInset, undefined, "There should be just one scoped inset override");
+    localInset = decl;
+    assert.equal(decl.value, "0px");
+    assert.ok(decl.parent.selector.includes(".lc-dashboard:not(.lc-dashboard-start)"));
+    assert.ok(decl.parent.selector.includes(".lc-kid-dashboard:not(.lc-kid-start)"));
+    assert.ok(decl.parent.selector.endsWith("))"), "Override belongs on dashboard roots, not their children");
+  });
+  css.walkRules((rule) => {
+    if (rule.selector.endsWith("> [data-app-header] > .container")) {
+      statusClearance = rule.nodes.find((decl) => decl.prop === "padding-right");
+    }
+  });
+  assert.ok(localInset, "Keep header and content offsets in sync through local inheritance");
+  assert.equal(statusClearance?.value, "max(10rem, env(safe-area-inset-right))");
+  assert.equal(statusClearance.important, true);
+  const script = extract("unfoldedScript");
+  assert.doesNotMatch(script, /setProperty\([^)]*--sat|removeProperty\([^)]*--sat|StatusBar\.hide/);
+  for (const name of ["dashboard", "kid-dashboard"]) {
+    const source = fs.readFileSync(new URL(`../src/pages/${name}.tsx`, import.meta.url), "utf8");
+    assert.match(source, /paddingTop: ['"`]max\(calc\(var\(--sat, env\(safe-area-inset-top\)\) - 6px\)/);
+    assert.match(source, /paddingTop: [`']calc\(var\(--header-h\) \+ var\(--sat, env\(safe-area-inset-top\)\)/);
+    assert.match(source, /<header\s+data-app-header/);
+  }
+});

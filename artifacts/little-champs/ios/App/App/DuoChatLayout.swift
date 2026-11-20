@@ -113,10 +113,19 @@ enum DuoChatLayout {
         const M = P + ' > div:has(> fieldset[data-testid="dashboard-action-buttons"])';
         const K = D + ' .lc-kid-dashboard:not(.lc-kid-start):not(.lc-dashboard-start)';
         const L = K + ' [data-testid="kid-start-lower-content"]';
+        const B = D + ' :is(.lc-dashboard:not(.lc-dashboard-start), .lc-kid-dashboard:not(.lc-kid-start):not(.lc-dashboard-start))';
         const style = document.createElement("style");
         style.id = "lc-duo-unfolded-layout";
         style.textContent = `
           @media (min-width: 600px) and (min-height: 600px) {
+            /* Open Duo: keep one header row in both rotations. Reserve the
+               upper-right status area horizontally, never hide system UI.
+               Local inheritance also keeps the matching content offsets in sync;
+               App.tsx retains its real inset cache for folding and other pages. */
+            ${B} { --sat: 0px; }
+            ${B} > [data-app-header] > .container {
+              padding-right: max(10rem, env(safe-area-inset-right)) !important;
+            }
             /* Parent: full-width summary, then actions/tasks left and sidebar right. */
             ${P}.grid {
               grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important;
