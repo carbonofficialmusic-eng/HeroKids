@@ -28,6 +28,11 @@ enum DuoChatLayout {
             injectionTime: .atDocumentStart,
             forMainFrameOnly: true
         ))
+        configuration.userContentController.addUserScript(WKUserScript(
+            source: unfoldedScript,
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true
+        ))
     }
 
     // The remote web UI is unchanged. :has() targets the existing parent/child
@@ -70,6 +75,131 @@ enum DuoChatLayout {
             width: 44px !important;
             min-width: 44px !important;
             min-height: 44px !important;
+          }
+        `;
+        (document.head || document.documentElement).appendChild(style);
+      };
+      if (document.documentElement) install();
+      else document.addEventListener("DOMContentLoaded", install, { once: true });
+    })();
+    """
+
+    // Unfolded inner display only. Both axes must be >= 600 CSS px, so the
+    // inner display matches in portrait and landscape while the outer display
+    // (narrow portrait, short landscape) never does. Folding re-evaluates the
+    // media query; nothing is persisted and no viewport/global rules change.
+    // Starter/onboarding screens (.lc-dashboard-start / .lc-kid-start) are excluded.
+    //
+    // Column contract (existing markup, no DOM moves):
+    // Parent: .lc-dashboard-responsive-layout grid; the main wrapper that has a
+    //   direct fieldset[data-testid="dashboard-action-buttons"] becomes
+    //   display:contents. Hero div + fieldset span both columns, then
+    //   [data-testid="parent-start-main-content"] = column 1 and
+    //   [data-testid="parent-start-sidebar-content"] = column 2.
+    // Child: the outer grid becomes one full-width column; inside
+    //   [data-testid="kid-start-lower-content"] the tasks section
+    //   (:has(.lc-kid-filter-row)) = column 1, all other sections = column 2.
+    //   Max 7 column-2 sections today: joinable shared rewards, rewards,
+    //   purchased rewards, family goals, pinboard, bonus rewards, leaderboard.
+    //   Their lg:hidden copies are shown and the desktop sidebar duplicate hidden.
+    static let unfoldedScript = """
+    (() => {
+      if (location.protocol !== "https:" || location.hostname !== "littlechamps.net") return;
+      const install = () => {
+        if (!document.documentElement || document.getElementById("lc-duo-unfolded-layout")) return;
+        document.documentElement.dataset.lcDevice = "iphone-duo";
+        const D = 'html[data-lc-device="iphone-duo"]';
+        const P = D + ' .lc-dashboard:not(.lc-dashboard-start) .lc-dashboard-responsive-layout';
+        const M = P + ' > div:has(> fieldset[data-testid="dashboard-action-buttons"])';
+        const K = D + ' .lc-kid-dashboard:not(.lc-kid-start):not(.lc-dashboard-start)';
+        const L = K + ' [data-testid="kid-start-lower-content"]';
+        const style = document.createElement("style");
+        style.id = "lc-duo-unfolded-layout";
+        style.textContent = `
+          @media (min-width: 600px) and (min-height: 600px) {
+            /* Parent: full-width summary + actions, then two content columns. */
+            ${P}.grid {
+              grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important;
+              column-gap: 1.25rem !important;
+              row-gap: 1rem !important;
+              align-items: start !important;
+            }
+            ${P} > * { min-width: 0; margin-top: 0 !important; margin-bottom: 0 !important; }
+            ${P} > :has([data-testid="banner-trial"]),
+            ${P} > :has([data-testid="banner-over-limit"]) {
+              grid-column: 1 / -1 !important;
+              position: relative !important;
+              inset: auto !important;
+              z-index: auto !important;
+            }
+            ${M} { display: contents !important; }
+            ${M} > * { min-width: 0; margin-top: 0 !important; margin-bottom: 0 !important; }
+            ${M} > div:not([data-testid]) {
+              grid-column: 1 / -1 !important;
+              display: flex !important;
+              align-items: center;
+              gap: 1rem;
+            }
+            ${M} > div:not([data-testid]) > div:has(> [data-testid="img-dashboard-logo"]) {
+              margin: 0 !important; flex-shrink: 0;
+            }
+            ${M} > div:not([data-testid]) > div:not(:has([data-testid="img-dashboard-logo"])) {
+              flex: 1 1 auto; min-width: 0;
+            }
+            ${P} [data-testid="img-dashboard-logo"] { width: 5rem !important; height: 5rem !important; }
+            ${P} .lc-points-card { padding: .5rem .75rem !important; min-width: 170px !important; }
+            ${P} .lc-points-card [data-testid="text-parent-total-earned"] { font-size: 1.5rem !important; line-height: 2rem !important; }
+            ${M} > fieldset[data-testid="dashboard-action-buttons"] {
+              grid-column: 1 / -1 !important;
+              grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+              gap: .5rem !important;
+            }
+            ${M} > fieldset .lc-action-button {
+              min-height: 2.75rem !important; padding-top: .5rem !important; padding-bottom: .5rem !important;
+            }
+            ${M} > [data-testid="parent-start-main-content"] { grid-column: 1 !important; grid-row: auto; }
+            ${P} > [data-testid="parent-start-sidebar-content"] { grid-column: 2 !important; position: static !important; }
+            /* List mode: viewport md:grid-cols-2 would halve a half-width column. */
+            ${P} .grid.gap-4[class~="md:grid-cols-2"]:not(.grid-cols-2) { grid-template-columns: minmax(0, 1fr) !important; }
+            ${P} :is(.lc-segmented, .lc-segmented *) { min-width: 0; }
+            ${P} .lc-segmented { flex-wrap: wrap !important; max-width: 100%; height: auto !important; }
+
+            /* Child: outer grid uses the full width (sidebar duplicates hidden below). */
+            ${K} .lc-dashboard-responsive-layout.grid { grid-template-columns: minmax(0, 1fr) !important; }
+            ${K} .lc-dashboard-responsive-layout > :first-child {
+              grid-column: 1 / -1 !important;
+              display: grid !important;
+              grid-template-columns: 5rem minmax(0, 1fr);
+              gap: 1rem !important;
+              align-items: center;
+            }
+            ${K} .lc-dashboard-responsive-layout > [data-testid="kid-start-sidebar-content"] { display: none !important; }
+            ${K} .lc-dashboard-responsive-layout > :first-child > * { margin-top: 0 !important; }
+            ${K} .lc-dashboard-responsive-layout > :first-child > div:has(> [data-testid="img-kid-dashboard-logo"]) { grid-column: 1; }
+            ${K} .lc-dashboard-responsive-layout > :first-child > div:has(.lc-kid-points-card) { grid-column: 2; }
+            ${K} .lc-dashboard-responsive-layout > :first-child > div:has(.lc-kid-points-card) > .py-4 { padding-block: 0 !important; }
+            ${K} .lc-kid-points-card { flex-shrink: 0; }
+            ${K} .flex:has(> .lc-kid-points-card) > .w-full { width: auto !important; flex: 1 1 16rem; }
+            ${K} [data-testid="img-kid-dashboard-logo"] { height: 5rem !important; }
+            ${K} .lc-kid-points-card { padding: .5rem .75rem !important; min-width: 170px !important; }
+            ${K} .lc-kid-points-card .text-3xl { font-size: 1.5rem !important; line-height: 2rem !important; }
+            ${L} {
+              grid-column: 1 / -1 !important;
+              display: grid !important;
+              grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+              /* 7 auto rows = max column-2 sections; empty rows collapse to 0 (row-gap 0). */
+              grid-template-rows: repeat(7, auto) minmax(0, 1fr);
+              column-gap: 1.25rem;
+              row-gap: 0;
+              align-items: start;
+            }
+            ${L} > * { grid-column: 2; min-width: 0; margin: 0 0 1.5rem !important; }
+            ${L} > :has(.lc-kid-filter-row) { grid-column: 1; grid-row: 1 / -1; }
+            ${L} > [class~="lg:hidden"] { display: block !important; }
+            ${L} .lc-kid-filter-row, ${L} .lc-kid-filter-rail { flex-wrap: wrap !important; min-width: 0; max-width: 100%; }
+            ${L} > :has(.lc-kid-filter-row) .grid.gap-4[class~="sm:grid-cols-2"]:not(.grid-cols-2) {
+              grid-template-columns: minmax(0, 1fr) !important;
+            }
           }
         `;
         (document.head || document.documentElement).appendChild(style);

@@ -10,3 +10,9 @@ Duo-Optimierungen müssen von den vorhandenen Layouts getrennt bleiben. Für die
 **How to apply:** Nicht allein über Fensterbreite oder Größenklasse aktivieren. Die gemeinsame Online-Oberfläche lädt auch im Simulator von der Produktionsadresse; eine Änderung nur im lokalen Web-Quelltext erscheint dort ohne Veröffentlichung nicht. Für isolierte native Layouttests ist ein eng begrenzter, gerätegeprüfter Zusatz sinnvoll. Unbekannte Geräte behalten unverändert das bisherige Verhalten. DOM-abhängige Selektoren gegen beide aktuellen Chat-Markups absichern; tatsächliches Layout auf beiden Duo-Displays und nach Drehung bestätigen.
 
 Der Nutzer bestätigte die isolierte native Korrektur mit „Chat ist viel besser jetzt!!“ und zeigte die schmale Lasche im Duo-Simulator. Das ist eine Bestätigung der gezeigten Ansicht, keine pauschale Abnahme aller Displays, Ausrichtungen oder Rollen. Eine danach ausdrücklich für alle Geräte beauftragte Korrektur, etwa die Platzierung des Legacy-Finales, ist nicht auf Duo zu begrenzen.
+
+Für das aufgeklappte Duo wurde anschließend ausdrücklich ein kompakterer Kopfbereich mit Profil, Logo und Punkten, kompaktere Aktionen und darunter eine zweispaltige Inhaltsansicht mit einem gemeinsamen Seiten-Scroll freigegeben. Die zugeklappte Ansicht bleibt unverändert; andere Geräte und die vorhandenen Theme-Farben bleiben ebenfalls unverändert.
+
+**Why:** Im großen Innendisplay nahm die bisherige Handy-Anordnung viel Höhe für Motiv und breite Aktionen ein, während Aufgaben erst weiter unten erschienen. Der Nutzer beauftragte die vorgeschlagene Anpassung ausdrücklich nur für den aufgeklappten Zustand.
+
+**How to apply:** Weiterhin zuerst das native Duo-Modell prüfen. Die zusätzliche Innendisplay-Erkennung muss beide Ausrichtungen berücksichtigen und darf die Querformat-Ansicht des Außendisplays nicht allein wegen ihrer Breite umstellen. Keine getrennt scrollenden Spalten einführen.
