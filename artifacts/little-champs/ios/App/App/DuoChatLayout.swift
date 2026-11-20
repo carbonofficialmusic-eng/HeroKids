@@ -117,12 +117,20 @@ enum DuoChatLayout {
         style.id = "lc-duo-unfolded-layout";
         style.textContent = `
           @media (min-width: 600px) and (min-height: 600px) {
-            /* Parent: full-width summary + actions, then two content columns. */
+            /* Parent: full-width summary, then actions/tasks left and sidebar right. */
             ${P}.grid {
               grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important;
+              grid-template-rows: auto min-content minmax(0, 1fr);
+              grid-auto-flow: row dense !important;
               column-gap: 1.25rem !important;
               row-gap: 1rem !important;
               align-items: start !important;
+            }
+            ${P}.grid:has([data-testid="banner-trial"], [data-testid="banner-over-limit"]) {
+              grid-template-rows: auto auto min-content minmax(0, 1fr);
+            }
+            ${P}.grid:has([data-testid="banner-trial"]):has([data-testid="banner-over-limit"]) {
+              grid-template-rows: auto auto auto min-content minmax(0, 1fr);
             }
             ${P} > * { min-width: 0; margin-top: 0 !important; margin-bottom: 0 !important; }
             ${P} > :has([data-testid="banner-trial"]),
@@ -150,15 +158,15 @@ enum DuoChatLayout {
             ${P} .lc-points-card { padding: .5rem .75rem !important; min-width: 170px !important; }
             ${P} .lc-points-card [data-testid="text-parent-total-earned"] { font-size: 1.5rem !important; line-height: 2rem !important; }
             ${M} > fieldset[data-testid="dashboard-action-buttons"] {
-              grid-column: 1 / -1 !important;
-              grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+              grid-column: 1 !important;
+              grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
               gap: .5rem !important;
             }
             ${M} > fieldset .lc-action-button {
               min-height: 2.75rem !important; padding-top: .5rem !important; padding-bottom: .5rem !important;
             }
             ${M} > [data-testid="parent-start-main-content"] { grid-column: 1 !important; grid-row: auto; }
-            ${P} > [data-testid="parent-start-sidebar-content"] { grid-column: 2 !important; position: static !important; }
+            ${P} > [data-testid="parent-start-sidebar-content"] { grid-column: 2 !important; grid-row: span 2 !important; position: static !important; }
             /* List mode: viewport md:grid-cols-2 would halve a half-width column. */
             ${P} .grid.gap-4[class~="md:grid-cols-2"]:not(.grid-cols-2) { grid-template-columns: minmax(0, 1fr) !important; }
             ${P} :is(.lc-segmented, .lc-segmented *) { min-width: 0; }

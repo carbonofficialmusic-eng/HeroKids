@@ -142,3 +142,29 @@ test("dashboard hooks used for the full-width summary and content columns still 
   assert.match(child, /className="lc-kid-filter-row flex items-center gap-2"/);
   assert.match(child, /className="lc-kid-points-card/);
 });
+
+test("parent actions stay in the left column while the sidebar starts alongside them", () => {
+  const p = page();
+  p.run("unfoldedScript");
+  const css = postcss.parse(p.styles[0].textContent);
+  const declarations = (ending) => {
+    let found;
+    css.walkRules((rule) => {
+      if (rule.selector.includes(".lc-dashboard:not(") && rule.selector.endsWith(ending)) {
+        found = Object.fromEntries(rule.nodes.filter((node) => node.type === "decl").map((decl) => [decl.prop, decl.value]));
+      }
+    });
+    assert.ok(found, ending);
+    return found;
+  };
+  const actions = declarations('> fieldset[data-testid="dashboard-action-buttons"]');
+  assert.equal(actions["grid-column"], "1");
+  assert.equal(actions["grid-template-columns"], "repeat(2, minmax(0, 1fr))");
+  const sidebar = declarations('> [data-testid="parent-start-sidebar-content"]');
+  assert.equal(sidebar["grid-column"], "2");
+  assert.equal(sidebar["grid-row"], "span 2");
+  assert.equal(sidebar.position, "static");
+  const grid = declarations(".lc-dashboard-responsive-layout.grid");
+  assert.equal(grid["grid-auto-flow"], "row dense");
+  assert.equal(grid["grid-template-rows"], "auto min-content minmax(0, 1fr)");
+});

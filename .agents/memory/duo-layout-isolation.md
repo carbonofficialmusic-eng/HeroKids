@@ -16,3 +16,9 @@ Für das aufgeklappte Duo wurde anschließend ausdrücklich ein kompakterer Kopf
 **Why:** Im großen Innendisplay nahm die bisherige Handy-Anordnung viel Höhe für Motiv und breite Aktionen ein, während Aufgaben erst weiter unten erschienen. Der Nutzer beauftragte die vorgeschlagene Anpassung ausdrücklich nur für den aufgeklappten Zustand.
 
 **How to apply:** Weiterhin zuerst das native Duo-Modell prüfen. Die zusätzliche Innendisplay-Erkennung muss beide Ausrichtungen berücksichtigen und darf die Querformat-Ansicht des Außendisplays nicht allein wegen ihrer Breite umstellen. Keine getrennt scrollenden Spalten einführen.
+
+Auf dem aufgeklappten Elternboard bleiben alle sechs Aktionsbuttons als Zweier-Raster innerhalb der linken Inhaltsspalte. Die rechte Inhaltsspalte beginnt bündig mit der ersten Buttonreihe; die Punkte bleiben rechts im oberen Profilbereich.
+
+**Why:** Der Nutzer lehnte nach dem Simulator-Test das über beide Inhaltsspalten laufende Dreier-Raster ab: Die nach rechts versetzten Buttons überzeugten nicht; stattdessen soll die Pinnwand höher stehen.
+
+**How to apply:** Buttonblock und Aufgaben links an denselben Spaltenkanten ausrichten. Die rechte Spalte neben Buttons und Aufgaben führen, nicht erst darunter. Kopfbereich und Kinderboard dadurch nicht umgestalten.
