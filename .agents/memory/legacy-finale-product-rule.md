@@ -3,6 +3,12 @@ name: Optionales Legacy-Finale
 description: Freigegebene Produktregeln für Gewinner-Modus, Einstiegsauswahl und dauerhafte Siegermedaille.
 ---
 
+Die Legacy-Finale-Einstellung steht genau einmal ganz oben unter „Aufgaben & Motivation“, nicht zusätzlich unten hinter den Statistiken. Diese Platzierung gilt geräteübergreifend.
+
+**Why:** Der Nutzer zeigte zwei identische Bereiche auf derselben Einstellungsseite und verlangte ausdrücklich „nur oben“ sowie „Das gilt für alle“.
+
+**How to apply:** Den gemeinsamen Einstellungsbereich korrigieren, ohne Geräte-, Theme- oder Duo-Sonderzweig. Finale-Funktion, gespeicherte Werte und Siegerregeln bleiben dabei unverändert.
+
 Freigegebene Fachregel: Ein optionaler familienweiter Winner-Modus mit optionalem finalem Preis. Gewinner ist, wer zuerst alle zwölf Little-Champs-Legacy-Figuren regulär freigespielt hat. Die persönliche Gewinnermeldung erscheint nach dem bestätigten entscheidenden Fortschritt oder wird im Gewinnerprofil beim nächsten Öffnen nachgeholt.
 
 **Why:** Der Nutzer versteht Little Champs ausdrücklich als Spiel und möchte einen optionalen abschließenden Gewinn, ohne die bestehende Sammlung mit bloßem Punktestand zu verwechseln.
