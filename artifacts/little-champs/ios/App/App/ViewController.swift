@@ -77,6 +77,7 @@ class ViewController: CAPBridgeViewController {
 
     override func webView(with frame: CGRect, configuration: WKWebViewConfiguration) -> WKWebView {
         installBundledStartArtwork(in: configuration)
+        DuoChatLayout.install(in: configuration)
         let webView = FreshStartWebView(frame: frame, configuration: configuration)
         NativeWebUpdater.installGuard(in: webView)
         return webView
