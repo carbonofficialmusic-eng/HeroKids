@@ -102,3 +102,11 @@ Before sending native packaging changes to Xcode Cloud, exercise portable resour
 **Why:** A valid dynamic bootstrap loaded the main stylesheet through JavaScript. Simplified fixtures linked CSS directly in HTML, hiding an incorrect validation assumption that stopped the Cloud build after synchronization had already succeeded.
 
 **How to apply:** Include the production dependency graph when validating copied resources. Keep missing/stale-file checks strict, but do not assume the HTML alone lists every required stylesheet. A passing portable check still does not establish a successful macOS archive or signing.
+
+## UIScene adoption with Xcode 27
+
+Updating Capacitor to 8.5 or later does not automatically migrate an existing native app from the AppDelegate lifecycle to UIScene. Xcode 27 SDK builds require the scene lifecycle.
+
+**Why:** The iPhone Duo simulator stopped at launch with “UIScene life cycle is required for apps built with this SDK” under Xcode 27.2 despite successful web preparation, CocoaPods synchronization and resource validation. The application still used an AppDelegate-only setup without a scene manifest.
+
+**How to apply:** Follow https://capacitorjs.com/docs/updating/8-5. Add and register a scene delegate and manifest plus the AppDelegate scene-configuration hook. Preserve the custom `ViewController`, not a plain Capacitor bridge, and forward connection options, custom URLs and universal links through `SceneDelegateProxy`. Move custom activation behavior to the scene lifecycle; APNs registration callbacks stay on AppDelegate. Verify actual simulator startup and scene transitions rather than treating compilation or portable resource tests as sufficient.
