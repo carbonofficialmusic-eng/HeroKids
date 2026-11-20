@@ -103,3 +103,4 @@
 - [PDF-Inhaltsprüfung](pdf-text-verification.md) — extrahierte Texte vor Inhaltsvergleichen normalisieren, damit typografische Ligaturen nicht als fehlende Wörter gelten.
 - [Handbuch-Downloads](family-handbook-distribution.md) — offizielle PDF-Originale serverseitig halten und unter App & Verbindungen automatisch der App-Sprache zuordnen.
 - [Orval-Namenskollisionen](orval-path-query-collisions.md) — kombinierte Pfad- und Query-Parameter können gleichnamige Validator- und Typ-Exporte erzeugen.
+- [Vertrieb in Festlandchina](mainland-china-distribution.md) — China soll verfügbar bleiben; Compliance-Fragen nicht durch ungefragtes Entfernen des Vertriebsgebiets lösen.
