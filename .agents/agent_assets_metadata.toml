@@ -1349,42 +1349,42 @@ content_type = "application/pdf"
 id = "JKBQWVrX-Dlmhh9Y3Utu3"
 uri = "file://generated-artifacts/lg-qa/1.0.75/Little_Champs_TV_1.0.75_LG_QA_Arbeitsstand.zip"
 type = "unspecified"
-title = "LG 1.0.75 – aktualisiertes Gesamtpaket"
-description = "Unveränderte IPK 1.0.75 mit aktualisierter UX als PPTX/PPT/PDF, Reviewer-Anleitung und ergänzten Hinweisen. Keine automatische LG-Einreichung."
+title = "LG-TV 1.0.75 – vollständiges Paket"
+description = "IPK und alle vorbereiteten Unterlagen samt Prüfsummen. Inhalt erneut geprüft; offene Gerätetests bleiben als DRAFT/OPEN gekennzeichnet."
 logical_id = "883e0bf0-1801-43d3-af7a-58f07579737b"
 content_hash = "sha256:8c31930f402e48df9332fc50cddfc682d21f97ac40cf36f9616687dafeeb7ff8"
 size = 45693270
 mtime_ms = 1795155990837
-storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/883e0bf0-1801-43d3-af7a-58f07579737b/c950b2fa-f723-4edc-8146-047038bba52b"
-storage_version_token = "1795156038116280"
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/883e0bf0-1801-43d3-af7a-58f07579737b/2248a571-d9f3-41bb-aec1-4b9fad80a445"
+storage_version_token = "1795524464428031"
 content_type = "application/octet-stream"
 
 [[outputs]]
 id = "jNasAyoT0wqyckKXlANqd"
 uri = "file://generated-artifacts/lg-qa/1.0.75/Little_Champs_TV_1.0.75_UX_Scenario_DRAFT.pdf"
 type = "pdf"
-title = "Aktualisierte LG-UX als PDF"
-description = "Kontrollfassung der aktualisierten englischen UX-Dokumentation. Offene Geräteprüfungen bleiben gekennzeichnet."
+title = "LG UX Scenario – PDF"
+description = "41-seitige Lesefassung der vorbereiteten Ablaufdokumentation."
 logical_id = "9c45ad16-7937-4998-895d-32418edb15ef"
 content_hash = "sha256:da832ed14edbc5e301b099f84dcc86d8b74e3be694382a5c4bfc005d38abac2c"
 size = 4670993
 mtime_ms = 1795155922978
-storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/9c45ad16-7937-4998-895d-32418edb15ef/0bd9cb57-f180-4c3f-a411-3cc68ef3b28c"
-storage_version_token = "1795156035905934"
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/9c45ad16-7937-4998-895d-32418edb15ef/4fb475b0-7b1b-4412-869c-e62404b94b63"
+storage_version_token = "1795524471583369"
 content_type = "application/pdf"
 
 [[outputs]]
 id = "5GxtS5H6NzARPhi7aB7wI"
 uri = "file://generated-artifacts/lg-qa/1.0.75/Little_Champs_TV_1.0.75_UX_Scenario_DRAFT.pptx"
 type = "slides"
-title = "Aktualisierte LG-UX – vorbereitete Testfamilie"
-description = "41 Seiten: vier Testprofile, eingerichtete Eltern-PINs ohne Werte, Aufgaben und Belohnungen sowie je 1.000 Startpunkte für Dad und Child 1. Keine Zugangsdaten enthalten."
+title = "LG UX Scenario – PowerPoint PPTX"
+description = "Bearbeitbare englische Ablaufdokumentation mit 41 Seiten."
 logical_id = "896aa2bd-d73c-417f-a130-2196fdb6b390"
 content_hash = "sha256:6dc1908817a39fa9cebb495747671f1857e4e6bc990113d92c19108618c4642a"
 size = 6264555
 mtime_ms = 1795155902222
-storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/896aa2bd-d73c-417f-a130-2196fdb6b390/f4cb347c-dc81-4a1c-a4e1-d03571fc0718"
-storage_version_token = "1795156034539546"
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/896aa2bd-d73c-417f-a130-2196fdb6b390/d806a8f5-79a1-4ddd-8fbf-5f701ce93a66"
+storage_version_token = "1795524470243647"
 content_type = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
 
 [[outputs]]
@@ -1400,3 +1400,45 @@ mtime_ms = 1795163538090
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/7f75a80a-5a76-47ed-85ff-b9f5f4d2c1e6/11baf31c-c861-47e0-ba0d-a4c2a53e04f5"
 storage_version_token = "1795163569001719"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "_Zgd8m_2OepW9LFlzaDMB"
+uri = "file://artifacts/little-champs-tv/dist/net.littlechamps.app.tv_1.0.75_all.zip"
+type = "unspecified"
+title = "LG-TV 1.0.75 – nur Installationspaket"
+description = "ZIP entpacken und die enthaltene IPK bei LG als Anwendungspaket hochladen."
+logical_id = "6e45bf84-d579-41b5-971f-b9b6bcd5780f"
+content_hash = "sha256:2fa7eb48c2bb8cfec7755389fa11c4eab7034df300f4b5ba65fb4d586b00946f"
+size = 29511104
+mtime_ms = 1795155988757
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/6e45bf84-d579-41b5-971f-b9b6bcd5780f/ea029c89-9b00-4a28-bd5d-7ba130006d97"
+storage_version_token = "1795524466271930"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "kWAmXmqQTjo34HKdiOp5Y"
+uri = "file://generated-artifacts/lg-qa/1.0.75/Little_Champs_TV_1.0.75_Self_Checklist_DRAFT.xlsx"
+type = "table"
+title = "LG Self-Checklist – Excel"
+description = "Vorbereitete offizielle Checkliste; offene Testergebnisse sind nicht als bestanden markiert."
+logical_id = "4ad69a7e-5cb1-4604-ac1e-4724194e5660"
+content_hash = "sha256:5803f00e189373ef599882b86016c2fcc84ff75950057a7cd4b91d79b858b571"
+size = 3081384
+mtime_ms = 1795130802330
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/4ad69a7e-5cb1-4604-ac1e-4724194e5660/ff09a2cd-0ac9-4d47-88db-da38e8e005b2"
+storage_version_token = "1795524467557529"
+content_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+[[outputs]]
+id = "x_RFzH-L6j7G2SmYK4jnc"
+uri = "file://generated-artifacts/lg-qa/1.0.75/Little_Champs_TV_1.0.75_UX_Scenario_DRAFT.ppt"
+type = "slides"
+title = "LG UX Scenario – PowerPoint PPT"
+description = "Vorbereitete Unterlage in der alten PowerPoint-Dateiform."
+logical_id = "3d7e3a2a-aa1c-4677-a8fa-f20fd99e0bd1"
+content_hash = "sha256:cc9a28fb1d5596d35e16248f50cccf716b0de6ff51be4dd8e3a0b54ea2f49d2c"
+size = 6148096
+mtime_ms = 1795155927506
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/3d7e3a2a-aa1c-4677-a8fa-f20fd99e0bd1/ba88a156-cfad-4c35-822e-ac3eec8c0707"
+storage_version_token = "1795524468939284"
+content_type = "application/vnd.ms-powerpoint"
