@@ -11,6 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Smartphone, Link2, Loader2, CheckCircle, ArrowLeft } from "lucide-react";
 import confetti from "canvas-confetti";
 import { trackEvent } from "@/lib/analytics";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 interface DeviceSession {
   authenticated: boolean;
@@ -183,9 +184,11 @@ export default function LinkDevice() {
     <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-b from-primary/5 to-background">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
+          <LegacyChrome>
           <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
             <Smartphone className="h-8 w-8 text-primary" />
           </div>
+          </LegacyChrome>
           <CardTitle className="text-2xl">{t("linkDevice.title")}</CardTitle>
           <CardDescription>
             {t("linkDevice.subtitle")}
@@ -242,6 +245,7 @@ export default function LinkDevice() {
             </Button>
           </form>
 
+          <LegacyChrome>
           <div className="mt-6 pt-4 border-t">
             <Button
               variant="ghost"
@@ -253,6 +257,7 @@ export default function LinkDevice() {
               {t("linkDevice.backToLogin")}
             </Button>
           </div>
+          </LegacyChrome>
         </CardContent>
       </Card>
     </div>

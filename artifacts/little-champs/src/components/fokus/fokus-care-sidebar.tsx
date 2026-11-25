@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
-import { BarChart3, CalendarDays, CheckCircle2, ClipboardList, Gift, Home, MessageCircle, Mountain, ShoppingCart, Settings, Star, Users } from "lucide-react";
+import { BarChart3, CalendarDays, CheckCircle2, ClipboardList, Gift, Home, ListOrdered, MessageCircle, Mountain, ShoppingCart, Settings, Star, Users } from "lucide-react";
 import { FokusAvatar } from "./fokus-avatar";
 
 type Props = {
@@ -15,7 +15,7 @@ export function FokusCareSidebar({ approvals, memberName, memberColor }: Props) 
   const [location] = useLocation();
   const items = [
     { href: "/dashboard", icon: Home, label: t("fokus.overview") },
-    { href: "/tasks", icon: ClipboardList, label: t("fokus.tasks") },
+    { href: "/tasks", icon: ClipboardList, label: t("fokus.tasksRoutines") },
     { href: "/approvals", icon: CheckCircle2, label: t("fokus.approvals"), count: approvals },
     { href: "/rewards-board", icon: Gift, label: t("fokus.rewards") },
     { href: "/family-goals", icon: Mountain, label: t("fokus.groupGoals") },
@@ -23,6 +23,7 @@ export function FokusCareSidebar({ approvals, memberName, memberColor }: Props) 
     { href: "/calendar", icon: CalendarDays, label: t("fokus.calendar") },
     { href: "/chat", icon: MessageCircle, label: t("fokus.chat") },
     { href: "/tasks#section-all-tasks", icon: ShoppingCart, label: t("fokus.shoppingInTasks") },
+    { href: "/leaderboard", icon: ListOrdered, label: t("fokus.ranking") },
     { href: "/settings", icon: Users, label: t("fokus.members") },
     { href: "/achievements", icon: Star, label: t("fokus.bonus") },
   ];

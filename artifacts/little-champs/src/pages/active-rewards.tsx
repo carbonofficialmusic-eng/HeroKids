@@ -13,6 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 import confetti from "canvas-confetti";
 import { RewardDialog } from "@/components/reward-dialog";
 import { RewardIconDisplay } from "@/lib/reward-icon";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 export default function ActiveRewards() {
   const { t } = useTranslation();
@@ -110,6 +111,7 @@ export default function ActiveRewards() {
     >
       <div className="max-w-2xl mx-auto space-y-6">
         {/* Header */}
+        <LegacyChrome>
         <div className="grid min-h-28 grid-cols-[1fr_auto_1fr] items-center">
           <Button variant="outline" size="sm" asChild data-testid="button-back-active-rewards" className="justify-self-start gap-2 shrink-0 bg-background/30 backdrop-blur-sm border-border/40">
             <Link href="/">
@@ -122,6 +124,7 @@ export default function ActiveRewards() {
           </div>
           <div aria-hidden />
         </div>
+        </LegacyChrome>
 
         {/* Content */}
         {isLoading ? (

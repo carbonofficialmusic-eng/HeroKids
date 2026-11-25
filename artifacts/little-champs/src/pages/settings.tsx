@@ -44,6 +44,7 @@ import { SettingsGroup, SettingsRow, SettingsDisclosure } from "@/components/set
 import { GoogleCalendarSettings } from "@/components/google-calendar-settings";
 import { HandbookDownload } from "@/components/settings/handbook-download";
 import { FokusSettingsCard } from "@/components/fokus/fokus-settings-card";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 type FamilyMemberWithLimit = FamilyMember & { isOverLimit?: boolean; accountEmail?: string | null; hasActiveDeviceSessions?: boolean };
 
@@ -615,6 +616,7 @@ export default function Settings() {
     <div className="lc-settings-page min-h-screen">
       <div className="lc-settings-shell container max-w-5xl mx-auto p-4 sm:p-6 lg:p-8" style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top))', paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
         {/* Header */}
+        <LegacyChrome>
         <div className="lc-settings-header flex items-center gap-3 mb-6">
           <Button
             variant="outline"
@@ -631,6 +633,7 @@ export default function Settings() {
             <p className="text-muted-foreground">{t('settings.manageExperience')}</p>
           </div>
         </div>
+        </LegacyChrome>
 
         <div className="md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:items-start md:gap-8">
           {/* Mobile overview: six category rows. */}

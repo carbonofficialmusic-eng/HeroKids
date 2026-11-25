@@ -1,57 +1,62 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Redirect } from "wouter";
 import { Plus } from "lucide-react";
-import type { FamilyMember } from "@shared/schema";
 import { useFokus } from "@/hooks/use-fokus";
 import { useFamilyPolls, useFamilyPollMutations } from "@/hooks/use-family-polls";
-import { useWebSocket } from "@/hooks/useWebSocket";
 import { AppLoadingScreen } from "@/components/app-loading-screen";
 import { FamilyPollsSection } from "@/components/family-polls-section";
 import { FamilyPollDialog } from "@/components/family-poll-dialog";
-import { FokusCareSidebar } from "./fokus-care-sidebar";
+import { FokusCareFrame, useFokusCare } from "./fokus-care-frame";
 
-/** Existing poll functionality, kept inside Fokus instead of the game dashboard. */
+/** Existing poll functionality inside the shared Fokus care frame (sidebar, bell, profile switch). */
 export function FokusPollsPage() {
   const { t } = useTranslation();
   const { active, ready } = useFokus();
   const [creating, setCreating] = useState(false);
-  const { data: member } = useQuery<FamilyMember>({ queryKey: ["/api/family-members/current"] });
-  const { data: pending } = useQuery<{ count: number }>({
-    queryKey: ["/api/tasks/pending-count"], enabled: active && !!member,
-  });
-  const polls = useFamilyPolls(active ? member : undefined);
-  const { create } = useFamilyPollMutations();
-  useWebSocket(active ? member?.familyName ?? null : null);
-
   if (!ready) return <AppLoadingScreen />;
   if (!active) return <Redirect to="/family-goals" />;
-  if (!member) return <AppLoadingScreen />;
-
   return (
-    <div className="fk-shell fk-polls-page" data-testid="fokus-polls-page">
-      <FokusCareSidebar approvals={pending?.count ?? 0} memberName={member.displayName} memberColor={member.color} />
-      <main className="fk-main">
-        <header className="fk-head">
-          <h1 className="fk-h1">{t("fokus.polls")}</h1>
-          {member.role === "parent" && polls.hasAccess && (
-            <button type="button" className="fk-btn fk-btn-primary" onClick={() => setCreating(true)} data-testid="button-fokus-create-poll">
-              <Plus className="h-4 w-4" aria-hidden="true" /> {t("familyPolls.createPoll")}
-            </button>
-          )}
-        </header>
-        <div className="fk-card">
-          <FamilyPollsSection
-            key={member.id} member={member} polls={polls.polls} variant="overview" hideHeading
-            isLoading={polls.isLoading} isError={polls.isError} onRetry={() => polls.refetch()}
-          />
-        </div>
-      </main>
-      <FamilyPollDialog
-        key={member.id} open={creating} onOpenChange={setCreating} isSubmitting={create.isPending}
-        onSubmit={(input) => create.mutate({ memberId: member.id, input }, { onSuccess: () => setCreating(false) })}
-      />
-    </div>
+    <FokusCareFrame
+      testId="fokus-polls-page"
+      title={t("fokus.polls")}
+      subtitle=""
+    >
+      <PollsBody creating={creating} setCreating={setCreating} />
+    </FokusCareFrame>
+  );
+}
+
+function CreatePollButton({ onClick }: { onClick: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <button type="button" className="fk-btn fk-btn-primary" onClick={onClick} data-testid="button-fokus-create-poll">
+      <Plus className="h-4 w-4" aria-hidden="true" /> {t("familyPolls.createPoll")}
+    </button>
+  );
+}
+
+function PollsBody({ creating, setCreating }: { creating: boolean; setCreating: (v: boolean) => void }) {
+  const { member } = useFokusCare();
+  const polls = useFamilyPolls(member);
+  const { create } = useFamilyPollMutations();
+  return (
+    <>
+      {member.role === "parent" && polls.hasAccess && (
+        <div className="fk-actions"><CreatePollButton onClick={() => setCreating(true)} /></div>
+      )}
+      <div className="fk-card fk-polls-page">
+        <FamilyPollsSection
+          key={member.id} member={member} polls={polls.polls} variant="overview" hideHeading
+          isLoading={polls.isLoading} isError={polls.isError} onRetry={() => polls.refetch()}
+        />
+      </div>
+      {member.role === "parent" && polls.hasAccess && (
+        <FamilyPollDialog
+          key={member.id} open={creating} onOpenChange={setCreating} isSubmitting={create.isPending}
+          onSubmit={(input) => create.mutate({ memberId: member.id, input }, { onSuccess: () => setCreating(false) })}
+        />
+      )}
+    </>
   );
 }

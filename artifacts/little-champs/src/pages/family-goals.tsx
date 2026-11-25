@@ -52,6 +52,7 @@ import type { FamilyGoal, GoalContribution, FamilyMember, Family } from "@shared
 import { FamilyGoalDialog } from "@/components/family-goal-dialog";
 import { hasFeature, type SubscriptionTier } from "@shared/tier-config";
 import "./family-goals-overview.css";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 type FamilyGoalWithContributions = FamilyGoal & {
   contributions: GoalContribution[];
@@ -287,6 +288,7 @@ export default function FamilyGoals() {
     <div className="lc-family-goals-page min-h-screen p-6" style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))', paddingLeft: 'max(1.5rem, env(safe-area-inset-left))', paddingRight: 'max(1.5rem, env(safe-area-inset-right))' }}>
       <div className="lc-family-goals-container max-w-4xl mx-auto space-y-6">
         <div className="lc-family-goals-overview-header">
+          <LegacyChrome>
           <Button variant="outline" size="sm" asChild className="gap-2 bg-background/30 backdrop-blur-sm border-border/40" data-testid="button-back-family-goals">
             <Link href={member?.role === "parent" ? "/dashboard" : "/kid-dashboard"}>
               <ArrowLeft className="h-4 w-4" />
@@ -296,6 +298,7 @@ export default function FamilyGoals() {
           <img src={familyGoalsIcon} alt="" />
           <div aria-hidden="true" />
           <h1 className="sr-only">{t("familyGoals.title")}</h1>
+          </LegacyChrome>
         </div>
 
         {member?.role === "parent" && !hasGoalsFeature && !!familyData && (

@@ -22,3 +22,27 @@ Neue Fokus-Oberflächen dürfen bestehende Light-Regeln nicht global ändern; di
 **Why:** Fokus nutzt eine helle Darstellung, während ältere Light-Oberflächen absichtlich weiße Überschriften und eigene Farbregeln haben. Ein erfolgreicher Build beweist deshalb weder ausreichenden Kontrast noch die Wirksamkeit des Fokus-Designs.
 
 **How to apply:** Bei neuen oder geänderten Fokus-Bereichen die tatsächlich berechneten Farben und feste Navigation auf kleinen Displays prüfen. Korrekturen ausschließlich innerhalb des aktiven Modus vornehmen.
+
+## Kinderboard als ruhiger Tagesstart
+
+Die freigegebene Kinderboard-Vorlage priorisiert offene Aufgaben; eingereichte und genehmigte Aufgaben sind zunächst eingeklappt. Punkte und Filter bleiben kompakt. Die Navigation gliedert sich in „Mein Tag“, „Aufgaben“, „Belohnungen“ und „Gemeinschaft“.
+
+**Why:** Der Nutzer möchte ausdrücklich mehr Ruhe und Platz auf der Startseite, ohne Funktionen zu verlieren.
+
+**How to apply:** Chat, Pinnwand und Abstimmungen unter „Gemeinschaft“ zugänglich halten, eigene und geteilte Belohnungen unter „Belohnungen“. Vorlagenwerte und Namen sind Beispiele; Aufgabenzustände und Punkte stammen unverändert aus den echten Mitgliedsdaten.
+
+## Aufgaben ohne Wechsel zur Spielansicht
+
+Aufgaben müssen direkt auf beiden Fokus-Dashboards ausführbar sein. „Aufgaben verwalten“ und „Alle Aufgaben ansehen“ führen zu vollständigen aktuellen Aufgabenlisten im gleichen ruhigen Listenstil, nicht zum Spiel-Dashboard.
+
+**Why:** Der Nutzer beanstandete ausdrücklich, dass Aufgabenlinks aus der neuen Betreuungssicht zurück zur Spielansicht führten und die vollständige Kinderliste noch Spielkarten zeigte.
+
+**How to apply:** Bei jeder Aufgaben-Navigation Zielseite, Listenstil und echte Aktionen für Betreuung und Kinder prüfen. Normale Abgabe, Fotobelege und Einkaufslisten innerhalb von Fokus erhalten; Ausführungs- und Bearbeitungsrechte niemals durch die Darstellung erweitern.
+
+## Vollständige Fokus-Navigation
+
+Bei aktivem Fokus müssen **alle** internen Seiten und Rückwege im Fokus-Layout bleiben. Das gilt für Betreuung und Kinder, einschließlich Profilmenüs, Einstellungen, Benachrichtigungslinks, Direktaufrufen und alten Dashboard-Aliasen.
+
+**Why:** Der Nutzer wiederholte nach zwei Teilkorrekturen ausdrücklich: „Bei Fokus sollen alle Seiten im Fokus Design sein. Kein Link soll auf die Spiel Seiten führen.“ Einzelne angepasste Startseiten oder übermalte Spiel-Unterseiten erfüllen diese Anforderung nicht.
+
+**How to apply:** Fokus als durchgängige Darstellungs- und Navigationsgrenze behandeln. Alle erreichbaren Ziele und Rücklinks prüfen, echte Funktionsinhalte in Fokus einbetten und doppelte Spiel-Kopfzeilen oder Sammel-Navigation verhindern. Außerhalb von Fokus die bisherigen Ansichten unverändert lassen.

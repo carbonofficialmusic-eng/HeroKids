@@ -20,6 +20,7 @@ import { getAvatarUrl } from "@/lib/skins";
 import { useTranslation } from "react-i18next";
 import { RewardRequestDialog } from "@/components/reward-request-dialog";
 import { canUseSharedRewards } from "@shared/tier-config";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 type FamilyMember = {
   id: string;
@@ -621,10 +622,13 @@ export default function RewardsBoard() {
   return (
     <div className="lc-rewards-board-page min-h-screen pb-20 relative overflow-x-hidden" style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))', paddingLeft: 'max(1.5rem, env(safe-area-inset-left))', paddingRight: 'max(1.5rem, env(safe-area-inset-right))' }}>
       {/* Atmosphere glow */}
+      <LegacyChrome>
       <div className="pointer-events-none fixed inset-0 z-0" style={{ background: "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(251,191,36,0.13) 0%, rgba(245,158,11,0.06) 45%, transparent 75%)" }} />
+      </LegacyChrome>
 
       <div className="max-w-4xl mx-auto w-full min-w-0 relative z-10">
         {/* Back button */}
+        <LegacyChrome>
         <Link href={isParent ? "/dashboard" : "/kid-dashboard"}>
           <Button
             variant="outline"
@@ -636,8 +640,10 @@ export default function RewardsBoard() {
             {t("rewardsBoard.backToDashboard")}
           </Button>
         </Link>
+        </LegacyChrome>
 
         {/* Page title */}
+        <LegacyChrome>
         <div className={`flex items-center gap-3 mb-8 ${!isParent ? "justify-center" : ""}`}>
           {!isParent ? (
             <div className="h-32 w-32 flex items-center justify-center flex-shrink-0 -my-3">
@@ -652,6 +658,7 @@ export default function RewardsBoard() {
             </div>
           )}
         </div>
+        </LegacyChrome>
 
         <div className="space-y-8">
 

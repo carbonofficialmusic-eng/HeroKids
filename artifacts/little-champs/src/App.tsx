@@ -22,7 +22,9 @@ import { LegacyFinaleHost } from "@/components/legacy-finale/legacy-finale-host"
 import { LegacyFinaleProvider } from "@/hooks/useLegacyFinale";
 import { FokusProvider, useFokus } from "@/hooks/use-fokus";
 import { FokusCollectionGuard } from "@/components/fokus/fokus-route-guard";
-import { FokusMemberNav } from "@/components/fokus/fokus-member-nav";
+import { FokusRoute } from "@/components/fokus/fokus-route";
+import { FokusRankingPage } from "@/components/fokus/fokus-ranking-page";
+import { FokusCareTasks } from "@/components/fokus/fokus-care-tasks";
 import { FokusCareOverview } from "@/components/fokus/fokus-care-overview";
 import { FokusPollsPage } from "@/components/fokus/fokus-polls-page";
 
@@ -177,9 +179,24 @@ function BackgroundWrapper({ children }: { children: React.ReactNode }) {
 
 /** Parent overview: Fokus care view when active, otherwise the existing dashboard. */
 function DashboardRoute({ routeKey }: { routeKey: string }) {
-  const { active, role } = useFokus();
-  if (active && role === "parent") return <FokusCareOverview />;
-  return <Dashboard key={routeKey} />;
+  return (
+    <FokusRoute fokus={<FokusCareOverview />}>
+      <Dashboard key={routeKey} />
+    </FokusRoute>
+  );
+}
+
+/**
+ * /tasks "Aufgaben & Routinen": Fokus care task page for parents, the member
+ * task page for children; Fokus off / native keep exactly the existing dashboard.
+ */
+function TasksRoute({ routeKey }: { routeKey: string }) {
+  const { role } = useFokus();
+  return (
+    <FokusRoute fokus={role === "child" ? <KidDashboard key={routeKey} fokusViewOverride="tasks" /> : <FokusCareTasks />}>
+      <Dashboard key={routeKey} />
+    </FokusRoute>
+  );
 }
 
 function Router() {
@@ -614,71 +631,74 @@ function Router() {
           <DashboardRoute routeKey={dashboardKey} />
         </Route>
         <Route path="/kid-dashboard">
-          <KidDashboard key={dashboardKey} />
+          <FokusRoute><KidDashboard key={dashboardKey} /></FokusRoute>
         </Route>
-        <Route path="/kid-dashboard-old" component={KidDashboardOld} />
-        <Route path="/my-rewards" component={MyRewards} />
-        <Route path="/active-rewards" component={ActiveRewards} />
-        <Route path="/my-achievements" component={MyAchievements} />
+        <Route path="/kid-dashboard-old">
+          <FokusRoute><KidDashboardOld /></FokusRoute>
+        </Route>
+        <Route path="/my-rewards"><FokusRoute><MyRewards /></FokusRoute></Route>
+        <Route path="/active-rewards"><FokusRoute><ActiveRewards /></FokusRoute></Route>
+        <Route path="/my-achievements"><FokusRoute><MyAchievements /></FokusRoute></Route>
         <Route path="/tasks">
-          <Dashboard key={dashboardKey} />
+          <TasksRoute routeKey={dashboardKey} />
         </Route>
         <Route path="/polls">
           <ProtectedRoute requiredRole="parent" redirectTo="/dashboard">
-            <FokusPollsPage />
+            <FokusRoute><FokusPollsPage /></FokusRoute>
           </ProtectedRoute>
         </Route>
         <Route path="/rewards">
-          <Dashboard key={dashboardKey} />
+          <FokusRoute><Dashboard key={dashboardKey} /></FokusRoute>
         </Route>
         <Route path="/leaderboard">
-          <Dashboard key={dashboardKey} />
+          <FokusRoute fokus={<FokusRankingPage />}><Dashboard key={dashboardKey} /></FokusRoute>
         </Route>
         <Route path="/skins">
           <FokusCollectionGuard><SkinsGallery /></FokusCollectionGuard>
         </Route>
-        <Route path="/pricing" component={Pricing} />
+        <Route path="/pricing"><FokusRoute><Pricing /></FokusRoute></Route>
         <Route path="/analytics">
-          <div className="lc-settings-background min-h-screen">
-            <Analytics />
-          </div>
+          <FokusRoute fokus={<Analytics />}>
+            <div className="lc-settings-background min-h-screen">
+              <Analytics />
+            </div>
+          </FokusRoute>
         </Route>
-        <Route path="/chat" component={Chat} />
-        <Route path="/approvals" component={Approvals} />
-        <Route path="/rewards-board" component={RewardsBoard} />
+        <Route path="/chat"><FokusRoute><Chat /></FokusRoute></Route>
+        <Route path="/approvals"><FokusRoute><Approvals /></FokusRoute></Route>
+        <Route path="/rewards-board"><FokusRoute><RewardsBoard /></FokusRoute></Route>
         <Route path="/skins-gallery">
           <FokusCollectionGuard><SkinsGallery /></FokusCollectionGuard>
         </Route>
         <Route path="/settings">
           <ProtectedRoute requiredRole="parent" redirectTo="/dashboard">
-            <Settings />
+            <FokusRoute><Settings /></FokusRoute>
           </ProtectedRoute>
         </Route>
         <Route path="/achievements">
           <ProtectedRoute requiredRole="parent" redirectTo="/dashboard">
-            <Achievements />
+            <FokusRoute><Achievements /></FokusRoute>
           </ProtectedRoute>
         </Route>
-        <Route path="/account" component={AccountPage} />
-        <Route path="/family-goals" component={FamilyGoals} />
-        <Route path="/calendar" component={CalendarPage} />
-        <Route path="/link-device" component={LinkDevice} />
-        <Route path="/privacy" component={Privacy} />
-        <Route path="/impressum" component={Impressum} />
-        <Route path="/terms" component={Terms} />
-        <Route path="/contact" component={Contact} />
-        <Route path="/admin" component={Admin} />
+        <Route path="/account"><FokusRoute><AccountPage /></FokusRoute></Route>
+        <Route path="/family-goals"><FokusRoute><FamilyGoals /></FokusRoute></Route>
+        <Route path="/calendar"><FokusRoute><CalendarPage /></FokusRoute></Route>
+        <Route path="/link-device"><FokusRoute><LinkDevice /></FokusRoute></Route>
+        <Route path="/privacy"><FokusRoute><Privacy /></FokusRoute></Route>
+        <Route path="/impressum"><FokusRoute><Impressum /></FokusRoute></Route>
+        <Route path="/terms"><FokusRoute><Terms /></FokusRoute></Route>
+        <Route path="/contact"><FokusRoute><Contact /></FokusRoute></Route>
+        <Route path="/admin"><FokusRoute><Admin /></FokusRoute></Route>
         <Route path="/ios-test">
-          <IosTest variant="a" />
+          <FokusRoute><IosTest variant="a" /></FokusRoute>
         </Route>
         <Route path="/ios-test/:variant">
-          {(params) => <IosTest variant={params.variant} />}
+          {(params) => <FokusRoute><IosTest variant={params.variant} /></FokusRoute>}
         </Route>
-        <Route component={NotFound} />
+        <Route><FokusRoute><NotFound /></FokusRoute></Route>
       </Switch>
       {/* Collection finale / starter wizard overlays are not shown in Fokus. */}
       {fokusReady && !fokusActive && <LegacyFinaleHost />}
-      <FokusMemberNav />
     </BackgroundWrapper>
     </LegacyFinaleProvider>
   );

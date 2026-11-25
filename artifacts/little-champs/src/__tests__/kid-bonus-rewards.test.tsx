@@ -53,7 +53,7 @@ it("does not render an empty bonus section", () => {
 it("places bonuses directly after the pinboard in both responsive branches, inside the onboarding gates", () => {
   const dir = path.dirname(fileURLToPath(import.meta.url));
   const source = readFileSync(path.resolve(dir, "../pages/kid-dashboard.tsx"), "utf8");
-  expect(source).toMatch(/<Pinboard currentMemberId=\{member\?\.id \?\? null\} \/>\s*<\/div>\s*<KidBonusRewards achievements=\{specialRewards\} \/>/);
+  expect(source).toMatch(/<Pinboard currentMemberId=\{member\?\.id \?\? null\} \/>\s*<\/div>\s*\{fv\("community"\) && <KidBonusRewards achievements=\{specialRewards\} \/>\}/);
   expect(source).toMatch(/data-testid="kid-start-sidebar-content"[\s\S]*?<Pinboard currentMemberId=\{member\?\.id \?\? null\} \/>\s*<KidBonusRewards achievements=\{specialRewards\} sidebar \/>/);
   expect(source.match(/<KidBonusRewards/g)).toHaveLength(2);
   expect(source).not.toContain('section="bonus"');

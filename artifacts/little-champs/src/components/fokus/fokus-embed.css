@@ -1,0 +1,114 @@
+/* Existing pages rendered content-only inside a Fokus frame (.fk-embed).
+   Only page-level chrome is neutralized; page content and actions stay intact. */
+.fk-embed { min-width: 0; }
+.fk-embed > [class*="-page"],
+.fk-embed > .min-h-screen,
+.fk-embed > div > .min-h-screen {
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  overflow-x: visible;
+}
+.fk-embed [class*="-page"] > .max-w-5xl,
+.fk-embed [class*="-page"] > .max-w-4xl,
+.fk-embed [class*="-page"] > .max-w-2xl,
+.fk-embed [class*="-page"] > .max-w-3xl,
+.fk-embed [class*="-page"] > .container { max-width: none; margin-inline: 0; padding-inline: 0; padding-top: 0 !important; }
+.fk-embed .lc-settings-shell { padding: 0 !important; max-width: none; }
+
+/* Calm typography and surfaces: no cartoon fonts, glows or dark game panels. */
+.fk-embed [style*="Fredoka"] { font-family: "DM Sans", Nunito, sans-serif !important; text-shadow: none !important; }
+.fk-embed .text-white:not(.bg-primary *):not([class*="bg-"]) { color: var(--fk-ink) !important; }
+.fk-embed [style*="text-shadow"] { text-shadow: none !important; }
+.fk-embed [style*="linear-gradient(160deg"],
+.fk-embed .lc-shared-reward-card,
+.fk-embed .lc-rewards-board-card,
+.fk-embed .lc-reward-card {
+  background: #fff !important;
+  border: 1px solid hsl(var(--border)) !important;
+  box-shadow: 0 1px 2px rgba(20, 43, 48, .05) !important;
+  color: var(--fk-ink);
+}
+.fk-embed [style*="box-shadow: 0 0 28px"] { box-shadow: none !important; }
+.fk-embed .lc-shared-reward-title { color: var(--fk-ink) !important; }
+.fk-embed .lucide-sparkles { display: none; }
+.fk-embed .backdrop-blur-sm, .fk-embed .backdrop-blur-md { backdrop-filter: none; }
+.fk-embed .bg-card\/80 { background: #fff; }
+
+/* Chat inside the frame: in normal flow, bounded height, no fixed overlay. */
+.fk-embed .fk-chat-embedded { position: static; height: auto; }
+.fk-embed .fk-chat-embedded > div { padding-inline: 0; max-width: none; }
+.fk-embed .fk-chat-embedded .lc-chat-card { height: var(--fk-chat-height, min(65dvh, 44rem)); flex: none; }
+.fk-chat-pinboard { margin-top: 1rem; }
+html.lc-fokus-member #root:has(.fk-chat-embedded.is-keyboard-open) .fk-mtabbar { display: none; }
+
+/* Back link in the frame header. */
+.fk-back {
+  display: inline-flex; align-items: center; gap: .35rem; margin-bottom: .35rem;
+  font-size: .85rem; font-weight: 600; color: var(--fk-petrol);
+  border-radius: .4rem;
+}
+.fk-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fk-embed-member { padding-bottom: 1rem; }
+
+/* ---------- Game panels on reward / bonus pages (Fokus only) ----------
+   Inline styles are overridden with !important; real images, avatars, proofs
+   and reward icons stay visible. Decorative sparkle icons are removed. */
+html.lc-fokus .fk-embed .lc-shared-reward-card,
+html.lc-fokus .fk-embed .lc-purchased-reward-card,
+html.lc-fokus .fk-embed [style*="linear-gradient(160deg"],
+html.lc-fokus .fk-embed .lc-achievement-page-card,
+html.lc-fokus .fk-embed .lc-rewards-board-card {
+  background: #fff !important;
+  border: 1px solid hsl(var(--border)) !important;
+  box-shadow: 0 1px 2px rgba(20, 43, 48, .05) !important;
+  color: var(--fk-ink) !important;
+}
+html.lc-fokus .fk-embed .lc-achievement-page-card > .absolute.inset-0 { display: none; }
+html.lc-fokus .fk-embed [style*="box-shadow"]:not(button) { box-shadow: none !important; }
+html.lc-fokus .fk-embed [style*="filter: drop-shadow"],
+html.lc-fokus .fk-embed .drop-shadow-lg,
+html.lc-fokus .fk-embed .drop-shadow-md { filter: none !important; }
+html.lc-fokus .fk-embed :is(h1, h2, h3, p, span, div).text-white:not([style*="background"]),
+html.lc-fokus .fk-embed .lc-achievement-page-card .text-white,
+html.lc-fokus .fk-embed .lc-rewards-board-page h1,
+html.lc-fokus .fk-embed .lc-rewards-board-page h2 { color: var(--fk-ink) !important; }
+html.lc-fokus .fk-embed :is(.text-white\/50, .text-white\/60, .text-white\/70, .text-white\/80, .text-white\/30) { color: hsl(var(--muted-foreground)) !important; }
+html.lc-fokus .fk-embed :is(.border-white\/10, .border-white\/15, .border-white\/20) { border-color: hsl(var(--border)) !important; }
+html.lc-fokus .fk-embed :is(.bg-white\/5, .bg-white\/8) { background: var(--fk-soft) !important; }
+html.lc-fokus .fk-embed .text-violet-300 { color: var(--fk-petrol) !important; }
+html.lc-fokus .fk-embed [class*="from-violet-500"] { background: var(--fk-soft) !important; border-color: transparent !important; box-shadow: none !important; }
+html.lc-fokus .fk-embed .lc-shared-reward-icon,
+html.lc-fokus .fk-embed .lc-purchased-reward-icon { background: var(--fk-soft) !important; }
+html.lc-fokus .fk-embed [style*="color: rgb(251, 191, 36)"],
+html.lc-fokus .fk-embed [style*="color: #fbbf24"] { color: var(--fk-amber-ink) !important; }
+html.lc-fokus .fk-embed [style*="background: linear-gradient(135deg"] {
+  background: var(--fk-soft) !important; color: var(--fk-petrol-deep) !important; border-color: transparent !important;
+}
+html.lc-fokus .fk-embed button[style*="#22c55e"] { background: var(--fk-petrol) !important; color: #f5fbfa !important; box-shadow: none !important; }
+html.lc-fokus .fk-embed :is(.lucide-sparkles, .lc-shared-reward-card .absolute.lucide) { display: none !important; }
+html.lc-fokus .fk-embed .font-black { font-weight: 700; }
+html.lc-fokus .fk-embed .text-3xl { font-size: 1.5rem; }
+html.lc-fokus .fk-embed .text-2xl { font-size: 1.25rem; }
+
+/* Centered standalone pages (link-device etc.) become normal frame content. */
+html.lc-fokus .fk-embed > .min-h-screen.flex { display: block; }
+html.lc-fokus .fk-embed > .min-h-screen.flex > .max-w-md { margin-inline: 0; }
+
+/* Cards and Light-mode page rules inside the frame. */
+html.lc-fokus .fk-embed .bg-gradient-to-b,
+html.lc-fokus .fk-embed .bg-gradient-to-br { background-image: none !important; }
+html.lc-fokus .fk-embed .rounded-2xl { border-radius: .9rem; }
+html.lc-fokus.light .fk-embed .lc-rewards-board-page,
+html.lc-fokus.light .fk-embed .lc-my-rewards-page,
+html.lc-fokus.light .fk-embed .lc-settings-page,
+html.lc-fokus.light .fk-embed .lc-calendar-page,
+html.lc-fokus.light .fk-embed .lc-approvals-page { color: var(--fk-ink); background: transparent !important; }
+
+/* Dialogs opened from Fokus pages (portaled outside the frame). */
+html.lc-fokus [role="dialog"] [style*="Fredoka"],
+html.lc-fokus [role="alertdialog"] [style*="Fredoka"] { font-family: "DM Sans", Nunito, sans-serif !important; text-shadow: none !important; }
+html.lc-fokus :is([role="dialog"], [role="alertdialog"]) { border-radius: 1rem; }
+html.lc-fokus :is([role="dialog"], [role="alertdialog"]) :is(.lucide-sparkles) { display: none; }
+html.lc-fokus :is([role="dialog"], [role="alertdialog"]) [class*="DialogFooter"],
+html.lc-fokus :is([role="dialog"], [role="alertdialog"]) .sm\:justify-end { gap: .5rem; }

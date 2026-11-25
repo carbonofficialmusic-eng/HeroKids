@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { ArrowLeft, Key, Mail, MailCheck, Loader2 } from "lucide-react";
 import type { FamilyMember } from "@shared/schema";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 export default function AccountPage() {
   const { t } = useTranslation();
@@ -129,6 +130,7 @@ export default function AccountPage() {
     <div className="lc-account-page min-h-screen p-6" style={{ paddingTop: "calc(1.5rem + env(safe-area-inset-top))", paddingLeft: 'max(1.5rem, env(safe-area-inset-left))', paddingRight: 'max(1.5rem, env(safe-area-inset-right))' }}>
       <div className="lc-account-shell max-w-lg mx-auto">
         {/* Back button — pill style matching other sub-pages */}
+        <LegacyChrome>
         <Link href={backHref}>
           <Button
             variant="outline"
@@ -140,6 +142,7 @@ export default function AccountPage() {
             {backLabel}
           </Button>
         </Link>
+        </LegacyChrome>
 
         {/* Page title */}
         <div className="lc-account-header flex items-center gap-3 mb-6">

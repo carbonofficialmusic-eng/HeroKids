@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 interface TermsSection {
   heading: string;
@@ -1020,6 +1021,7 @@ export default function Terms() {
   return (
     <div className="min-h-screen bg-background p-4 md:p-8">
       <div className="max-w-4xl mx-auto">
+        <LegacyChrome>
         <Button
           variant="ghost"
           onClick={() => setLocation("/")}
@@ -1029,6 +1031,7 @@ export default function Terms() {
           <ArrowLeft className="w-4 h-4 mr-2" />
           {t("common.back")}
         </Button>
+        </LegacyChrome>
 
         <Card data-testid="card-terms">
           <CardHeader>

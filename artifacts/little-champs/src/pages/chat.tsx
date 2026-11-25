@@ -12,6 +12,9 @@ import { format } from "date-fns";
 import { Link } from "wouter";
 import { MessageRenderer } from "@/components/message-renderer";
 import { EmoticonPicker } from "@/components/emoticon-picker";
+import { useFokusEmbedded } from "@/components/fokus/fokus-embed";
+import { useFokusChatHeight } from "@/components/fokus/use-fokus-chat-height";
+import { Pinboard } from "@/components/pinboard";
 
 interface ChatMessage {
   id: string;
@@ -157,21 +160,23 @@ export default function Chat() {
     paddingBottom: isKeyboardOpen ? 0 : "env(safe-area-inset-bottom)",
     paddingLeft: "max(1rem, env(safe-area-inset-left))", paddingRight: "max(1rem, env(safe-area-inset-right))",
   };
-  const backBtn = <Link href={dashboardUrl}><Button variant="outline" size="sm" className="bg-background/30 backdrop-blur-sm border-border/40" data-testid="button-back-to-dashboard"><ArrowLeft className="w-4 h-4 mr-2" />{t("settings.backToDashboard")}</Button></Link>;
+  const embedded = useFokusEmbedded();
+  const fokusChatRef = useFokusChatHeight(embedded, !isLoading && !memberLoading && !error, isKeyboardOpen);
+  const backBtn = embedded ? null : <Link href={dashboardUrl}><Button variant="outline" size="sm" className="bg-background/30 backdrop-blur-sm border-border/40" data-testid="button-back-to-dashboard"><ArrowLeft className="w-4 h-4 mr-2" />{t("settings.backToDashboard")}</Button></Link>;
 
-  if (isLoading || memberLoading) return <div className="p-4 flex flex-col items-center" style={safeTopStyle}><div className="w-full lg:max-w-3xl flex items-center gap-3 mb-4">{backBtn}<h1 className="text-2xl font-bold">{t("chat.title")}</h1></div><div className="flex-1 flex items-center" data-testid="loading-chat"><div className="animate-pulse">{t("chat.loadingChat")}</div></div></div>;
+  if (isLoading || memberLoading) return <div className="p-4 flex flex-col items-center" style={embedded ? undefined : safeTopStyle}><div className="w-full lg:max-w-3xl flex items-center gap-3 mb-4">{backBtn}{!embedded && <h1 className="text-2xl font-bold">{t("chat.title")}</h1>}</div><div className="flex-1 flex items-center" data-testid="loading-chat"><div className="animate-pulse">{t("chat.loadingChat")}</div></div></div>;
   if (error) {
     const errorMessage = (error as any)?.message || t("errors.tryAgain");
     const isTierError = errorMessage.includes("Family+") || errorMessage.includes("tier");
-    return <div className="p-4 overflow-y-auto" style={safeTopStyle}><div className="flex items-center gap-3 mb-4">{backBtn}<h1 className="text-2xl font-bold">{t("chat.title")}</h1></div><Card className="max-w-2xl mx-auto"><CardHeader><CardTitle><Lock className="w-6 h-6 inline mr-2" />{isTierError ? t("chat.upgradeToUnlock") : t("chat.errorLoadingChat")}</CardTitle></CardHeader><CardContent className="space-y-4"><p className="text-muted-foreground">{isTierError ? t("chat.upgradeToFamilyPlus") : errorMessage}</p>{isTierError && <Link href="/pricing"><Button className="w-full" data-testid="button-upgrade"><MessageCircle className="w-4 h-4 mr-2" />{t("chat.upgradeToFamilyPlusButton")}</Button></Link>}</CardContent></Card></div>;
+    return <div className="p-4 overflow-y-auto" style={embedded ? undefined : safeTopStyle}><div className="flex items-center gap-3 mb-4">{backBtn}{!embedded && <h1 className="text-2xl font-bold">{t("chat.title")}</h1>}</div><Card className="max-w-2xl mx-auto"><CardHeader><CardTitle><Lock className="w-6 h-6 inline mr-2" />{isTierError ? t("chat.upgradeToUnlock") : t("chat.errorLoadingChat")}</CardTitle></CardHeader><CardContent className="space-y-4"><p className="text-muted-foreground">{isTierError ? t("chat.upgradeToFamilyPlus") : errorMessage}</p>{isTierError && <Link href="/pricing"><Button className="w-full" data-testid="button-upgrade"><MessageCircle className="w-4 h-4 mr-2" />{t("chat.upgradeToFamilyPlusButton")}</Button></Link>}</CardContent></Card></div>;
   }
 
   const conversationTitle = conversation === "all" ? t("chat.allMembers") : conversation === "oversight" ? t("chat.childConversations") : t("chat.withMember", { name: selectedMember?.displayName });
   return (
-    <div className={`lc-chat-page ${isKeyboardOpen ? "is-keyboard-open" : ""} flex flex-col items-center`} style={safeTopStyle} data-testid="page-chat">
+    <div className={`lc-chat-page ${embedded ? "fk-chat-embedded " : ""}${isKeyboardOpen ? "is-keyboard-open" : ""} flex flex-col items-center`} style={embedded ? undefined : safeTopStyle} data-testid="page-chat">
       <div className={`w-full lg:max-w-4xl flex flex-col flex-1 min-h-0 px-4 ${isKeyboardOpen ? "pb-0" : "pb-4"}`}>
-        <div className={`flex items-center gap-3 shrink-0 ${isKeyboardOpen ? "mb-1" : "mb-4"}`}>{backBtn}<h1 className="text-2xl font-bold" data-testid="heading-chat">{t("chat.title")}</h1></div>
-        <Card className="lc-chat-card flex-1 flex flex-col min-h-0 overflow-hidden">
+        <div className={`flex items-center gap-3 shrink-0 ${isKeyboardOpen ? "mb-1" : "mb-4"}`}>{backBtn}{!embedded && <h1 className="text-2xl font-bold" data-testid="heading-chat">{t("chat.title")}</h1>}</div>
+        <Card ref={fokusChatRef} className="lc-chat-card flex-1 flex flex-col min-h-0 overflow-hidden">
           {!isKeyboardOpen && <CardHeader className="border-b shrink-0 py-3"><div className="flex items-center justify-between"><CardTitle className="flex items-center gap-2"><MessageCircle className="w-5 h-5" />{conversationTitle}</CardTitle><span className="text-sm text-muted-foreground">{t(visibleMessages.length === 1 ? "chat.messageCount" : "chat.messageCount_other", { count: visibleMessages.length })}</span></div></CardHeader>}
           <CardContent className="flex-1 flex flex-col p-0 min-h-0 overflow-hidden">
             <nav className="border-b px-3 py-2 flex gap-2 overflow-x-auto shrink-0" aria-label={t("chat.conversations")} data-testid="select-chat-recipient">
@@ -193,6 +198,7 @@ export default function Chat() {
             {isActingAs && <div className="border-t p-4 flex items-center gap-2 text-sm text-muted-foreground bg-muted/30 shrink-0" data-testid="chat-readonly-notice"><EyeOff className="w-4 h-4 flex-shrink-0" /><span>{t("chat.readOnlyActingAs", { name: member?.displayName })}</span></div>}
           </CardContent>
         </Card>
+        {embedded && <section className="fk-card fk-chat-pinboard" id="pinboard" aria-label={t("fokus.pinboard")} data-testid="fokus-chat-pinboard"><Pinboard currentMemberId={member?.id ?? null} /></section>}
       </div>
     </div>
   );

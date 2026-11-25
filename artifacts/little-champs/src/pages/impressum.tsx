@@ -2,18 +2,21 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 export default function Impressum() {
   const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="max-w-2xl mx-auto px-6 py-12">
+        <LegacyChrome>
         <Button variant="outline" asChild className="mb-8">
           <Link href="/">
             <ArrowLeft className="h-4 w-4 mr-2" />
             {t('common.back')}
           </Link>
         </Button>
+        </LegacyChrome>
 
         <h1 className="text-3xl font-bold font-accent mb-8">Impressum</h1>
 

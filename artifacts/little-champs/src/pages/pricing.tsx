@@ -24,6 +24,7 @@ import {
 } from "@/lib/revenuecat";
 import { recordPaidSince } from "@/hooks/useAppReview";
 import { trackEvent } from "@/lib/analytics";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 type BillingCycle = "monthly" | "yearly";
 
@@ -430,6 +431,7 @@ export default function Pricing() {
   return (
     <div className="lc-pricing-page min-h-screen">
       {/* Header */}
+      <LegacyChrome>
       <header className="lc-pricing-header sticky top-0 z-40 w-full bg-background/95" style={{ paddingTop: "env(safe-area-inset-top)" }}>
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/">
@@ -443,6 +445,7 @@ export default function Pricing() {
           </Link>
         </div>
       </header>
+      </LegacyChrome>
 
       <div className="lc-pricing-shell container mx-auto px-4 pt-8 pb-16">
         <h1 className="text-4xl md:text-5xl font-black font-accent text-center mb-4" data-testid="heading-pricing">

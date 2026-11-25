@@ -10,7 +10,7 @@ vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (k: string) => k }
 vi.mock("@/components/app-loading-screen", () => ({ AppLoadingScreen: () => <div data-testid="loading" /> }));
 
 import { FokusCollectionGuard } from "../components/fokus/fokus-route-guard";
-import { FokusMemberNav } from "../components/fokus/fokus-member-nav";
+import { FokusMemberNav, FokusMemberTabs, parseFokusMemberView, fokusMemberHref } from "../components/fokus/fokus-member-nav";
 import i18n from "i18next";
 import { FOKUS_KEYS, FOKUS_OVERRIDES, applyFokusTerms, restoreFokusTerms } from "../components/fokus/fokus-terms";
 
@@ -19,7 +19,7 @@ const set = (s: Partial<typeof fokus.state>) => { fokus.state = { active: false,
 
 function renderAt(path: string, ui: React.ReactNode) {
   const mem = memoryLocation({ path, record: true });
-  render(<Router hook={mem.hook}>{ui}</Router>);
+  render(<Router hook={mem.hook} searchHook={mem.searchHook}>{ui}</Router>);
   return mem;
 }
 
@@ -48,14 +48,31 @@ describe("collection route guard", () => {
 });
 
 describe("member chrome", () => {
-  it("shows the reduced member nav only for members in Fokus, without collection links", () => {
+  it("shows the four-item member hierarchy outside the board, without collection links", () => {
     set({ active: true, role: "child" });
-    renderAt("/kid-dashboard", <FokusMemberNav />);
+    renderAt("/my-rewards", <FokusMemberNav />);
     const nav = screen.getByTestId("nav-fokus-member");
     const hrefs = Array.from(nav.querySelectorAll("a")).map((a) => a.getAttribute("href"));
-    expect(hrefs).toContain("/my-rewards");
+    expect(hrefs).toEqual(["/kid-dashboard", "/tasks", "/kid-dashboard?view=rewards", "/kid-dashboard?view=community"]);
     expect(hrefs.some((h) => h?.includes("skins"))).toBe(false);
     expect(nav.querySelector("img")).toBeNull();
+    expect(screen.getByTestId("link-fokus-member-rewards").getAttribute("aria-current")).toBe("page");
+  });
+  it("does not double the navigation on the member board (shell renders its own)", () => {
+    set({ active: true, role: "child" });
+    renderAt("/kid-dashboard", <FokusMemberNav />);
+    expect(screen.queryByTestId("nav-fokus-member")).toBeNull();
+  });
+  it("derives the board view from the URL, falling back to the day view", () => {
+    expect(parseFokusMemberView("?view=tasks")).toBe("tasks");
+    expect(parseFokusMemberView("view=community")).toBe("community");
+    expect(parseFokusMemberView("?view=skins")).toBe("day");
+    expect(parseFokusMemberView("")).toBe("day");
+    expect(fokusMemberHref("day")).toBe("/kid-dashboard");
+    set({ active: true, role: "child" });
+    renderAt("/kid-dashboard?view=rewards", <FokusMemberTabs layout="sidebar" />);
+    expect(screen.getByTestId("link-fokus-member-rewards").getAttribute("aria-current")).toBe("page");
+    expect(screen.getByTestId("link-fokus-member-day").getAttribute("aria-current")).toBeNull();
   });
   it("is absent in standard mode and for care staff", () => {
     set({});

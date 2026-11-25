@@ -13,6 +13,7 @@ import { getLocalDateKey, isFixedAppointment, sortFixedAppointments } from "@sha
 import { isTaskAssignedToMember } from "@shared/task-assignment-visibility";
 import type { FamilyMember, Task } from "@shared/schema";
 import { formatAppointmentTime } from "@/lib/appointment-time";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 type AppointmentTask = Task & { isGoogleCalendarEvent?: boolean };
 
@@ -78,10 +79,12 @@ export default function CalendarPage() {
     }}
   >
     <div className="mx-auto max-w-3xl space-y-5">
+      <LegacyChrome>
       <div className="lc-calendar-heading flex items-center gap-3">
         <Link href={member?.role === "child" ? "/kid-dashboard" : "/dashboard"} className="lc-calendar-back flex h-10 w-10 items-center justify-center rounded-md border" aria-label={t("common.back", "Zurück")}><ChevronLeft className="h-5 w-5" /></Link>
         <div><p className="lc-calendar-eyebrow">{t("calendar.upcoming", "Kommende Termine")}</p><h1 className="text-3xl font-bold tracking-tight">{t("calendar.title", "Termine")}</h1><p className="text-muted-foreground">{t("calendar.subtitle", "Alle kommenden Termine deiner Familie")}</p></div>
       </div>
+      </LegacyChrome>
       <Card className="lc-calendar-card">
         <CardHeader className="lc-calendar-card-header"><CardTitle className="flex items-center gap-3"><span className="lc-calendar-title-icon"><CalendarDays className="h-5 w-5" /></span><span>{t("calendar.upcoming", "Kommende Termine")}</span><span className="lc-calendar-count ml-auto">{appointments.length}</span></CardTitle></CardHeader>
         <CardContent className="space-y-3">

@@ -18,6 +18,7 @@ import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
 import type { User, FamilyMember } from "@shared/schema";
 import { ACHIEVEMENT_BADGES } from "@/lib/achievement-badges";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 interface AchievementDefinition {
   id: string;
@@ -141,6 +142,7 @@ export default function MyAchievements() {
   return (
     <div className="lc-achievements-page min-h-screen p-4 pb-20" style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top))', paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
       <div className="max-w-2xl mx-auto space-y-6">
+        <LegacyChrome>
         <div className="relative flex min-h-16 items-center justify-center" data-testid="bonus-rewards-header">
           <Link href={member?.role === "parent" ? "/" : "/kid-dashboard"} className="absolute left-0">
             <button className="p-2 rounded-full bg-card/80 backdrop-blur-md" data-testid="button-back">
@@ -154,6 +156,7 @@ export default function MyAchievements() {
             {t("myAchievements.title")}
           </h1>
         </div>
+        </LegacyChrome>
 
         <div className="space-y-4">
           {activeAchievements.length === 0 ? (

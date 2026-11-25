@@ -1,0 +1,101 @@
+import { useId, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { Camera, Check, Clock, Loader2 } from "lucide-react";
+
+export type FokusRowState = "open" | "retry" | "pending" | "approved" | "unavailable";
+
+type Props = {
+  taskId: string;
+  title: string;
+  points: number;
+  recurrence: string;
+  recurrenceDays?: number | null;
+  important?: boolean;
+  requiresProof?: boolean;
+  state: FokusRowState;
+  /** Existing card status text (e.g. slots taken, available again, waiting for others). */
+  statusText?: string;
+  dailyProgress?: { done: number; target: number } | null;
+  /** Calculated by the existing card guards; the row never decides on its own. */
+  actionable: boolean;
+  completing: boolean;
+  onSubmit: () => void;
+  /** Due date / appointment label, assignees, etc. Appended to the meta line. */
+  metaExtra?: (string | null | undefined | false)[];
+  description?: string | null;
+  /** Secondary actions (edit, delete) rendered beside the main action. */
+  actions?: ReactNode;
+  extra?: ReactNode;
+};
+
+/**
+ * Compact Fokus task row. Pure presentation: actionability and the submit path
+ * (photo dialog vs. direct completion) come from the existing task cards.
+ */
+export function FokusTaskRow({ taskId, title, points, recurrence, recurrenceDays, important, requiresProof, state, statusText, dailyProgress, actionable, completing, onSubmit, metaExtra, description, actions, extra }: Props) {
+  const { t } = useTranslation();
+  const [showDetails, setShowDetails] = useState(false);
+  const detailsId = useId();
+  const rec = recurrenceDays
+    ? t("fokus.m.recInterval", { count: recurrenceDays })
+    : ({ daily: t("fokus.m.recDaily"), weekdays: t("fokus.m.recWeekdays"), weekly: t("fokus.m.recWeekly"), monthly: t("fokus.m.recMonthly"), yearly: t("fokus.m.recYearly"), immediate: t("fokus.m.recImmediate"), none: t("fokus.m.recOnce") } as Record<string, string>)[recurrence] ?? "";
+  const stateLabel = {
+    open: t("fokus.m.statusOpen"),
+    retry: t("fokus.m.statusRetry"),
+    pending: t("fokus.m.waiting"),
+    approved: t("fokus.m.approved"),
+    unavailable: statusText || t("fokus.m.statusUnavailable"),
+  }[state];
+  const meta = [stateLabel, rec, ...(metaExtra ?? []), t("fokus.m.pointsShort", { count: points })].filter(Boolean).join(" · ");
+  const desc = description?.trim();
+
+  return (
+    <div className={`fk-row fk-row-${state}`} data-testid={`fokus-task-row-${taskId}`} data-row-state={state} id={`task-${taskId}`}>
+      <div className="fk-row-main">
+        <p className="fk-row-title">
+          <span>{title}</span>
+          {important && <span className="fk-row-flag">{t("fokus.m.important")}</span>}
+        </p>
+        <p className="fk-row-meta">{meta}</p>
+        {dailyProgress && dailyProgress.target > 1 && (
+          <p className="fk-row-note">{t("fokus.m.progress", { done: dailyProgress.done, target: dailyProgress.target })}</p>
+        )}
+        {state !== "unavailable" && statusText && state !== "open" && <p className="fk-row-note">{statusText}</p>}
+        {requiresProof && actionable && (
+          <p className="fk-row-note"><Camera className="h-4 w-4" aria-hidden="true" /> {t("fokus.m.photoRequired")}</p>
+        )}
+        {desc && (
+          <>
+            <p id={detailsId} className={showDetails ? "fk-row-desc is-open" : "fk-row-desc"}>{desc}</p>
+            {desc.length > 90 && (
+              <button type="button" className="fk-row-more" aria-expanded={showDetails} aria-controls={detailsId} onClick={() => setShowDetails((v) => !v)} data-testid={`button-fokus-details-${taskId}`}>
+                {showDetails ? t("fokus.m.lessDetails") : t("fokus.m.moreDetails")}
+              </button>
+            )}
+          </>
+        )}
+        {extra}
+      </div>
+      <div className="fk-row-side">
+        {actionable ? (
+          <button
+            type="button"
+            className={requiresProof ? "fk-mbtn fk-mbtn-outline" : "fk-mbtn fk-mbtn-primary"}
+            onClick={onSubmit}
+            disabled={completing}
+            aria-busy={completing || undefined}
+            data-testid={`button-fokus-submit-${taskId}`}
+          >
+            {completing && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+            {completing ? t("fokus.m.completing") : state === "retry" ? t("fokus.m.resubmit") : requiresProof ? t("fokus.m.submitPhoto") : t("fokus.m.submit")}
+          </button>
+        ) : state === "pending" ? (
+          <Clock className="h-5 w-5 fk-row-icon-pending" aria-label={t("fokus.m.waiting")} />
+        ) : state === "approved" ? (
+          <Check className="h-5 w-5 fk-row-icon-approved" aria-label={t("fokus.m.approved")} />
+        ) : null}
+        {actions}
+      </div>
+    </div>
+  );
+}

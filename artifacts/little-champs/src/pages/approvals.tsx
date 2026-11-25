@@ -19,6 +19,7 @@ import { de, enUS, fr, es, ja, zhCN, ko, sv } from "date-fns/locale";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
 import { trackEvent } from "@/lib/analytics";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 const dateFnsLocales: Record<string, Locale> = {
   de, en: enUS, fr, es, ja, zh: zhCN, ko, sv
@@ -253,6 +254,7 @@ export default function Approvals() {
     return (
       <div className="min-h-screen p-6" style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))', paddingLeft: 'max(1.5rem, env(safe-area-inset-left))', paddingRight: 'max(1.5rem, env(safe-area-inset-right))' }}>
         <div className="max-w-5xl mx-auto">
+          <LegacyChrome>
           <Link href="/dashboard">
             <Button
               variant="outline"
@@ -264,10 +266,13 @@ export default function Approvals() {
               {t("approvals.backToDashboard")}
             </Button>
           </Link>
+          </LegacyChrome>
+          <LegacyChrome>
           <div className="flex items-center gap-2 mb-6">
             <Clock className="w-6 h-6 text-primary" />
             <h1 className="text-3xl font-bold">{t("approvals.title")}</h1>
           </div>
+          </LegacyChrome>
           <p className="text-muted-foreground">{t("approvals.loadingPending")}</p>
         </div>
       </div>
@@ -291,6 +296,7 @@ export default function Approvals() {
   return (
     <div className="lc-approvals-page min-h-screen p-6 pb-32" style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))', paddingLeft: 'max(1.5rem, env(safe-area-inset-left))', paddingRight: 'max(1.5rem, env(safe-area-inset-right))' }}>
       <div className="max-w-5xl mx-auto">
+        <LegacyChrome>
         <Link href="/dashboard">
           <Button
             variant="outline"
@@ -302,6 +308,8 @@ export default function Approvals() {
             {t("approvals.backToDashboard")}
           </Button>
         </Link>
+        </LegacyChrome>
+        <LegacyChrome>
         <div className="flex items-center gap-2 mb-6">
           <Clock className="w-6 h-6 text-primary" />
           <h1 className="text-3xl font-bold">{t("approvals.title")}</h1>
@@ -311,6 +319,7 @@ export default function Approvals() {
             </Badge>
           )}
         </div>
+        </LegacyChrome>
 
         {/* Pending Reward Requests Section */}
         {pendingRewardRequests.length > 0 && (

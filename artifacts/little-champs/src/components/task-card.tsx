@@ -24,7 +24,8 @@ import { CompactTaskParticipantNames } from "@/components/compact-task-participa
 import { getParentTaskRejection } from "@/lib/parent-task-rejection";
 import { ParentTaskRejectionNotice } from "@/components/parent-task-rejection-notice";
 import { DailyTaskContributors, type DailyTaskContributor } from "@/components/daily-task-contributors";
-import { ListChecks as FokusTaskIcon } from "lucide-react";
+import { ListChecks as FokusTaskIcon, Pencil, Trash2 } from "lucide-react";
+import { FokusTaskRow, type FokusRowState } from "@/components/fokus/fokus-task-row";
 import { useFokus } from "@/hooks/use-fokus";
 
 
@@ -77,6 +78,12 @@ interface TaskCardProps {
   onClick?: (task: Task) => void;
   currentMemberId?: string;
   compact?: boolean;
+  /** "fokus-row": compact Fokus list row. All guards below still apply. */
+  variant?: "default" | "fokus-row";
+  /** Fokus row only: delete action (caller confirms). */
+  onDelete?: (task: Task) => void;
+  /** Fokus row only: assignee names shown in the meta line. */
+  assigneeText?: string;
 }
 
 function ShoppingListSection({ taskId, onClick, expanded: controlledExpanded, onToggle }: { taskId: string | number; onClick?: (e: React.MouseEvent) => void; expanded?: boolean; onToggle?: () => void; }) {
@@ -196,6 +203,9 @@ export function TaskCard({
   onClick,
   currentMemberId,
   compact = false,
+  variant = "default",
+  onDelete,
+  assigneeText,
 }: TaskCardProps) {
   const { active: fokusActive } = useFokus();
   const { t, i18n } = useTranslation();
@@ -393,6 +403,78 @@ export function TaskCard({
     && taskVisualState === "open"
     && !isGrayedOut
     && !isTaskNotAssigned;
+
+  // ── Fokus compact row ─────────────────────────────────────────────────────
+  // Presentation only: the same assignment, due-date, availability and
+  // rejection guards as the classic card decide whether the row can submit.
+  if (variant === "fokus-row") {
+    const isShopping = Boolean((task as any).isShoppingList);
+    const actionable = Boolean(onComplete) && !isShopping && !isTaskNotAssigned
+      && !dueDateInfo.notYet && !dueDateInfo.expired && !isGrayedOut
+      && (taskVisualState === "open" || rejection.canRetry);
+    const rowState: FokusRowState = actionable
+      ? (rejection.canRetry ? "retry" : "open")
+      : taskVisualState === "submitted" ? "pending"
+      : taskVisualState === "approved" ? "approved"
+      : isShopping && !isGrayedOut ? "open"
+      : "unavailable";
+    const unavailableText = isTaskNotAssigned
+      ? t("tasks.sharedTaskNotAssigned", { members: assignedMemberNames })
+      : dueDateInfo.notYet ? t("tasks.dueDateNotYetTooltip")
+      : dueDateInfo.expired ? t("tasks.dueDateExpiredTooltip")
+      : isWeekendUnavailable ? t("tasks.weekendUnavailable")
+      : getRecurringAvailabilityText() || undefined;
+    const rejectedText = rejection.showNotice && rejection.rejectedMembers.length > 0
+      ? t("fokus.m.rejectedBy", { names: rejection.rejectedMembers.map(m => m.displayName).join(", ") })
+      : undefined;
+    const dateText = (() => {
+      if (!task.dueDate || task.recurrence !== "none") return null;
+      const due = parse(String(task.dueDate).substring(0, 10), "yyyy-MM-dd", new Date());
+      if (isNaN(due.getTime())) return null;
+      if (dueDateInfo.isLate) return t("tasks.dueDateLate", { days: dueDateInfo.daysPast });
+      const time = task.dueTime ? formatAppointmentTime(task.dueTime, (task as any).durationMinutes) : "";
+      return [getScheduledDateText(due), time].filter(Boolean).join(", ");
+    })();
+    const unassignedTarget = unassignedDailyTarget;
+    const ownProgress = currentMemberProgress?.dailyProgress ?? (task as any).dailyProgress ?? 0;
+    const target = (task as any).dailyTarget || 1;
+    return (
+      <FokusTaskRow
+        taskId={task.id}
+        title={task.title}
+        points={task.points}
+        recurrence={task.recurrence}
+        recurrenceDays={task.recurrenceDays ?? null}
+        important={Boolean((task as any).isImportant)}
+        requiresProof={Boolean(task.requiresProof)}
+        state={rowState}
+        statusText={rowState === "unavailable" ? unavailableText : rejectedText}
+        dailyProgress={task.recurrence === "daily" && target > 1 ? { done: Math.min(unassignedTarget ? ((task as any).dailyProgress || 0) : ownProgress, target), target } : null}
+        actionable={actionable}
+        completing={isCompleting}
+        onSubmit={() => onComplete?.(task.id)}
+        metaExtra={[dateText, showAssignee ? (assigneeText ?? assigneeLabel) : null]}
+        description={task.description}
+        actions={(onClick || onDelete) ? (
+          <span className="fk-row-tools">
+            {onClick && (
+              <button type="button" className="fk-icon-btn" onClick={() => onClick(task)} aria-label={t("fokus.m.editTask", { title: task.title })} data-testid={`button-fokus-edit-${task.id}`}>
+                <Pencil className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+            {onDelete && (
+              <button type="button" className="fk-icon-btn" onClick={() => onDelete(task)} aria-label={t("fokus.m.deleteTask", { title: task.title })} data-testid={`button-fokus-delete-${task.id}`}>
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+          </span>
+        ) : null}
+        extra={isShopping ? (
+          <ShoppingListSection taskId={task.id} expanded={shoppingListExpanded} onToggle={() => setShoppingListExpanded(v => !v)} />
+        ) : null}
+      />
+    );
+  }
 
   // ── Compact (grid) rendering ──────────────────────────────────────────────
   if (compact) {

@@ -7,8 +7,14 @@ import { isNativePlatform } from "@/lib/platform";
 import { trackEvent } from "@/lib/analytics";
 import { scrollFieldIntoView } from "@/lib/keyboard-scroll";
 import { getRememberedPushDeviceToken } from "@/lib/push-device-token";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import confetti from "canvas-confetti";
+
+/** Confetti is a game effect: never in Fokus (html.lc-fokus), unchanged otherwise. */
+function celebrate(options: Parameters<typeof confetti>[0]) {
+  if (typeof document !== "undefined" && document.documentElement.classList.contains("lc-fokus")) return;
+  return confetti(options);
+}
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/hooks/useAuth";
@@ -85,6 +91,11 @@ import { useFokus } from "@/hooks/use-fokus";
 import { Mountain as FokusGoalIcon } from "lucide-react";
 import { useFokusDeepLink } from "@/components/fokus/use-fokus-deep-link";
 import { FokusAvatar } from "@/components/fokus/fokus-avatar";
+import { FokusTaskRow, type FokusRowState } from "@/components/fokus/fokus-task-row";
+import { FokusMemberShell } from "@/components/fokus/fokus-member-shell";
+import { FokusMemberDay, type FokusDayFilter } from "@/components/fokus/fokus-member-day";
+import { parseFokusMemberView, type FokusMemberView } from "@/components/fokus/fokus-member-nav";
+import { FokusTaskList, matchesFokusListFilter, type FokusListFilter, type FokusListSection } from "@/components/fokus/fokus-task-list";
 import { KidBonusRewards } from "@/components/kid-bonus-rewards";
 import { queryClient, apiRequest, getDevHeaders } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -110,6 +121,7 @@ import { ParentStartContentGate } from "@/components/parent-start-content-gate";
 import { useParentStartOcclusion } from "@/hooks/useParentStartOcclusion";
 import { ChildStarterCelebration, type ChildStarterSelection } from "@/components/child-starter-celebration";
 import { useStartSkin } from "@/hooks/useStartSkin";
+import { kidStarterVisible } from "@/lib/kid-starter-gate";
 import { familyGoalPreview } from "@/lib/family-goal-preview";
 import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
 import "@/components/dashboard-family-goals.css";
@@ -282,7 +294,7 @@ function RewardCard({ reward, currentPoints, member }: { reward: Reward; current
       return response.json();
     },
     onSuccess: () => {
-      confetti({
+      celebrate({
         particleCount: 150,
         spread: 100,
         origin: { y: 0.6 }
@@ -519,34 +531,11 @@ function KidShoppingListSection({ taskId, expanded, onToggle }: { taskId: string
 }
 
 // Task Card Component
-function TaskCard({
-  task, 
-  member, 
-  onOpenTaskDialog,
-  onCompleteTask,
-  isCompleting,
-  compact = false,
-}: { 
-  task: TaskWithMeta; 
-  member: FamilyMember;
-  onOpenTaskDialog: (task: TaskWithMeta) => void;
-  onCompleteTask: (taskId: string) => void;
-  isCompleting: boolean;
-  compact?: boolean;
-}) {
-  const { t, i18n } = useTranslation();
-  const { active: fokusOn } = useFokus();
-  const [showDetails, setShowDetails] = useState(false);
-  const [shoppingListExpanded, setShoppingListExpanded] = useState(false);
-  const [expandedParticipantsFor, setExpandedParticipantsFor] = useState<string | null>(null);
-  const participantContext = `${task.id}:${member.id}`;
-  const participantsExpanded = expandedParticipantsFor === participantContext;
-  const toggleParticipants = () => setExpandedParticipantsFor(
-    participantsExpanded ? null : participantContext,
-  );
-  const visibleAssignedMembers = visibleTaskParticipants(task.assignedMemberCompletions, member.id, participantsExpanded);
-  const visibleSharedMembers = visibleTaskParticipants(task.sharedMemberCompletions, member.id, participantsExpanded);
-  
+/**
+ * Member-specific task state (single source of truth for the kid card and the
+ * Fokus day view). Pure: uses only this member's own completion metadata.
+ */
+export function getKidTaskState(task: TaskWithMeta, memberId: string) {
   // Determine task state based on memberCompletionStatus
   const completionStatus = task.memberCompletionStatus;
   const isPending = completionStatus === "pending";
@@ -574,42 +563,16 @@ function TaskCard({
       daysPast: Math.max(0, dueDateWindow.daysPastDue),
     };
   })();
-  const submittedMemberStatus = t(
-    task.isSharedTask && !task.requiresApproval && !dueDateInfo.isLate
-      ? "tasks.memberStatusSubmittedOnly"
-      : "tasks.memberStatusSubmitted"
-  );
   const isDueToday = !!task.dueDate
     && task.recurrence === "none"
     && String(task.dueDate).substring(0, 10) === getLocalDateKey();
   const isScheduledAppointment = !!task.dueDate && task.recurrence === "none";
-  const scheduledAppointmentText = (() => {
-    if (!isScheduledAppointment) return null;
-    const dateStr = String(task.dueDate).substring(0, 10);
-    const date = new Date(`${dateStr}T12:00:00`);
-    if (isNaN(date.getTime())) return null;
-    const relativeFormatter = new Intl.RelativeTimeFormat(i18n.language, { numeric: "auto" });
-    let dateText: string;
-    if (isToday(date)) {
-      dateText = relativeFormatter.format(0, "day");
-    } else if (isTomorrow(date)) {
-      dateText = relativeFormatter.format(1, "day");
-    } else {
-      dateText = new Intl.DateTimeFormat(i18n.language, {
-        day: "numeric",
-        month: "long",
-      }).format(date);
-    }
-    const capitalizedDate = dateText.charAt(0).toLocaleUpperCase(i18n.language) + dateText.slice(1);
-    return t("tasks.nextDateLabel", { date: capitalizedDate });
-  })();
-  
   // Check if this is a shared task and current member is NOT assigned
   const isSharedTaskNotAssigned = task.isSharedTask && 
     task.sharedMemberIds && 
     task.sharedMemberIds.length > 0 && 
-    !task.sharedMemberIds.includes(member.id);
-  const isNotAssignedToCurrentMember = !isTaskAssignedToMember(task, member.id);
+    !task.sharedMemberIds.includes(memberId);
+  const isNotAssignedToCurrentMember = !isTaskAssignedToMember(task, memberId);
   
   // Check if all assigned members have completed (for multi-assignment tasks)
   const isTeamTask = task.isSharedTask === true;
@@ -646,11 +609,6 @@ function TaskCard({
   // This handles edge cases where status might be missing due to data inconsistency
   const hasCompletedWithoutStatus = task.memberHasCompleted && neverAttempted;
 
-  const availabilityDate = getKidRecurringAvailabilityDate(task);
-  const availabilityText = availabilityDate
-    ? `${t("tasks.availableAgainLabel")}: ${formatKidAvailabilityDate(availabilityDate, i18n.language)}`
-    : null;
-
   // Check if this is a weekdays task that is unavailable on weekends (Sat=6, Sun=0)
   const todayDow = new Date().getDay();
   const isWeekendUnavailable = task.recurrence === 'weekdays' && (todayDow === 0 || todayDow === 6);
@@ -667,6 +625,72 @@ function TaskCard({
   // Rejected tasks get their own explicit, opaque visual state so they never
   // fade into the skin background. Only this member's own status is used.
   const showAsRejected = isRejected && !showAsApproved && !allMembersCompleted;
+  return { completionStatus, isPending, isApproved, isRejected, neverAttempted, hasNoSlots, dailyTarget, dailyProgress, isInactive, dueDateInfo, isDueToday, isScheduledAppointment, isSharedTaskNotAssigned, isNotAssignedToCurrentMember, isTeamTask, allAssignedMembersCompleted, allSharedMembersCompleted, allMembersCompleted, isMultiMemberSharedTask, showAsApproved, showAsPending, showAsSubmitted, assignedMemberNames, hasCompletedWithoutStatus, todayDow, isWeekendUnavailable, isActionable, showDueTodayHighlight, showAsRejected };
+}
+
+function TaskCard({
+  task,
+  member,
+  onOpenTaskDialog,
+  onCompleteTask,
+  isCompleting,
+  compact = false,
+  variant = "default",
+}: {
+  task: TaskWithMeta;
+  member: FamilyMember;
+  onOpenTaskDialog: (task: TaskWithMeta) => void;
+  onCompleteTask: (taskId: string) => void;
+  isCompleting: boolean;
+  compact?: boolean;
+  /** "fokus-row": compact Fokus presentation; all guards above still apply. */
+  variant?: "default" | "fokus-row";
+}) {
+  const { t, i18n } = useTranslation();
+  const { active: fokusOn } = useFokus();
+  const [showDetails, setShowDetails] = useState(false);
+  const [shoppingListExpanded, setShoppingListExpanded] = useState(false);
+  const [expandedParticipantsFor, setExpandedParticipantsFor] = useState<string | null>(null);
+  const participantContext = `${task.id}:${member.id}`;
+  const participantsExpanded = expandedParticipantsFor === participantContext;
+  const toggleParticipants = () => setExpandedParticipantsFor(
+    participantsExpanded ? null : participantContext,
+  );
+  const visibleAssignedMembers = visibleTaskParticipants(task.assignedMemberCompletions, member.id, participantsExpanded);
+  const visibleSharedMembers = visibleTaskParticipants(task.sharedMemberCompletions, member.id, participantsExpanded);
+
+  const { completionStatus, isPending, isApproved, isRejected, neverAttempted, hasNoSlots, dailyTarget, dailyProgress, isInactive, dueDateInfo, isDueToday, isScheduledAppointment, isSharedTaskNotAssigned, isNotAssignedToCurrentMember, isTeamTask, allAssignedMembersCompleted, allSharedMembersCompleted, allMembersCompleted, isMultiMemberSharedTask, showAsApproved, showAsPending, showAsSubmitted, assignedMemberNames, hasCompletedWithoutStatus, todayDow, isWeekendUnavailable, isActionable, showDueTodayHighlight, showAsRejected } = getKidTaskState(task, member.id);
+  const submittedMemberStatus = t(
+    task.isSharedTask && !task.requiresApproval && !dueDateInfo.isLate
+      ? "tasks.memberStatusSubmittedOnly"
+      : "tasks.memberStatusSubmitted"
+  );
+  const scheduledAppointmentText = (() => {
+    if (!isScheduledAppointment) return null;
+    const dateStr = String(task.dueDate).substring(0, 10);
+    const date = new Date(`${dateStr}T12:00:00`);
+    if (isNaN(date.getTime())) return null;
+    const relativeFormatter = new Intl.RelativeTimeFormat(i18n.language, { numeric: "auto" });
+    let dateText: string;
+    if (isToday(date)) {
+      dateText = relativeFormatter.format(0, "day");
+    } else if (isTomorrow(date)) {
+      dateText = relativeFormatter.format(1, "day");
+    } else {
+      dateText = new Intl.DateTimeFormat(i18n.language, {
+        day: "numeric",
+        month: "long",
+      }).format(date);
+    }
+    const capitalizedDate = dateText.charAt(0).toLocaleUpperCase(i18n.language) + dateText.slice(1);
+    return t("tasks.nextDateLabel", { date: capitalizedDate });
+  })();
+
+  const availabilityDate = getKidRecurringAvailabilityDate(task);
+  const availabilityText = availabilityDate
+    ? `${t("tasks.availableAgainLabel")}: ${formatKidAvailabilityDate(availabilityDate, i18n.language)}`
+    : null;
+
   
   const TaskIcon = getTaskIcon(task.title);
 
@@ -725,6 +749,47 @@ function TaskCard({
   } else if (dueDateInfo.isLate) {
     statusMessage = t("tasks.dueDateLate", { days: dueDateInfo.daysPast });
     statusColor = "text-amber-600 dark:text-amber-400";
+  }
+
+  // Fokus compact row: presentation only. Actionability, photo routing and
+  // completion all come from the calculations and handleComplete above.
+  if (variant === "fokus-row") {
+    const rowState: FokusRowState = isActionable
+      ? (isRejected ? "retry" : "open")
+      : showAsPending || showAsSubmitted
+      ? "pending"
+      : showAsApproved || allMembersCompleted
+      ? "approved"
+      : "unavailable";
+    return (
+      <FokusTaskRow
+        taskId={task.id}
+        title={task.title}
+        points={task.points}
+        recurrence={task.recurrence}
+        recurrenceDays={(task as any).recurrenceDays ?? null}
+        important={!!(task as any).isImportant}
+        requiresProof={!!task.requiresProof}
+        state={rowState}
+        statusText={statusMessage || availabilityText || undefined}
+        dailyProgress={dailyTarget > 1 ? { done: dailyProgress, target: dailyTarget } : null}
+        // Shopping lists submit through their existing item-check flow, never
+        // through a second button that could skip unfinished list items.
+        actionable={isActionable && !(task as any).isShoppingList}
+        completing={isCompleting}
+        onSubmit={handleComplete}
+        metaExtra={[
+          scheduledAppointmentText
+            ?? (task.dueDate && task.recurrence === "none"
+              ? new Intl.DateTimeFormat(i18n.language, { day: "numeric", month: "short" }).format(new Date(`${String(task.dueDate).substring(0, 10)}T12:00:00`)) + (task.dueTime ? `, ${task.dueTime}` : "")
+              : null),
+        ]}
+        description={task.description}
+        extra={(task as any).isShoppingList ? (
+          <KidShoppingListSection taskId={task.id} expanded={shoppingListExpanded} onToggle={() => setShoppingListExpanded(v => !v)} />
+        ) : null}
+      />
+    );
   }
 
   // Compact grid card for shopping list tasks
@@ -1338,12 +1403,17 @@ function scrollToSection(id: string, behavior: ScrollBehavior = "smooth") {
   root.scrollTo({ top: root.scrollTop + delta, behavior });
 }
 
-export default function KidDashboard() {
+export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?: FokusMemberView } = {}) {
   const { t } = useTranslation();
   const fokusState = useFokus();
   // Collection entry points stay hidden until Fokus state is resolved (no flash).
   const fokusActive = fokusState.active || !fokusState.ready;
   useFokusDeepLink(fokusState.active);
+  // Fokus member board view (URL-derived: /kid-dashboard?view=tasks|rewards|community).
+  const kidSearch = useSearch();
+  const fokusView = fokusViewOverride ?? parseFokusMemberView(kidSearch);
+  const [fokusDayFilter, setFokusDayFilter] = useState<FokusDayFilter>("all");
+  const [fokusListFilter, setFokusListFilter] = useState<FokusListFilter>("all");
   const { toast } = useToast();
   
   // Helper: Format period for display with translations
@@ -1518,7 +1588,7 @@ export default function KidDashboard() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/family-goals"] });
       queryClient.invalidateQueries({ queryKey: ["/api/family-members/current"] });
-      confetti({
+      celebrate({
         particleCount: 100,
         spread: 70,
         origin: { y: 0.6 }
@@ -1625,7 +1695,7 @@ export default function KidDashboard() {
       queryClient.invalidateQueries({ queryKey: ["/api/rewards/shared"] });
       queryClient.invalidateQueries({ queryKey: ["/api/family-members/current"] });
       queryClient.invalidateQueries({ queryKey: ["/api/family-members"] });
-      confetti({
+      celebrate({
         particleCount: 100,
         spread: 70,
         origin: { y: 0.6 }
@@ -1755,16 +1825,33 @@ export default function KidDashboard() {
 
   // Use API member (fresh data) with fallback to device session data
   const member = memberFromApi || memberFromDeviceSession;
+  // Fokus sub-page profile menu deep link: /kid-dashboard?edit=profile opens the existing editor once.
+  const editProfileRequested = new URLSearchParams(kidSearch).get("edit") === "profile";
+  const [, navigateKid] = useLocation();
+  useEffect(() => {
+    if (!editProfileRequested || !member) return;
+    setMemberToEdit(member);
+    setEditMemberDialogOpen(true);
+    navigateKid("/kid-dashboard", { replace: true });
+  }, [editProfileRequested, member?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const [kidDashboardView, setKidDashboardView] = useMemberDashboardView(member?.id);
   const kidStart = useStartSkin(member);
   const [kidStarterSelection, setKidStarterSelection] = useState<ChildStarterSelection | null>(null);
   // Child-only starter: shown while pending, held through the image-ready transition.
   const kidStarterHeldFor = useRef<string | null>(null);
-  const kidStarterActive = member?.role === "child" && !!member.startSkinOptions && (kidStart.pending || kidStart.selecting);
+  // Fokus (or unresolved Fokus state) never shows the game starter. Stored
+  // startSkinOptions stay untouched; Fokus off restores the pending entry.
+  const kidStarterSuppressed = fokusActive;
+  const kidStarterGate = (held: boolean) => kidStarterVisible({
+    fokusGate: kidStarterSuppressed, isChild: member?.role === "child", hasOptions: !!member?.startSkinOptions,
+    pending: kidStart.pending, selecting: kidStart.selecting, heldForThisMember: held,
+    tourReady: kidStart.tourReady, error: !!kidStart.error,
+  });
+  const kidStarterActive = kidStarterGate(false).active;
   if (kidStarterActive) kidStarterHeldFor.current = member!.id;
   else if (kidStarterHeldFor.current && (kidStarterHeldFor.current !== member?.id || kidStart.tourReady)) kidStarterHeldFor.current = null;
   // Held through the image-ready crossfade only for the member who saw the offer.
-  const showKidStarter = kidStarterActive || (kidStarterHeldFor.current === member?.id && !kidStart.tourReady && !kidStart.error);
+  const showKidStarter = kidStarterGate(!!member && kidStarterHeldFor.current === member.id).show;
   useParentStartOcclusion(showKidStarter && isNativePlatform(), "child");
   const memberLoading = memberApiLoading || deviceSessionLoading;
 
@@ -2128,7 +2215,7 @@ export default function KidDashboard() {
         isTeamTask: result.isTeamTask === true,
         autoApproved: result.autoApproved === true,
       })) {
-        confetti({
+        celebrate({
           particleCount: 100,
           spread: 70,
           origin: { y: 0.6 }
@@ -2400,83 +2487,17 @@ export default function KidDashboard() {
     });
   };
 
-  return (
-    <div className={`lc-kid-dashboard min-h-dvh${showKidStarter ? ` lc-kid-start${!isNativePlatform() ? " lc-web-onboarding" : ""}` : ""}`}>
-      {/* Header — same structure as parent dashboard: fixed, in root stacking context */}
-      <header
-        data-app-header
-        className="fixed top-0 left-0 right-0 z-40 w-full bg-background/95"
-        style={{
-          paddingTop: 'max(calc(var(--sat, env(safe-area-inset-top)) - 6px), 0px)',
-          height: 'calc(var(--header-h) + max(calc(var(--sat, env(safe-area-inset-top)) - 6px), 0px))',
-          minHeight: 'calc(var(--header-h) + max(calc(var(--sat, env(safe-area-inset-top)) - 6px), 0px))',
-          maxHeight: 'calc(var(--header-h) + max(calc(var(--sat, env(safe-area-inset-top)) - 6px), 0px))',
-          transform: 'translateZ(0)',
-          backfaceVisibility: 'hidden',
-          WebkitBackfaceVisibility: 'hidden',
-        }}
-      >
-        <div className="container mx-auto max-w-7xl h-full flex items-center justify-between gap-4" style={{ paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
-          <div className="flex items-center gap-3 flex-1 min-w-0">
-            <div className="flex-shrink-0" data-testid="avatar-header-kid">
-              <WinnerAvatar memberId={member.id}>
-                <Avatar className="h-10 w-10 header-avatar" style={{ borderWidth: "3px", borderStyle: "solid", borderColor: member.color }}>
-                  <AvatarImage src={getAvatarUrl(member.activeSkinId, member.avatarUrl, member.useCustomAvatar, member.updatedAt)} />
-                  <AvatarFallback style={{ backgroundColor: member.color }} className="text-white">
-                    {member.displayName[0]}
-                  </AvatarFallback>
-                </Avatar>
-              </WinnerAvatar>
-            </div>
-            <div className="min-w-0">
-              <div className="text-sm text-muted-foreground truncate hidden sm:block header-secondary-text">{member.familyName}</div>
-              <div className="font-semibold truncate header-name-text" data-testid="text-user-name">
-                {member.displayName}
-              </div>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 flex-shrink-0">
-            {familyData && (() => {
-              const tierLabel = familyData.subscriptionTier === "free"
-                ? t("subscription.free")
-                : familyData.subscriptionTier === "family"
-                ? t("subscription.family")
-                : familyData.subscriptionTier === "family_plus"
-                ? t("subscription.familyPlus")
-                : t("subscription.familyHero");
-              const badge = (
-                <Badge
-                  variant="secondary"
-                  className="cursor-pointer hover-elevate"
-                  data-testid="badge-current-tier"
-                >
-                  <Crown className="h-3 w-3 mr-1" />
-                  {tierLabel}
-                </Badge>
-              );
-              return <span onClick={openParentalGate} className="cursor-pointer">{badge}</span>;
-            })()}
-            <NotificationBell familyLanguage="en" memberRole={member.role} />
-            <ProfileMenu
-              member={member}
-              isParent={isParent}
-              isRealParent={isRealParent}
-              familyMemberCount={familyMembers.length}
-              onEditProfile={() => {
-                setMemberToEdit(member);
-                setEditMemberDialogOpen(true);
-              }}
-              onSwitchMember={() => setSwitchMemberDialogOpen(true)}
-            />
-          </div>
-        </div>
-      </header>
+  // ---------- Fokus member board (web, Family Pro, active only) ----------
+  const fokusOn = fokusState.active && !showKidStarter;
+  const fv = (view: "tasks" | "rewards" | "community") => !fokusOn || fokusView === view;
 
+  const legacyBoard = (
+    <>
       {/* Content — paddingTop pushes below fixed header, #root handles scrolling like parent dashboard */}
-      <div style={{ paddingTop: 'calc(var(--header-h) + var(--sat, env(safe-area-inset-top)))' }}>
+      <div style={{ paddingTop: fokusOn ? 0 : 'calc(var(--header-h) + var(--sat, env(safe-area-inset-top)))' }}>
       <div className={`container mx-auto max-w-7xl pt-4 pb-[calc(8rem+env(safe-area-inset-bottom))] relative${showKidStarter && !isNativePlatform() ? " lc-web-start-container" : ""}`} style={{ paddingTop: showKidStarter && !isNativePlatform() ? 0 : undefined, paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
       <div className="lc-dashboard-responsive-layout grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-      <div className={`${showKidStarter ? "lg:col-span-3" : "lg:col-span-2"} space-y-8 min-w-0 overflow-hidden`}>
+      <div className={`${showKidStarter || fokusOn ? "lg:col-span-3" : "lg:col-span-2"} space-y-8 min-w-0 overflow-hidden`}>
         {showKidStarter ? (
           <><ChildStarterBackdrop />
           <ChildStarterHeroes
@@ -2493,7 +2514,7 @@ export default function KidDashboard() {
             legacyCount={new Set((member.earnedLegacySkinIds ?? []).filter(isLegacySkin)).size}
             rewardCount={new Set([...myRedemptions, ...joinedSharedRewards].map(reward => String(reward.id))).size}
           /></>
-        ) : (<>
+        ) : fokusOn ? null : (<>
         {/* Little Champs Logo (cartoon brand art; replaced by a calm greeting in Fokus) */}
         {fokusState.active && (
           <div className="fk-member-greeting" data-testid="fokus-member-greeting">
@@ -2597,7 +2618,7 @@ export default function KidDashboard() {
         <ParentStartContentGate locked={showKidStarter} className="space-y-8" data-testid="kid-start-lower-content">
 
         {/* Active Shared Rewards Section - From other family members */}
-        {joinableRewards.length > 0 && (
+        {fv("rewards") && joinableRewards.length > 0 && (
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <JoinableRewardsIcon />
@@ -2719,7 +2740,7 @@ export default function KidDashboard() {
         )}
 
         {/* Rewards Section */}
-        <div className="space-y-6 mb-4" id="section-rewards">
+        <div className={`space-y-6 mb-4${fv("rewards") ? "" : " hidden"}`} id="section-rewards">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
@@ -2756,7 +2777,7 @@ export default function KidDashboard() {
         </div>
 
         {/* My Redeemed Rewards Section */}
-        {(myRedemptions.length > 0 || joinedSharedRewards.length > 0) && (
+        {fv("rewards") && (myRedemptions.length > 0 || joinedSharedRewards.length > 0) && (
           <div className="space-y-4 mb-8" id="section-my-rewards">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
@@ -3035,7 +3056,7 @@ export default function KidDashboard() {
         )}
 
         {/* Tasks Section */}
-        <div className="space-y-6">
+        <div className={fv("tasks") ? "space-y-6" : "hidden"}>
           {/* Layout toggle is shared by the whole board, beside the star counter. */}
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
@@ -3263,7 +3284,7 @@ export default function KidDashboard() {
         </div>
 
         {/* Family Goals Section */}
-        {(goalPreview.visible.length > 0 || kidPolls.polls.length > 0 || (kidPolls.hasAccess && kidPolls.isError)) && (
+        {fv("community") && (goalPreview.visible.length > 0 || kidPolls.polls.length > 0 || (kidPolls.hasAccess && kidPolls.isError)) && (
           <div id="section-family-goals" className="lc-kid-goals space-y-6">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
@@ -3391,7 +3412,7 @@ export default function KidDashboard() {
         )}
 
         {/* Pinboard Section — mobile only (desktop version is in right column) */}
-        <div id="pinboard" className="lg:hidden space-y-2">
+        <div id="pinboard" className={fokusOn ? (fv("community") ? "space-y-2" : "hidden") : "lg:hidden space-y-2"}>
           <div className="flex items-center gap-3">
             <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
               <img src="/nav-icons/pinboard.png" alt="" className="w-full h-full object-contain drop-shadow-sm" />
@@ -3402,11 +3423,11 @@ export default function KidDashboard() {
           </div>
           <Pinboard currentMemberId={member?.id ?? null} />
         </div>
-        <KidBonusRewards achievements={specialRewards} />
+        {fv("community") && <KidBonusRewards achievements={specialRewards} />}
 
         {/* Leaderboard Section — mobile only (desktop version is in right column) */}
-        {familyData?.showLeaderboard && (
-          <div className="lg:hidden space-y-6">
+        {fv("community") && familyData?.showLeaderboard && (
+          <div className={fokusOn ? "space-y-6" : "lg:hidden space-y-6"}>
             <div className="flex items-center gap-3">
               <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
                 <img src="/nav-icons/trophy.png" alt="" className="w-full h-full object-contain drop-shadow-sm" />
@@ -3433,6 +3454,7 @@ export default function KidDashboard() {
       </div>{/* end left column */}
 
       {/* Right column — sticky (desktop only): pinboard + optional leaderboard */}
+      {!fokusOn && (
       <ParentStartContentGate locked={showKidStarter} data-testid="kid-start-sidebar-content" className="hidden lg:flex lg:col-span-1 flex-col gap-4 self-start sticky" style={{ top: 'calc(var(--header-h) + var(--sat, env(safe-area-inset-top)) + 1rem)' }}>
         <Pinboard currentMemberId={member?.id ?? null} />
         <KidBonusRewards achievements={specialRewards} sidebar />
@@ -3449,12 +3471,217 @@ export default function KidDashboard() {
             <Leaderboard members={familyMembers} period={leaderboardPeriod} weeklyPrize={familyData?.weeklyPrize} monthlyPrize={familyData?.monthlyPrize} />
           </div>
         )}
-      </ParentStartContentGate>{/* end right column */}
+      </ParentStartContentGate>
+      )}
 
       </div>{/* end grid */}
       </div>{/* end container */}
       </div>{/* end paddingTop wrapper */}
+    </>
+  );
 
+  const renderFokusRow = (task: TaskWithMeta) => (
+    <TaskCard
+      task={task}
+      member={member}
+      onOpenTaskDialog={handleOpenTaskDialog}
+      onCompleteTask={(taskId) => completeTaskMutation.mutate({ taskId })}
+      isCompleting={completeTaskMutation.isPending && completeTaskMutation.variables?.taskId === task.id}
+      variant="fokus-row"
+    />
+  );
+  // Grouping uses this member's own completion status only (getKidTaskState).
+  const fokusMemberTasks = fokusOn ? tasks.filter(task => task.status !== "archived" && isTaskAssignedToMember(task, member.id) && !isFixedAppointment(task)) : [];
+  const fokusStates = new Map(fokusMemberTasks.map(task => [task.id, getKidTaskState(task, member.id)]));
+  const fokusOpenTasks = fokusOn
+    ? sortKidTasksWithinCategory(filterKidTasksByDateUtil(myTasks.filter(task => !isFixedAppointment(task) && fokusStates.get(task.id)?.isActionable), fokusDayFilter))
+        .sort((a, b) => Number(!!(b as any).isImportant) - Number(!!(a as any).isImportant))
+    : [];
+  const fokusPendingTasks = fokusMemberTasks.filter(task => {
+    const st = fokusStates.get(task.id);
+    return !!st && !st.isActionable && st.isPending;
+  });
+  const fokusApprovedTasks = fokusMemberTasks.filter(task => {
+    const st = fokusStates.get(task.id);
+    return !!st && !st.isActionable && st.isApproved;
+  });
+  // Full member list: every current assigned task (dated/upcoming included),
+  // grouped by this member's own status. Rows keep the card's own guards.
+  const fokusGroupedIds = new Set([...fokusPendingTasks, ...fokusApprovedTasks].map(task => task.id));
+  const fokusByFilter = (list: TaskWithMeta[]) => list.filter(task => matchesFokusListFilter(task as any, fokusListFilter));
+  const fokusListAppointments = sortFixedAppointments(tasks.filter(task =>
+    task.status === "active" && isFixedAppointment(task) && isTaskAssignedToMember(task, member.id),
+  ));
+  // The full list also keeps currently unavailable/fully reserved tasks;
+  // only the home preview applies the legacy "myTasks" visibility filter.
+  const fokusListOpen = sortKidTasksWithinCategory(fokusMemberTasks.filter(task => !fokusGroupedIds.has(task.id)));
+  const fokusListSections: FokusListSection<TaskWithMeta>[] = fokusOn ? [
+    { id: "appointments", title: t("fokus.m.sectionAppointments"), tasks: fokusByFilter(fokusListAppointments) },
+    { id: "important", title: t("fokus.m.sectionImportant"), tasks: fokusByFilter(fokusListOpen.filter(task => (task as any).isImportant)) },
+    { id: "tasks", title: t("fokus.m.sectionTasks"), tasks: fokusByFilter(fokusListOpen.filter(task => !(task as any).isImportant)) },
+    { id: "pending", title: t("fokus.m.waiting"), tasks: fokusByFilter(fokusPendingTasks), tone: "pending" },
+    { id: "approved", title: t("fokus.m.approved"), tasks: fokusByFilter(fokusApprovedTasks), tone: "approved" },
+  ] : [];
+  const fokusGoal = goals.find(goal => goal.isActive) ?? null;
+  const fokusReward = (() => {
+    const byCost = activeRewards.filter(r => typeof r.pointThreshold === "number").sort((a, b) => a.pointThreshold - b.pointThreshold);
+    const next = byCost.find(r => r.pointThreshold > currentPoints);
+    const reward = next ?? byCost[byCost.length - 1];
+    return reward ? { id: String(reward.id), title: reward.title, pointThreshold: reward.pointThreshold } : null;
+  })();
+  const fokusIntro = fokusView === "day" ? null : (
+    <div className="fk-vhead">
+      <div className="min-w-0">
+        <h2 className="fk-vtitle">{t(fokusView === "tasks" ? "fokus.m.navTasks" : fokusView === "rewards" ? "fokus.m.navRewards" : "fokus.m.navCommunity")}</h2>
+        <p className="fk-muted">{t(fokusView === "tasks" ? "fokus.m.tasksIntro" : fokusView === "rewards" ? "fokus.m.rewardsIntro" : "fokus.m.communityIntro")}</p>
+      </div>
+      <div className="fk-vlinks">
+        {fokusView === "tasks" && <Link href="/calendar" className="fk-mbtn fk-mbtn-ghost" data-testid="link-fokus-view-calendar">{t("fokus.m.calendar")}</Link>}
+        {fokusView === "rewards" && (<>
+          <button type="button" className="fk-mbtn fk-mbtn-primary" onClick={() => setRequestRewardDialogOpen(true)} data-testid="button-fokus-view-request-reward">{t("fokus.m.requestReward")}</button>
+          <Link href="/my-rewards" className="fk-mbtn fk-mbtn-ghost" data-testid="link-fokus-view-my-rewards">{t("fokus.m.myRewards")}</Link>
+        </>)}
+        {fokusView === "community" && (<>
+          <Link href="/chat" className="fk-mbtn fk-mbtn-primary" data-testid="link-fokus-view-chat">
+            {t("fokus.m.chat")}{unreadChatData && unreadChatData.count > 0 ? ` (${unreadChatData.count})` : ""}
+          </Link>
+          <Link href="/family-goals" className="fk-mbtn fk-mbtn-ghost" data-testid="link-fokus-view-goals">{t("fokus.m.goals")}</Link>
+          <Link href="/calendar" className="fk-mbtn fk-mbtn-ghost" data-testid="link-fokus-view-calendar">{t("fokus.m.calendar")}</Link>
+        </>)}
+      </div>
+    </div>
+  );
+  const fokusBoard = (
+    <FokusMemberShell
+      memberName={member.displayName}
+      memberColor={member.color}
+      groupName={familyData?.familyName ?? member.familyName}
+      points={currentPoints}
+      totalEarned={member.totalEarned ?? 0}
+      badges={{ community: !!unreadChatData && unreadChatData.count > 0 }}
+      title={fokusView === "tasks" ? t("fokus.tasksRoutines") : undefined}
+      actions={(<>
+        <NotificationBell familyLanguage="en" memberRole={member.role} />
+        <ProfileMenu
+          member={member}
+          isParent={isParent}
+          isRealParent={isRealParent}
+          familyMemberCount={familyMembers.length}
+          onEditProfile={() => { setMemberToEdit(member); setEditMemberDialogOpen(true); }}
+          onSwitchMember={() => setSwitchMemberDialogOpen(true)}
+        />
+      </>)}
+    >
+      {fokusView === "day" ? (
+        <FokusMemberDay
+          openTasks={fokusOpenTasks}
+          pendingTasks={fokusPendingTasks}
+          approvedTasks={fokusApprovedTasks}
+          renderRow={renderFokusRow}
+          filter={fokusDayFilter}
+          onFilterChange={setFokusDayFilter}
+          appointments={fixedAppointmentTasks}
+          todayKey={getLocalDateKey()}
+          goal={fokusGoal}
+          reward={fokusReward}
+          points={currentPoints}
+          onRequestReward={() => setRequestRewardDialogOpen(true)}
+        />
+      ) : fokusView === "tasks" ? (
+        <FokusTaskList
+          title={t("fokus.m.allTasksTitle")}
+          intro={t("fokus.m.tasksIntro")}
+          testId="fokus-member-task-list"
+          sections={fokusListSections}
+          renderRow={renderFokusRow}
+          filter={fokusListFilter}
+          onFilterChange={setFokusListFilter}
+          headerActions={<Link href="/calendar" className="fk-mbtn fk-mbtn-ghost" data-testid="link-fokus-view-calendar">{t("fokus.m.calendar")}</Link>}
+        />
+      ) : (
+        <div className="fk-msections" data-testid={`fokus-member-view-${fokusView}`}>
+          {fokusIntro}
+          {legacyBoard}
+        </div>
+      )}
+    </FokusMemberShell>
+  );
+
+  return (
+    <div className={`lc-kid-dashboard min-h-dvh${showKidStarter ? ` lc-kid-start${!isNativePlatform() ? " lc-web-onboarding" : ""}` : ""}`}>
+      {/* Header — same structure as parent dashboard: fixed, in root stacking context */}
+      {!fokusOn && (<header
+        data-app-header
+        className="fixed top-0 left-0 right-0 z-40 w-full bg-background/95"
+        style={{
+          paddingTop: 'max(calc(var(--sat, env(safe-area-inset-top)) - 6px), 0px)',
+          height: 'calc(var(--header-h) + max(calc(var(--sat, env(safe-area-inset-top)) - 6px), 0px))',
+          minHeight: 'calc(var(--header-h) + max(calc(var(--sat, env(safe-area-inset-top)) - 6px), 0px))',
+          maxHeight: 'calc(var(--header-h) + max(calc(var(--sat, env(safe-area-inset-top)) - 6px), 0px))',
+          transform: 'translateZ(0)',
+          backfaceVisibility: 'hidden',
+          WebkitBackfaceVisibility: 'hidden',
+        }}
+      >
+        <div className="container mx-auto max-w-7xl h-full flex items-center justify-between gap-4" style={{ paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
+          <div className="flex items-center gap-3 flex-1 min-w-0">
+            <div className="flex-shrink-0" data-testid="avatar-header-kid">
+              <WinnerAvatar memberId={member.id}>
+                <Avatar className="h-10 w-10 header-avatar" style={{ borderWidth: "3px", borderStyle: "solid", borderColor: member.color }}>
+                  <AvatarImage src={getAvatarUrl(member.activeSkinId, member.avatarUrl, member.useCustomAvatar, member.updatedAt)} />
+                  <AvatarFallback style={{ backgroundColor: member.color }} className="text-white">
+                    {member.displayName[0]}
+                  </AvatarFallback>
+                </Avatar>
+              </WinnerAvatar>
+            </div>
+            <div className="min-w-0">
+              <div className="text-sm text-muted-foreground truncate hidden sm:block header-secondary-text">{member.familyName}</div>
+              <div className="font-semibold truncate header-name-text" data-testid="text-user-name">
+                {member.displayName}
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 flex-shrink-0">
+            {familyData && (() => {
+              const tierLabel = familyData.subscriptionTier === "free"
+                ? t("subscription.free")
+                : familyData.subscriptionTier === "family"
+                ? t("subscription.family")
+                : familyData.subscriptionTier === "family_plus"
+                ? t("subscription.familyPlus")
+                : t("subscription.familyHero");
+              const badge = (
+                <Badge
+                  variant="secondary"
+                  className="cursor-pointer hover-elevate"
+                  data-testid="badge-current-tier"
+                >
+                  <Crown className="h-3 w-3 mr-1" />
+                  {tierLabel}
+                </Badge>
+              );
+              return <span onClick={openParentalGate} className="cursor-pointer">{badge}</span>;
+            })()}
+            <NotificationBell familyLanguage="en" memberRole={member.role} />
+            <ProfileMenu
+              member={member}
+              isParent={isParent}
+              isRealParent={isRealParent}
+              familyMemberCount={familyMembers.length}
+              onEditProfile={() => {
+                setMemberToEdit(member);
+                setEditMemberDialogOpen(true);
+              }}
+              onSwitchMember={() => setSwitchMemberDialogOpen(true)}
+            />
+          </div>
+        </div>
+      </header>)}
+
+      {fokusOn ? fokusBoard : legacyBoard}
+
+      {!fokusOn && (<>
       {/* Navigation Bottom Bar — collapsible on all platforms */}
       <div
         className={`fixed bottom-0 left-0 right-0 z-50 overflow-x-hidden ${fokusState.active ? 'fk-member-quick-actions ' : ''}${chatBarCollapsed ? 'pointer-events-none' : ''}`}
@@ -3526,6 +3753,8 @@ export default function KidDashboard() {
           </div>
         </div>
       </div>
+
+      </>)}
 
       {/* Edit Profile Dialog - Available to all members */}
       {member && (
@@ -3614,11 +3843,11 @@ export default function KidDashboard() {
       <ChildStarterCelebration
         member={member}
         selection={kidStarterSelection}
-        ready={kidStart.tourReady && !showKidStarter && !kidStart.selecting}
+        ready={!kidStarterSuppressed && kidStart.tourReady && !showKidStarter && !kidStart.selecting}
         onClose={() => setKidStarterSelection(null)}
       />
       <GoalCompletedModal
-        goal={completedGoal}
+        goal={fokusActive ? null : completedGoal}
         onClose={() => setCompletedGoal(null)}
       />
     </div>

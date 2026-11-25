@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 interface AnalyticsData {
   completionRate: number;
@@ -42,12 +43,14 @@ function AnalyticsSettingsLayout({ children }: { children?: ReactNode }) {
       data-testid="page-analytics"
     >
       <div className="lc-settings-header">
+        <LegacyChrome>
         <Button asChild variant="ghost" className="lc-settings-mobile-back -ml-2 mb-4 gap-1" data-testid="button-back-settings">
           <Link href="/settings">
             <ChevronLeft className="h-4 w-4" />
             {t("settings.v2.pageTitle")}
           </Link>
         </Button>
+        </LegacyChrome>
         <div className="flex items-start gap-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
             <BarChart3 className="h-5 w-5" />

@@ -19,6 +19,7 @@ import type { FamilyMember } from "@shared/schema";
 import { hasFeature, type SubscriptionTier } from "@shared/tier-config";
 import { isNativePlatform } from "@/lib/platform";
 import { ACHIEVEMENT_BADGES } from "@/lib/achievement-badges";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 // Debounced input component for text fields
 function DebouncedInput({ 
@@ -323,6 +324,7 @@ export default function Achievements() {
       <div className="lc-bonus-settings-shell max-w-4xl mx-auto space-y-6">
         {/* Header */}
         <div className="lc-bonus-settings-header flex items-start gap-3 md:items-center md:gap-4">
+          <LegacyChrome>
           <Button
             variant="outline"
             size="icon"
@@ -332,11 +334,14 @@ export default function Achievements() {
           >
             <ChevronLeft className="h-5 w-5" />
           </Button>
+          </LegacyChrome>
           <div className="min-w-0 flex-1">
             <h1 className="flex items-center gap-2 text-2xl md:text-3xl leading-tight font-bold" style={{ fontFamily: "Fredoka, sans-serif" }}>
+              <LegacyChrome>
               <span className="lc-bonus-settings-heading-icon h-24 w-24 flex shrink-0 items-center justify-center -my-2">
                 <img src="/nav-icons/bonus.png" alt="" className="h-full w-full object-contain drop-shadow-sm" />
               </span>
+              </LegacyChrome>
               <span className="min-w-0">{t("achievements.title")}</span>
             </h1>
             <p className="lc-bonus-settings-subtitle mt-1 text-sm text-muted-foreground">

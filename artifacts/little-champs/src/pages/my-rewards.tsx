@@ -25,6 +25,7 @@ import { useToast } from "@/hooks/use-toast";
 import { getAvatarUrl } from "@/lib/skins";
 import { RewardIconDisplay } from "@/lib/reward-icon";
 import confetti from "canvas-confetti";
+import { LegacyChrome } from "@/components/fokus/fokus-embed";
 
 // Extended RewardRedemption type with sharing details
 type SharingParticipant = {
@@ -341,10 +342,13 @@ export default function MyRewards() {
   return (
     <div className="lc-my-rewards-page min-h-screen p-4 pb-20 relative overflow-x-hidden" style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top))', paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
       {/* Golden atmosphere glow */}
+      <LegacyChrome>
       <div className="pointer-events-none fixed inset-0 z-0" style={{ background: "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(251,191,36,0.13) 0%, rgba(245,158,11,0.06) 45%, transparent 75%)" }} />
+      </LegacyChrome>
 
       <div className="max-w-2xl landscape:max-w-4xl mx-auto space-y-6 relative z-10">
         {/* Back button */}
+        <LegacyChrome>
         <Link href={member?.role === "parent" ? "/" : "/kid-dashboard"}>
           <Button
             variant="outline"
@@ -356,8 +360,10 @@ export default function MyRewards() {
             {t("rewardsBoard.backToDashboard")}
           </Button>
         </Link>
+        </LegacyChrome>
 
         {/* Floating chest */}
+        <LegacyChrome>
         <div className="flex justify-center mb-2">
           <motion.div
             className="h-36 w-36 flex items-center justify-center"
@@ -372,6 +378,7 @@ export default function MyRewards() {
             />
           </motion.div>
         </div>
+        </LegacyChrome>
 
         <div className="grid grid-cols-1 landscape:grid-cols-2 gap-4">
           {allAcquiredRewards.length === 0 ? (
