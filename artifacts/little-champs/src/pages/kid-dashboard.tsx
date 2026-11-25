@@ -535,6 +535,7 @@ function TaskCard({
   compact?: boolean;
 }) {
   const { t, i18n } = useTranslation();
+  const { active: fokusOn } = useFokus();
   const [showDetails, setShowDetails] = useState(false);
   const [shoppingListExpanded, setShoppingListExpanded] = useState(false);
   const [expandedParticipantsFor, setExpandedParticipantsFor] = useState<string | null>(null);
@@ -752,7 +753,7 @@ function TaskCard({
           {/* Header row */}
           <div className="flex items-center gap-2 p-2.5">
             <span className="text-2xl leading-none flex-shrink-0">
-              {task.iconEmoji || "🛒"}
+              {fokusOn ? <TaskIcon className="h-5 w-5" aria-hidden="true" /> : (task.iconEmoji || "🛒")}
             </span>
             <p className="font-bold text-sm leading-snug line-clamp-2 flex-1 min-w-0 text-white" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 1px 3px rgba(0,0,0,0.8)" }}>
               {task.title}
@@ -828,7 +829,7 @@ function TaskCard({
           {/* Emoji + title row */}
           <div className="flex items-start gap-2 min-w-0">
             <span className={`text-2xl leading-none flex-shrink-0 mt-0.5 ${isActionable || dueDateInfo.notYet ? "" : "opacity-50"}`}>
-              {task.iconEmoji || "✅"}
+              {fokusOn ? <TaskIcon className="h-5 w-5" aria-hidden="true" /> : (task.iconEmoji || "✅")}
             </span>
             <p className="font-bold text-sm leading-snug line-clamp-2 flex-1 min-w-0 text-white" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 1px 3px rgba(0,0,0,0.8)" }}>
               {task.title}

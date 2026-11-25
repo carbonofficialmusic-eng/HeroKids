@@ -19,7 +19,7 @@ export function FokusCareSidebar({ approvals, memberName, memberColor }: Props) 
     { href: "/approvals", icon: CheckCircle2, label: t("fokus.approvals"), count: approvals },
     { href: "/rewards-board", icon: Gift, label: t("fokus.rewards") },
     { href: "/family-goals", icon: Mountain, label: t("fokus.groupGoals") },
-    { href: "/tasks#section-polls", icon: BarChart3, label: t("fokus.polls") },
+    { href: "/polls", icon: BarChart3, label: t("fokus.polls") },
     { href: "/calendar", icon: CalendarDays, label: t("fokus.calendar") },
     { href: "/chat", icon: MessageCircle, label: t("fokus.chat") },
     { href: "/tasks#section-all-tasks", icon: ShoppingCart, label: t("fokus.shoppingInTasks") },

@@ -104,3 +104,21 @@ describe("terminology overlay (curated keys)", () => {
     expect(i18n.t("dashboard.greet", { name: "Mia" })).toBe("Hallo Mia, deine Familie");
   });
 });
+
+describe("leaderboard in Fokus", () => {
+  it("renders a calm ranked list with initials instead of a podium", async () => {
+    const { Leaderboard } = await import("../components/leaderboard");
+    const m = (id: string, name: string, weeklyPoints: number) => ({ id, displayName: name, color: "#336699", weeklyPoints, monthlyPoints: 0, totalPoints: 0, excludeFromLeaderboard: false }) as never;
+    set({ active: true, role: "child" });
+    renderAt("/kid-dashboard", <Leaderboard members={[m("a", "Anna Berg", 12), m("b", "Leon", 30)]} period="week" />);
+    expect(screen.getByTestId("fokus-leaderboard-list")).toBeTruthy();
+    expect(screen.queryByTestId("podium-rank-1")).toBeNull();
+    expect(screen.getByTestId("text-member-name-1").textContent).toBe("Leon");
+    expect(document.querySelector("img")).toBeNull();
+    cleanup();
+    set({});
+    renderAt("/kid-dashboard", <Leaderboard members={[m("a", "Anna Berg", 12)]} period="week" />);
+    expect(screen.getByTestId("podium-rank-1")).toBeTruthy();
+    expect(screen.queryByTestId("fokus-leaderboard-list")).toBeNull();
+  });
+});

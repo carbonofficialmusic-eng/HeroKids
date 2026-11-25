@@ -24,6 +24,7 @@ import { FokusProvider, useFokus } from "@/hooks/use-fokus";
 import { FokusCollectionGuard } from "@/components/fokus/fokus-route-guard";
 import { FokusMemberNav } from "@/components/fokus/fokus-member-nav";
 import { FokusCareOverview } from "@/components/fokus/fokus-care-overview";
+import { FokusPollsPage } from "@/components/fokus/fokus-polls-page";
 
 // Keep the parent dashboard and initial redirect in the bundled app entry.
 // Only secondary routes load on demand; the first dashboard must not suspend.
@@ -621,6 +622,11 @@ function Router() {
         <Route path="/my-achievements" component={MyAchievements} />
         <Route path="/tasks">
           <Dashboard key={dashboardKey} />
+        </Route>
+        <Route path="/polls">
+          <ProtectedRoute requiredRole="parent" redirectTo="/dashboard">
+            <FokusPollsPage />
+          </ProtectedRoute>
         </Route>
         <Route path="/rewards">
           <Dashboard key={dashboardKey} />

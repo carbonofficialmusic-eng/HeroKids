@@ -196,6 +196,9 @@ html.lc-fokus [data-radix-avatar-fallback], html.lc-fokus .rounded-full > span.b
 .fk-task-points { font-weight: 700; font-size: .88rem; color: var(--fk-ink); white-space: nowrap; }
 .fk-link { color: var(--fk-petrol); font-weight: 700; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
 .fk-empty { color: #587175; font-weight: 600; display: flex; flex-direction: column; gap: .6rem; align-items: flex-start; padding: .5rem 0; }
+.fk-polls-page .lc-poll-card { border: 1px solid hsl(var(--border)); background: #fff; box-shadow: none; animation: none; }
+.fk-polls-page .lc-poll-outline { display: none; }
+.fk-polls-page .lc-poll-question { font-family: "DM Sans", Nunito, sans-serif; color: var(--fk-ink); }
 .fk-skeleton { height: 3rem; border-radius: .5rem; background: linear-gradient(90deg, #eef3f2, #f7faf9, #eef3f2); animation: fk-pulse 1.4s ease-in-out infinite; }
 @keyframes fk-pulse { 50% { opacity: .55; } }
 
@@ -332,3 +335,184 @@ html.lc-fokus.light .lc-dashboard .lc-parent-section-heading {
   color: var(--fk-ink) !important;
   text-shadow: none !important;
 }
+
+/* =====================================================================
+   Fokus member view — strong, active-only cascade.
+   Prefix "html.lc-fokus #root .lc-kid-dashboard" carries an ID, so it wins
+   over index.css "html:not(.dark) ..." rules (incl. #section-* ones) that
+   load later; !important beats inline playful styles. OFF: nothing applies.
+   ===================================================================== */
+html.lc-fokus #root .lc-kid-dashboard {
+  background: hsl(var(--background)) !important;
+  background-image: none !important;
+  color: var(--fk-ink);
+  font-family: "DM Sans", Nunito, sans-serif;
+}
+html.lc-fokus #root .lc-kid-dashboard::before,
+html.lc-fokus #root .lc-kid-dashboard::after { display: none !important; }
+
+/* Typography */
+html.lc-fokus #root .lc-kid-dashboard h1,
+html.lc-fokus #root .lc-kid-dashboard h2,
+html.lc-fokus #root .lc-kid-dashboard h3,
+html.lc-fokus #root .lc-kid-dashboard h4,
+html.lc-fokus #root .lc-kid-dashboard [style*="Fredoka"],
+html.lc-fokus #root .lc-kid-dashboard .font-accent {
+  font-family: "DM Sans", Nunito, sans-serif !important;
+  color: var(--fk-ink) !important;
+  text-shadow: none !important;
+  letter-spacing: 0 !important;
+}
+html.lc-fokus #root .lc-kid-dashboard h2 { font-size: 1.08rem !important; font-weight: 700 !important; line-height: 1.3 !important; }
+html.lc-fokus #root .lc-kid-dashboard h3 { font-size: .98rem !important; font-weight: 700 !important; }
+html.lc-fokus #root .lc-kid-dashboard .fk-h1 { font-size: clamp(1.4rem, 3vw, 1.8rem) !important; }
+html.lc-fokus #root .lc-kid-dashboard .text-white,
+html.lc-fokus #root .lc-kid-dashboard [class*="text-white/"] { color: var(--fk-ink) !important; text-shadow: none !important; }
+html.lc-fokus #root .lc-kid-dashboard .text-muted-foreground,
+html.lc-fokus #root .lc-kid-dashboard [class*="text-white/"]:is(p, span) { color: #4b6468 !important; }
+html.lc-fokus #root .lc-kid-dashboard [class*="text-amber-"],
+html.lc-fokus #root .lc-kid-dashboard [class*="text-yellow-"],
+html.lc-fokus #root .lc-kid-dashboard [class*="text-orange-"] { color: #8a5a0d !important; }
+html.lc-fokus #root .lc-kid-dashboard svg[class*="fill-amber"],
+html.lc-fokus #root .lc-kid-dashboard svg[class*="fill-yellow"] { fill: none !important; color: #8a5a0d !important; }
+
+/* Every card surface: white, thin border, modest radius, no gradients/glows. */
+html.lc-fokus #root .lc-kid-dashboard :is(
+  .lc-reward-card, .lc-kid-goal-card, .lc-kid-achievement-card, .lc-achievement-card,
+  .lc-purchased-reward-card, .lc-kid-joinable-reward-card, .lc-poll-card, .lc-leaderboard-card,
+  .lc-empty-state, .lc-kid-points-card, .lc-kid-filter-rail, [data-testid^="task-card-"], .rounded-2xl.border-2, .rounded-3xl
+) {
+  background: #fff !important;
+  background-image: none !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: .9rem !important;
+  box-shadow: 0 1px 2px rgba(20, 43, 48, .05) !important;
+  color: var(--fk-ink) !important;
+}
+html.lc-fokus #root .lc-kid-dashboard :is(.lc-reward-card, .lc-kid-goal-card, .lc-kid-achievement-card, .lc-purchased-reward-card, .lc-kid-joinable-reward-card, .lc-leaderboard-card)::before,
+html.lc-fokus #root .lc-kid-dashboard :is(.lc-reward-card, .lc-kid-goal-card, .lc-kid-achievement-card, .lc-purchased-reward-card, .lc-kid-joinable-reward-card, .lc-leaderboard-card)::after { display: none !important; }
+html.lc-fokus #root .lc-kid-dashboard .lc-kid-goal-card { padding: 1rem 1.1rem !important; }
+html.lc-fokus #root .lc-kid-dashboard .lc-kid-joinable-reward-card > * { padding: .9rem 1rem !important; }
+
+/* Task state: a calm left accent instead of coloured glowing borders. */
+html.lc-fokus #root .lc-kid-dashboard [data-task-visual-state="submitted"] { border-left: 4px solid #e0a33b !important; }
+html.lc-fokus #root .lc-kid-dashboard [data-task-visual-state="approved"] { border-left: 4px solid #4e9d63 !important; }
+html.lc-fokus #root .lc-kid-dashboard [data-task-visual-state="rejected"],
+html.lc-fokus #root .lc-kid-dashboard .lc-task-rejected { border-left: 4px solid hsl(var(--destructive)) !important; }
+html.lc-fokus #root .lc-kid-dashboard .lc-task-due-today { border-left: 4px solid var(--fk-petrol) !important; }
+html.lc-fokus #root .lc-kid-dashboard .active\:scale-\[0\.97\]:active { transform: none !important; }
+
+/* Icon zones: small, soft, no glow. Existing chosen icons stay, just small. */
+html.lc-fokus #root .lc-kid-dashboard :is(
+  .lc-reward-illustration, .lc-purchased-reward-icon, .lc-kid-joinable-reward-icon,
+  .lc-kid-goal-icon, .lc-kid-achievement-icon, .lc-achievement-icon, .lc-rejected-icon-well, .lc-empty-state-icon
+) {
+  width: 2.5rem !important; height: 2.5rem !important; min-width: 2.5rem !important;
+  border-radius: .65rem !important; border: 0 !important;
+  background: var(--fk-soft) !important; box-shadow: none !important; color: var(--fk-petrol) !important;
+  font-size: 1.1rem !important; padding: .35rem !important;
+}
+html.lc-fokus #root .lc-kid-dashboard :is(.lc-reward-illustration, .lc-purchased-reward-icon, .lc-kid-joinable-reward-icon, .lc-kid-goal-icon, .lc-kid-achievement-icon) :is(img, svg) {
+  width: 100% !important; height: 100% !important; max-width: 1.75rem !important; max-height: 1.75rem !important;
+  filter: none !important;
+}
+html.lc-fokus #root .lc-kid-dashboard :is(.lc-purchased-reward-icon-zone, .lc-joinable-icon-zone) {
+  padding: .75rem 1rem 0 !important; justify-content: flex-start !important; margin: 0 !important;
+}
+html.lc-fokus #root .lc-kid-dashboard .lc-purchased-reward-title { font-size: 1rem !important; text-align: left !important; font-weight: 700 !important; }
+html.lc-fokus #root .lc-kid-dashboard .lc-kid-joinable-reward-title { text-align: left !important; font-size: 1rem !important; }
+html.lc-fokus #root .lc-kid-dashboard .lc-joinable-stats { justify-content: flex-start !important; }
+html.lc-fokus #root .lc-kid-dashboard [class*="h-24"][class*="w-24"]:not(:has(*)) { display: none !important; }
+html.lc-fokus #root .lc-kid-dashboard [class*="text-4xl"],
+html.lc-fokus #root .lc-kid-dashboard [class*="text-5xl"] { font-size: 1.5rem !important; line-height: 1.2 !important; }
+
+/* Chips, badges, labels: neutral pills. */
+html.lc-fokus #root .lc-kid-dashboard :is(
+  .lc-reward-points-badge, .lc-purchased-reward-points, .lc-kid-joinable-reward-chip, .lc-due-today-badge,
+  .lc-team-task-label, .lc-immediate-task-label, .lc-next-date-label, .lc-multi-task-member-badge,
+  .lc-purchased-reward-status, .lc-goal-period, .lc-rejected-label
+) {
+  background: var(--fk-soft) !important; background-image: none !important;
+  color: var(--fk-petrol-deep) !important; border: 1px solid #cfe1de !important;
+  box-shadow: none !important; text-shadow: none !important; font-weight: 700 !important;
+}
+html.lc-fokus #root .lc-kid-dashboard :is(.lc-kid-joinable-reward-chip-text, .lc-kid-joinable-reward-label, .lc-kid-joinable-reward-person-name) { color: var(--fk-petrol-deep) !important; text-shadow: none !important; }
+html.lc-fokus #root .lc-kid-dashboard :is(.lc-due-today-badge, .lc-rejected-label) { background: var(--fk-amber) !important; color: var(--fk-amber-ink) !important; border-color: #f0dcb4 !important; }
+
+/* Actions: petrol primary, white secondary. No gold/orange gradients. */
+html.lc-fokus #root .lc-kid-dashboard :is(.lc-redeem-button, .lc-kid-goal-cta, .lc-joinable-action, .lc-rejected-retry, .lc-pinboard-add),
+html.lc-fokus #root .lc-kid-dashboard button[class*="bg-gradient"],
+html.lc-fokus #root .lc-kid-dashboard button[class*="from-"] {
+  background: var(--fk-petrol) !important; background-image: none !important;
+  color: #f5fbfa !important; border: 1px solid var(--fk-petrol) !important;
+  box-shadow: none !important; text-shadow: none !important; border-radius: .6rem !important;
+  animation: none !important;
+}
+html.lc-fokus #root .lc-kid-dashboard :is(.lc-redeem-button, .lc-kid-goal-cta, .lc-joinable-action):disabled { background: #e3ebea !important; color: #587175 !important; border-color: #d3dfdd !important; }
+html.lc-fokus #root .lc-kid-dashboard .lc-icon-button,
+html.lc-fokus #root .lc-kid-dashboard [data-testid^="button-view-all"] {
+  background: #fff !important; color: var(--fk-ink) !important; border: 1px solid hsl(var(--border)) !important; box-shadow: none !important;
+}
+
+/* Filter rail + leaderboard tabs: segmented control. */
+html.lc-fokus #root .lc-kid-dashboard .lc-kid-filter-rail { padding: .25rem !important; gap: .25rem !important; }
+html.lc-fokus #root .lc-kid-dashboard .lc-kid-filter-button,
+html.lc-fokus #root .lc-kid-dashboard .lc-kid-leaderboard-tab {
+  background: transparent !important; background-image: none !important; color: #3d5a5e !important;
+  border: 0 !important; box-shadow: none !important; text-shadow: none !important; border-radius: .5rem !important; font-weight: 700 !important;
+}
+html.lc-fokus #root .lc-kid-dashboard .lc-kid-filter-button.bg-primary,
+html.lc-fokus #root .lc-kid-dashboard .lc-kid-filter-button[class*="bg-primary"],
+html.lc-fokus #root .lc-kid-dashboard .lc-kid-leaderboard-tab[data-state="active"] {
+  background: var(--fk-petrol) !important; color: #fff !important;
+}
+html.lc-fokus #root .lc-kid-dashboard .lc-kid-leaderboard-tabs { background: #fff !important; border: 1px solid hsl(var(--border)) !important; box-shadow: none !important; border-radius: .7rem !important; }
+
+/* Progress bars */
+html.lc-fokus #root .lc-kid-dashboard [role="progressbar"] { background: #e3ebea !important; height: .5rem !important; box-shadow: none !important; }
+html.lc-fokus #root .lc-kid-dashboard [role="progressbar"] > * { background: var(--fk-petrol) !important; background-image: none !important; box-shadow: none !important; }
+
+/* Category headers (collapsible task groups) */
+html.lc-fokus #root .lc-kid-dashboard .lc-category-label { color: var(--fk-ink) !important; text-shadow: none !important; font-family: "DM Sans", Nunito, sans-serif !important; }
+html.lc-fokus #root .lc-kid-dashboard .lc-category-arrow { color: #587175 !important; }
+
+/* Avatars: initials only (images are suppressed by AvatarImage in Fokus). */
+html.lc-fokus #root .lc-kid-dashboard [class*="rounded-full"] > span[class*="font-bold"] { font-family: "DM Sans", Nunito, sans-serif; }
+html.lc-fokus #root .lc-kid-dashboard .lc-podium-avatar { border-width: 1px !important; }
+
+/* Streak / misc decorative motion */
+html.lc-fokus #root .lc-kid-dashboard [class*="animate-"]:not(.animate-spin) { animation: none !important; }
+
+/* Bottom quick-action bar */
+html.lc-fokus #root .lc-collapsible-chatbar {
+  background: #fff !important; background-image: none !important;
+  border: 1px solid hsl(var(--border)) !important; box-shadow: 0 2px 10px rgba(20, 43, 48, .08) !important; border-radius: 1rem !important;
+}
+html.lc-fokus #root .lc-collapsible-chatbar :is(.lc-collapsible-chatbar-link, .lc-collapsible-chatbar-toggle) {
+  color: var(--fk-ink) !important; text-shadow: none !important; background-image: none !important; box-shadow: none !important;
+}
+html.lc-fokus #root .lc-collapsible-chatbar .lc-collapsible-chatbar-icon { color: var(--fk-petrol) !important; filter: none !important; }
+
+/* Pinboard notes inside member view */
+html.lc-fokus #root .lc-kid-dashboard .lc-pin-note { box-shadow: 0 1px 2px rgba(20, 43, 48, .06) !important; transform: none !important; }
+
+/* Calm leaderboard list (both roles, Fokus only — rendered by Leaderboard when active). */
+.fk-rank-list { display: flex; flex-direction: column; margin-top: .5rem; }
+.fk-rank-row { display: grid; grid-template-columns: 1.75rem auto 1fr auto; align-items: center; gap: .7rem; padding: .55rem .25rem; }
+.fk-rank-row + .fk-rank-row { border-top: 1px solid hsl(var(--border)); }
+.fk-rank-number { font-variant-numeric: tabular-nums; font-weight: 800; color: #587175; text-align: center; }
+.fk-rank-name { font-weight: 700; color: var(--fk-ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fk-rank-points { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--fk-petrol); }
+html.lc-fokus #root .lc-leaderboard-card {
+  background: #fff !important; background-image: none !important; border: 1px solid hsl(var(--border)) !important;
+  box-shadow: none !important; border-radius: .9rem !important; color: var(--fk-ink) !important;
+}
+html.lc-fokus #root .lc-leaderboard-card :is(.lc-heading-kicker, .lc-prize) {
+  background: var(--fk-soft) !important; color: var(--fk-petrol-deep) !important; box-shadow: none !important; text-shadow: none !important; border: 0 !important;
+}
+html.lc-fokus #root .lc-leaderboard-card :is(h2, p) { color: var(--fk-ink) !important; text-shadow: none !important; font-family: "DM Sans", Nunito, sans-serif !important; }
+html.lc-fokus #root .lc-leaderboard-card p { color: #4b6468 !important; }
+
+/* Layout safety: no horizontal overflow on phones. */
+html.lc-fokus #root .lc-kid-dashboard { overflow-x: clip; }
+html.lc-fokus #root .lc-kid-dashboard .lc-dashboard-responsive-layout > * { min-width: 0; }

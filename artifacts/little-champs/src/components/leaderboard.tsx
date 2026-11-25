@@ -5,6 +5,8 @@ import { Trophy, Medal, Award, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { FamilyMember } from "@shared/schema";
 import { getAvatarUrl } from "@/lib/skins";
+import { useFokus } from "@/hooks/use-fokus";
+import { FokusAvatar } from "@/components/fokus/fokus-avatar";
 
 interface LeaderboardProps {
   members: FamilyMember[];
@@ -15,6 +17,7 @@ interface LeaderboardProps {
 
 export function Leaderboard({ members, period = "week", weeklyPrize, monthlyPrize }: LeaderboardProps) {
   const { t } = useTranslation();
+  const { active: fokus } = useFokus();
   const eligibleMembers = members.filter((m) => !m.excludeFromLeaderboard);
   const sortedMembers = [...eligibleMembers].sort((a, b) => {
     const points = (m: FamilyMember) => period === "week" ? m.weeklyPoints : period === "month" ? m.monthlyPoints : m.totalPoints;
@@ -54,7 +57,21 @@ export function Leaderboard({ members, period = "week", weeklyPrize, monthlyPriz
         </p>
       </div>
 
-      {top3.length > 0 && (
+      {fokus && sortedMembers.length > 0 && (
+        // Fokus: calm ranked list instead of podium/medals (same data, same order).
+        <ol className="fk-rank-list" aria-label={title} data-testid="fokus-leaderboard-list">
+          {sortedMembers.map((m, index) => (
+            <li key={m.id} className="fk-rank-row" data-testid={`row-member-${m.id}`}>
+              <span className="fk-rank-number" data-testid={`text-rank-${index + 1}`}>{index + 1}</span>
+              <FokusAvatar name={m.displayName} color={m.color} size="sm" />
+              <span className="fk-rank-name" data-testid={`text-member-name-${index + 1}`}>{m.displayName}</span>
+              <span className="fk-rank-points" data-testid={`text-member-points-${index + 1}`}>{getPoints(m)}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {!fokus && top3.length > 0 && (
         <div className="lc-podium" aria-label={title}>
           {top3[1] && podiumPerson(top3[1], 2)}
           {top3[0] && podiumPerson(top3[0], 1)}
@@ -62,7 +79,7 @@ export function Leaderboard({ members, period = "week", weeklyPrize, monthlyPriz
         </div>
       )}
 
-      {rest.length > 0 && (
+      {!fokus && rest.length > 0 && (
         <div className="lc-rank-list">
           {rest.map((m, index) => {
             const rank = index + 4;
