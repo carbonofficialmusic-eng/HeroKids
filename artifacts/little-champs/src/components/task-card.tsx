@@ -24,6 +24,8 @@ import { CompactTaskParticipantNames } from "@/components/compact-task-participa
 import { getParentTaskRejection } from "@/lib/parent-task-rejection";
 import { ParentTaskRejectionNotice } from "@/components/parent-task-rejection-notice";
 import { DailyTaskContributors, type DailyTaskContributor } from "@/components/daily-task-contributors";
+import { ListChecks as FokusTaskIcon } from "lucide-react";
+import { useFokus } from "@/hooks/use-fokus";
 
 
 interface TaskCardProps {
@@ -195,6 +197,7 @@ export function TaskCard({
   currentMemberId,
   compact = false,
 }: TaskCardProps) {
+  const { active: fokusActive } = useFokus();
   const { t, i18n } = useTranslation();
   const [shoppingListExpanded, setShoppingListExpanded] = useState(false);
   const [expandedParticipantsFor, setExpandedParticipantsFor] = useState<string | null>(null);
@@ -439,6 +442,7 @@ export function TaskCard({
 
     return (
       <motion.div
+        id={`task-${task.id}`}
         className="min-w-0 w-full"
         initial={false}
         animate={{ scale: 1 }}
@@ -470,7 +474,7 @@ export function TaskCard({
               animate={{ filter: isGrayedOut ? "grayscale(100%)" : "grayscale(0%)" }}
               transition={{ duration: 0.3 }}
             >
-              {task.iconEmoji}
+              {fokusActive ? <FokusTaskIcon className="h-5 w-5 text-primary" aria-hidden="true" /> : task.iconEmoji}
             </motion.div>
 
             {/* Title + date — only primary info directly visible */}
@@ -658,6 +662,7 @@ export function TaskCard({
 
   return (
     <motion.div
+      id={`task-${task.id}`}
       className="min-h-[140px] min-w-0 w-full"
       initial={false}
       animate={{
@@ -694,7 +699,7 @@ export function TaskCard({
               }}
               transition={{ duration: 0.3 }}
             >
-              {task.iconEmoji}
+              {fokusActive ? <FokusTaskIcon className="h-5 w-5 text-primary" aria-hidden="true" /> : task.iconEmoji}
             </motion.div>
             <div className="absolute -bottom-1 -right-1 w-7 h-7 flex items-center justify-center">
               <Star className="absolute w-full h-full fill-yellow-400 text-yellow-400" />

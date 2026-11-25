@@ -20,6 +20,10 @@ import AutoRedirect from "@/pages/auto-redirect";
 import { AppLoadingScreen } from "@/components/app-loading-screen";
 import { LegacyFinaleHost } from "@/components/legacy-finale/legacy-finale-host";
 import { LegacyFinaleProvider } from "@/hooks/useLegacyFinale";
+import { FokusProvider, useFokus } from "@/hooks/use-fokus";
+import { FokusCollectionGuard } from "@/components/fokus/fokus-route-guard";
+import { FokusMemberNav } from "@/components/fokus/fokus-member-nav";
+import { FokusCareOverview } from "@/components/fokus/fokus-care-overview";
 
 // Keep the parent dashboard and initial redirect in the bundled app entry.
 // Only secondary routes load on demand; the first dashboard must not suspend.
@@ -69,6 +73,7 @@ function RedirectToLanding() {
 function BackgroundWrapper({ children }: { children: React.ReactNode }) {
   const [backgroundLayer, setBackgroundLayer] = useState<HTMLDivElement | null>(null);
   const { isAuthenticated } = useAuth();
+  const { active: fokusActive } = useFokus();
   
   const { data: member } = useQuery<FamilyMember>({
     queryKey: ["/api/family-members/current"],
@@ -76,7 +81,7 @@ function BackgroundWrapper({ children }: { children: React.ReactNode }) {
   });
 
   // Only show background if useThemeBackground is true AND there's an active skin
-  const shouldShowBackground = member?.useThemeBackground !== false && !!member?.activeSkinId;
+  const shouldShowBackground = !fokusActive && member?.useThemeBackground !== false && !!member?.activeSkinId;
   const backgroundUrl = shouldShowBackground ? getBackgroundUrl(member?.activeSkinId) : undefined;
   
   const [currentBg, setCurrentBg] = useState<string | undefined>(backgroundUrl);
@@ -169,8 +174,16 @@ function BackgroundWrapper({ children }: { children: React.ReactNode }) {
 }
 
 
+/** Parent overview: Fokus care view when active, otherwise the existing dashboard. */
+function DashboardRoute({ routeKey }: { routeKey: string }) {
+  const { active, role } = useFokus();
+  if (active && role === "parent") return <FokusCareOverview />;
+  return <Dashboard key={routeKey} />;
+}
+
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
+  const { active: fokusActive, ready: fokusReady } = useFokus();
   usePushNotifications(isAuthenticated);
 
   // Safety valve: if the auth check hasn't resolved after 3 s (slow network,
@@ -597,7 +610,7 @@ function Router() {
         <Route path="/" component={AutoRedirect} />
         <Route path="/setup" component={AutoRedirect} />
         <Route path="/dashboard">
-          <Dashboard key={dashboardKey} />
+          <DashboardRoute routeKey={dashboardKey} />
         </Route>
         <Route path="/kid-dashboard">
           <KidDashboard key={dashboardKey} />
@@ -615,7 +628,9 @@ function Router() {
         <Route path="/leaderboard">
           <Dashboard key={dashboardKey} />
         </Route>
-        <Route path="/skins" component={SkinsGallery} />
+        <Route path="/skins">
+          <FokusCollectionGuard><SkinsGallery /></FokusCollectionGuard>
+        </Route>
         <Route path="/pricing" component={Pricing} />
         <Route path="/analytics">
           <div className="lc-settings-background min-h-screen">
@@ -625,7 +640,9 @@ function Router() {
         <Route path="/chat" component={Chat} />
         <Route path="/approvals" component={Approvals} />
         <Route path="/rewards-board" component={RewardsBoard} />
-        <Route path="/skins-gallery" component={SkinsGallery} />
+        <Route path="/skins-gallery">
+          <FokusCollectionGuard><SkinsGallery /></FokusCollectionGuard>
+        </Route>
         <Route path="/settings">
           <ProtectedRoute requiredRole="parent" redirectTo="/dashboard">
             <Settings />
@@ -653,7 +670,9 @@ function Router() {
         </Route>
         <Route component={NotFound} />
       </Switch>
-      <LegacyFinaleHost />
+      {/* Collection finale / starter wizard overlays are not shown in Fokus. */}
+      {fokusReady && !fokusActive && <LegacyFinaleHost />}
+      <FokusMemberNav />
     </BackgroundWrapper>
     </LegacyFinaleProvider>
   );
@@ -771,7 +790,9 @@ function App() {
             <ServerStatusGuard>
               <Toaster />
               <Suspense fallback={<AppLoadingScreen />}>
-                <Router />
+                <FokusProvider>
+                  <Router />
+                </FokusProvider>
               </Suspense>
             </ServerStatusGuard>
           </LanguageProvider>

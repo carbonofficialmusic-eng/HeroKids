@@ -43,6 +43,7 @@ import { isValidFactoryResetConfirmation } from "@shared/factory-reset";
 import { SettingsGroup, SettingsRow, SettingsDisclosure } from "@/components/settings/settings-layout";
 import { GoogleCalendarSettings } from "@/components/google-calendar-settings";
 import { HandbookDownload } from "@/components/settings/handbook-download";
+import { FokusSettingsCard } from "@/components/fokus/fokus-settings-card";
 
 type FamilyMemberWithLimit = FamilyMember & { isOverLimit?: boolean; accountEmail?: string | null; hasActiveDeviceSessions?: boolean };
 
@@ -1263,6 +1264,11 @@ export default function Settings() {
 
           {activeSection === "app" && (
             <>
+              <FokusSettingsCard
+                enabled={familyData?.fokusEnabled === true}
+                subscriptionTier={familyData?.subscriptionTier}
+                canManage={realMember?.role === "parent"}
+              />
               <SettingsGroup title={t('settings.v2.languageTimeTitle')} icon={Languages} testId="group-language-time">
                 <SettingsRow
                   label={t('settings.interfaceLanguage')}

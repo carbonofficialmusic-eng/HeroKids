@@ -81,6 +81,10 @@ import {
 
 import type { User, FamilyMember, Reward, Task, Family, RewardRedemption, FamilyGoal } from "@shared/schema";
 import familyGoalsIcon from "@assets/family-goals-icon.png";
+import { useFokus } from "@/hooks/use-fokus";
+import { Mountain as FokusGoalIcon } from "lucide-react";
+import { useFokusDeepLink } from "@/components/fokus/use-fokus-deep-link";
+import { FokusAvatar } from "@/components/fokus/fokus-avatar";
 import { KidBonusRewards } from "@/components/kid-bonus-rewards";
 import { queryClient, apiRequest, getDevHeaders } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -1335,6 +1339,10 @@ function scrollToSection(id: string, behavior: ScrollBehavior = "smooth") {
 
 export default function KidDashboard() {
   const { t } = useTranslation();
+  const fokusState = useFokus();
+  // Collection entry points stay hidden until Fokus state is resolved (no flash).
+  const fokusActive = fokusState.active || !fokusState.ready;
+  useFokusDeepLink(fokusState.active);
   const { toast } = useToast();
   
   // Helper: Format period for display with translations
@@ -2485,8 +2493,17 @@ export default function KidDashboard() {
             rewardCount={new Set([...myRedemptions, ...joinedSharedRewards].map(reward => String(reward.id))).size}
           /></>
         ) : (<>
-        {/* Little Champs Logo */}
-        <div className="flex justify-center">
+        {/* Little Champs Logo (cartoon brand art; replaced by a calm greeting in Fokus) */}
+        {fokusState.active && (
+          <div className="fk-member-greeting" data-testid="fokus-member-greeting">
+            <FokusAvatar name={member.displayName} color={member.color} size="lg" />
+            <div className="min-w-0">
+              <h1 className="fk-h1">{t("fokus.hello", { name: member.displayName })}</h1>
+              <p className="fk-sub">{t("fokus.dayAtGlance")}</p>
+            </div>
+          </div>
+        )}
+        <div className={fokusActive ? "hidden" : "flex justify-center"}>
           <img 
             src={logoUrl} 
             alt="Little Champs Logo" 
@@ -2502,7 +2519,7 @@ export default function KidDashboard() {
               <div className="flex items-center gap-3 flex-wrap w-full min-w-0">
                 <button
                   onClick={() => { setMemberToEdit(member); setEditMemberDialogOpen(true); }}
-                  className="flex-shrink-0 rounded-full cursor-pointer hover-elevate"
+                  className={`${fokusActive ? "hidden" : ""} flex-shrink-0 rounded-full cursor-pointer hover-elevate`}
                   data-testid="button-avatar-profile-large-kid"
                 >
                   <WinnerAvatar memberId={member.id}>
@@ -2521,15 +2538,15 @@ export default function KidDashboard() {
                   </div>
                 )}
                 <div className="flex items-center gap-2 flex-1 min-w-[16rem]" data-testid="kid-dashboard-layout-toolbar">
-                {/* Star Counter - Links to Skins Gallery */}
-                <Link href="/skins">
+                {/* Star Counter - Links to Skins Gallery (collection; hidden in Fokus) */}
+                {!fokusActive && <Link href="/skins">
                   <div className="flex items-center gap-2 bg-gradient-to-r from-yellow-500/60 to-orange-500/60 px-4 py-2 rounded-xl border border-yellow-500/70 cursor-pointer hover:from-yellow-500/75 hover:to-orange-500/75 transition-colors" data-testid="link-stars-to-skins">
                     <Star className="h-6 w-6 fill-yellow-400 text-yellow-400" />
                     <span className="text-xl font-bold" style={{ fontFamily: "Fredoka, sans-serif" }} data-testid="text-stars-found">
                       {member.starsFound ?? 0}/{TOTAL_HIDDEN_STARS}
                     </span>
                   </div>
-                </Link>
+                </Link>}
                 <button
                   data-testid="button-scroll-to-pinboard-kid"
                   className={`${isNativePlatform() ? "" : "lg:hidden"} flex items-center gap-2 bg-card px-3 py-1.5 rounded-xl border border-border cursor-pointer hover-elevate`}
@@ -3249,8 +3266,8 @@ export default function KidDashboard() {
           <div id="section-family-goals" className="lc-kid-goals space-y-6">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-              <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
-                <img src={familyGoalsIcon} alt="" className="h-32 w-32 max-w-none object-contain drop-shadow-sm" />
+              <div className={fokusActive ? "fk-section-icon" : "h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2"}>
+                {fokusActive ? <FokusGoalIcon className="h-5 w-5" aria-hidden="true" /> : <img src={familyGoalsIcon} alt="" className="h-32 w-32 max-w-none object-contain drop-shadow-sm" />}
               </div>
               <h2 className="text-2xl font-bold text-white" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 2px 4px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6), 0 0 20px rgba(0,0,0,0.4)" }}>
                 {t("kidDashboard.familyGoals")}
@@ -3439,7 +3456,7 @@ export default function KidDashboard() {
 
       {/* Navigation Bottom Bar — collapsible on all platforms */}
       <div
-        className={`fixed bottom-0 left-0 right-0 z-50 overflow-x-hidden ${chatBarCollapsed ? 'pointer-events-none' : ''}`}
+        className={`fixed bottom-0 left-0 right-0 z-50 overflow-x-hidden ${fokusState.active ? 'fk-member-quick-actions ' : ''}${chatBarCollapsed ? 'pointer-events-none' : ''}`}
         style={{
           paddingBottom: 'calc(0.5rem + env(safe-area-inset-bottom))',
           paddingLeft: 'max(0.5rem, env(safe-area-inset-left))',

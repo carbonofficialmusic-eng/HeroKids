@@ -1,0 +1,334 @@
+/* Fokus — calm Family Pro presentation. Everything is scoped to html.lc-fokus
+   or to .fk-* classes that only Fokus components render. */
+html.lc-fokus.light {
+  --background: 180 18% 97%;
+  --foreground: 192 38% 13%;
+  --border: 186 16% 86%;
+  --card: 0 0% 100%;
+  --card-foreground: 192 38% 13%;
+  --card-border: 186 16% 88%;
+  --popover: 180 20% 99%;
+  --popover-foreground: 192 38% 13%;
+  --popover-border: 186 16% 86%;
+  --primary: 183 46% 27%;
+  --primary-foreground: 180 30% 98%;
+  --secondary: 180 18% 92%;
+  --secondary-foreground: 192 38% 16%;
+  --muted: 180 14% 93%;
+  --muted-foreground: 192 14% 36%;
+  --accent: 38 82% 90%;
+  --accent-foreground: 30 60% 24%;
+  --destructive: 2 62% 45%;
+  --ring: 183 46% 32%;
+  --input: 186 14% 78%;
+  --sidebar: 188 42% 17%;
+  --fk-petrol: #1f5f61;
+  --fk-petrol-deep: #173f45;
+  --fk-ink: #142b30;
+  --fk-soft: #e6f0ef;
+  --fk-amber: #fbefd9;
+  --fk-amber-ink: #7a4b0c;
+  --fk-green: #e3f1e6;
+  --fk-green-ink: #23613a;
+  --font-accent: "DM Sans", Nunito, sans-serif;
+  color-scheme: light;
+}
+
+/* Calm existing game surfaces: remove skin artwork, cartoon glows and navy game panels. */
+html.lc-fokus [data-background-layer] img,
+html.lc-fokus .lc-skins-gallery,
+html.lc-fokus .lc-winner-medal { display: none !important; }
+html.lc-fokus .lc-dashboard {
+  --lc-bg-dark: hsl(var(--background));
+  --lc-surface-dark: #fff;
+  --lc-surface-elevated: #f2f7f6;
+  --lc-accent-cyan: var(--fk-petrol);
+  --lc-accent-violet: var(--fk-petrol);
+  --lc-accent-gold: #b7791f;
+  --lc-text-primary: var(--fk-ink);
+  --lc-text-secondary: #4b6468;
+  color: var(--fk-ink);
+}
+html.lc-fokus .lc-dashboard [data-app-header] {
+  background: rgba(248, 251, 251, .94);
+  border-bottom-color: hsl(var(--border));
+}
+html.lc-fokus .lc-dashboard [data-app-header] button,
+html.lc-fokus .lc-dashboard .lc-icon-button,
+html.lc-fokus .lc-dashboard .lc-star-chip {
+  background: #fff !important;
+  color: var(--fk-ink) !important;
+  border-color: hsl(var(--border)) !important;
+  box-shadow: none !important;
+}
+html.lc-fokus .lc-dashboard .lc-action-button {
+  background: #fff !important;
+  color: var(--fk-ink) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  box-shadow: 0 1px 2px rgba(20, 43, 48, .06) !important;
+}
+html.lc-fokus .lc-dashboard .lc-action-button:hover { transform: none; filter: none; background: var(--fk-soft) !important; }
+html.lc-fokus .lc-dashboard .lc-action-primary { background: var(--fk-petrol) !important; color: #f5fbfa !important; }
+html.lc-fokus .lc-dashboard .lc-icon-bubble { background: rgba(31, 95, 97, .1); box-shadow: none; }
+html.lc-fokus .lc-dashboard .lc-points-card,
+html.lc-fokus .lc-dashboard .lc-segmented,
+html.lc-fokus .lc-dashboard .lc-leaderboard-tabs {
+  background: #fff;
+  border-color: hsl(var(--border));
+  box-shadow: 0 1px 2px rgba(20, 43, 48, .05);
+}
+html.lc-fokus .lc-dashboard .lc-points-card::before { display: none; }
+html.lc-fokus .lc-dashboard .lc-points-card [data-testid="text-parent-total-earned"] { color: var(--fk-ink); text-shadow: none; }
+html.lc-fokus .lc-dashboard .lc-family-badge { background: var(--fk-soft); color: var(--fk-petrol-deep); border-color: transparent; box-shadow: none; }
+html.lc-fokus .lc-dashboard .lc-filter-button { color: #4b6468 !important; }
+html.lc-fokus .lc-dashboard .lc-filter-button[data-state="active"],
+html.lc-fokus .lc-dashboard .lc-filter-button.bg-primary,
+html.lc-fokus .lc-dashboard .lc-leaderboard-tabs [data-state="active"] {
+  background: var(--fk-petrol) !important;
+  color: #fff !important;
+  box-shadow: none;
+}
+html.lc-fokus .text-on-image,
+html.lc-fokus .text-shadow-strong,
+html.lc-fokus .text-glow,
+html.lc-fokus .text-glow-white { text-shadow: none !important; }
+html.lc-fokus .text-glow-white { color: var(--fk-ink); }
+html.lc-fokus :focus-visible { outline: 2px solid var(--fk-petrol); outline-offset: 2px; }
+
+/* Room for the member bottom navigation. */
+html.lc-fokus.lc-fokus-member #root { padding-bottom: calc(11rem + env(safe-area-inset-bottom)); }
+
+/* ---------- Fokus components ---------- */
+.fk-avatar {
+  --fk-member: #1f5f61;
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  border-radius: 999px;
+  font-family: "DM Sans", Nunito, sans-serif; font-weight: 700; letter-spacing: .02em;
+  color: color-mix(in srgb, var(--fk-member) 70%, #10262a);
+  background: color-mix(in srgb, var(--fk-member) 14%, #fff);
+  border: 1px solid color-mix(in srgb, var(--fk-member) 28%, #fff);
+}
+.fk-avatar-sm { width: 2rem; height: 2rem; font-size: .75rem; }
+.fk-avatar-md { width: 2.5rem; height: 2.5rem; font-size: .85rem; }
+.fk-avatar-lg { width: 3.25rem; height: 3.25rem; font-size: 1.05rem; }
+html.lc-fokus [data-radix-avatar-fallback], html.lc-fokus .rounded-full > span.bg-muted {
+  background: var(--fk-soft); color: var(--fk-petrol-deep); font-weight: 700;
+}
+
+.fk-shell {
+  display: grid; grid-template-columns: 15.5rem minmax(0, 1fr);
+  min-height: 100dvh; background: hsl(var(--background)); color: var(--fk-ink);
+}
+.fk-sidebar {
+  position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: 1rem;
+  padding: 1.5rem 1rem; background: var(--fk-petrol-deep); color: #e4efee;
+}
+.fk-sidebar-brand { display: flex; flex-direction: column; gap: .4rem; padding: 0 .5rem; }
+.fk-sidebar-logo { font: 700 1.2rem/1.1 "DM Sans", Nunito, sans-serif; color: #fff; }
+.fk-sidebar-badge, .fk-pro-badge {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: .3rem;
+  padding: .15rem .55rem; border-radius: 999px; font-size: .7rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.fk-sidebar-badge { background: #cfe6e2; color: var(--fk-petrol-deep); }
+.fk-sidebar-nav { display: flex; flex-direction: column; gap: .15rem; overflow-y: auto; flex: 1; }
+.fk-sidebar-link {
+  display: flex; align-items: center; gap: .7rem; padding: .55rem .7rem; border-radius: .6rem;
+  font-size: .9rem; font-weight: 600; color: #d2e3e1; transition: background-color .15s ease;
+}
+.fk-sidebar-link:hover { background: rgba(255,255,255,.07); color: #fff; }
+.fk-sidebar-link[aria-current="page"] { background: #2f7a76; color: #fff; }
+.fk-sidebar-link:focus-visible { outline: 2px solid #bfe3dd; outline-offset: 1px; }
+.fk-count { min-width: 1.4rem; padding: 0 .4rem; border-radius: 999px; background: #cfe6e2; color: var(--fk-petrol-deep); font-size: .72rem; font-weight: 800; text-align: center; }
+.fk-sidebar-foot { border-top: 1px solid rgba(255,255,255,.12); padding-top: .75rem; display: flex; flex-direction: column; gap: .6rem; }
+.fk-sidebar-user { display: flex; align-items: center; gap: .6rem; padding: 0 .5rem; font-size: .85rem; }
+
+.fk-main {
+  width: 100%; max-width: 68rem; margin: 0 auto;
+  padding: calc(1.75rem + env(safe-area-inset-top)) clamp(1rem, 3vw, 2.5rem) 3rem;
+  display: flex; flex-direction: column; gap: 1.1rem;
+}
+.fk-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.fk-h1 { font: 700 clamp(1.5rem, 3vw, 2rem)/1.15 "DM Sans", Nunito, sans-serif; color: var(--fk-ink); }
+.fk-sub { color: #4b6468; font-weight: 600; text-transform: capitalize; }
+.fk-h2 { font: 700 1.08rem/1.3 "DM Sans", Nunito, sans-serif; color: var(--fk-ink); }
+.fk-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.fk-btn {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 2.6rem; padding: 0 1rem;
+  border-radius: .6rem; border: 1px solid hsl(var(--border)); background: #fff; color: var(--fk-ink);
+  font-weight: 700; font-size: .9rem; transition: background-color .15s ease, transform .15s ease;
+}
+.fk-btn:hover { background: var(--fk-soft); }
+.fk-btn:active { transform: translateY(1px); }
+.fk-btn-primary { background: var(--fk-petrol); border-color: var(--fk-petrol); color: #f5fbfa; }
+.fk-btn-primary:hover { background: var(--fk-petrol-deep); }
+
+.fk-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.fk-stat {
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .55rem;
+  padding: 1rem 1.1rem; border-radius: .85rem; border: 1px solid hsl(var(--border)); background: #f1f4f4;
+  transition: transform .15s ease;
+}
+.fk-stat:hover { transform: translateY(-1px); }
+.fk-stat-dot { width: .7rem; height: .7rem; border-radius: 999px; background: #a6b3b5; margin-top: .55rem; }
+.fk-stat-value { font: 800 1.7rem/1 "DM Sans", Nunito, sans-serif; color: var(--fk-ink); }
+.fk-stat-label { grid-column: 2; font-weight: 600; color: #4b6468; font-size: .9rem; }
+.fk-stat-amber { background: var(--fk-amber); border-color: #f0dcb4; }
+.fk-stat-amber .fk-stat-dot { background: #e0a33b; }
+.fk-stat-green { background: var(--fk-green); border-color: #c8e2cf; }
+.fk-stat-green .fk-stat-dot { background: #4e9d63; }
+
+.fk-card {
+  background: #fff; border: 1px solid hsl(var(--border)); border-radius: .9rem;
+  padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .75rem;
+  box-shadow: 0 1px 2px rgba(20, 43, 48, .04);
+}
+.fk-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.fk-chips { display: flex; gap: .35rem; }
+.fk-chip { padding: .25rem .8rem; border-radius: 999px; border: 1px solid hsl(var(--border)); font-size: .8rem; font-weight: 700; color: #3d5a5e; background: #fff; }
+.fk-chip[aria-pressed="true"] { background: var(--fk-petrol); border-color: var(--fk-petrol); color: #fff; }
+.fk-task-list { display: flex; flex-direction: column; }
+.fk-task-list li + li { border-top: 1px solid hsl(var(--border)); }
+.fk-task-row { display: flex; align-items: center; gap: .9rem; padding: .7rem .35rem; border-radius: .5rem; }
+.fk-task-row:hover { background: #f5f9f8; }
+.fk-task-title { display: block; font-weight: 700; color: var(--fk-ink); }
+.fk-task-meta { display: block; font-size: .8rem; color: #587175; font-weight: 600; }
+.fk-task-points { font-weight: 700; font-size: .88rem; color: var(--fk-ink); white-space: nowrap; }
+.fk-link { color: var(--fk-petrol); font-weight: 700; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
+.fk-empty { color: #587175; font-weight: 600; display: flex; flex-direction: column; gap: .6rem; align-items: flex-start; padding: .5rem 0; }
+.fk-skeleton { height: 3rem; border-radius: .5rem; background: linear-gradient(90deg, #eef3f2, #f7faf9, #eef3f2); animation: fk-pulse 1.4s ease-in-out infinite; }
+@keyframes fk-pulse { 50% { opacity: .55; } }
+
+.fk-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.fk-goal { display: flex; gap: .9rem; align-items: center; }
+.fk-goal-icon { display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: .7rem; background: var(--fk-soft); color: var(--fk-petrol); flex-shrink: 0; }
+.fk-progress { height: .5rem; border-radius: 999px; background: #e3ebea; overflow: hidden; margin: .4rem 0; }
+.fk-progress > span { display: block; height: 100%; background: var(--fk-petrol); transform-origin: left; transition: transform .6s ease; }
+.fk-appts { display: flex; flex-direction: column; gap: .55rem; }
+.fk-appts li { display: flex; align-items: center; gap: .6rem; font-weight: 600; color: var(--fk-ink); min-width: 0; }
+.fk-appt-time { font-variant-numeric: tabular-nums; color: #3d5a5e; white-space: nowrap; }
+.fk-members { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .6rem; }
+.fk-member { display: flex; align-items: center; gap: .7rem; padding: .55rem .6rem; border-radius: .6rem; background: #f6f9f9; }
+.fk-pinbar { display: flex; align-items: center; gap: .7rem; padding: .85rem 1.1rem; border-radius: .9rem; border: 1px solid hsl(var(--border)); background: #fff; color: var(--fk-ink); }
+
+/* Settings card */
+.fk-settings-card {
+  display: flex; align-items: flex-start; gap: .9rem; padding: 1rem 1.1rem; border-radius: 1rem;
+  border: 1px solid hsl(186 22% 80%); background: hsl(180 25% 97%); color: #142b30; margin-bottom: 1rem;
+}
+.dark .fk-settings-card { background: hsl(190 30% 14%); border-color: hsl(186 25% 26%); color: #e6f0ef; }
+.fk-settings-icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .7rem; background: #1f5f61; color: #fff; flex-shrink: 0; }
+.fk-settings-title { font-weight: 800; font-size: 1rem; }
+.fk-pro-badge { background: #1f5f61; color: #fff; }
+.fk-settings-desc { font-size: .88rem; margin-top: .3rem; opacity: .9; }
+.fk-settings-note { font-size: .8rem; margin-top: .3rem; opacity: .75; }
+.fk-settings-gate { font-size: .8rem; margin-top: .3rem; font-weight: 700; color: #8a5a0d; }
+.dark .fk-settings-gate { color: #f0c46c; }
+.fk-settings-error { font-size: .8rem; margin-top: .3rem; font-weight: 700; color: hsl(var(--destructive)); }
+
+/* Member bottom navigation */
+.fk-member-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  padding: .35rem max(.5rem, env(safe-area-inset-left)) calc(.35rem + env(safe-area-inset-bottom));
+  background: rgba(250, 252, 252, .97); border-top: 1px solid hsl(var(--border));
+}
+.fk-member-nav-item { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .35rem 0; border-radius: .6rem; font-size: .72rem; font-weight: 700; color: #587175; }
+.fk-member-nav-item[aria-current="page"] { color: var(--fk-petrol); background: var(--fk-soft); }
+/* Keep the existing reward-request/chat actions without covering the new nav. */
+html.lc-fokus.lc-fokus-member .fk-member-quick-actions {
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 1023px) {
+  .fk-shell { grid-template-columns: 1fr; }
+  .fk-sidebar { position: static; height: auto; padding: calc(.75rem + env(safe-area-inset-top)) .75rem .75rem; }
+  .fk-sidebar-brand { flex-direction: row; align-items: center; gap: .6rem; }
+  .fk-sidebar-nav { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  .fk-sidebar-link { white-space: nowrap; }
+  .fk-sidebar-foot { display: none; }
+  .fk-main { padding-top: 1.25rem; }
+}
+@media (max-width: 767px) {
+  .fk-stats { grid-template-columns: 1fr; }
+  .fk-grid-2 { grid-template-columns: 1fr; }
+  .fk-task-points { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fk-stat, .fk-btn, .fk-progress > span, .fk-skeleton { transition: none; animation: none; }
+}
+
+/* Card-local palette so the settings card is readable while Fokus is still off. */
+.fk-settings-card { --fk-petrol: #1f5f61; --fk-petrol-deep: #173f45; --fk-ink: #142b30; --fk-soft: #e6f0ef; }
+
+/* Collection / cartoon chrome hidden in Fokus (data untouched). */
+html.lc-fokus a[href="/skins"],
+html.lc-fokus a[href="/skins-gallery"],
+html.lc-fokus .lc-achievement-card img,
+html.lc-fokus div:has(> img[src*="/nav-icons/"]) { display: none !important; }
+
+/* Deep-link landing highlight. */
+.fk-target { outline: 3px solid #2f7a76; outline-offset: 4px; border-radius: .9rem; transition: outline-color .4s ease; }
+.scroll-mt-24 { scroll-margin-top: 6rem; }
+
+/* ---------- Member view (kid dashboard) in Fokus ---------- */
+.fk-section-icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .6rem; background: var(--fk-soft, #e6f0ef); color: var(--fk-petrol, #1f5f61); flex-shrink: 0; }
+.fk-member-greeting { display: flex; align-items: center; gap: .9rem; padding: .25rem 0 .5rem; }
+html.lc-fokus .lc-kid-dashboard {
+  background: hsl(var(--background));
+  color: var(--fk-ink);
+  padding-top: env(safe-area-inset-top);
+}
+html.lc-fokus .lc-kid-dashboard .lc-dashboard-responsive-layout { gap: 1.25rem; max-width: 68rem; margin-inline: auto; padding-inline: clamp(.75rem, 3vw, 2rem); }
+html.lc-fokus .lc-kid-dashboard .space-y-8 > * + * { margin-top: 1.25rem; }
+/* Section headings: calm typography regardless of inline playful styles. */
+html.lc-fokus .lc-kid-dashboard h2,
+html.lc-fokus .lc-kid-dashboard h3,
+html.lc-fokus .lc-dashboard h2,
+html.lc-fokus .lc-dashboard .lc-parent-section-heading,
+html.lc-fokus .font-accent {
+  font-family: "DM Sans", Nunito, sans-serif !important;
+  color: var(--fk-ink) !important;
+  text-shadow: none !important;
+  letter-spacing: 0;
+}
+html.lc-fokus .lc-kid-dashboard h2 { font-size: 1.1rem !important; font-weight: 700 !important; }
+html.lc-fokus .lc-kid-dashboard [style*="Fredoka"] { font-family: "DM Sans", Nunito, sans-serif !important; }
+html.lc-fokus .lc-kid-dashboard .text-white { color: var(--fk-ink) !important; }
+/* Points card mirrors the reference: compact white card, clear numbers. */
+html.lc-fokus .lc-kid-dashboard .lc-kid-points-card {
+  background: #fff; border-color: hsl(var(--border)); box-shadow: 0 1px 2px rgba(20, 43, 48, .05);
+  border-radius: .9rem;
+}
+html.lc-fokus .lc-kid-dashboard [data-testid="text-total-earned"] { color: var(--fk-petrol); font-size: 2rem; }
+/* Cards: white, thin border, no glows. */
+html.lc-fokus .lc-kid-dashboard .lc-reward-card,
+html.lc-fokus .lc-kid-dashboard .lc-kid-joinable-reward-card,
+html.lc-fokus .lc-kid-dashboard [class*="lc-kid-task"],
+html.lc-fokus .lc-kid-dashboard .lc-achievement-card {
+  background: #fff !important;
+  border: 1px solid hsl(var(--border)) !important;
+  box-shadow: 0 1px 2px rgba(20, 43, 48, .05) !important;
+  color: var(--fk-ink) !important;
+}
+html.lc-fokus .lc-kid-dashboard .lc-kid-joinable-reward-title { color: var(--fk-ink) !important; text-shadow: none !important; }
+html.lc-fokus .lc-kid-dashboard .lc-kid-joinable-reward-icon,
+html.lc-fokus .lc-kid-dashboard .lc-kid-joinable-reward-chip { box-shadow: none !important; }
+html.lc-fokus .lc-kid-dashboard .lc-reward-illustration { background: var(--fk-soft); }
+html.lc-fokus .lc-kid-dashboard .lc-redeem-button { background: var(--fk-petrol); color: #fff; }
+/* No cartoon artwork wrappers in member/parent views. */
+html.lc-fokus .lc-kid-dashboard div:has(> img[src*="/nav-icons/"]),
+html.lc-fokus .lc-kid-dashboard [data-testid="img-kid-dashboard-logo"],
+html.lc-fokus .lc-kid-dashboard .lc-winner-medal { display: none !important; }
+html.lc-fokus .lc-dashboard [data-testid="img-dashboard-logo"] { display: none !important; }
+
+/* Standard Light Mode explicitly makes these headings white. Fokus must win
+   that more-specific rule regardless of stylesheet loading order. */
+html.lc-fokus.light .lc-kid-dashboard h2.text-white,
+html.lc-fokus.light .lc-kid-dashboard #section-rewards > div:first-child h2,
+html.lc-fokus.light .lc-kid-dashboard #section-bonus-rewards > div:first-child h2,
+html.lc-fokus.light .lc-kid-dashboard .lc-kid-goals > .flex:first-child h2,
+html.lc-fokus.light .lc-dashboard .lc-parent-section-heading {
+  color: var(--fk-ink) !important;
+  text-shadow: none !important;
+}

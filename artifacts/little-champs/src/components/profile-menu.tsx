@@ -20,6 +20,7 @@ import type { FamilyMember } from "@shared/schema";
 import { getAvatarUrl } from "@/lib/skins";
 import { apiRequest, queryClient, clearDevToken } from "@/lib/queryClient";
 import { FEEDBACK_MAILTO } from "@/lib/feedback";
+import { useFokus } from "@/hooks/use-fokus";
 
 interface ProfileMenuProps {
   member: FamilyMember;
@@ -39,6 +40,8 @@ export function ProfileMenu({
   onSwitchMember,
 }: ProfileMenuProps) {
   const { t } = useTranslation();
+  const fokusState = useFokus();
+  const fokus = fokusState.active || !fokusState.ready;
   const { theme, setTheme } = useTheme();
   const { user } = useAuth();
   const { toast } = useToast();
@@ -138,12 +141,14 @@ export function ProfileMenu({
         
         {/* Block 2: Family Navigation */}
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link href="/skins-gallery" data-testid="menu-item-skins">
-            <Palette className="mr-2 h-4 w-4" />
-            <span>{t("nav.skins")}</span>
-          </Link>
-        </DropdownMenuItem>
+        {!fokus && (
+          <DropdownMenuItem asChild>
+            <Link href="/skins-gallery" data-testid="menu-item-skins">
+              <Palette className="mr-2 h-4 w-4" />
+              <span>{t("nav.skins")}</span>
+            </Link>
+          </DropdownMenuItem>
+        )}
         {isParent && (
           <>
             <DropdownMenuItem asChild>
@@ -181,14 +186,14 @@ export function ProfileMenu({
         
         {/* Block 3: System & Logout */}
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={handleThemeToggle} data-testid="menu-item-theme-toggle">
+        {!fokus && <DropdownMenuItem onClick={handleThemeToggle} data-testid="menu-item-theme-toggle">
           {theme === "dark" ? (
             <Sun className="mr-2 h-4 w-4" />
           ) : (
             <Moon className="mr-2 h-4 w-4" />
           )}
           <span>{theme === "dark" ? t("settings.lightMode") : t("settings.darkMode")}</span>
-        </DropdownMenuItem>
+        </DropdownMenuItem>}
         {/* Show logout for parents, and for children who have their own account (not acted-as by a parent) */}
         {(isParent || (!isRealParent && !!user?.email)) && (
           <DropdownMenuItem

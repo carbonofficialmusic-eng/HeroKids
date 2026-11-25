@@ -1,3 +1,4 @@
+import { useFokus } from "@/hooks/use-fokus";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
@@ -20,7 +21,8 @@ interface WinnerAvatarProps {
 export function WinnerAvatar({ memberId, children, className }: WinnerAvatarProps) {
   const { data } = useLegacyFinaleStatus();
   const { t } = useTranslation();
-  const winner = isLegacyWinner(data, memberId);
+  const { active: fokus } = useFokus();
+  const winner = !fokus && isLegacyWinner(data, memberId);
   return (
     <span
       className={cn("lc-winner-avatar", className)}

@@ -251,7 +251,7 @@ export interface IStorage {
   updateFamily(familyName: string, updates: Partial<InsertFamily>): Promise<Family>;
   startFamilyTrial(familyName: string): Promise<Family | null>;
   updateFamilyTier(familyName: string, tier: "free" | "family" | "family_plus" | "family_hero"): Promise<void>;
-  updateFamilySettings(familyName: string, settings: Partial<Pick<Family, "showLeaderboard" | "singleDeviceMode" | "language" | "timezone" | "weeklyPrize" | "monthlyPrize" | "yearlyPrize" | "skinCardCost" | "categoryNames">>): Promise<void>;
+  updateFamilySettings(familyName: string, settings: Partial<Pick<Family, "showLeaderboard" | "fokusEnabled" | "singleDeviceMode" | "language" | "timezone" | "weeklyPrize" | "monthlyPrize" | "yearlyPrize" | "skinCardCost" | "categoryNames">>): Promise<boolean>;
   deleteFamily(familyName: string): Promise<void>;
 
   // Family member operations
@@ -804,12 +804,19 @@ export class DatabaseStorage implements IStorage {
 
   async updateFamilySettings(
     familyName: string,
-    settings: Partial<Pick<Family, "showLeaderboard" | "singleDeviceMode" | "language" | "timezone" | "weeklyPrize" | "monthlyPrize" | "yearlyPrize" | "skinCardCost" | "categoryNames">>
-  ): Promise<void> {
-    await db
+    settings: Partial<Pick<Family, "showLeaderboard" | "fokusEnabled" | "singleDeviceMode" | "language" | "timezone" | "weeklyPrize" | "monthlyPrize" | "yearlyPrize" | "skinCardCost" | "categoryNames">>
+  ): Promise<boolean> {
+    // Check the paid tier in the same write: a concurrent downgrade cannot
+    // enable Fokus. Turning it OFF remains possible after a downgrade.
+    const changed = await db
       .update(families)
       .set({ ...settings, updatedAt: new Date() })
-      .where(eq(families.familyName, familyName));
+      .where(and(
+        eq(families.familyName, familyName),
+        ...(settings.fokusEnabled === true ? [eq(families.subscriptionTier, "family_hero")] : []),
+      ))
+      .returning({ familyName: families.familyName });
+    return changed.length > 0;
   }
 
   async getFamilies(): Promise<Family[]> {

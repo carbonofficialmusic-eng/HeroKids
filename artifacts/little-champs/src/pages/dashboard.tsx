@@ -83,6 +83,9 @@ import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
 import "@/components/dashboard-family-goals.css";
 import { useFamilyPolls, useFamilyPollMutations } from "@/hooks/use-family-polls";
 import { FamilyPollsSection } from "@/components/family-polls-section";
+import { useFokus } from "@/hooks/use-fokus";
+import { Mountain as FokusGoalIcon } from "lucide-react";
+import { useFokusDeepLink } from "@/components/fokus/use-fokus-deep-link";
 import { FamilyPollDialog } from "@/components/family-poll-dialog";
 import { FamilyCreateChoice } from "@/components/family-create-choice";
 
@@ -134,6 +137,9 @@ export default function Dashboard() {
   const { user } = useAuth();
   const { toast } = useToast();
   const [, navigate] = useLocation();
+  const fokusState = useFokus();
+  // Collection entry points stay hidden until Fokus state is resolved (no flash).
+  const fokusActive = fokusState.active || !fokusState.ready;
   const search = useSearch();
   const { height: vvHeight, offsetTop: vvOffsetTop } = useVisualViewport();
   const [orientationLayoutEpoch, setOrientationLayoutEpoch] = useState(0);
@@ -685,6 +691,12 @@ export default function Dashboard() {
   });
 
   // Switch member (parents only)
+  // Fokus overview deep links: ?action=send-points|add-reward and #task-<id> / #section-*.
+  useFokusDeepLink(fokusState.active && !!member && member.role === "parent", {
+    "send-points": () => { setSelectedPointsRecipients([]); setPointsAmount(""); setSendPointsOpen(true); },
+    "add-reward": () => { setSelectedReward(null); setRewardDialogOpen(true); },
+  });
+
   const switchMemberMutation = useMutation({
     mutationFn: async (params: { memberId: string | null; pinCode?: string }) => {
       const response = await apiRequest("POST", "/api/family-members/switch", params);
@@ -1524,14 +1536,14 @@ export default function Dashboard() {
                         </Avatar>
                       </WinnerAvatar>
                     </button>
-                    <Link href="/skins" data-testid="link-stars-to-skins-parent" data-tour="tour-skins">
+                    {!fokusActive && <Link href="/skins" data-testid="link-stars-to-skins-parent" data-tour="tour-skins">
                       <div className="lc-star-chip flex items-center gap-2 bg-muted/60 px-3 py-1.5 rounded-xl border border-border cursor-pointer hover-elevate">
                         <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
                         <span className="text-base font-semibold" data-testid="text-parent-stars-header">
                           {(starData?.starsFound ?? member.starsFound) ?? 0}/{TOTAL_HIDDEN_STARS}
                         </span>
                       </div>
-                    </Link>
+                    </Link>}
                     <button
                       data-testid="button-scroll-to-pinboard"
                       data-tour={isNativePlatform() ? "tour-pinboard" : undefined}
@@ -1656,7 +1668,7 @@ export default function Dashboard() {
 
 
               {/* Task Filter Tabs */}
-              <ParentStartContentGate locked={start.visible} className="space-y-6" data-testid="parent-start-main-content">
+              <ParentStartContentGate id="section-all-tasks" locked={start.visible} className="space-y-6 scroll-mt-24" data-testid="parent-start-main-content">
               {activeTasks.length > 0 && (
                 <div className="flex items-center gap-2 mb-4 flex-wrap">
                    <div className="lc-segmented flex bg-muted rounded-lg p-1 gap-1 flex-wrap">
@@ -2100,8 +2112,8 @@ export default function Dashboard() {
                 <div id="section-family-goals" className="space-y-3">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
-                      <img src={familyGoalsIcon} alt="" className="h-32 w-32 max-w-none object-contain drop-shadow-sm" />
+                    <div className={fokusActive ? "fk-section-icon" : "h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2"}>
+                      {fokusActive ? <FokusGoalIcon className="h-5 w-5" aria-hidden="true" /> : <img src={familyGoalsIcon} alt="" className="h-32 w-32 max-w-none object-contain drop-shadow-sm" />}
                     </div>
                     <h2 className="lc-parent-section-heading text-lg font-bold font-accent">{t("familyGoals.title")}</h2>
                     </div>
@@ -2113,7 +2125,9 @@ export default function Dashboard() {
                     </div>
                   </div>
                   {member && (
+                    <div id="section-polls" className="scroll-mt-24">
                     <FamilyPollsSection key={member.id} member={member} polls={parentPolls.polls} variant="parent" isError={parentPolls.isError} onRetry={() => parentPolls.refetch()} />
+                    </div>
                   )}
                   {parentGoalPreview.visible.length > 0 && (
                   <div className={dashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-3"} data-testid="parent-family-goals-grid">

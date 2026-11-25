@@ -8,6 +8,7 @@ import crypto from "crypto";
 import bcrypt from "bcrypt";
 import Stripe from "stripe";
 import { buildStripeCheckoutParams } from "../stripe-checkout-params";
+import { fokusUpdateError } from "../fokus-policy";
 import { createIsolatedFamily, FamilyNameTakenError } from "../create-isolated-family";
 import { formatInTimeZone, fromZonedTime, toZonedTime } from "date-fns-tz";
 import { storage } from "../storage";
@@ -1723,6 +1724,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Zod schema for family settings update
   const updateFamilySettingsSchema = z.object({
     showLeaderboard: z.boolean().optional(),
+    fokusEnabled: z.boolean().optional(),
     pushChat: z.boolean().optional(),
     pushPinboard: z.boolean().optional(),
     pushTasks: z.boolean().optional(),
@@ -1747,6 +1749,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }).nullable().optional(),
   }).refine(data => 
     data.showLeaderboard !== undefined || 
+    data.fokusEnabled !== undefined ||
     data.pushChat !== undefined ||
     data.pushPinboard !== undefined ||
     data.pushTasks !== undefined ||
@@ -1790,8 +1793,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       const settings = validation.data;
-      
-      await storage.updateFamilySettings(member.familyName, settings);
+
+      if (settings.fokusEnabled !== undefined) {
+        const family = await storage.getFamily(member.familyName);
+        if (!family) return res.status(404).json({ message: "Family not found" });
+        const error = fokusUpdateError(member.role, family.subscriptionTier, settings.fokusEnabled);
+        if (error) {
+          return res.status(403).json({ message: "Fokus requires Family Pro", code: error });
+        }
+      }
+
+      const updated = await storage.updateFamilySettings(member.familyName, settings);
+      if (!updated) {
+        return res.status(403).json({
+          message: "Family settings could not be updated. Family Pro is required to enable Fokus.",
+          code: settings.fokusEnabled === true ? "FAMILY_PRO_REQUIRED" : "FAMILY_NOT_FOUND",
+        });
+      }
       
       // Broadcast settings change to all family members
       broadcastToFamily(member.familyName, {

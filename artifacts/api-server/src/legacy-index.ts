@@ -17,6 +17,7 @@ import { db } from "./db";
 import { storage } from "./storage";
 import { ensureFamilyPollTables } from "./family-poll-migration";
 import { ensureLegacyFinaleTable } from "./legacy-finale-migration";
+import { ensureFokusSetting } from "./fokus-migration";
 import { extendActiveLegacyFamilyTrials } from "./trial-duration";
 import { skins, familyMembers, starPlacements, achievementDefinitions } from "./shared/schema";
 import { sql, eq, and, notInArray } from "drizzle-orm";
@@ -958,6 +959,7 @@ async function migrateLegacyMultiTasksToIndividualMode() {
     ADD COLUMN IF NOT EXISTS daily_execution_count integer`);
   await ensureFamilyPollTables();
   await ensureLegacyFinaleTable();
+  await ensureFokusSetting();
   const server = await registerRoutes(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
