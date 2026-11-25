@@ -105,3 +105,4 @@
 - [Orval-Namenskollisionen](orval-path-query-collisions.md) — kombinierte Pfad- und Query-Parameter können gleichnamige Validator- und Typ-Exporte erzeugen.
 - [Vertrieb in Festlandchina](mainland-china-distribution.md) — China soll verfügbar bleiben; Compliance-Fragen nicht durch ungefragtes Entfernen des Vertriebsgebiets lösen.
 - [Isolierte Duo-Layouts](duo-layout-isolation.md) — zunächst nur eingeklappter Chat; andere Geräte, Themes und Funktionen unverändert lassen.
+- [Fokus für Einrichtungen](fokus-product-scope.md) — optionaler Family-Pro-Modus statt Sammel-Skin; neutrale Begriffe, bestehende Funktionen erhalten; zunächst nur Planung.
