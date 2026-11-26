@@ -31,6 +31,14 @@ Neue Fokus-Oberflächen dürfen bestehende Light-Regeln nicht global ändern; di
 
 **How to apply:** Bei neuen oder geänderten Fokus-Bereichen tatsächlich berechnete Schriftgrößen und Farben sowie die Navigationsposition auf kleinen Displays prüfen. Den Platz für die untere Navigation einschließlich Safe Area genau einmal reservieren; der Chat-Eingabebereich muss darüber erreichbar bleiben. Korrekturen ausschließlich innerhalb des aktiven Modus vornehmen.
 
+## Replit-Vorschau auf dem iPhone
+
+Die im Replit-Browser auf einem iPhone geöffnete Vorschau ist auch eine relevante mobile Webansicht, nicht automatisch die native Capacitor-iOS-Ansicht.
+
+**Why:** Nach erfolgreicher nativer iOS-Simulation zeigte der Nutzer in Replit nur die Betreuungskopfzeile und eine scheinbar leere Seite. Die separate mobile Webdarstellung war damit nicht abgedeckt.
+
+**How to apply:** Bei Fokus-Korrekturen auf dem iPhone beide Plattformpfade unterscheiden. Native Simulationen nicht als Nachweis für die mobile Browser-Vorschau darstellen; bei horizontal scrollenden Menüs zusätzlich die tatsächliche Position des Inhalts innerhalb der Bildschirmbreite prüfen.
+
 ## Kinderboard als ruhiger Tagesstart
 
 Die freigegebene Kinderboard-Vorlage priorisiert offene Aufgaben; eingereichte und genehmigte Aufgaben sind zunächst eingeklappt. Punkte und Filter bleiben kompakt. Die Navigation gliedert sich in „Mein Tag“, „Aufgaben“, „Belohnungen“ und „Gemeinschaft“.
