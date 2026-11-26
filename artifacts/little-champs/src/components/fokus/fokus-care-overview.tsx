@@ -6,7 +6,6 @@ import { CalendarDays, CheckCircle2, MessageSquare, Mountain, Plus, Send } from 
 import type { Task, FamilyGoal } from "@shared/schema";
 import { TaskCard } from "@/components/task-card";
 import { Pinboard } from "@/components/pinboard";
-import { FokusAvatar } from "./fokus-avatar";
 import { FokusCareFrame, useFokusCare } from "./fokus-care-frame";
 
 type Filter = "all" | "daily" | "weekly";
@@ -23,7 +22,7 @@ export function FokusCareOverview() {
 function FokusCareOverviewBody() {
   const { t, i18n } = useTranslation();
   const care = useFokusCare();
-  const { member, members, family } = care;
+  const { member, family } = care;
   const [filter, setFilter] = useState<Filter>("all");
   const tasksQuery = useQuery<Task[]>({ queryKey: ["/api/tasks"], refetchInterval: 30_000 });
   const { data: appointments = [] } = useQuery<Task[]>({ queryKey: ["/api/appointments"] });
@@ -156,21 +155,6 @@ function FokusCareOverviewBody() {
             <Link href="/calendar" className="fk-link" data-testid="link-fokus-calendar">{t("fokus.allAppointments")}</Link>
           </section>
         </div>
-
-        <section className="fk-card" aria-labelledby="fk-members-title">
-          <h2 id="fk-members-title" className="fk-h2">{t("fokus.members")}</h2>
-          <ul className="fk-members">
-            {members.map((m) => (
-              <li key={m.id} className="fk-member" data-testid={`row-fokus-member-${m.id}`}>
-                <FokusAvatar name={m.displayName} color={m.color} />
-                <span className="min-w-0 flex-1">
-                  <span className="fk-task-title">{m.displayName}</span>
-                  <span className="fk-task-meta">{m.role === "parent" ? t("fokus.care") : t("fokus.points", { count: m.totalPoints })}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
 
         <Link href="/approvals" className="fk-pinbar" data-testid="link-fokus-approvals-page">
           <CheckCircle2 className="h-4 w-4" aria-hidden="true" />

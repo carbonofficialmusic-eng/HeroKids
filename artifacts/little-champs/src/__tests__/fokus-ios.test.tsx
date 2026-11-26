@@ -61,6 +61,14 @@ describe("iOS member frame", () => {
   it("member More targets stay framed for children", () => {
     for (const { href } of IOS_MEMBER_MORE) expect(resolveFokusRoute(href, "", "child").kind).toBe("frame");
   });
+  it("omits duplicate poll and appointment entries from the member More menu", () => {
+    renderAt("/kid-dashboard", shell());
+    fireEvent.click(screen.getByTestId("button-fokus-ios-more"));
+    const sheet = screen.getByTestId("sheet-fokus-ios-more");
+    expect(sheet.querySelector('a[href="/calendar"], a[href="/polls"]')).toBeNull();
+    expect(sheet.querySelector('a[href="/family-goals"]')).toBeTruthy();
+    expect(screen.getByTestId("link-fokus-ios-tasks")).toBeTruthy();
+  });
   it("web Fokus keeps the existing shell", () => {
     fokus.state = { ...fokus.state, ios: false };
     renderAt("/kid-dashboard", shell());
@@ -71,9 +79,13 @@ describe("iOS member frame", () => {
 });
 
 describe("iOS care navigation", () => {
-  it("covers every web care sidebar destination", () => {
+  it("keeps primary care destinations and the nested Fokus poll and calendar pages", () => {
     const hrefs = new Set([...IOS_CARE_TABS, ...IOS_CARE_MORE].map((x) => x.href.split("#")[0]));
-    for (const target of FOKUS_CARE_NAV_TARGETS) expect(hrefs.has(target)).toBe(true);
+    for (const target of FOKUS_CARE_NAV_TARGETS.filter(href => !["/polls", "/calendar"].includes(href))) expect(hrefs.has(target)).toBe(true);
+    for (const nested of ["/polls", "/calendar"]) {
+      expect(hrefs.has(nested)).toBe(false);
+      expect(resolveFokusRoute(nested, "", "parent").kind).toBe(nested === "/polls" ? "self" : "frame");
+    }
     for (const h of hrefs) expect(resolveFokusRoute(h, "", "parent").kind).not.toBe("redirect");
   });
   it("runs real frame actions and closes the sheet", () => {

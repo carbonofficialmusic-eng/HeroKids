@@ -63,6 +63,12 @@ Die linke Fokus-Navigation im Elternprofil zeigt keine eigenen Einträge für Ei
 
 **How to apply:** Diese Funktionen und ihre Fokus-Zielseiten erhalten, aber nicht wieder als eigene Punkte in der linken Elternnavigation ergänzen. Das ist keine Vorgabe zum Entfernen aus nativen Mehr-Menüs.
 
+Im iOS-Fokus-Menü entfallen außerdem die eigenen Einträge für Abstimmungen und Termine. Die Mitgliederliste entfällt auch in der Fokus-Elternübersicht.
+
+**Why:** Der Nutzer möchte Abstimmungen über Gruppenziele, Termine über Aufgaben beziehungsweise bei heutigen Terminen über „Mein Tag“ und Mitglieder über Familieneinstellungen erreichen.
+
+**How to apply:** Nur die redundanten Menüeinträge und die Mitglieder-Übersichtskarte entfernen; die bestehenden eingebetteten Inhalte, Zielseiten und Mitgliederfunktionen erhalten. Die Menüänderung ist iOS-spezifisch, die Elternübersicht wird gemeinsam für Web und iOS verwendet.
+
 Bei aktivem Fokus müssen **alle** internen Seiten und Rückwege im Fokus-Layout bleiben. Das gilt für Betreuung und Kinder, einschließlich Profilmenüs, Einstellungen, Benachrichtigungslinks, Direktaufrufen und alten Dashboard-Aliasen.
 
 **Why:** Der Nutzer wiederholte nach zwei Teilkorrekturen ausdrücklich: „Bei Fokus sollen alle Seiten im Fokus Design sein. Kein Link soll auf die Spiel Seiten führen.“ Einzelne angepasste Startseiten oder übermalte Spiel-Unterseiten erfüllen diese Anforderung nicht.

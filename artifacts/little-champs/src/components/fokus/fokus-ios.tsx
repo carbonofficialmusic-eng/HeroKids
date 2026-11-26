@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link, useLocation, useSearch } from "wouter";
 import { useTranslation } from "react-i18next";
-import { BarChart3, CalendarDays, CheckCircle2, ChevronRight, ClipboardList, Gift, Home, ListChecks, ListOrdered, MessageCircle, MoreHorizontal, Mountain, Plus, Send, Settings, ShoppingCart, Star, Target, Users, X } from "lucide-react";
+import { CheckCircle2, ChevronRight, ClipboardList, Gift, Home, ListChecks, ListOrdered, MessageCircle, MoreHorizontal, Mountain, Plus, Send, Settings, ShoppingCart, Star, Target, Users, X } from "lucide-react";
 import { useFokus } from "@/hooks/use-fokus";
 import { fokusMemberHref, parseFokusMemberView, type FokusMemberView } from "./fokus-member-nav";
 
@@ -24,13 +24,12 @@ export const IOS_MEMBER_TABS: { view: FokusMemberView; icon: Icon }[] = [
   { view: "community", icon: Users },
 ];
 export const IOS_MEMBER_MORE: { href: string; icon: Icon; key: string }[] = [
-  { href: "/calendar", icon: CalendarDays, key: "fokus.iosNav.calendar" },
   { href: "/chat", icon: MessageCircle, key: "fokus.iosNav.chat" },
   { href: "/family-goals", icon: Target, key: "fokus.iosNav.goals" },
   { href: "/active-rewards", icon: Gift, key: "fokus.iosNav.activeRewards" },
 ];
 
-/** Care: same destinations as the web care sidebar, split into tabs + Mehr. */
+/** Care: primary destinations in tabs; secondary destinations in Mehr. */
 export const IOS_CARE_TABS: { href: string; icon: Icon; key: string }[] = [
   { href: "/dashboard", icon: Home, key: "fokus.overview" },
   { href: "/tasks", icon: ClipboardList, key: "fokus.iosNav.tasks" },
@@ -39,8 +38,6 @@ export const IOS_CARE_TABS: { href: string; icon: Icon; key: string }[] = [
 ];
 export const IOS_CARE_MORE: { href: string; icon: Icon; key: string }[] = [
   { href: "/family-goals", icon: Mountain, key: "fokus.groupGoals" },
-  { href: "/polls", icon: BarChart3, key: "fokus.polls" },
-  { href: "/calendar", icon: CalendarDays, key: "fokus.calendar" },
   { href: "/chat", icon: MessageCircle, key: "fokus.chat" },
   { href: "/tasks#section-all-tasks", icon: ShoppingCart, key: "fokus.shoppingInTasks" },
   { href: "/leaderboard", icon: ListOrdered, key: "fokus.ranking" },
@@ -142,7 +139,7 @@ export function FokusIosMemberTabBar({ badges }: { badges?: Partial<Record<Fokus
   return <FokusIosTabBar tabs={tabs} more={more} activeId={activeId} moreActive={IOS_MEMBER_MORE.some((m) => m.href === location)} />;
 }
 
-/** Care iOS navigation: every web sidebar destination plus real frame actions. */
+/** Care iOS navigation with real frame actions; polls/calendar stay within their sections. */
 export function FokusIosCareTabBar({ approvals, actions }: { approvals: number; actions: IosMoreAction[] }) {
   const { t } = useTranslation();
   const [location] = useLocation();
