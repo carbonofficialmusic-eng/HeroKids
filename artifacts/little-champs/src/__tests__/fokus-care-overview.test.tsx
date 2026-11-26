@@ -35,7 +35,7 @@ describe("Fokus parent overview", () => {
     render(<Router hook={location.hook}><FokusCareOverview /></Router>);
     expect(screen.queryByText("fokus.members")).toBeNull();
     expect(screen.queryByTestId("row-fokus-member-child")).toBeNull();
-    for (const title of ["fokus.tasksToday", "fokus.sharedGoal", "fokus.nextAppointments"]) {
+    for (const title of ["fokus.tasksToday", "fokus.goalsAndPolls", "fokus.nextAppointments"]) {
       expect(screen.getByRole("heading", { name: title })).toBeTruthy();
     }
     expect(screen.getByTestId("link-fokus-approvals-page")).toBeTruthy();

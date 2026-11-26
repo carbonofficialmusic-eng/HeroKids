@@ -120,7 +120,7 @@ function FokusCareOverviewBody() {
 
         <div className="fk-grid-2">
           <section className="fk-card" aria-labelledby="fk-goal-title">
-            <h2 id="fk-goal-title" className="fk-h2">{t("fokus.sharedGoal")}</h2>
+            <h2 id="fk-goal-title" className="fk-h2">{t("fokus.goalsAndPolls")}</h2>
             {goal ? (
               <div className="fk-goal">
                 <span className="fk-goal-icon"><Mountain className="h-6 w-6" aria-hidden="true" /></span>
