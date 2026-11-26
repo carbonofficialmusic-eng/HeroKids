@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
-import { BarChart3, CalendarDays, CheckCircle2, ClipboardList, Gift, Home, ListOrdered, MessageCircle, Mountain, ShoppingCart, Settings, Star, Users } from "lucide-react";
+import { BarChart3, CalendarDays, CheckCircle2, ClipboardList, Gift, Home, ListOrdered, MessageCircle, Mountain, Settings } from "lucide-react";
 import { FokusAvatar } from "./fokus-avatar";
 
 type Props = {
@@ -22,10 +22,7 @@ export function FokusCareSidebar({ approvals, memberName, memberColor }: Props) 
     { href: "/polls", icon: BarChart3, label: t("fokus.polls") },
     { href: "/calendar", icon: CalendarDays, label: t("fokus.calendar") },
     { href: "/chat", icon: MessageCircle, label: t("fokus.chat") },
-    { href: "/tasks#section-all-tasks", icon: ShoppingCart, label: t("fokus.shoppingInTasks") },
     { href: "/leaderboard", icon: ListOrdered, label: t("fokus.ranking") },
-    { href: "/settings", icon: Users, label: t("fokus.members") },
-    { href: "/achievements", icon: Star, label: t("fokus.bonus") },
   ];
   return (
     <aside className="fk-sidebar" aria-label={t("fokus.careNav")}>

@@ -57,6 +57,12 @@ Aufgaben müssen direkt auf beiden Fokus-Dashboards ausführbar sein. „Aufgabe
 
 ## Vollständige Fokus-Navigation
 
+Die linke Fokus-Navigation im Elternprofil zeigt keine eigenen Einträge für Einkaufsliste, Mitglieder oder Bonus-Belohnungen. Einkaufslisten gehören unter Aufgaben & Routinen, Mitglieder unter Familieneinstellungen und Bonus-Belohnungen ins Profil-Dropdown.
+
+**Why:** Der Nutzer hat diese drei zusätzlichen Einträge ausdrücklich als redundant bezeichnet und ihre vorhandenen Zugangswege vorgegeben.
+
+**How to apply:** Diese Funktionen und ihre Fokus-Zielseiten erhalten, aber nicht wieder als eigene Punkte in der linken Elternnavigation ergänzen. Das ist keine Vorgabe zum Entfernen aus nativen Mehr-Menüs.
+
 Bei aktivem Fokus müssen **alle** internen Seiten und Rückwege im Fokus-Layout bleiben. Das gilt für Betreuung und Kinder, einschließlich Profilmenüs, Einstellungen, Benachrichtigungslinks, Direktaufrufen und alten Dashboard-Aliasen.
 
 **Why:** Der Nutzer wiederholte nach zwei Teilkorrekturen ausdrücklich: „Bei Fokus sollen alle Seiten im Fokus Design sein. Kein Link soll auf die Spiel Seiten führen.“ Einzelne angepasste Startseiten oder übermalte Spiel-Unterseiten erfüllen diese Anforderung nicht.
