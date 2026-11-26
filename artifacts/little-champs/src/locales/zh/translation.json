@@ -2120,7 +2120,7 @@
     "settingTitle": "专注视图",
     "settingDesc": "为寄宿团体和照护机构设计的安静界面：石油蓝色调、明亮的表面、清晰的图标，用姓名首字母代替卡通角色。任务、审批、积分和奖励保持不变。收藏卡和皮肤只会隐藏，不会删除。",
     "settingProOnly": "仅限 Family Pro。",
-    "settingWebNote": "适用于本团体在网页端的所有成员。iOS 应用不受影响。",
+    "settingWebNote": "适用于本团体在网页端和 iOS 应用中的所有成员。切换时会保留所有数据。",
     "saving": "正在保存…",
     "error": "无法更改专注模式，请重试。",
     "enabledToast": "专注已开启",
@@ -2271,6 +2271,21 @@
     "ranking": "排行",
     "rankingIntro": "所选时段内的小组积分。",
     "rankingPeriod": "时段",
-    "rankingHiddenForMembers": "成员看不到排行。"
+    "rankingHiddenForMembers": "成员看不到排行。",
+    "iosNav": {
+      "day": "今天",
+      "tasks": "任务",
+      "rewards": "奖励",
+      "community": "小组",
+      "more": "更多",
+      "glance": "今日概览",
+      "moreTitle": "更多内容",
+      "close": "关闭",
+      "calendar": "日历",
+      "chat": "小组聊天",
+      "goals": "共同目标",
+      "activeRewards": "进行中的奖励",
+      "account": "个人资料与通知"
+    }
   }
 }

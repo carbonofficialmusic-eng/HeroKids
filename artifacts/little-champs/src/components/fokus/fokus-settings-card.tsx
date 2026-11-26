@@ -4,11 +4,10 @@ import { Leaf, Lock, Loader2 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { isNativePlatform } from "@/lib/platform";
-import { FOKUS_TIER } from "@/hooks/use-fokus";
+import { FOKUS_TIER, getFokusPlatform } from "@/hooks/use-fokus";
 
 /**
- * Family-wide Fokus switch. Web only, Family Pro only, default off.
+ * Family-wide Fokus switch. Web and iOS, Family Pro only, default off.
  * No optimistic writes: the switch reflects server state after success.
  */
 export function FokusSettingsCard({ enabled, subscriptionTier, canManage }: { enabled: boolean; subscriptionTier?: string; canManage: boolean }) {
@@ -33,7 +32,7 @@ export function FokusSettingsCard({ enabled, subscriptionTier, canManage }: { en
     },
   });
 
-  if (isNativePlatform()) return null;
+  if (getFokusPlatform() === "unsupported") return null;
 
   // Turning off is always allowed; turning on requires exact Family Pro.
   const disabled = !canManage || mutation.isPending || (!enabled && !isPro);

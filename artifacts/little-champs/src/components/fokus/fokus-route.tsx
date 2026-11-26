@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft } from "lucide-react";
@@ -8,6 +8,15 @@ import { resolveFokusRoute } from "@/lib/fokus-route-contract";
 import { FokusCareFrame } from "./fokus-care-frame";
 import { FokusMemberFrame } from "./fokus-member-frame";
 import { FokusEmbedProvider } from "./fokus-embed";
+
+const readHash = () => typeof window === "undefined" ? "" : window.location.hash;
+const emptyHash = () => "";
+const ignoreHash = () => () => {};
+function subscribeHash(onChange: () => void) {
+  const events = ["hashchange", "popstate", "pushState", "replaceState"];
+  events.forEach((name) => window.addEventListener(name, onChange));
+  return () => events.forEach((name) => window.removeEventListener(name, onChange));
+}
 
 function FokusRedirect({ to }: { to: string }) {
   const [, navigate] = useLocation();
@@ -35,9 +44,11 @@ export function FokusRoute({ children, fokus }: { children: ReactNode; fokus?: R
   const { active, ready, role } = useFokus();
   const [location] = useLocation();
   const search = useSearch();
+  // Wouter's pathname snapshot does not change for notification/hash-only
+  // navigation. Observe the fragment too, so these links use the same contract.
+  const hash = useSyncExternalStore(active ? subscribeHash : ignoreHash, active ? readHash : emptyHash, emptyHash);
   if (!ready) return <AppLoadingScreen />;
   if (!active || !role) return <>{children}</>;
-  const hash = typeof window !== "undefined" ? window.location.hash : "";
   const res = resolveFokusRoute(location, search, role, hash);
   if (res.kind === "redirect") return <FokusRedirect to={res.to} />;
   if (res.kind === "self") return <>{fokus ?? children}</>;

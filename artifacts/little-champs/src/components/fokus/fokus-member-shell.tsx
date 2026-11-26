@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { FokusAvatar } from "./fokus-avatar";
+import { Coins } from "lucide-react";
 import { FokusMemberTabs, type FokusMemberView } from "./fokus-member-nav";
+import { FokusIosMemberTabBar, useFokusIos } from "./fokus-ios";
+import "./fokus-ios.css";
 
 type Props = {
   memberName: string;
@@ -26,6 +29,44 @@ type Props = {
 export function FokusMemberShell({ memberName, memberColor, groupName, points, totalEarned, actions, badges, title, back, children }: Props) {
   const { t, i18n } = useTranslation();
   const date = new Intl.DateTimeFormat(i18n.language, { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  const ios = useFokusIos();
+  if (ios) {
+    return (
+      <div className="fki-shell" data-testid="fokus-member-shell">
+        <header className="fki-top">
+          <span className="fki-brand">Little Champs</span>
+          <div className="fki-top-actions">
+            {actions}
+            <FokusAvatar name={memberName} color={memberColor} size="sm" />
+          </div>
+        </header>
+        <main className="fki-content">
+          <div className="fki-hello">
+            {back}
+            {title
+              ? <h1 data-testid="text-fokus-page-title">{title}</h1>
+              : <h1 data-testid="text-fokus-hello">{t("fokus.hello", { name: memberName })}</h1>}
+            <p data-testid="text-fokus-group">{title ? groupName : `${t("fokus.iosNav.glance")} · ${date}`}</p>
+          </div>
+          {!title && (
+            <section className="fki-points" data-testid="fokus-member-points">
+              <div className="fki-points-main">
+                <Coins className="fki-points-icon" aria-hidden="true" />
+                <span className="fki-points-rule" aria-hidden="true" />
+                <div>
+                  <p className="fki-points-value" data-testid="text-total-points">{points.toLocaleString(i18n.language)}</p>
+                  <p className="fki-points-label">{t("fokus.m.pointsAvailable")}</p>
+                </div>
+              </div>
+              <p className="fki-points-sub" data-testid="text-total-earned">{t("fokus.m.totalEarned", { count: totalEarned, formatted: totalEarned.toLocaleString(i18n.language) })}</p>
+            </section>
+          )}
+          {children}
+        </main>
+        <FokusIosMemberTabBar badges={badges} />
+      </div>
+    );
+  }
   return (
     <div className="fk-mshell" data-testid="fokus-member-shell">
       <aside className="fk-mside" aria-label={t("fokus.memberNav")}>

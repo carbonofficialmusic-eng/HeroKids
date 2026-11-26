@@ -2177,7 +2177,7 @@
     "settingTitle": "Focus view",
     "settingDesc": "A calm layout for residential groups and care settings: petrol tones, light surfaces, clear icons and initials instead of cartoon characters. Tasks, approvals, points and rewards stay unchanged. Collectible cards and skins are hidden, never deleted.",
     "settingProOnly": "Available with Family Pro only.",
-    "settingWebNote": "Applies to every member of this group on the web. The iOS app is unchanged.",
+    "settingWebNote": "Applies to every member of this group on the web and in the iOS app. Switching keeps all your data.",
     "saving": "Saving …",
     "error": "Focus could not be changed. Please try again.",
     "enabledToast": "Focus is on",
@@ -2328,6 +2328,21 @@
     "ranking": "Ranking",
     "rankingIntro": "Group points for the selected period.",
     "rankingPeriod": "Period",
-    "rankingHiddenForMembers": "The ranking is hidden for members."
+    "rankingHiddenForMembers": "The ranking is hidden for members.",
+    "iosNav": {
+      "day": "Today",
+      "tasks": "Tasks",
+      "rewards": "Rewards",
+      "community": "Group",
+      "more": "More",
+      "glance": "Your day at a glance",
+      "moreTitle": "More areas",
+      "close": "Close",
+      "calendar": "Calendar",
+      "chat": "Group chat",
+      "goals": "Shared goals",
+      "activeRewards": "Active rewards",
+      "account": "Profile and notifications"
+    }
   }
 }

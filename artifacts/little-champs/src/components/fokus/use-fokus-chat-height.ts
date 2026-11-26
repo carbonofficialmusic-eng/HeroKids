@@ -10,12 +10,12 @@ export function useFokusChatHeight(enabled: boolean, ready: boolean, keyboardOpe
   useLayoutEffect(() => {
     const card = ref.current;
     if (!enabled || !ready || !card) return;
-    const frame = card.closest(".fk-mshell, .fk-shell");
-    const header = frame?.querySelector(".fk-mhead, .fk-head");
+    const frame = card.closest(".fk-mshell, .fk-shell, .fki-shell");
+    const header = frame?.querySelector(".fk-mhead, .fk-head, .fki-top");
     let scheduled = 0;
     const measure = () => {
       const viewport = window.visualViewport;
-      const nav = frame?.querySelector(".fk-mtabbar");
+      const nav = frame?.querySelector(".fk-mtabbar, .fki-tabbar");
       const navHeight = nav?.getBoundingClientRect().height ?? 0;
       const top = card.getBoundingClientRect().top - (viewport?.offsetTop ?? 0);
       const height = fokusChatHeight(viewport?.height ?? window.innerHeight, top, navHeight);

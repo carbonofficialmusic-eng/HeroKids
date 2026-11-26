@@ -3,7 +3,7 @@ name: Fokus für betreute Einrichtungen
 description: Vom Nutzer gewünschter optionaler Family-Pro-Modus; Produktgrenzen und Schutz vorhandener Funktionen.
 ---
 
-„Fokus“ ist als zusätzlicher Family-Pro-Erscheinungsmodus für Wohngruppen und betreute Einrichtungen gewünscht, wählbar über die Familieneinstellungen und ausdrücklich nicht Teil des Skin-Kartenspiels. Der Nutzer hat die Umsetzung zunächst ausschließlich für Web freigegeben. Die Funktion ist standardmäßig OFF und ausschließlich Family Pro vorbehalten.
+„Fokus“ ist als zusätzlicher Family-Pro-Erscheinungsmodus für Wohngruppen und betreute Einrichtungen gewünscht, wählbar über die Familieneinstellungen und ausdrücklich nicht Teil des Skin-Kartenspiels. Nach der ersten Web-Umsetzung hat der Nutzer die Erweiterung auf die bestehende iOS-App ausdrücklich beauftragt. Die Funktion ist standardmäßig OFF und ausschließlich Family Pro vorbehalten.
 
 Der Modus gilt ausdrücklich auch für Kinderprofile und verlinkte Funktionsansichten, nicht nur für die Betreuungsübersicht. Ein ruhiger Kopfbereich über ansonsten unveränderten Spielkarten erfüllt die Anforderung nicht.
 
@@ -13,15 +13,23 @@ Der Modus gilt ausdrücklich auch für Kinderprofile und verlinkte Funktionsansi
 
 **Why:** Nach der ursprünglichen Planungsanfrage konkretisierte der Nutzer: „ja den plan bitte umsetzen für web erstmal“, „diese funktion gibt es nur im Family Pro abo“, „beim wechseln in das neue Skin und zurück bleiben alle Daten erhalten“ und „Das Skin ist standardmäßig auf OFF gestellt“.
 
-**How to apply:** Nur Browser-Oberflächen aktivieren; native iOS- und TV-Ansichten unverändert lassen. Ruhiges Petrol, helle Flächen, klare Symbole und Initialen statt Comicfiguren verwenden; Betreuung, Mitglieder und Gruppenziele als kontextgerechte Begriffe vorsehen. Figuren und Sammelkarten werden verborgen, nicht gelöscht. Aufgaben, Routinen, Fotobelege, Freigaben, Punkte, Belohnungen, Ziele, Abstimmungen, Termine, Chat und Einkaufslisten bleiben erhalten. Der Designwechsel ist rein darstellerisch und darf keine Daten zurücksetzen. Die gelieferte Studie ist visuelle Orientierung mit Beispieldaten, kein Beleg für zusätzliche Funktionen.
+**How to apply:** Fokus für Web und die bestehende native iOS-App anbieten; Android und TV ohne ausdrücklichen Auftrag unverändert lassen. Ruhiges Petrol, helle Flächen, klare Symbole und Initialen statt Comicfiguren verwenden; Betreuung, Mitglieder und Gruppenziele als kontextgerechte Begriffe vorsehen. Figuren und Sammelkarten werden verborgen, nicht gelöscht. Aufgaben, Routinen, Fotobelege, Freigaben, Punkte, Belohnungen, Ziele, Abstimmungen, Termine, Chat und Einkaufslisten bleiben erhalten. Der Designwechsel ist rein darstellerisch und darf keine Daten zurücksetzen. Die gelieferte Studie ist visuelle Orientierung mit Beispieldaten, kein Beleg für zusätzliche Funktionen.
+
+## Eigenständiges iOS-Design
+
+Die native iOS-App soll Fokus als vollständige eigene Erscheinungswelt erhalten, nicht nur als verkleinerte Webansicht. Auch dort darf keine interne Navigation im aktiven Modus zu Spielseiten führen.
+
+**Why:** Der Nutzer beauftragte: „Jetzt setze den Fokus Mode bitte auch für iOS um. Auch hier als vollständiges eigenes Design, ohne dass man auf Seiten des Spielmodus landet.“ Das mitgelieferte Layout zeigt einen ruhigen Mitgliederstart mit Punktebereich und fünf Zielen: Heute, Aufgaben, Belohnungen, Gruppe, Mehr.
+
+**How to apply:** Beide Rollen, sämtliche Unterseiten und Menüs einbeziehen. Die bestehenden nativen Funktionen, Bezahlschranken und Berechtigungen erhalten. Die iOS-spezifische Gestaltung von Web-Fokus und ausgeschaltetem Spielmodus isolieren; Geräteprüfungen nicht durch Browser-Simulationen als erledigt darstellen.
 
 ## Darstellungsisolation
 
 Neue Fokus-Oberflächen dürfen bestehende Light-Regeln nicht global ändern; die Modusgrenze muss auch gegenüber spezifischen Light-Ausnahmen wirksam bleiben.
 
-**Why:** Fokus nutzt eine helle Darstellung, während ältere Light-Oberflächen absichtlich weiße Überschriften und eigene Farbregeln haben. Ein erfolgreicher Build beweist deshalb weder ausreichenden Kontrast noch die Wirksamkeit des Fokus-Designs.
+**Why:** Fokus nutzt eine helle Darstellung, während ältere Light-Oberflächen absichtlich weiße Überschriften und eigene Farbregeln haben. Neue Elementklassen isolieren nicht automatisch: globale Root-Abstände und an Test-IDs gebundene Spiel-Regeln können auch neue iOS-Flächen verändern. Ein erfolgreicher Build beweist deshalb weder ausreichenden Kontrast noch die Wirksamkeit des Fokus-Designs.
 
-**How to apply:** Bei neuen oder geänderten Fokus-Bereichen die tatsächlich berechneten Farben und feste Navigation auf kleinen Displays prüfen. Korrekturen ausschließlich innerhalb des aktiven Modus vornehmen.
+**How to apply:** Bei neuen oder geänderten Fokus-Bereichen tatsächlich berechnete Schriftgrößen und Farben sowie die Navigationsposition auf kleinen Displays prüfen. Den Platz für die untere Navigation einschließlich Safe Area genau einmal reservieren; der Chat-Eingabebereich muss darüber erreichbar bleiben. Korrekturen ausschließlich innerhalb des aktiven Modus vornehmen.
 
 ## Kinderboard als ruhiger Tagesstart
 

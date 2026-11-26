@@ -2120,7 +2120,7 @@
     "settingTitle": "フォーカス表示",
     "settingDesc": "グループホームや施設向けの落ち着いた表示：ペトロール色、明るい面、わかりやすいアイコン、キャラクターの代わりにイニシャル。タスク・承認・ポイント・ごほうびはそのまま。カードやスキンは非表示になるだけで削除されません。",
     "settingProOnly": "Family Pro でのみ利用できます。",
-    "settingWebNote": "Web 上のこのグループの全メンバーに適用されます。iOS アプリは変わりません。",
+    "settingWebNote": "Web と iOS アプリで、このグループの全メンバーに適用されます。切り替えてもすべてのデータは保持されます。",
     "saving": "保存中…",
     "error": "フォーカスを変更できませんでした。もう一度お試しください。",
     "enabledToast": "フォーカスがオンです",
@@ -2271,6 +2271,21 @@
     "ranking": "ランキング",
     "rankingIntro": "選んだ期間のグループのポイント。",
     "rankingPeriod": "期間",
-    "rankingHiddenForMembers": "メンバーにはランキングが非表示です。"
+    "rankingHiddenForMembers": "メンバーにはランキングが非表示です。",
+    "iosNav": {
+      "day": "今日",
+      "tasks": "タスク",
+      "rewards": "ごほうび",
+      "community": "グループ",
+      "more": "その他",
+      "glance": "今日のまとめ",
+      "moreTitle": "その他の項目",
+      "close": "閉じる",
+      "calendar": "カレンダー",
+      "chat": "グループチャット",
+      "goals": "共通の目標",
+      "activeRewards": "有効なごほうび",
+      "account": "プロフィールと通知"
+    }
   }
 }

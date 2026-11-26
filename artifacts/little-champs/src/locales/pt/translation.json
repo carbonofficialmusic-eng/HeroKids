@@ -2166,7 +2166,7 @@
     "settingTitle": "Vista Foco",
     "settingDesc": "Um visual calmo para casas de acolhimento e instituições: tons petróleo, superfícies claras, símbolos nítidos e iniciais em vez de personagens. Tarefas, aprovações, pontos e recompensas não mudam. Cartas e skins ficam ocultos, nunca apagados.",
     "settingProOnly": "Disponível apenas com Family Pro.",
-    "settingWebNote": "Aplica-se a todos os membros do grupo na web. A app iOS não muda.",
+    "settingWebNote": "Aplica-se a todos os membros do grupo na web e na app iOS. A mudança mantém todos os dados.",
     "saving": "A guardar …",
     "error": "Não foi possível alterar o Foco. Tenta novamente.",
     "enabledToast": "Foco ativado",
@@ -2317,6 +2317,21 @@
     "ranking": "Classificação",
     "rankingIntro": "Pontos do grupo no período escolhido.",
     "rankingPeriod": "Período",
-    "rankingHiddenForMembers": "A classificação está oculta para os membros."
+    "rankingHiddenForMembers": "A classificação está oculta para os membros.",
+    "iosNav": {
+      "day": "Hoje",
+      "tasks": "Tarefas",
+      "rewards": "Recompensas",
+      "community": "Grupo",
+      "more": "Mais",
+      "glance": "O teu dia num relance",
+      "moreTitle": "Mais áreas",
+      "close": "Fechar",
+      "calendar": "Calendário",
+      "chat": "Chat do grupo",
+      "goals": "Metas comuns",
+      "activeRewards": "Recompensas ativas",
+      "account": "Perfil e notificações"
+    }
   }
 }

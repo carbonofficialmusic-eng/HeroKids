@@ -1,0 +1,150 @@
+/* Native iOS Fokus member frame. Every rule is scoped to html.lc-fokus-ios so
+   Web Fokus, non-Fokus Light/Dark, Android and TV stay untouched. */
+html.lc-fokus-ios {
+  --fki-petrol: #1f5a5c;
+  --fki-petrol-deep: #174649;
+  --fki-ink: #142a2c;
+  --fki-muted: #5a7073;
+  --fki-line: #dfe7e5;
+  --fki-paper: #f6f8f6;
+  --fki-card: #fdfefd;
+}
+/* The old member frame reserves 5rem for its own navigation. The native
+   Fokus shell already includes the tab bar, including the home indicator. */
+html.lc-fokus-ios #root { padding-bottom: 0 !important; }
+html.lc-fokus-ios .fki-shell {
+  display: flex; flex-direction: column;
+  min-height: 100dvh;
+  background: var(--fki-paper);
+  color: var(--fki-ink);
+}
+html.lc-fokus-ios .fki-top {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  padding: calc(var(--sat, env(safe-area-inset-top)) + .5rem) max(1rem, env(safe-area-inset-right)) .6rem max(1rem, env(safe-area-inset-left));
+  background: rgba(246, 248, 246, .94);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--fki-line);
+}
+html.lc-fokus-ios .fki-brand { font-size: 1.15rem; font-weight: 800; letter-spacing: -.01em; color: var(--fki-ink); }
+html.lc-fokus-ios .fki-top-actions { display: flex; align-items: center; gap: .4rem; }
+html.lc-fokus-ios .fki-content {
+  flex: 1; width: 100%; max-width: 46rem; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 1rem;
+  padding: 1rem max(1rem, env(safe-area-inset-right)) 1.5rem max(1rem, env(safe-area-inset-left));
+}
+html.lc-fokus-ios .fki-hello h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; margin: 0; }
+html.lc-fokus-ios .fki-hello p { margin: .2rem 0 0; color: var(--fki-muted); font-size: .95rem; }
+
+html.lc-fokus-ios .fki-points {
+  border-radius: 1.1rem; padding: 1.1rem 1.25rem .9rem;
+  background: linear-gradient(160deg, var(--fki-petrol), var(--fki-petrol-deep));
+  color: #f2f7f6;
+  box-shadow: 0 10px 24px -14px rgba(23, 70, 73, .55);
+}
+html.lc-fokus-ios .fki-points-main { display: flex; align-items: center; gap: 1rem; }
+html.lc-fokus-ios .fki-points-icon { width: 2.6rem; height: 2.6rem; stroke-width: 1.5; opacity: .9; flex-shrink: 0; }
+html.lc-fokus-ios .fki-points-rule { align-self: stretch; width: 1px; background: rgba(242, 247, 246, .28); }
+html.lc-fokus-ios .fki-points-value { font-size: 2.4rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; margin: 0; }
+html.lc-fokus-ios .fki-points-label { margin: .2rem 0 0; font-size: .95rem; opacity: .85; }
+html.lc-fokus-ios #root .fki-points-sub {
+  margin: .9rem 0 0; padding-top: .7rem; border-top: 1px solid rgba(242, 247, 246, .22);
+  text-align: center; font-size: .9rem !important; line-height: 1.4 !important;
+  color: #f2f7f6 !important; font-weight: 400; opacity: 1;
+}
+
+/* Existing day/task/reward cards adopt the calm iOS card language */
+html.lc-fokus-ios .fki-shell .fk-day { grid-template-columns: 1fr; gap: 1rem; }
+html.lc-fokus-ios .fki-shell .fk-dcard { background: var(--fki-card); border: 1px solid var(--fki-line); border-radius: 1rem; box-shadow: none; }
+html.lc-fokus-ios .fki-shell .fk-mbtn { min-height: 2.75rem; }
+html.lc-fokus-ios .fki-shell .fk-row { flex-wrap: wrap; }
+html.lc-fokus-ios .fki-shell .fk-row-side { width: 100%; }
+html.lc-fokus-ios .fki-shell .fk-row-side .fk-mbtn { width: 100%; }
+html.lc-fokus-ios .fki-shell .fk-mtabbar,
+html.lc-fokus-ios .fk-mtabbar-global { display: none !important; }
+
+/* Tab bar: sticky at the end of the frame, honors the home indicator */
+html.lc-fokus-ios .fki-tabbar {
+  position: sticky; bottom: 0; z-index: 30;
+  background: rgba(251, 252, 251, .96);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-top: 1px solid var(--fki-line);
+  padding: .3rem max(.4rem, env(safe-area-inset-right)) calc(.25rem + env(safe-area-inset-bottom)) max(.4rem, env(safe-area-inset-left));
+}
+html.lc-fokus-ios .fki-tabbar ul { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 0 auto; padding: 0; max-width: 40rem; }
+html.lc-fokus-ios .fki-tab {
+  position: relative; width: 100%; min-height: 3rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;
+  font-size: .68rem; font-weight: 600; color: var(--fki-muted);
+  background: none; border: 0; -webkit-tap-highlight-color: transparent;
+}
+html.lc-fokus-ios .fki-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.lc-fokus-ios .fki-tab[aria-current="page"] { color: var(--fki-petrol); }
+html.lc-fokus-ios .fki-tab:active { transform: scale(.96); }
+html.lc-fokus-ios .fki-dot { position: absolute; top: .35rem; right: calc(50% - 1rem); width: .45rem; height: .45rem; border-radius: 999px; background: #d9822b; }
+/* Hide the tab bar only while the chat reports a real software keyboard
+   (visualViewport change). Hardware keyboards / iPad keep navigation. */
+html.lc-fokus-ios #root:has(.lc-chat-page.is-keyboard-open) .fki-tabbar { display: none; }
+
+/* Status bar zone: petrol strip under the white system icons (Info.plist uses
+   light content). Decorative only; never intercepts touches. */
+html.lc-fokus-ios body::before {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 70;
+  height: var(--sat, env(safe-area-inset-top, 0px));
+  background: #1f5a5c; pointer-events: none;
+}
+
+/* More sheet */
+html.lc-fokus-ios .fki-sheet-wrap { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
+html.lc-fokus-ios .fki-sheet-scrim { position: absolute; inset: 0; border: 0; background: rgba(20, 42, 44, .32); animation: fki-fade .18s ease-out; }
+html.lc-fokus-ios .fki-sheet {
+  position: relative; width: 100%; max-width: 32rem; max-height: 85dvh; overflow-y: auto;
+  background: var(--fki-paper); border-radius: 1.25rem 1.25rem 0 0;
+  padding: 1rem max(1rem, env(safe-area-inset-right)) calc(1rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  animation: fki-rise .24s cubic-bezier(.2, .8, .2, 1);
+}
+html.lc-fokus-ios .fki-sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
+html.lc-fokus-ios .fki-sheet-head h2 { font-size: 1.2rem; font-weight: 800; margin: 0; }
+html.lc-fokus-ios .fki-icon-btn { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; border: 0; background: #e8eeec; color: var(--fki-ink); }
+html.lc-fokus-ios .fki-more-list { list-style: none; margin: 0; padding: 0; background: var(--fki-card); border: 1px solid var(--fki-line); border-radius: 1rem; overflow: hidden; }
+html.lc-fokus-ios .fki-more-list li + li { border-top: 1px solid var(--fki-line); }
+html.lc-fokus-ios .fki-more-link { display: flex; align-items: center; gap: .8rem; min-height: 3.1rem; padding: 0 1rem; font-weight: 600; color: var(--fki-ink); }
+html.lc-fokus-ios .fki-more-link svg:first-child { color: var(--fki-petrol); }
+html.lc-fokus-ios .fki-count { position: absolute; top: .15rem; right: calc(50% - 1.35rem); min-width: 1.1rem; height: 1.1rem; padding: 0 .3rem; border-radius: 999px; background: #d9822b; color: #fff; font-size: .62rem; font-weight: 800; line-height: 1.1rem; text-align: center; }
+html.lc-fokus-ios .fki-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-bottom: .9rem; }
+html.lc-fokus-ios .fki-quick-btn { display: flex; flex-direction: column; align-items: center; gap: .3rem; min-height: 4.2rem; padding: .6rem .4rem; border-radius: 1rem; border: 0; background: #1f5a5c; color: #f2f7f6; font-size: .8rem; font-weight: 700; text-align: center; }
+html.lc-fokus-ios .fki-quick-btn:active { transform: scale(.97); }
+html.lc-fokus-ios .fki-more-account { margin-top: 1rem; }
+html.lc-fokus-ios .fki-more-account p { font-size: .8rem; font-weight: 700; color: var(--fki-muted); margin: 0 0 .4rem .25rem; text-transform: uppercase; letter-spacing: .04em; }
+html.lc-fokus-ios .fki-more-actions { display: flex; gap: .5rem; padding: .6rem 1rem; background: var(--fki-card); border: 1px solid var(--fki-line); border-radius: 1rem; }
+@keyframes fki-rise { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes fki-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Small iPhones */
+@media (max-width: 375px) {
+  html.lc-fokus-ios .fki-hello h1 { font-size: 1.5rem; }
+  html.lc-fokus-ios .fki-points-value { font-size: 2rem; }
+  html.lc-fokus-ios .fki-tab { font-size: .62rem; }
+}
+/* Landscape phones: compact header, points panel inline */
+@media (orientation: landscape) and (max-height: 600px) {
+  html.lc-fokus-ios .fki-top { padding-top: calc(var(--sat, env(safe-area-inset-top, 0px)) + .3rem); padding-bottom: .3rem; }
+  html.lc-fokus-ios .fki-content { max-width: 60rem; }
+  html.lc-fokus-ios .fki-points { padding: .7rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  html.lc-fokus-ios .fki-points-sub { margin: 0; padding: 0; border: 0; }
+  html.lc-fokus-ios .fki-tab { min-height: 2.4rem; flex-direction: row; gap: .35rem; }
+}
+/* iPad: wider canvas, two-column day */
+@media (min-width: 768px) and (min-height: 601px) {
+  html.lc-fokus-ios .fki-content { max-width: 60rem; padding-top: 1.5rem; }
+  html.lc-fokus-ios .fki-shell .fk-day { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  html.lc-fokus-ios .fki-tab { font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.lc-fokus-ios .fki-sheet, html.lc-fokus-ios .fki-sheet-scrim { animation: none; }
+}
+
+/* Care content inside the iOS frame: single column, no web sidebar */
+html.lc-fokus-ios .fki-care .fk-sidebar { display: none; }
+html.lc-fokus-ios .fki-care .fki-content { max-width: 60rem; }
+html.lc-fokus-ios .fki-care .fk-head { display: none; }

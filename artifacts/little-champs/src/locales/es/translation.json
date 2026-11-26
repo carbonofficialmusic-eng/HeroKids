@@ -2120,7 +2120,7 @@
     "settingTitle": "Vista Enfoque",
     "settingDesc": "Un diseño tranquilo para hogares y centros de acogida: tonos petróleo, superficies claras, símbolos nítidos e iniciales en lugar de personajes. Tareas, aprobaciones, puntos y recompensas no cambian. Cartas y skins se ocultan, nunca se borran.",
     "settingProOnly": "Solo disponible con Family Pro.",
-    "settingWebNote": "Se aplica a todos los miembros del grupo en la web. La app de iOS no cambia.",
+    "settingWebNote": "Se aplica a todos los miembros del grupo en la web y en la app de iOS. Al cambiar se conservan todos los datos.",
     "saving": "Guardando …",
     "error": "No se pudo cambiar Enfoque. Inténtalo de nuevo.",
     "enabledToast": "Enfoque activado",
@@ -2271,6 +2271,21 @@
     "ranking": "Clasificación",
     "rankingIntro": "Puntos del grupo en el periodo elegido.",
     "rankingPeriod": "Periodo",
-    "rankingHiddenForMembers": "La clasificación está oculta para los miembros."
+    "rankingHiddenForMembers": "La clasificación está oculta para los miembros.",
+    "iosNav": {
+      "day": "Hoy",
+      "tasks": "Tareas",
+      "rewards": "Premios",
+      "community": "Grupo",
+      "more": "Más",
+      "glance": "Tu día de un vistazo",
+      "moreTitle": "Más áreas",
+      "close": "Cerrar",
+      "calendar": "Calendario",
+      "chat": "Chat del grupo",
+      "goals": "Metas comunes",
+      "activeRewards": "Premios activos",
+      "account": "Perfil y avisos"
+    }
   }
 }

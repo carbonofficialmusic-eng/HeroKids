@@ -64,9 +64,11 @@ export function FokusMemberTabs({ layout, badges }: { layout: "sidebar" | "tabba
  */
 export function FokusMemberNav() {
   const { t } = useTranslation();
-  const { active, role } = useFokus();
+  const { active, role, ios } = useFokus();
   const [location] = useLocation();
   if (!active || role !== "child" || location === "/kid-dashboard") return null;
+  // Native iOS: framed member pages already render the shell's five-tab bar.
+  if (ios) return null;
   return (
     <nav className="fk-mtabbar fk-mtabbar-global" aria-label={t("fokus.memberNav")} data-testid="nav-fokus-member">
       <FokusMemberTabs layout="tabbar" />

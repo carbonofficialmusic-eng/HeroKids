@@ -2120,7 +2120,7 @@
     "settingTitle": "Vue Focus",
     "settingDesc": "Une présentation calme pour les foyers et structures d'accueil : tons pétrole, surfaces claires, symboles nets et initiales au lieu de personnages. Tâches, validations, points et récompenses restent inchangés. Cartes et skins sont masqués, jamais supprimés.",
     "settingProOnly": "Disponible uniquement avec Family Pro.",
-    "settingWebNote": "S'applique à tous les membres du groupe sur le web. L'app iOS reste inchangée.",
+    "settingWebNote": "S'applique à tous les membres du groupe sur le web et dans l'app iOS. Le changement conserve toutes vos données.",
     "saving": "Enregistrement …",
     "error": "Impossible de modifier Focus. Veuillez réessayer.",
     "enabledToast": "Focus activé",
@@ -2271,6 +2271,21 @@
     "ranking": "Classement",
     "rankingIntro": "Points du groupe sur la période choisie.",
     "rankingPeriod": "Période",
-    "rankingHiddenForMembers": "Le classement est masqué pour les membres."
+    "rankingHiddenForMembers": "Le classement est masqué pour les membres.",
+    "iosNav": {
+      "day": "Aujourd’hui",
+      "tasks": "Tâches",
+      "rewards": "Récompenses",
+      "community": "Groupe",
+      "more": "Plus",
+      "glance": "Ta journée en bref",
+      "moreTitle": "Autres espaces",
+      "close": "Fermer",
+      "calendar": "Calendrier",
+      "chat": "Discussion du groupe",
+      "goals": "Objectifs communs",
+      "activeRewards": "Récompenses actives",
+      "account": "Profil et notifications"
+    }
   }
 }

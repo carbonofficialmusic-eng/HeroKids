@@ -2151,7 +2151,7 @@
     "settingTitle": "Fokusvy",
     "settingDesc": "En lugn layout för boenden och verksamheter: petroltoner, ljusa ytor, tydliga symboler och initialer i stället för seriefigurer. Uppgifter, godkännanden, poäng och belöningar är oförändrade. Samlarkort och skins döljs men raderas aldrig.",
     "settingProOnly": "Endast tillgängligt med Family Pro.",
-    "settingWebNote": "Gäller alla medlemmar i gruppen på webben. iOS-appen påverkas inte.",
+    "settingWebNote": "Gäller alla medlemmar i gruppen på webben och i iOS-appen. Alla data behålls när du byter.",
     "saving": "Sparar …",
     "error": "Fokus kunde inte ändras. Försök igen.",
     "enabledToast": "Fokus är på",
@@ -2302,6 +2302,21 @@
     "ranking": "Topplista",
     "rankingIntro": "Gruppens poäng för vald period.",
     "rankingPeriod": "Period",
-    "rankingHiddenForMembers": "Topplistan är dold för medlemmar."
+    "rankingHiddenForMembers": "Topplistan är dold för medlemmar.",
+    "iosNav": {
+      "day": "Idag",
+      "tasks": "Uppgifter",
+      "rewards": "Belöningar",
+      "community": "Grupp",
+      "more": "Mer",
+      "glance": "Din dag i korthet",
+      "moreTitle": "Fler delar",
+      "close": "Stäng",
+      "calendar": "Kalender",
+      "chat": "Gruppchatt",
+      "goals": "Gemensamma mål",
+      "activeRewards": "Aktiva belöningar",
+      "account": "Profil och aviseringar"
+    }
   }
 }

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { FOKUS_CARE_NAV_TARGETS, FOKUS_FRAMED_PAGES, resolveFokusRoute, type FokusRole } from "../lib/fokus-route-contract";
@@ -29,7 +29,10 @@ vi.mock("../components/fokus/fokus-member-frame", () => ({
 import { FokusRoute } from "../components/fokus/fokus-route";
 import { LegacyChrome } from "../components/fokus/fokus-embed";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  window.history.replaceState({}, "", "/");
+});
 
 const GAME = ["/rewards", "/kid-dashboard-old", "/skins", "/skins-gallery", "/ios-test"];
 const ROLES: FokusRole[] = ["parent", "child"];
@@ -122,6 +125,23 @@ function renderAt(path: string, ui: React.ReactNode) {
 const Page = () => <div><LegacyChrome><a href="/">legacy back</a></LegacyChrome><p>page body</p></div>;
 
 describe("FokusRoute boundary", () => {
+  it.each(["hashchange", "pushState"] as const)("normalizes in-page task fragments after %s without a reload", async (event) => {
+    Object.assign(fokusState, { active: true, ready: true, role: "child" });
+    window.history.replaceState({}, "", "/kid-dashboard");
+    render(<Router><FokusRoute fokus={<p>fokus view</p>}><Page /></FokusRoute></Router>);
+    act(() => {
+      if (event === "hashchange") {
+        window.location.hash = "#task-native-abc";
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      } else {
+        window.history.pushState({}, "", "/kid-dashboard#task-native-abc");
+      }
+    });
+    await waitFor(() => expect(window.location.pathname).toBe("/tasks"));
+    expect(window.location.hash).toBe("#task-native-abc");
+    expect(screen.getByText("fokus view")).toBeTruthy();
+    expect(screen.queryByText("legacy back")).toBeNull();
+  });
   it("Fokus off / native renders the original page unchanged", () => {
     Object.assign(fokusState, { active: false, ready: true, role: null });
     renderAt("/rewards", <FokusRoute fokus={<p>fokus</p>}><Page /></FokusRoute>);

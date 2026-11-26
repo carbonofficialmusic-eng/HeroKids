@@ -2180,7 +2180,7 @@
     "settingTitle": "Fokus-Ansicht",
     "settingDesc": "Ruhige Gestaltung für Wohngruppen und Einrichtungen: Petrol, helle Flächen, klare Symbole und Initialen statt Comicfiguren. Aufgaben, Freigaben, Punkte und Belohnungen bleiben unverändert. Sammelkarten und Skins werden ausgeblendet, aber nicht gelöscht.",
     "settingProOnly": "Nur mit Family Pro verfügbar.",
-    "settingWebNote": "Gilt für alle Mitglieder dieser Gruppe im Web. Die iOS-App bleibt unverändert.",
+    "settingWebNote": "Gilt für alle Mitglieder dieser Gruppe im Web und in der iOS-App. Beim Wechsel bleiben alle Daten erhalten.",
     "saving": "Wird gespeichert …",
     "error": "Fokus konnte nicht geändert werden. Bitte erneut versuchen.",
     "enabledToast": "Fokus ist aktiv",
@@ -2331,6 +2331,21 @@
     "ranking": "Rangliste",
     "rankingIntro": "Punkte der Gruppe im gewählten Zeitraum.",
     "rankingPeriod": "Zeitraum",
-    "rankingHiddenForMembers": "Für Mitglieder ist die Rangliste ausgeblendet."
+    "rankingHiddenForMembers": "Für Mitglieder ist die Rangliste ausgeblendet.",
+    "iosNav": {
+      "day": "Heute",
+      "tasks": "Aufgaben",
+      "rewards": "Belohnungen",
+      "community": "Gruppe",
+      "more": "Mehr",
+      "glance": "Dein Tag im Blick",
+      "moreTitle": "Weitere Bereiche",
+      "close": "Schließen",
+      "calendar": "Termine",
+      "chat": "Gruppenchat",
+      "goals": "Gemeinsame Ziele",
+      "activeRewards": "Aktive Belohnungen",
+      "account": "Profil und Benachrichtigungen"
+    }
   }
 }

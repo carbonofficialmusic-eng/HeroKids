@@ -13,6 +13,8 @@ import { SwitchMemberDialog } from "@/components/switch-member-dialog";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { FokusCareSidebar } from "./fokus-care-sidebar";
+import { FokusIosCareTabBar, IOS_CARE_ACTION_ICONS, useFokusIos } from "./fokus-ios";
+import "./fokus-ios.css";
 import { FokusAvatar } from "./fokus-avatar";
 import { useFokusDeepLink } from "./use-fokus-deep-link";
 import { useFokusTaskActions } from "./use-fokus-task-actions";
@@ -89,12 +91,27 @@ export function FokusCareFrame({ title, subtitle, back, actions: headerActions, 
   useFokusDeepLink(!!member, { "send-points": openSendPoints, "add-reward": openAddReward, "add-task": openNewTask });
 
   const sw = useFokusMemberSwitch();
+  const ios = useFokusIos();
 
 
   if (!member) return null;
   const isRealParent = realMember?.role === "parent";
   const nameById = new Map(members.map((m) => [m.id, m.displayName]));
   const pts = parseInt(amount, 10);
+  const approvals = pendingTasksQuery.data?.count ?? 0;
+  const headerTools = (
+    <>
+      <NotificationBell familyLanguage={family?.language ?? "en"} memberRole="parent" />
+      <ProfileMenu
+        member={member}
+        isParent
+        isRealParent={isRealParent}
+        familyMemberCount={members.length}
+        onEditProfile={() => navigate("/settings")}
+        onSwitchMember={() => sw.setOpen(true)}
+      />
+    </>
+  );
   const pointsValid = recipients.length > 0 && !!pts && pts >= 1 && pts <= 1000;
 
   const ctx: CareContext = {
@@ -122,31 +139,51 @@ export function FokusCareFrame({ title, subtitle, back, actions: headerActions, 
 
   return (
     <Ctx.Provider value={ctx}>
-      <div className="fk-shell" data-testid={testId}>
-        <FokusCareSidebar approvals={pendingTasksQuery.data?.count ?? 0} memberName={member.displayName} memberColor={member.color} />
-        <main className="fk-main" id="main-content">
-          <header className="fk-head">
-            <div className="min-w-0">
-              {back}
-              <h1 className="fk-h1" data-testid="text-fokus-family">{title ?? family?.familyName ?? member.familyName}</h1>
-              {subtitle !== "" && <p className="fk-sub">{subtitle ?? new Intl.DateTimeFormat(i18n.language, { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p>}
-            </div>
-            <div className="flex items-center gap-2">
+      {ios ? (
+        <div className="fki-shell fki-care" data-testid={testId}>
+          <header className="fki-top">
+            <span className="fki-brand">Little Champs</span>
+            <div className="fki-top-actions">
               {headerActions}
-              <NotificationBell familyLanguage={family?.language ?? "en"} memberRole="parent" />
-              <ProfileMenu
-                member={member}
-                isParent
-                isRealParent={isRealParent}
-                familyMemberCount={members.length}
-                onEditProfile={() => navigate("/settings")}
-                onSwitchMember={() => sw.setOpen(true)}
-              />
+              {headerTools}
             </div>
           </header>
-          {children}
-        </main>
-      </div>
+          <main className="fki-content" id="main-content">
+            <div className="fki-hello">
+              {back}
+              <h1 data-testid="text-fokus-family">{title ?? family?.familyName ?? member.familyName}</h1>
+              {subtitle !== "" && <p>{subtitle ?? new Intl.DateTimeFormat(i18n.language, { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p>}
+            </div>
+            {children}
+          </main>
+          <FokusIosCareTabBar
+            approvals={approvals}
+            actions={[
+              { id: "new-task", icon: IOS_CARE_ACTION_ICONS.newTask, label: t("fokus.addTask"), run: openNewTask },
+              { id: "send-points", icon: IOS_CARE_ACTION_ICONS.sendPoints, label: t("fokus.sendPoints"), run: openSendPoints },
+              { id: "add-reward", icon: IOS_CARE_ACTION_ICONS.addReward, label: t("fokus.addReward"), run: openAddReward },
+            ]}
+          />
+        </div>
+      ) : (
+        <div className="fk-shell" data-testid={testId}>
+          <FokusCareSidebar approvals={approvals} memberName={member.displayName} memberColor={member.color} />
+          <main className="fk-main" id="main-content">
+            <header className="fk-head">
+              <div className="min-w-0">
+                {back}
+                <h1 className="fk-h1" data-testid="text-fokus-family">{title ?? family?.familyName ?? member.familyName}</h1>
+                {subtitle !== "" && <p className="fk-sub">{subtitle ?? new Intl.DateTimeFormat(i18n.language, { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p>}
+              </div>
+              <div className="flex items-center gap-2">
+                {headerActions}
+                {headerTools}
+              </div>
+            </header>
+            {children}
+          </main>
+        </div>
+      )}
 
       <TaskDialog
         open={taskDialogOpen}

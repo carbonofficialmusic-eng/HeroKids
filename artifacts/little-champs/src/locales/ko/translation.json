@@ -2163,7 +2163,7 @@
     "settingTitle": "포커스 보기",
     "settingDesc": "그룹홈과 돌봄 시설을 위한 차분한 화면: 페트롤 색상, 밝은 면, 명확한 아이콘, 캐릭터 대신 이니셜. 할 일, 승인, 포인트, 보상은 그대로입니다. 카드와 스킨은 숨겨질 뿐 삭제되지 않습니다.",
     "settingProOnly": "Family Pro에서만 사용할 수 있습니다.",
-    "settingWebNote": "웹에서 이 그룹의 모든 구성원에게 적용됩니다. iOS 앱은 바뀌지 않습니다.",
+    "settingWebNote": "웹과 iOS 앱에서 이 그룹의 모든 구성원에게 적용됩니다. 전환해도 모든 데이터는 유지됩니다.",
     "saving": "저장 중…",
     "error": "포커스를 변경하지 못했습니다. 다시 시도하세요.",
     "enabledToast": "포커스 켜짐",
@@ -2314,6 +2314,21 @@
     "ranking": "순위",
     "rankingIntro": "선택한 기간의 그룹 포인트.",
     "rankingPeriod": "기간",
-    "rankingHiddenForMembers": "멤버에게는 순위가 숨겨져 있습니다."
+    "rankingHiddenForMembers": "멤버에게는 순위가 숨겨져 있습니다.",
+    "iosNav": {
+      "day": "오늘",
+      "tasks": "할 일",
+      "rewards": "보상",
+      "community": "그룹",
+      "more": "더보기",
+      "glance": "오늘 한눈에 보기",
+      "moreTitle": "더 많은 영역",
+      "close": "닫기",
+      "calendar": "캘린더",
+      "chat": "그룹 채팅",
+      "goals": "공동 목표",
+      "activeRewards": "활성 보상",
+      "account": "프로필 및 알림"
+    }
   }
 }
