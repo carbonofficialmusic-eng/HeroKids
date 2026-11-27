@@ -3552,7 +3552,6 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
             {t("fokus.m.chat")}{unreadChatData && unreadChatData.count > 0 ? ` (${unreadChatData.count})` : ""}
           </Link>
           <Link href="/family-goals" className="fk-mbtn fk-mbtn-ghost" data-testid="link-fokus-view-goals">{t("fokus.m.goals")}</Link>
-          <Link href="/calendar" className="fk-mbtn fk-mbtn-ghost" data-testid="link-fokus-view-calendar">{t("fokus.m.calendar")}</Link>
         </>)}
       </div>
     </div>
