@@ -41,4 +41,12 @@ describe("Fokus parent overview", () => {
     expect(screen.getByTestId("link-fokus-approvals-page")).toBeTruthy();
     expect(screen.getByTestId("pinboard-content")).toBeTruthy();
   });
+  it("places appointments before tasks and keeps goals below tasks", () => {
+    const location = memoryLocation({ path: "/dashboard" });
+    render(<Router hook={location.hook}><FokusCareOverview /></Router>);
+    const titles = screen.getAllByRole("heading").map(heading => heading.textContent);
+    expect(titles.indexOf("fokus.nextAppointments")).toBeLessThan(titles.indexOf("fokus.tasksToday"));
+    expect(titles.indexOf("fokus.tasksToday")).toBeLessThan(titles.indexOf("fokus.goalsAndPolls"));
+    expect(screen.getAllByTestId("link-fokus-calendar")).toHaveLength(1);
+  });
 });

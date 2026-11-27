@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTextInputEvents } from "@/hooks/use-text-input-events";
 import { useTranslation } from "react-i18next";
 import { Crown, Gift, Info, Loader2 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
@@ -33,6 +34,7 @@ export function LegacyFinaleSettings() {
   const update = useUpdateLegacyFinale();
   const [enabled, setEnabled] = useState(false);
   const [prize, setPrize] = useState("");
+  const prizeInputEvents = useTextInputEvents<HTMLTextAreaElement>(event => setPrize(event.currentTarget.value));
   const [conflict, setConflict] = useState<string[] | null>(null);
   const initialized = useRef(false);
 
@@ -122,7 +124,7 @@ export function LegacyFinaleSettings() {
                   maxLength={LEGACY_PRIZE_MAX}
                   disabled={!canManage}
                   value={prize}
-                  onChange={(e) => setPrize(e.target.value)}
+                  {...prizeInputEvents}
                   placeholder={t("legacyFinale.prizePlaceholder")}
                   className="mt-1.5 w-full rounded-md border border-input bg-background/60 px-3 py-2 text-sm resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   data-testid="input-legacy-finale-prize"

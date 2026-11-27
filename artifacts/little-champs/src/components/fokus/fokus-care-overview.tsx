@@ -76,6 +76,25 @@ function FokusCareOverviewBody() {
           ))}
         </div>
 
+        <section className="fk-card" aria-labelledby="fk-appt-title">
+          <h2 id="fk-appt-title" className="fk-h2">{t("fokus.nextAppointments")}</h2>
+          {upcoming.length ? (
+            <ul className="fk-appts">
+              {upcoming.map((a) => (
+                <li key={a.id}>
+                  <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                  <span className="fk-appt-time">
+                    {new Intl.DateTimeFormat(i18n.language, { day: "numeric", month: "short" }).format(new Date(`${String(a.dueDate).slice(0, 10)}T12:00:00`))}
+                    {a.dueTime ? ` · ${a.dueTime}` : ""}
+                  </span>
+                  <span className="truncate">{a.title}</span>
+                </li>
+              ))}
+            </ul>
+          ) : <p className="fk-empty">{t("fokus.noAppointments")}</p>}
+          <Link href="/calendar" className="fk-link" data-testid="link-fokus-calendar">{t("fokus.allAppointments")}</Link>
+        </section>
+
         <section className="fk-card" aria-labelledby="fk-tasks-title">
           <div className="fk-card-head">
             <h2 id="fk-tasks-title" className="fk-h2">{t("fokus.tasksToday")}</h2>
@@ -118,7 +137,6 @@ function FokusCareOverviewBody() {
           <Link href="/tasks" className="fk-link mt-3 inline-block" data-testid="link-fokus-manage-tasks">{t("fokus.manageTasks")}</Link>
         </section>
 
-        <div className="fk-grid-2">
           <section className="fk-card" aria-labelledby="fk-goal-title">
             <h2 id="fk-goal-title" className="fk-h2">{t("fokus.goalsAndPolls")}</h2>
             {goal ? (
@@ -135,26 +153,6 @@ function FokusCareOverviewBody() {
             ) : <p className="fk-empty">{t("fokus.noGoal")}</p>}
             <Link href="/family-goals" className="fk-link" data-testid="link-fokus-goals">{t("fokus.viewGoals")}</Link>
           </section>
-
-          <section className="fk-card" aria-labelledby="fk-appt-title">
-            <h2 id="fk-appt-title" className="fk-h2">{t("fokus.nextAppointments")}</h2>
-            {upcoming.length ? (
-              <ul className="fk-appts">
-                {upcoming.map((a) => (
-                  <li key={a.id}>
-                    <CalendarDays className="h-4 w-4" aria-hidden="true" />
-                    <span className="fk-appt-time">
-                      {new Intl.DateTimeFormat(i18n.language, { day: "numeric", month: "short" }).format(new Date(`${String(a.dueDate).slice(0, 10)}T12:00:00`))}
-                      {a.dueTime ? ` · ${a.dueTime}` : ""}
-                    </span>
-                    <span className="truncate">{a.title}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : <p className="fk-empty">{t("fokus.noAppointments")}</p>}
-            <Link href="/calendar" className="fk-link" data-testid="link-fokus-calendar">{t("fokus.allAppointments")}</Link>
-          </section>
-        </div>
 
         <Link href="/approvals" className="fk-pinbar" data-testid="link-fokus-approvals-page">
           <CheckCircle2 className="h-4 w-4" aria-hidden="true" />

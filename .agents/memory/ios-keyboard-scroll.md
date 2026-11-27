@@ -27,3 +27,11 @@ To scroll a focused input above the iOS keyboard inside a scrollable dialog:
 The user confirmed the combined behavior works in Replit's iOS browser: keyboard height changes do not remount the dashboard, large pre-input content collapses during focus, and the inner form scrolls the active field into view.
 
 **How to apply:** Any dialog with inputs that get covered by the keyboard on iOS. Keep actions in a normal three-row grid, and hide the footer during text focus when the keyboard leaves too little usable height.
+
+## Native Wortvorschläge prüfen
+
+Das Einfügen eines vorgeschlagenen nächsten Wortes und das Ersetzen eines bereits begonnenen Wortes sind getrennte Prüffälle. Ein erfolgreicher Test mit simulierten `input`-Ereignissen beweist nicht, dass das Antippen der iOS-Vorschlagsleiste funktioniert.
+
+**Why:** Der Nutzer meldete das Problem sowohl in der Replit-iPhone-Vorschau als auch in Little Champs: Vorschläge ohne begonnenes Wort funktionieren, ab dem ersten Buchstaben nicht mehr. Die native Auswahl ist bislang nicht am echten Gerät verifiziert.
+
+**How to apply:** Beide Fälle auf einem echten iPhone unterscheiden. Browser und React nur das vom System gelieferte Ersetzungsergebnis übernehmen lassen; Wortgrenzen oder Cursorposition nicht selbst erraten. Ohne Geräteprüfung keine bestätigte Behebung der nativen Auswahl behaupten.

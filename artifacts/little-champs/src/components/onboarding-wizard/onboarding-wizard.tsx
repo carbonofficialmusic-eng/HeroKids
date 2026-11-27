@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTextInputEvents } from "@/hooks/use-text-input-events";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, ArrowRight, Check, Copy, Footprints, Loader2, QrCode, ShieldCheck, Smartphone, Trophy, UserPlus, Users, X } from "lucide-react";
@@ -41,6 +42,7 @@ export function OnboardingWizard({ open, step, family, decisionPending, onStepCh
   const [copied, setCopied] = useState(false);
   const [choice, setChoice] = useState<"with" | "without" | null>(null);
   const [prize, setPrize] = useState("");
+  const prizeInputEvents = useTextInputEvents<HTMLTextAreaElement>(event => setPrize(event.currentTarget.value));
   const [conflictNames, setConflictNames] = useState<string[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const update = useUpdateLegacyFinale();
@@ -246,7 +248,7 @@ export function OnboardingWizard({ open, step, family, decisionPending, onStepCh
                       <div className="mt-4 text-left lc-wiz-reveal">
                         <label htmlFor="wizard-prize" className="text-sm font-bold lc-wiz-gold">{t("legacyFinale.prizeLabel")}</label>
                         <textarea id="wizard-prize" className="lc-finale-textarea mt-1.5" rows={2} maxLength={LEGACY_PRIZE_MAX}
-                          value={prize} placeholder={t("legacyFinale.prizePlaceholder")} onChange={(e) => setPrize(e.target.value)}
+                          value={prize} placeholder={t("legacyFinale.prizePlaceholder")} {...prizeInputEvents}
                           data-testid="input-wizard-prize" />
                         <div className="text-right text-xs lc-wiz-muted">{prize.length}/{LEGACY_PRIZE_MAX}</div>
                       </div>
