@@ -71,7 +71,13 @@ Eltern- und Kinderboard sollen dieselben vier Hauptbereiche **„Mein Tag“, �
 
 **Why:** Der Nutzer hat ausdrücklich die Vereinheitlichung einschließlich der Inhalte freigegeben; allein gleiche Menübezeichnungen reichen nicht.
 
-**How to apply:** Den Tagesaufbau mit Terminen, Aufgaben und zuletzt Pinnwand teilen. Freigaben, Anlegen/Bearbeiten/Löschen, Punktevergabe und Belohnungsverwaltung für Eltern erhalten, ohne Kinderrechte zu erweitern. Auf mobilem Web vier untere Navigationseinträge statt einer horizontal scrollenden Elternnavigation verwenden; nativ dieselben vier Hauptbereiche wie beim Kinderboard und das vorhandene zusätzliche Mehr-Menü beibehalten.
+**How to apply:** Den Tagesaufbau mit Terminen, Aufgaben und zuletzt Pinnwand teilen. Freigaben, Anlegen/Bearbeiten/Löschen, Punktevergabe und Belohnungsverwaltung für Eltern erhalten, ohne Kinderrechte zu erweitern. Auf mobilem Web vier untere Navigationseinträge statt einer horizontal scrollenden Elternnavigation verwenden; nativ dieselben vier Hauptbereiche wie beim Kinderboard verwenden, ergänzt um den direkten Chat-Tab statt Mehr.
+
+Im iOS-Fokus-Modus ersetzt bei Eltern und Kindern ein direkter Chat-Tab das bisherige Mehr-Menü. Der Chat bleibt zusätzlich unter Gemeinschaft erreichbar.
+
+**Why:** Nach Prüfung der doppelten Zugänge hat der Nutzer ausdrücklich entschieden: „Statt more platzieren wir dort einfach den Chat.“
+
+**How to apply:** Den fünften Tab direkt zum Chat führen; kein zusätzliches Mehr-Menü wieder einführen. Die übrigen Funktionen bleiben in ihren vorhandenen Hauptbereichen beziehungsweise Profil- und Einstellungsmenüs erreichbar.
 
 Die Erstellaktion heißt wie gewohnt **„+ Belohnung“** und ist grün, auch auf „Mein Tag“; nicht ausgeschrieben „Belohnung erstellen“ und nicht mit Geschenk-Symbol. „Punkte senden“ steht nicht auf „Mein Tag“. Auf der Belohnungsseite stehen „+ Belohnung“ und „Punkte senden“ nebeneinander unter der Überschrift.
 

@@ -14,7 +14,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { FokusCareSidebar } from "./fokus-care-sidebar";
 import { FokusCareMobileNav } from "./fokus-care-mobile-nav";
-import { FokusIosCareTabBar, IOS_CARE_ACTION_ICONS, useFokusIos } from "./fokus-ios";
+import { FokusIosCareTabBar, useFokusIos } from "./fokus-ios";
 import "./fokus-ios.css";
 import { FokusAvatar } from "./fokus-avatar";
 import { useFokusDeepLink } from "./use-fokus-deep-link";
@@ -157,14 +157,7 @@ export function FokusCareFrame({ title, subtitle, back, actions: headerActions, 
             </div>
             {children}
           </main>
-          <FokusIosCareTabBar
-            approvals={approvals}
-            actions={[
-              { id: "new-task", icon: IOS_CARE_ACTION_ICONS.newTask, label: t("fokus.addTask"), run: openNewTask },
-              { id: "send-points", icon: IOS_CARE_ACTION_ICONS.sendPoints, label: t("fokus.sendPoints"), run: openSendPoints },
-              { id: "add-reward", icon: IOS_CARE_ACTION_ICONS.addReward, label: t("fokus.addReward"), run: openAddReward },
-            ]}
-          />
+          <FokusIosCareTabBar approvals={approvals} />
         </div>
       ) : (
         <div className="fk-shell" data-testid={testId}>

@@ -1,8 +1,7 @@
 // @vitest-environment jsdom
 import { readFileSync } from "node:fs";
 import { URL as NodeURL } from "node:url";
-import { Plus } from "lucide-react";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { Router } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -13,8 +12,8 @@ vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (k: string) => k, 
 
 import { FokusMemberShell } from "../components/fokus/fokus-member-shell";
 import { FokusMemberNav } from "../components/fokus/fokus-member-nav";
-import { FokusIosCareTabBar, IOS_CARE_MORE, IOS_CARE_TABS, IOS_MEMBER_MORE } from "../components/fokus/fokus-ios";
-import { FOKUS_CARE_NAV_TARGETS, resolveFokusRoute } from "../lib/fokus-route-contract";
+import { FokusIosCareTabBar } from "../components/fokus/fokus-ios";
+import { resolveFokusRoute } from "../lib/fokus-route-contract";
 
 afterEach(() => cleanup());
 const renderAt = (path: string, ui: React.ReactNode) => {
@@ -36,10 +35,10 @@ describe("iOS member frame", () => {
     expect(screen.queryByTestId("nav-fokus-member")).toBeNull();
     expect(screen.queryByTestId("nav-fokus-member-board")).toBeNull();
     expect(screen.getByTestId("link-fokus-ios-day").getAttribute("aria-current")).toBe("page");
-    for (const k of ["day", "tasks", "rewards", "community", "more"]) expect(screen.getByText(`fokus.iosNav.${k}`)).toBeTruthy();
+    for (const k of ["day", "tasks", "rewards", "community"]) expect(screen.getByText(`fokus.iosNav.${k}`)).toBeTruthy();
     expect(screen.getByTestId("text-total-points").textContent).toBe("12");
-    fireEvent.click(screen.getByTestId("button-fokus-ios-more"));
-    expect(screen.getByTestId("sheet-fokus-ios-more")).toBeTruthy();
+    expect(screen.getByTestId("link-fokus-ios-chat").getAttribute("href")).toBe("/chat");
+    expect(screen.queryByTestId("button-fokus-ios-more")).toBeNull();
     expect(screen.getAllByTestId("real-action")).toHaveLength(1);
   });
   it("subpages hide the points panel and show the title", () => {
@@ -48,26 +47,13 @@ describe("iOS member frame", () => {
     expect(screen.queryByTestId("fokus-member-points")).toBeNull();
     expect(screen.getByTestId("link-fokus-ios-rewards").getAttribute("aria-current")).toBe("page");
   });
-  it("provides a modal More sheet that closes with Escape and returns focus", async () => {
+  it("opens Chat directly and highlights only its tab", () => {
     renderAt("/kid-dashboard", shell());
-    const trigger = screen.getByTestId("button-fokus-ios-more");
-    trigger.focus();
-    fireEvent.click(trigger);
-    expect(screen.getByRole("dialog").getAttribute("aria-modal")).toBe("true");
-    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
-    await waitFor(() => expect(screen.queryByTestId("sheet-fokus-ios-more")).toBeNull());
-    await waitFor(() => expect(document.activeElement).toBe(trigger));
-  });
-  it("member More targets stay framed for children", () => {
-    for (const { href } of IOS_MEMBER_MORE) expect(resolveFokusRoute(href, "", "child").kind).toBe("frame");
-  });
-  it("omits duplicate poll and appointment entries from the member More menu", () => {
-    renderAt("/kid-dashboard", shell());
-    fireEvent.click(screen.getByTestId("button-fokus-ios-more"));
-    const sheet = screen.getByTestId("sheet-fokus-ios-more");
-    expect(sheet.querySelector('a[href="/calendar"], a[href="/polls"]')).toBeNull();
-    expect(sheet.querySelector('a[href="/family-goals"]')).toBeTruthy();
-    expect(screen.getByTestId("link-fokus-ios-tasks")).toBeTruthy();
+    fireEvent.click(screen.getByTestId("link-fokus-ios-chat"));
+    expect(screen.getByTestId("link-fokus-ios-chat").getAttribute("aria-current")).toBe("page");
+    expect(screen.getByTestId("link-fokus-ios-community").getAttribute("aria-current")).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(resolveFokusRoute("/chat", "", "child").kind).toBe("frame");
   });
   it("web Fokus keeps the existing shell", () => {
     fokus.state = { ...fokus.state, ios: false };
@@ -79,23 +65,24 @@ describe("iOS member frame", () => {
 });
 
 describe("iOS care navigation", () => {
-  it("keeps primary care destinations and the nested Fokus poll and calendar pages", () => {
-    const hrefs = new Set([...IOS_CARE_TABS, ...IOS_CARE_MORE].map((x) => x.href.split(/[?#]/)[0]));
-    for (const target of FOKUS_CARE_NAV_TARGETS.filter(href => !["/polls", "/calendar"].includes(href))) expect(hrefs.has(target)).toBe(true);
+  it("keeps nested Fokus poll and calendar pages without duplicate tabs", () => {
+    renderAt("/dashboard", <FokusIosCareTabBar approvals={0} />);
+    const hrefs = new Set(screen.getAllByRole("link").map(x => x.getAttribute("href")!));
+    expect(hrefs.size).toBe(5);
     for (const nested of ["/polls", "/calendar"]) {
       expect(hrefs.has(nested)).toBe(false);
       expect(resolveFokusRoute(nested, "", "parent").kind).toBe(nested === "/polls" ? "self" : "frame");
     }
-    for (const h of hrefs) expect(resolveFokusRoute(h, "", "parent").kind).not.toBe("redirect");
+    expect(hrefs.has("/chat")).toBe(true);
   });
-  it("runs real frame actions and closes the sheet", () => {
-    const run = vi.fn();
-    renderAt("/dashboard", <FokusIosCareTabBar approvals={3} actions={[{ id: "new-task", icon: Plus, label: "x", run }]} />);
+  it("replaces More with direct Chat while keeping the approvals badge", () => {
+    renderAt("/dashboard", <FokusIosCareTabBar approvals={3} />);
     expect(screen.getByTestId("link-fokus-ios-day").getAttribute("aria-current")).toBe("page");
     expect(screen.getByText("3")).toBeTruthy();
-    fireEvent.click(screen.getByTestId("button-fokus-ios-more"));
-    fireEvent.click(screen.getByTestId("button-fokus-ios-action-new-task"));
-    expect(run).toHaveBeenCalledOnce();
+    fireEvent.click(screen.getByTestId("link-fokus-ios-chat"));
+    expect(screen.getByTestId("link-fokus-ios-chat").getAttribute("aria-current")).toBe("page");
+    expect(screen.getByTestId("link-fokus-ios-community").getAttribute("aria-current")).toBeNull();
+    expect(screen.queryByTestId("button-fokus-ios-more")).toBeNull();
     expect(screen.queryByTestId("sheet-fokus-ios-more")).toBeNull();
   });
 });
