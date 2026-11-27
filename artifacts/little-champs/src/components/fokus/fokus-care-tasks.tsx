@@ -52,6 +52,8 @@ function FokusCareTasksBody() {
   const care = useFokusCare();
   const [filter, setFilter] = useState<FokusListFilter>("all");
   const tasksQuery = useQuery<Task[]>({ queryKey: ["/api/tasks"], refetchInterval: 30_000 });
+  const pendingTasks = useQuery<{ count: number }>({ queryKey: ["/api/tasks/pending-count"], refetchInterval: 30_000 });
+  const pendingCount = pendingTasks.isError ? "!" : pendingTasks.isLoading || !pendingTasks.data ? "–" : String(pendingTasks.data.count);
   const { data: appointments = [] } = useQuery<Task[]>({ queryKey: ["/api/appointments"] });
   const groups = useMemo(() => selectCurrentCareTasks(tasksQuery.data ?? [], appointments), [tasksQuery.data, appointments]);
   const by = (list: Task[]) => list.filter((task) => matchesFokusListFilter(task, filter));
@@ -76,7 +78,9 @@ function FokusCareTasksBody() {
         <button type="button" className="fk-btn fk-btn-primary" onClick={care.openNewTask} data-testid="button-fokus-tasks-add">
           <Plus className="h-4 w-4" aria-hidden="true" /> {t("fokus.addTask")}
         </button>
-        <Link href="/approvals" className="fk-btn" data-testid="link-fokus-tasks-approvals">{t("fokus.approvals")}</Link>
+        <Link href="/approvals" className="fk-btn" data-testid="link-fokus-tasks-approvals">
+          {t("fokus.approvals")}<span className="fk-count" aria-live="polite" data-testid="fokus-tasks-approvals-count">{pendingCount}</span>
+        </Link>
       </>)}
       renderRow={(task) => (
         <TaskCard
