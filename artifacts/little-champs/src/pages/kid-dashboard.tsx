@@ -3305,7 +3305,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                 {fokusActive ? <FokusGoalIcon className="h-5 w-5" aria-hidden="true" /> : <img src={familyGoalsIcon} alt="" className="h-32 w-32 max-w-none object-contain drop-shadow-sm" />}
               </div>
               <h2 className="text-2xl font-bold text-white" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 2px 4px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6), 0 0 20px rgba(0,0,0,0.4)" }}>
-                {t("kidDashboard.familyGoals")}
+                {t(fokusOn ? "fokus.goalsAndPolls" : "kidDashboard.familyGoals")}
               </h2>
               </div>
               <FamilyGoalsViewAll hasMore={goalPreview.hasMore} />
@@ -3551,7 +3551,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
           <Link href="/chat" className="fk-mbtn fk-mbtn-primary" data-testid="link-fokus-view-chat">
             {t("fokus.m.chat")}{unreadChatData && unreadChatData.count > 0 ? ` (${unreadChatData.count})` : ""}
           </Link>
-          <Link href="/family-goals" className="fk-mbtn fk-mbtn-ghost" data-testid="link-fokus-view-goals">{t("fokus.m.goals")}</Link>
+          <Link href="/family-goals" className="fk-mbtn fk-mbtn-ghost" data-testid="link-fokus-view-goals">{t("fokus.goalsAndPolls")}</Link>
         </>)}
       </div>
     </div>
