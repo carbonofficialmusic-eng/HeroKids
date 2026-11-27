@@ -595,9 +595,8 @@ html.lc-fokus #root .fk-mpoints-sub {
 .fk-chip { padding: .35rem .8rem; border-radius: 999px; border: 1px solid #cfdcda; font-size: .85rem; font-weight: 600; color: #3f5759; background: transparent; }
 .fk-chip[aria-pressed="true"] { background: var(--fk-petrol); border-color: var(--fk-petrol); color: #fff; }
 
-.fk-rows { display: flex; flex-direction: column; }
-.fk-rows > div + div .fk-row { border-top: 1px solid #e6edeb; }
-.fk-row { display: flex; align-items: center; gap: 1rem; padding: .85rem 0; }
+.fk-rows { display: flex; flex-direction: column; gap: .75rem; }
+.fk-row { display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid #cfdcda; border-left: 3px solid #8bafaa; border-radius: .75rem; background: #f6f9f8; }
 .fk-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
 .fk-row-title { display: flex; align-items: center; gap: .5rem; font-weight: 600; }
 .fk-row-title > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -631,7 +630,7 @@ html.lc-fokus #root .fk-mpoints-sub {
 .fk-sum-chevron { color: #5c7476; transition: transform .2s; }
 .fk-sum-chevron.is-open { transform: rotate(180deg); }
 .fk-sum-body { padding-bottom: .5rem; }
-.fk-sum-body > div + div .fk-row { border-top: 1px solid #eef2f1; }
+.fk-sum-body > div + div { margin-top: .75rem; }
 
 .fk-mlink { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; color: var(--fk-petrol); align-self: flex-start; }
 .fk-mlink:hover { text-decoration: underline; text-underline-offset: 3px; }
