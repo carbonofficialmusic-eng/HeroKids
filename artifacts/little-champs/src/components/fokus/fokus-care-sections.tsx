@@ -114,7 +114,7 @@ export function FokusCareRewardsContent() {
         </div>
         <div className="fkc-catalog-actions" role="group" aria-labelledby="fkc-catalog" data-testid="fokus-care-reward-actions">
           <button type="button" className="fk-btn fk-btn-primary fkc-sm" onClick={care.openAddReward} data-testid="button-care-add-reward">
-            <Plus className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{t("rewards.createRewardButton")}</span>
+            <Plus className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{t("fokus.addReward")}</span>
           </button>
           <button type="button" className="fk-btn fkc-sm" onClick={care.openSendPoints} data-testid="link-fokus-send-points">
             <Send className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{t("fokus.sendPoints")}</span>
@@ -131,8 +131,8 @@ export function FokusCareRewardsContent() {
         ) : active.length === 0 ? (
           <div className="fk-empty" data-testid="fokus-care-rewards-empty">
             <span>{t("fokus.m.noRewards")}</span>
-            <button type="button" className="fk-btn fkc-sm" onClick={care.openAddReward}>
-              <Plus className="h-4 w-4" aria-hidden="true" /> {t("rewards.createRewardButton")}
+            <button type="button" className="fk-btn fk-btn-primary fkc-sm" onClick={care.openAddReward}>
+              <Plus className="h-4 w-4" aria-hidden="true" /> {t("fokus.addReward")}
             </button>
           </div>
         ) : (

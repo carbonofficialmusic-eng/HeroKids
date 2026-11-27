@@ -66,7 +66,7 @@ function FokusCareDay() {
         </div>
         <div className="fk-actions">
           <button type="button" className="fk-btn fk-btn-primary" onClick={care.openNewTask} data-testid="button-fokus-add-task"><Plus className="h-4 w-4" aria-hidden="true" />{t("fokus.addTask")}</button>
-          <button type="button" className="fk-btn" onClick={care.openAddReward} data-testid="link-fokus-add-reward"><Gift className="h-4 w-4" aria-hidden="true" />{t("rewards.createRewardButton")}</button>
+          <button type="button" className="fk-btn fk-btn-primary" onClick={care.openAddReward} data-testid="link-fokus-add-reward"><Plus className="h-4 w-4" aria-hidden="true" />{t("fokus.addReward")}</button>
         </div>
         <div className="fk-care-day-decisions">
           <Link href="/approvals" className="fk-pinbar" data-testid="link-fokus-approvals-page">

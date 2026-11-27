@@ -51,7 +51,8 @@ describe("Fokus parent overview", () => {
     expect(screen.queryByText("fokus.goalsAndPolls")).toBeNull();
     expect(screen.getByTestId("button-fokus-add-task")).toBeTruthy();
     expect(screen.queryByTestId("link-fokus-send-points")).toBeNull();
-    expect(screen.getByTestId("link-fokus-add-reward").textContent).toBe("rewards.createRewardButton");
+    expect(screen.getByTestId("link-fokus-add-reward").textContent).toBe("fokus.addReward");
+    expect(screen.getByTestId("link-fokus-add-reward").classList.contains("fk-btn-primary")).toBe(true);
   });
   it("places appointments before tasks and pinboard last", () => {
     const location = memoryLocation({ path: "/dashboard" });

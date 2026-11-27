@@ -26,7 +26,8 @@ describe("Fokus parent reward actions", () => {
     render(<QueryClientProvider client={client}><FokusCareRewardsContent /></QueryClientProvider>);
     const group = screen.getByTestId("fokus-care-reward-actions");
     expect(group.previousElementSibling?.querySelector("h2")?.textContent).toBe("fokus.m.navRewards");
-    const create = within(group).getByRole("button", { name: "rewards.createRewardButton" });
+    const create = within(group).getByRole("button", { name: "fokus.addReward" });
+    expect(create.classList.contains("fk-btn-primary")).toBe(true);
     const send = within(group).getByRole("button", { name: "fokus.sendPoints" });
     expect(within(group).getAllByRole("button")).toHaveLength(2);
     fireEvent.click(create);
