@@ -15,7 +15,6 @@ import { FokusTaskRow } from "../components/fokus/fokus-task-row";
 const base = {
   renderRow: (t: { id: string }) => <span data-testid={`row-${t.id}`}>{t.id}</span>,
   filter: "all" as const, onFilterChange: () => {}, appointments: [], todayKey: "2025-01-01",
-  goal: null, reward: null, points: 0, onRequestReward: () => {},
 };
 const wrap = (ui: React.ReactNode) => render(<Router hook={memoryLocation({ path: "/kid-dashboard" }).hook}>{ui}</Router>);
 
@@ -35,6 +34,16 @@ describe("Fokus member day", () => {
     wrap(<FokusMemberDay {...base} openTasks={[]} pendingTasks={[]} approvedTasks={[]} />);
     expect(screen.getByTestId("fokus-day-empty")).toBeTruthy();
     expect(screen.queryByTestId("fokus-day-pending")).toBeNull();
+  });
+  it("shows appointments above tasks without duplicate goal or reward previews", () => {
+    wrap(<FokusMemberDay {...base} appointments={[{ id: "appt", title: "Arzt", dueDate: "2025-01-01", dueTime: "09:00" }]} openTasks={[{ id: "a" }]} pendingTasks={[]} approvedTasks={[]} />);
+    expect(screen.getAllByRole("heading").map(heading => heading.textContent)).toEqual(["fokus.m.next", "fokus.m.tasksToday"]);
+    expect(screen.getByText("Arzt")).toBeTruthy();
+    expect(screen.getByText("09:00")).toBeTruthy();
+    expect(screen.getByTestId("link-fokus-member-calendar").getAttribute("href")).toBe("/calendar");
+    expect(screen.queryByTestId("link-fokus-member-goal")).toBeNull();
+    expect(screen.queryByTestId("link-fokus-my-rewards")).toBeNull();
+    expect(screen.queryByTestId("button-fokus-request-reward")).toBeNull();
   });
 });
 

@@ -583,7 +583,7 @@ html.lc-fokus #root .fk-mpoints-sub {
 .fk-mhead-actions { display: flex; align-items: center; gap: .5rem; }
 .fk-mcontent { flex: 1; padding: 0 clamp(1rem, 3vw, 2.5rem) 2.5rem; }
 
-.fk-day { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1.25rem; align-items: start; animation: fk-rise .35s ease-out both; }
+.fk-day { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; animation: fk-rise .35s ease-out both; }
 .fk-day-main, .fk-day-side { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
 @keyframes fk-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .fk-dcard { background: #fbfcfb; border: 1px solid #dde6e4; border-radius: 1rem; padding: 1.25rem; display: flex; flex-direction: column; gap: .9rem; }

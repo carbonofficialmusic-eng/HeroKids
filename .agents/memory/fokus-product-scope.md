@@ -43,6 +43,10 @@ Die im Replit-Browser auf einem iPhone geöffnete Vorschau ist auch eine relevan
 
 Die freigegebene Kinderboard-Vorlage priorisiert offene Aufgaben; eingereichte und genehmigte Aufgaben sind zunächst eingeklappt. Punkte und Filter bleiben kompakt. Die Navigation gliedert sich in „Mein Tag“, „Aufgaben“, „Belohnungen“ und „Gemeinschaft“.
 
+„Mein Tag“ zeigt Termine oberhalb der Aufgaben. Dort keine zusätzlichen Vorschauen für gemeinsame Ziele oder Belohnungen anzeigen; diese gehören ausschließlich in die vorhandenen Bereiche für Gemeinschaft beziehungsweise Belohnungen.
+
+**Why:** Der Nutzer bezeichnete diese Vorschauen ausdrücklich als redundant, weil ihre Inhalte bereits über die eigenen Bereiche erreichbar sind.
+
 **Why:** Der Nutzer möchte ausdrücklich mehr Ruhe und Platz auf der Startseite, ohne Funktionen zu verlieren.
 
 **How to apply:** Chat, Pinnwand und Abstimmungen unter „Gemeinschaft“ zugänglich halten, eigene und geteilte Belohnungen unter „Belohnungen“. Vorlagenwerte und Namen sind Beispiele; Aufgabenzustände und Punkte stammen unverändert aus den echten Mitgliedsdaten.

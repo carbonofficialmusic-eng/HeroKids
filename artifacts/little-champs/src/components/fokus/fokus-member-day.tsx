@@ -1,14 +1,12 @@
 import { useId, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Check, ChevronDown, Gift, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, SlidersHorizontal } from "lucide-react";
 import { fokusMemberHref } from "./fokus-member-nav";
 
 export type FokusDayFilter = "all" | "daily" | "weekly" | "monthly" | "onetime";
 type RowTask = { id: string };
 type Appointment = { id: string; title: string; dueDate?: string | Date | null; dueTime?: string | null };
-type Goal = { id: string; title: string; targetPoints: number; currentPoints: number; contributionAmount?: number | null; contributionPeriod?: "weekly" | "monthly" | null };
-type RewardPreview = { id: string; title: string; pointThreshold: number } | null;
 
 type Props<T extends RowTask> = {
   openTasks: T[];
@@ -19,10 +17,6 @@ type Props<T extends RowTask> = {
   onFilterChange: (f: FokusDayFilter) => void;
   appointments: Appointment[];
   todayKey: string;
-  goal: Goal | null;
-  reward: RewardPreview;
-  points: number;
-  onRequestReward: () => void;
 };
 
 const FILTERS: FokusDayFilter[] = ["all", "daily", "weekly", "monthly", "onetime"];
@@ -49,7 +43,6 @@ export function FokusMemberDay<T extends RowTask>(p: Props<T>) {
   const { t, i18n } = useTranslation();
   const [filterOpen, setFilterOpen] = useState(false);
   const filterId = useId();
-  const pct = p.goal ? Math.min(1, p.goal.currentPoints / Math.max(1, p.goal.targetPoints)) : 0;
   const fmtDay = (d: string) => d === p.todayKey
     ? t("fokus.today")
     : new Intl.DateTimeFormat(i18n.language, { weekday: "short", day: "numeric", month: "short" }).format(new Date(`${d}T12:00:00`));
@@ -62,6 +55,28 @@ export function FokusMemberDay<T extends RowTask>(p: Props<T>) {
   return (
     <div className="fk-day" data-testid="fokus-member-day">
       <div className="fk-day-main">
+        <section className="fk-dcard" aria-labelledby="fk-day-next">
+          <h2 id="fk-day-next" className="fk-dtitle">{t("fokus.m.next")}</h2>
+          {p.appointments.length === 0 ? (
+            <p className="fk-muted">{t("fokus.m.noAppointments")}</p>
+          ) : (
+            Object.entries(groups).map(([day, items]) => (
+              <div key={day} className="fk-appt-group">
+                <p className="fk-muted">{fmtDay(day)}</p>
+                <ul className="fk-appt-list">
+                  {items.map((a) => (
+                    <li key={a.id}>
+                      <span className="fk-appt-t">{a.dueTime || "–"}</span>
+                      <span className="truncate">{a.title}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          )}
+          <Link href="/calendar" className="fk-mlink" data-testid="link-fokus-member-calendar">{t("fokus.m.allAppointments")}</Link>
+        </section>
+
         <section className="fk-dcard" aria-labelledby="fk-day-tasks">
           <div className="fk-dcard-head">
             <h2 id="fk-day-tasks" className="fk-dtitle">{t("fokus.m.tasksToday")}</h2>
@@ -102,81 +117,6 @@ export function FokusMemberDay<T extends RowTask>(p: Props<T>) {
           </Link>
         </section>
 
-        <section className="fk-dcard" aria-labelledby="fk-day-rewards">
-          <h2 id="fk-day-rewards" className="fk-dtitle">{t("fokus.m.navRewards")}</h2>
-          {p.reward ? (
-            <div className="fk-reward">
-              <span className="fk-reward-icon" aria-hidden="true"><Gift className="h-5 w-5" /></span>
-              <div className="min-w-0 flex-1">
-                <p className="fk-row-title"><span>{p.reward.title}</span></p>
-                <p className="fk-row-meta">
-                  {t("fokus.m.pointsShort", { count: p.reward.pointThreshold })}
-                  {" · "}
-                  {p.points >= p.reward.pointThreshold ? t("fokus.m.redeemable") : t("fokus.m.pointsMissing", { count: p.reward.pointThreshold - p.points })}
-                </p>
-              </div>
-              <Link href={fokusMemberHref("rewards")} className="fk-mlink" data-testid="link-fokus-reward-preview">
-                {t("fokus.m.view")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          ) : (
-            <p className="fk-muted">{t("fokus.m.noRewards")}</p>
-          )}
-          <div className="fk-reward-links">
-            <Link href={fokusMemberHref("rewards")} className="fk-mlink" data-testid="link-fokus-my-rewards">{t("fokus.m.myRewards")}</Link>
-            <span className="fk-sep" aria-hidden="true" />
-            <button type="button" className="fk-mlink" onClick={p.onRequestReward} data-testid="button-fokus-request-reward">{t("fokus.m.requestReward")}</button>
-          </div>
-        </section>
-      </div>
-
-      <div className="fk-day-side">
-        <section className="fk-dcard" aria-labelledby="fk-day-next">
-          <h2 id="fk-day-next" className="fk-dtitle">{t("fokus.m.next")}</h2>
-          {p.appointments.length === 0 ? (
-            <p className="fk-muted">{t("fokus.m.noAppointments")}</p>
-          ) : (
-            Object.entries(groups).map(([day, items]) => (
-              <div key={day} className="fk-appt-group">
-                <p className="fk-muted">{fmtDay(day)}</p>
-                <ul className="fk-appt-list">
-                  {items.map((a) => (
-                    <li key={a.id}>
-                      <span className="fk-appt-t">{a.dueTime || "–"}</span>
-                      <span className="truncate">{a.title}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          )}
-          <Link href="/calendar" className="fk-mlink" data-testid="link-fokus-member-calendar">{t("fokus.m.allAppointments")}</Link>
-        </section>
-
-        <section className="fk-dcard" aria-labelledby="fk-day-goal">
-          <h2 id="fk-day-goal" className="fk-dtitle">{t("fokus.sharedGoal")}</h2>
-          {p.goal ? (
-            <>
-              <p className="fk-goal-title">{p.goal.title}</p>
-              <div className="fk-progress" role="progressbar" aria-valuemin={0} aria-valuemax={p.goal.targetPoints} aria-valuenow={p.goal.currentPoints} aria-label={p.goal.title}>
-                <span style={{ transform: `scaleX(${pct})` }} />
-              </div>
-              <p className="fk-goal-nums">{p.goal.currentPoints.toLocaleString(i18n.language)} / {t("fokus.m.pointsShort", { count: p.goal.targetPoints })}</p>
-              {!!p.goal.contributionAmount && (
-                <p className="fk-muted">
-                  {p.goal.contributionPeriod === "monthly"
-                    ? t("fokus.m.contributionMonthly", { count: p.goal.contributionAmount })
-                    : t("fokus.m.contributionWeekly", { count: p.goal.contributionAmount })}
-                </p>
-              )}
-            </>
-          ) : (
-            <p className="fk-muted">{t("fokus.noGoal")}</p>
-          )}
-          <Link href={fokusMemberHref("community")} className="fk-mlink" data-testid="link-fokus-member-goal">
-            {t("fokus.m.toGoal")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </section>
       </div>
     </div>
   );

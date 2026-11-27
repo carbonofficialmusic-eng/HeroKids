@@ -3535,13 +3535,6 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
     { id: "pending", title: t("fokus.m.waiting"), tasks: fokusByFilter(fokusPendingTasks), tone: "pending" },
     { id: "approved", title: t("fokus.m.approved"), tasks: fokusByFilter(fokusApprovedTasks), tone: "approved" },
   ] : [];
-  const fokusGoal = goals.find(goal => goal.isActive) ?? null;
-  const fokusReward = (() => {
-    const byCost = activeRewards.filter(r => typeof r.pointThreshold === "number").sort((a, b) => a.pointThreshold - b.pointThreshold);
-    const next = byCost.find(r => r.pointThreshold > currentPoints);
-    const reward = next ?? byCost[byCost.length - 1];
-    return reward ? { id: String(reward.id), title: reward.title, pointThreshold: reward.pointThreshold } : null;
-  })();
   const fokusIntro = fokusView === "day" ? null : (
     <div className="fk-vhead">
       <div className="min-w-0">
@@ -3595,10 +3588,6 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
           onFilterChange={setFokusDayFilter}
           appointments={fixedAppointmentTasks}
           todayKey={getLocalDateKey()}
-          goal={fokusGoal}
-          reward={fokusReward}
-          points={currentPoints}
-          onRequestReward={() => setRequestRewardDialogOpen(true)}
         />
       ) : fokusView === "tasks" ? (
         <FokusTaskList

@@ -134,10 +134,10 @@ html.lc-fokus-ios .fki-more-actions { display: flex; gap: .5rem; padding: .6rem 
   html.lc-fokus-ios .fki-points-sub { margin: 0; padding: 0; border: 0; }
   html.lc-fokus-ios .fki-tab { min-height: 2.4rem; flex-direction: row; gap: .35rem; }
 }
-/* iPad: wider canvas, two-column day */
+/* iPad: wider canvas; appointments remain above tasks. */
 @media (min-width: 768px) and (min-height: 601px) {
   html.lc-fokus-ios .fki-content { max-width: 60rem; padding-top: 1.5rem; }
-  html.lc-fokus-ios .fki-shell .fk-day { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  html.lc-fokus-ios .fki-shell .fk-day { grid-template-columns: minmax(0, 1fr); }
   html.lc-fokus-ios .fki-tab { font-size: .75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
