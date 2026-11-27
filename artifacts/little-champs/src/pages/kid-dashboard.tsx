@@ -3425,7 +3425,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
         )}
 
         {/* Pinboard Section — mobile only (desktop version is in right column) */}
-        <div id="pinboard" className={fokusOn ? (fv("community") ? "space-y-2" : "hidden") : "lg:hidden space-y-2"}>
+        {!fokusOn && <div id="pinboard" className="lg:hidden space-y-2">
           <div className="flex items-center gap-3">
             <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
               <img src="/nav-icons/pinboard.png" alt="" className="w-full h-full object-contain drop-shadow-sm" />
@@ -3435,7 +3435,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
             </h2>
           </div>
           <Pinboard currentMemberId={member?.id ?? null} />
-        </div>
+        </div>}
         {fv("community") && <KidBonusRewards achievements={specialRewards} />}
 
         {/* Leaderboard Section — mobile only (desktop version is in right column) */}
