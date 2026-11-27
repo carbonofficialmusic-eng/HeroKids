@@ -18,9 +18,9 @@ describe("mobile Fokus care layout", () => {
     }
   });
 
-  it("scrolls only the menu without expanding the header vertically", () => {
-    expect(mobile).toMatch(/\.fk-sidebar-nav\s*\{[^}]*min-width:\s*0/);
-    expect(mobile).toMatch(/\.fk-sidebar-nav\s*\{[^}]*flex:\s*none/);
-    expect(mobile).toMatch(/\.fk-sidebar-nav\s*\{[^}]*overflow-x:\s*auto/);
+  it("hides the old horizontal menu and reserves space for the bottom navigation", () => {
+    expect(mobile).toMatch(/\.fk-sidebar-nav\s*\{[^}]*display:\s*none/);
+    expect(mobile).not.toMatch(/overflow-x:\s*auto/);
+    expect(mobile).toMatch(/\.fk-main\s*\{[^}]*padding-bottom:\s*calc\(5\.5rem \+ env\(safe-area-inset-bottom\)\)/);
   });
 });

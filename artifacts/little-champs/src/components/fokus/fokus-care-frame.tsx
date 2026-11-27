@@ -13,6 +13,7 @@ import { SwitchMemberDialog } from "@/components/switch-member-dialog";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { FokusCareSidebar } from "./fokus-care-sidebar";
+import { FokusCareMobileNav } from "./fokus-care-mobile-nav";
 import { FokusIosCareTabBar, IOS_CARE_ACTION_ICONS, useFokusIos } from "./fokus-ios";
 import "./fokus-ios.css";
 import { FokusAvatar } from "./fokus-avatar";
@@ -182,6 +183,7 @@ export function FokusCareFrame({ title, subtitle, back, actions: headerActions, 
             </header>
             {children}
           </main>
+          <FokusCareMobileNav approvals={approvals} />
         </div>
       )}
 

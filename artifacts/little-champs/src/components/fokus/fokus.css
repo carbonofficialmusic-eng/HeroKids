@@ -254,15 +254,13 @@ html.lc-fokus.lc-fokus-member .fk-member-quick-actions {
 }
 
 @media (max-width: 1023px) {
-  /* A bare 1fr keeps the nowrap menu's intrinsic minimum width, which
-     pushes the centered main content off-screen on mobile browsers. */
+  /* Mobile care uses bottom tabs instead of a horizontally scrolling menu. */
   .fk-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .fk-sidebar { position: static; height: auto; padding: calc(.75rem + env(safe-area-inset-top)) .75rem .75rem; }
   .fk-sidebar-brand { flex-direction: row; align-items: center; gap: .6rem; }
-  .fk-sidebar-nav { min-width: 0; flex: none; flex-direction: row; overflow-x: auto; scrollbar-width: none; }
-  .fk-sidebar-link { white-space: nowrap; }
+  .fk-sidebar-nav { display: none; }
   .fk-sidebar-foot { display: none; }
-  .fk-main { padding-top: 1.25rem; }
+  .fk-main { padding-top: 1.25rem; padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 767px) {
   .fk-stats { grid-template-columns: 1fr; }
