@@ -337,6 +337,7 @@
     "assignmentModeIndividual": "个人",
     "assignmentModeTeam": "团队",
     "memberStatusOpen": "未开始",
+    "participants": "参与者",
     "memberStatusSubmitted": "已提交 / 待处理",
     "memberStatusSubmittedOnly": "已提交",
     "memberStatusApproved": "已批准",

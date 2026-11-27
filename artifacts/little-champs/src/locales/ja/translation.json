@@ -348,6 +348,7 @@
     "assignmentModeIndividual": "個別",
     "assignmentModeTeam": "チーム",
     "memberStatusOpen": "未着手",
+    "participants": "参加者",
     "memberStatusSubmitted": "提出済み / 保留中",
     "memberStatusSubmittedOnly": "提出済み",
     "memberStatusApproved": "承認済み",

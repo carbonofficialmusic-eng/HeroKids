@@ -348,6 +348,7 @@
     "assignmentModeIndividual": "Individuel",
     "assignmentModeTeam": "Équipe",
     "memberStatusOpen": "Ouvert",
+    "participants": "Participants",
     "memberStatusSubmitted": "Envoyé / en attente",
     "memberStatusSubmittedOnly": "Envoyé",
     "memberStatusApproved": "Approuvé",

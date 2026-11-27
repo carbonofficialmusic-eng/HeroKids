@@ -352,6 +352,7 @@
     "assignmentModeIndividual": "개별",
     "assignmentModeTeam": "팀",
     "memberStatusOpen": "열림",
+    "participants": "참여자",
     "memberStatusSubmitted": "제출됨 / 대기 중",
     "memberStatusSubmittedOnly": "제출됨",
     "memberStatusApproved": "승인됨",
