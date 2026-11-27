@@ -4,6 +4,8 @@ import { useForm } from "react-hook-form";
 import { zod4Resolver } from "@/lib/zod4-resolver";
 import { z } from "zod/v4";
 import { useTranslation } from "react-i18next";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -64,6 +66,7 @@ export function EditMemberDialog({
   deviceLinkRestricted = false,
 }: EditMemberDialogProps) {
   const { t } = useTranslation();
+  const { toast } = useToast();
   const [selectedAvatar, setSelectedAvatar] = useState(member?.avatarUrl || avatarAssets[0].url);
   const [selectedColor, setSelectedColor] = useState(member?.color || colorOptions[0].value);
   const [uploadedAvatarFile, setUploadedAvatarFile] = useState<File | null>(null);
@@ -96,6 +99,7 @@ export function EditMemberDialog({
 
   const handleCustomUpload = (file: File) => {
     setUploadedAvatarFile(file);
+    setUploadedAvatarUrl(null);
     // When uploading a new photo, automatically enable custom avatar
     setUseCustomAvatarToggle(true);
   };
@@ -127,9 +131,7 @@ export function EditMemberDialog({
       else if (uploadedAvatarFile && uploadedAvatarFile.size > 0) {
         try {
           // Step 1: Get presigned upload URL
-          const urlResponse = await fetch('/api/upload-avatar-url', {
-            method: 'POST',
-          });
+          const urlResponse = await apiRequest('POST', '/api/upload-avatar-url');
 
           if (!urlResponse.ok) {
             throw new Error('Failed to get upload URL');
@@ -151,13 +153,7 @@ export function EditMemberDialog({
           }
 
           // Step 3: Set ACL policy and get final object path
-          const aclResponse = await fetch('/api/avatar', {
-            method: 'PUT',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ avatarUrl: uploadURL }),
-          });
+          const aclResponse = await apiRequest('PUT', '/api/avatar', { avatarUrl: uploadURL });
 
           if (!aclResponse.ok) {
             throw new Error('Failed to finalize avatar upload');
@@ -167,7 +163,12 @@ export function EditMemberDialog({
           finalAvatarUrl = avatarUrl;
         } catch (error) {
           console.error('Error uploading avatar:', error);
-          // Continue with default avatar on error
+          toast({
+            variant: "destructive",
+            title: t("toast.failedUpdateProfile"),
+            description: t("toast.unableUpdateProfile"),
+          });
+          return;
         }
       }
 
@@ -363,7 +364,8 @@ export function EditMemberDialog({
               onColorSelect={setSelectedColor}
               onCustomUpload={handleCustomUpload}
               onClearCustomUpload={handleClearCustomUpload}
-              uploadedAvatarUrl={uploadedAvatarUrl}
+              uploadedAvatarUrl={uploadedAvatarUrl ?? (!uploadedAvatarFile && selectedAvatar.startsWith("/objects/") ? selectedAvatar : null)}
+              customUploadPending={!!uploadedAvatarFile}
             />
             </div>
 

@@ -9,7 +9,7 @@ const toast = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/queryClient", () => ({ apiRequest: api }));
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast }) }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock("../components/fokus/fokus-avatar", () => ({ FokusAvatar: ({ name }: { name: string }) => <span>{name}</span> }));
+vi.mock("../components/fokus/fokus-avatar", () => ({ FokusAvatar: ({ name, src }: { name: string; src?: string }) => <span>{name}{src && <img src={src} alt="profile" />}</span> }));
 vi.mock("@/components/edit-member-dialog", () => ({
   EditMemberDialog: (props: any) => (
     <div role="dialog" data-role-edit={String(props.allowRoleEdit)} data-device-restricted={String(props.deviceLinkRestricted)}>
@@ -42,7 +42,7 @@ it.each(["parent", "child"] as const)("opens the current %s profile directly wit
 });
 
 it("saves only the active member and excludes role changes", async () => {
-  api.mockResolvedValueOnce({});
+  api.mockResolvedValueOnce({ json: async () => ({ id: "current-child", displayName: "New name", avatarUrl: "/avatar.png", color: "#123456" }) });
   setup("child");
   fireEvent.click(screen.getByText("Save"));
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());

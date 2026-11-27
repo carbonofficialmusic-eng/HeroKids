@@ -15,6 +15,7 @@ interface AvatarSelectorProps {
   onCustomUpload?: (file: File) => void;
   onClearCustomUpload?: () => void;
   uploadedAvatarUrl?: string | null;
+  customUploadPending?: boolean;
 }
 
 async function dataUrlToFile(dataUrl: string, filename: string): Promise<File> {
@@ -31,6 +32,7 @@ export function AvatarSelector({
   onCustomUpload,
   onClearCustomUpload,
   uploadedAvatarUrl,
+  customUploadPending = false,
 }: AvatarSelectorProps) {
   const { t } = useTranslation();
   const [previewUrl, setPreviewUrl] = useState<string | null>(uploadedAvatarUrl || null);
@@ -43,8 +45,8 @@ export function AvatarSelector({
   const isNativeMobile = platform === "ios" || platform === "android";
 
   useEffect(() => {
-    setPreviewUrl(uploadedAvatarUrl || null);
-  }, [uploadedAvatarUrl]);
+    if (!customUploadPending) setPreviewUrl(uploadedAvatarUrl || null);
+  }, [uploadedAvatarUrl, customUploadPending]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

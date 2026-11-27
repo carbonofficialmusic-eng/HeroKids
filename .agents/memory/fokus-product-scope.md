@@ -85,6 +85,12 @@ Auf beiden Fokus-Boards steht das runde Profilbild rechts neben dem Hamburger-Me
 
 **How to apply:** Auch auf Fokus-Unterseiten beibehalten. Das Hamburger-Menü bleibt separat; Profilbearbeitung darf weder Mitgliederwechsel noch Rollenänderungen ermöglichen.
 
+Eigene hochgeladene Profilfotos sind im Fokus-Modus erlaubt und sollen am Profilbutton sichtbar sein; Initialen sind der Ersatz ohne eigenes Foto, nicht ein grundsätzlicher Fotoausschluss.
+
+**Why:** Der Nutzer erwartet nach dem Speichern sein Foto auf dem Board und beim erneuten Öffnen der Profilbearbeitung. Die ruhige Fokus-Gestaltung soll Comic-Skins ausblenden, nicht persönliche Profilfotos.
+
+**How to apply:** Die gespeicherte Fotoauswahl und Fotopräferenz berücksichtigen; ein fehlgeschlagener Upload darf nicht als erfolgreicher Profilwechsel behandelt werden.
+
 Die Erstellaktion heißt wie gewohnt **„+ Belohnung“** und ist grün, auch auf „Mein Tag“; nicht ausgeschrieben „Belohnung erstellen“ und nicht mit Geschenk-Symbol. „Punkte senden“ steht nicht auf „Mein Tag“. Auf der Belohnungsseite stehen „+ Belohnung“ und „Punkte senden“ nebeneinander unter der Überschrift.
 
 **Why:** Der Nutzer hat die ausgeschriebene Beschriftung ausdrücklich korrigiert: Der Button soll „wie immer + Belohnung heißen“ und grün sein. Die Punktevergabe hat er der Belohnungsseite zugeordnet.
