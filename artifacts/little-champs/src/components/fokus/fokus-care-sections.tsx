@@ -2,7 +2,7 @@ import { lazy, Suspense, useState } from "react";
 import { Link } from "wouter";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { MessageSquare, Pencil, Plus, Trash2, Trophy } from "lucide-react";
+import { MessageSquare, Pencil, Plus, Send, Trash2, Trophy } from "lucide-react";
 import type { Reward } from "@shared/schema";
 import { apiRequest, getDevHeaders, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -111,8 +111,13 @@ export function FokusCareRewardsContent() {
       <section className="fk-card" aria-labelledby="fkc-catalog">
         <div className="fk-card-head">
           <h2 id="fkc-catalog" className="fk-h2">{t("fokus.m.navRewards")}</h2>
+        </div>
+        <div className="fkc-catalog-actions" role="group" aria-labelledby="fkc-catalog" data-testid="fokus-care-reward-actions">
           <button type="button" className="fk-btn fk-btn-primary fkc-sm" onClick={care.openAddReward} data-testid="button-care-add-reward">
-            <Plus className="h-4 w-4" aria-hidden="true" /> {t("fokus.addReward")}
+            <Plus className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{t("rewards.createRewardButton")}</span>
+          </button>
+          <button type="button" className="fk-btn fkc-sm" onClick={care.openSendPoints} data-testid="link-fokus-send-points">
+            <Send className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{t("fokus.sendPoints")}</span>
           </button>
         </div>
         <p className="fk-task-meta">{t("fokus.points", { count: care.member.totalPoints })} · {t("fokus.available")}</p>
@@ -127,7 +132,7 @@ export function FokusCareRewardsContent() {
           <div className="fk-empty" data-testid="fokus-care-rewards-empty">
             <span>{t("fokus.m.noRewards")}</span>
             <button type="button" className="fk-btn fkc-sm" onClick={care.openAddReward}>
-              <Plus className="h-4 w-4" aria-hidden="true" /> {t("fokus.addReward")}
+              <Plus className="h-4 w-4" aria-hidden="true" /> {t("rewards.createRewardButton")}
             </button>
           </div>
         ) : (

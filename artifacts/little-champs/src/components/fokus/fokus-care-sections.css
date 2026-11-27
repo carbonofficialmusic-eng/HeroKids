@@ -2,6 +2,9 @@
 .fkc { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
 .fkc-stack { display: flex; flex-direction: column; gap: .5rem; }
 .fkc-sm { min-height: 2.2rem; padding: 0 .8rem; font-size: .85rem; }
+.fkc-catalog-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-bottom: .8rem; }
+.fkc-catalog-actions .fk-btn { min-width: 0; min-height: 3rem; white-space: normal; text-align: center; line-height: 1.25; }
+.fkc-catalog-actions .fk-btn > span { min-width: 0; overflow-wrap: anywhere; }
 .fkc .fk-btn:disabled { background: #e3ebea; border-color: #d3dfdd; color: #587175; cursor: not-allowed; }
 .fkc-danger { color: hsl(var(--destructive)); }
 .fkc-rewards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .75rem; min-width: 0; }

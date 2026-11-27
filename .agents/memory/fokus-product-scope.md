@@ -73,6 +73,12 @@ Eltern- und Kinderboard sollen dieselben vier Hauptbereiche **„Mein Tag“, �
 
 **How to apply:** Den Tagesaufbau mit Terminen, Aufgaben und zuletzt Pinnwand teilen. Freigaben, Anlegen/Bearbeiten/Löschen, Punktevergabe und Belohnungsverwaltung für Eltern erhalten, ohne Kinderrechte zu erweitern. Auf mobilem Web vier untere Navigationseinträge statt einer horizontal scrollenden Elternnavigation verwenden; nativ dieselben vier Hauptbereiche wie beim Kinderboard und das vorhandene zusätzliche Mehr-Menü beibehalten.
 
+Auf „Mein Tag“ heißt die Belohnungsaktion ausdrücklich „Belohnung erstellen“; „Punkte senden“ steht dort nicht. Auf der Belohnungsseite stehen „Belohnung erstellen“ und „Punkte senden“ nebeneinander unter der Überschrift.
+
+**Why:** Der Nutzer unterscheidet ausdrücklich zwischen dem vorhandenen unteren Navigationsziel „Belohnungen“ und der Erstellaktion und hat die Punktevergabe der Belohnungsseite zugeordnet.
+
+**How to apply:** Diese Platzierung bei späteren Anpassungen der Eltern-Schnellaktionen erhalten; die bestehenden Dialoge und Rechte bleiben gleich.
+
 Die linke Fokus-Navigation im Elternprofil zeigt keine eigenen Einträge für Einkaufsliste, Mitglieder oder Bonus-Belohnungen. Einkaufslisten gehören unter Aufgaben & Routinen, Mitglieder unter Familieneinstellungen und Bonus-Belohnungen ins Profil-Dropdown.
 
 **Why:** Der Nutzer hat diese drei zusätzlichen Einträge ausdrücklich als redundant bezeichnet und ihre vorhandenen Zugangswege vorgegeben.

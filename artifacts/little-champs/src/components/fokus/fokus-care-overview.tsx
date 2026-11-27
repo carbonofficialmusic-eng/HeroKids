@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useSearch } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { CheckCircle2, Gift, Plus, Send } from "lucide-react";
+import { CheckCircle2, Gift, Plus } from "lucide-react";
 import type { Task } from "@shared/schema";
 import { TaskCard } from "@/components/task-card";
 import { Pinboard } from "@/components/pinboard";
@@ -66,8 +66,7 @@ function FokusCareDay() {
         </div>
         <div className="fk-actions">
           <button type="button" className="fk-btn fk-btn-primary" onClick={care.openNewTask} data-testid="button-fokus-add-task"><Plus className="h-4 w-4" aria-hidden="true" />{t("fokus.addTask")}</button>
-          <button type="button" className="fk-btn" onClick={care.openAddReward} data-testid="link-fokus-add-reward"><Gift className="h-4 w-4" aria-hidden="true" />{t("fokus.addReward")}</button>
-          <button type="button" className="fk-btn" onClick={care.openSendPoints} data-testid="link-fokus-send-points"><Send className="h-4 w-4" aria-hidden="true" />{t("fokus.sendPoints")}</button>
+          <button type="button" className="fk-btn" onClick={care.openAddReward} data-testid="link-fokus-add-reward"><Gift className="h-4 w-4" aria-hidden="true" />{t("rewards.createRewardButton")}</button>
         </div>
         <div className="fk-care-day-decisions">
           <Link href="/approvals" className="fk-pinbar" data-testid="link-fokus-approvals-page">
