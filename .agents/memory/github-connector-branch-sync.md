@@ -44,3 +44,11 @@ Die Replit-Git-Oberfläche kann einen lokal vom Release-Hook gestoppten Push als
 **Why:** Der Remote hatte keine zusätzlichen Commits; erst der Push-Probelauf zeigte die tatsächliche Ablehnung wegen eines unbenutzten Uploads in der ausgehenden Historie.
 
 **How to apply:** Vor Pull-, Merge- oder History-Reparaturen fetch und Ahead/Behind prüfen und die konkrete Ausgabe von `git push --dry-run` ansehen. Den Release-Hook nicht umgehen. Auch ein nur in Zwischencommits vorhandener Upload kann die Prüfung blockieren; vor einer neuen sauberen Release-Linie den unveröffentlichten lokalen Verlauf sichern und die Vorgehensweise abstimmen.
+
+## Unterschiedliche Laufzeitumgebung der Git-Oberfläche
+
+Die Replit-Git-Oberfläche kann einen eingeschränkten PATH ohne Node verwenden, obwohl ein Push-Probelauf aus der Agent-Shell funktioniert.
+
+**Why:** Die Oberfläche meldete `node: not found` im Push-Hook als `PUSH_REJECTED`, während Fetch keine entfernten Zusatzcommits und der Shell-Probelauf eine zulässige Aktualisierung zeigte.
+
+**How to apply:** Den konkreten Hook-Fehler vor History-Reparaturen prüfen. Node auch außerhalb des interaktiven PATH auflösen, ohne die verpflichtende Release-Prüfung zu überspringen; mit absichtlich eingeschränktem PATH sowohl erlaubte als auch blockierte Releases testen.

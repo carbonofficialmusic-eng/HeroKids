@@ -4,4 +4,17 @@ set -eu
 # Replit's internal backup/task remotes must not be affected.
 [ "${1:-}" = "origin" ] || exit 0
 cd "$(git rev-parse --show-toplevel)"
-node scripts/src/check-release.mjs --pre-push
+
+# The Replit Git UI does not inherit the interactive shell's Nix PATH.
+# Keep the release check mandatory, including when node is absent from PATH.
+if command -v node >/dev/null 2>&1; then
+  exec node scripts/src/check-release.mjs --pre-push
+fi
+for node in /nix/store/*-nodejs-*-wrapped/bin/node /nix/store/*-nodejs-*/bin/node; do
+  [ -x "$node" ] || continue
+  if "$node" -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 22 ? 0 : 1)' >/dev/null 2>&1; then
+    exec "$node" scripts/src/check-release.mjs --pre-push
+  fi
+done
+echo "Release check could not start: Node.js 22+ was not found. Restore the project's Node runtime; the push was not sent." >&2
+exit 1

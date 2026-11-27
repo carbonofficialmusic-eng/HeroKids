@@ -1,7 +1,7 @@
 import { afterEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, symlinkSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { checkRelease, checkPush } from "./check-release.mjs";
@@ -27,7 +27,9 @@ function repository() {
     writeFileSync(join(cwd, path), contents);
   };
   const commit = () => {
-    git("add", "-A");
+    // Fixtures intentionally include paths ignored by the workspace's global
+    // Git excludes (such as attached_assets); test the checker, not that config.
+    git("add", "-f", "-A");
     git("commit", "-qm", "Fixture");
     return git("rev-parse", "HEAD");
   };
@@ -115,4 +117,32 @@ test("malformed input and recreation of publish fail explicitly", () => {
   const r = repository();
   assert.match(checkPush("bad input\n", r.cwd).join("\n"), /Invalid pre-push/);
   assert.match(checkPush(`refs/heads/publish ${r.base} refs/heads/publish ${"0".repeat(40)}\n`, r.cwd).join("\n"), /Creating publish is blocked/);
+});
+
+test("Git UI hook finds Nix Node without a shell PATH and still rejects invalid releases", {
+  skip: !process.execPath.startsWith("/nix/store/"),
+}, () => {
+  const r = repository();
+  r.put("scripts/src/check-release.mjs", readFileSync(new URL("./check-release.mjs", import.meta.url), "utf8"));
+  r.put(".githooks/pre-push", readFileSync(new URL("../../.githooks/pre-push", import.meta.url), "utf8"));
+  const clean = r.commit();
+  const bin = join(r.cwd, "minimal-bin");
+  mkdirSync(bin);
+  const gitPath = execFileSync("sh", ["-c", "command -v git"], { encoding: "utf8" }).trim();
+  symlinkSync(gitPath, join(bin, "git"));
+  assert.equal(existsSync(join(bin, "node")), false);
+  const runHook = (tip) => execFileSync("/bin/sh", [".githooks/pre-push", "origin"], {
+    cwd: r.cwd,
+    env: { ...process.env, PATH: bin },
+    input: `refs/heads/publish ${tip} refs/heads/publish ${r.base}\n`,
+    encoding: "utf8",
+    stdio: ["pipe", "pipe", "pipe"],
+  });
+  assert.match(runHook(clean), /Release check passed/);
+  r.put("attached_assets/unwanted.png");
+  const invalid = r.commit();
+  assert.throws(() => runHook(invalid), (error) => {
+    assert.match(error.stderr.toString(), /Unused upload in release/);
+    return true;
+  });
 });
