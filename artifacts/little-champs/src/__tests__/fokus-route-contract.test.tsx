@@ -57,8 +57,9 @@ describe("Fokus deep links", () => {
   });
   it("sends pinboard links to a view that actually shows the pinboard", () => {
     expect(resolveFokusRoute("/dashboard", "", "parent", "#pinboard")).toEqual({ kind: "self" });
-    expect(resolveFokusRoute("/kid-dashboard", "", "child", "#pinboard")).toEqual({ kind: "redirect", to: "/kid-dashboard?view=community#pinboard" });
-    expect(resolveFokusRoute("/kid-dashboard", "view=community", "child", "#pinboard")).toEqual({ kind: "self" });
+    expect(resolveFokusRoute("/kid-dashboard", "", "child", "#pinboard")).toEqual({ kind: "self" });
+    expect(resolveFokusRoute("/kid-dashboard", "view=community", "child", "#pinboard")).toEqual({ kind: "redirect", to: "/kid-dashboard#pinboard" });
+    expect(resolveFokusRoute("/dashboard", "view=community", "parent", "#pinboard")).toEqual({ kind: "redirect", to: "/dashboard#pinboard" });
     expect(resolveFokusRoute("/kid-dashboard", "", "parent", "#pinboard")).toEqual({ kind: "redirect", to: "/dashboard#pinboard" });
   });
   it("keeps dashboard query actions when a child is normalized", () => {

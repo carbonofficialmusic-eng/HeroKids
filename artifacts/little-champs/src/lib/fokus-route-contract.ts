@@ -49,9 +49,11 @@ function aliasFor(path: string, search: string, role: FokusRole, hash: string): 
     const rest = params.toString();
     return `${FOKUS_TASKS_PATH}${rest ? `?${rest}` : ""}${hash}`;
   }
-  // Child pinboard is part of the community view, not the day view.
-  if (role === "child" && path === "/kid-dashboard" && hash === "#pinboard" && new URLSearchParams(search).get("view") !== "community") {
-    return "/kid-dashboard?view=community#pinboard";
+  // Both roles keep the pinboard in Mein Tag. Normalize old community links.
+  if (path === home && hash === "#pinboard" && new URLSearchParams(search).has("view")) {
+    const params = new URLSearchParams(search);
+    params.delete("view");
+    return `${home}${params.size ? `?${params}` : ""}#pinboard`;
   }
   switch (path) {
     case "/rewards":
@@ -103,6 +105,9 @@ function backFor(path: string, role: FokusRole): string | undefined {
   if (role === "child" && (path === "/my-rewards" || path === "/rewards-board" || path === "/my-achievements")) return "/kid-dashboard?view=rewards";
   if (role === "child" && (path === "/chat" || path === "/family-goals")) return "/kid-dashboard?view=community";
   if (role === "child" && path === "/calendar") return FOKUS_TASKS_PATH;
+  if (role === "parent" && ["/approvals", "/calendar"].includes(path)) return FOKUS_TASKS_PATH;
+  if (role === "parent" && ["/rewards-board", "/my-rewards", "/active-rewards", "/my-achievements"].includes(path)) return "/dashboard?view=rewards";
+  if (role === "parent" && ["/chat", "/family-goals"].includes(path)) return "/dashboard?view=community";
   return undefined;
 }
 

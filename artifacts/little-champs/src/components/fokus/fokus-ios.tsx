@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { CheckCircle2, ChevronRight, ClipboardList, Gift, Home, ListChecks, ListOrdered, MessageCircle, MoreHorizontal, Mountain, Plus, Send, Settings, ShoppingCart, Star, Target, Users, X } from "lucide-react";
 import { useFokus } from "@/hooks/use-fokus";
 import { fokusMemberHref, parseFokusMemberView, type FokusMemberView } from "./fokus-member-nav";
+import { CARE_PRIMARY_NAV, currentCareView } from "./fokus-care-nav";
 
 /** True only for native iOS Fokus (flag provided by FokusProvider). */
 export function useFokusIos(): boolean {
@@ -30,13 +31,10 @@ export const IOS_MEMBER_MORE: { href: string; icon: Icon; key: string }[] = [
 ];
 
 /** Care: primary destinations in tabs; secondary destinations in Mehr. */
-export const IOS_CARE_TABS: { href: string; icon: Icon; key: string }[] = [
-  { href: "/dashboard", icon: Home, key: "fokus.overview" },
-  { href: "/tasks", icon: ClipboardList, key: "fokus.iosNav.tasks" },
+export const IOS_CARE_TABS = CARE_PRIMARY_NAV;
+export const IOS_CARE_MORE: { href: string; icon: Icon; key: string }[] = [
   { href: "/approvals", icon: CheckCircle2, key: "fokus.approvals" },
   { href: "/rewards-board", icon: Gift, key: "fokus.rewards" },
-];
-export const IOS_CARE_MORE: { href: string; icon: Icon; key: string }[] = [
   { href: "/family-goals", icon: Mountain, key: "fokus.groupGoals" },
   { href: "/chat", icon: MessageCircle, key: "fokus.chat" },
   { href: "/tasks#section-all-tasks", icon: ShoppingCart, key: "fokus.shoppingInTasks" },
@@ -143,9 +141,9 @@ export function FokusIosMemberTabBar({ badges }: { badges?: Partial<Record<Fokus
 export function FokusIosCareTabBar({ approvals, actions }: { approvals: number; actions: IosMoreAction[] }) {
   const { t } = useTranslation();
   const [location] = useLocation();
-  const tab = IOS_CARE_TABS.find((x) => x.href === location);
-  const activeId = tab ? testIdFor(tab.href) : null;
-  const tabs = IOS_CARE_TABS.map(({ href, icon, key }) => ({ id: testIdFor(href), href, icon, label: t(key), count: href === "/approvals" ? approvals : undefined }));
+  const search = useSearch();
+  const activeId = currentCareView(location, search);
+  const tabs = IOS_CARE_TABS.map(({ view, href, icon }) => ({ id: view, href, icon, label: t(`fokus.iosNav.${view}`), count: view === "tasks" ? approvals : undefined }));
   const more = IOS_CARE_MORE.map(({ href, icon, key }) => ({ href, icon, label: t(key) }));
-  return <FokusIosTabBar tabs={tabs} more={more} actions={actions} activeId={activeId} moreActive={!tab && IOS_CARE_MORE.some((m) => m.href.split("#")[0] === location)} />;
+  return <FokusIosTabBar tabs={tabs} more={more} actions={actions} activeId={activeId} moreActive={!activeId && IOS_CARE_MORE.some((m) => m.href.split("#")[0] === location)} />;
 }

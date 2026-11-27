@@ -78,6 +78,7 @@ function FokusCareTasksBody() {
           <Plus className="h-4 w-4" aria-hidden="true" /> {t("fokus.addTask")}
         </button>
         <Link href="/approvals" className="fk-btn" data-testid="link-fokus-tasks-approvals">{t("fokus.approvals")}</Link>
+        <Link href="/calendar" className="fk-btn" data-testid="link-fokus-tasks-calendar">{t("fokus.m.calendar")}</Link>
       </>)}
       renderRow={(task) => (
         <TaskCard

@@ -8,7 +8,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key, i18n: { language: "de" } }),
 }));
-vi.mock("@tanstack/react-query", () => ({
+vi.mock("@tanstack/react-query", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@tanstack/react-query")>(),
   useQuery: ({ queryKey }: { queryKey: string[] }) => ({
     data: queryKey[0].endsWith("pending-count") ? { count: 0 } : [],
     isLoading: false, isError: false, refetch: vi.fn(),
@@ -24,29 +25,46 @@ vi.mock("../components/fokus/fokus-care-frame", () => ({
 }));
 vi.mock("@/components/task-card", () => ({ TaskCard: () => null }));
 vi.mock("@/components/pinboard", () => ({ Pinboard: () => <div data-testid="pinboard-content" /> }));
+vi.mock("../components/fokus/fokus-care-sections", () => ({
+  FokusCareRewardsContent: () => <div data-testid="care-rewards-content" />,
+  FokusCareCommunityContent: () => <div data-testid="care-community-content" />,
+}));
+vi.mock("../components/fokus/fokus-care-tasks", () => ({
+  FokusCareTasks: () => <div data-testid="care-tasks-content" />,
+}));
 
 import { FokusCareOverview } from "../components/fokus/fokus-care-overview";
 
 afterEach(cleanup);
 
 describe("Fokus parent overview", () => {
-  it("omits the redundant member list while retaining tasks, goals, appointments and pinboard", () => {
+  it("shares the child day structure without duplicate member, goal or reward sections", () => {
     const location = memoryLocation({ path: "/dashboard" });
     render(<Router hook={location.hook}><FokusCareOverview /></Router>);
     expect(screen.queryByText("fokus.members")).toBeNull();
     expect(screen.queryByTestId("row-fokus-member-child")).toBeNull();
-    for (const title of ["fokus.tasksToday", "fokus.goalsAndPolls", "fokus.nextAppointments"]) {
+    for (const title of ["fokus.m.tasksToday", "fokus.m.next", "pinboard.title"]) {
       expect(screen.getByRole("heading", { name: title })).toBeTruthy();
     }
     expect(screen.getByTestId("link-fokus-approvals-page")).toBeTruthy();
     expect(screen.getByTestId("pinboard-content")).toBeTruthy();
+    expect(screen.queryByText("fokus.goalsAndPolls")).toBeNull();
+    expect(screen.getByTestId("button-fokus-add-task")).toBeTruthy();
+    expect(screen.getByTestId("link-fokus-send-points")).toBeTruthy();
+    expect(screen.getByTestId("link-fokus-add-reward")).toBeTruthy();
   });
-  it("places appointments before tasks and keeps goals below tasks", () => {
+  it("places appointments before tasks and pinboard last", () => {
     const location = memoryLocation({ path: "/dashboard" });
     render(<Router hook={location.hook}><FokusCareOverview /></Router>);
     const titles = screen.getAllByRole("heading").map(heading => heading.textContent);
-    expect(titles.indexOf("fokus.nextAppointments")).toBeLessThan(titles.indexOf("fokus.tasksToday"));
-    expect(titles.indexOf("fokus.tasksToday")).toBeLessThan(titles.indexOf("fokus.goalsAndPolls"));
-    expect(screen.getAllByTestId("link-fokus-calendar")).toHaveLength(1);
+    expect(titles.indexOf("fokus.m.next")).toBeLessThan(titles.indexOf("fokus.m.tasksToday"));
+    expect(titles.at(-1)).toBe("pinboard.title");
+    expect(screen.getAllByTestId("link-fokus-member-calendar")).toHaveLength(1);
+  });
+  it.each(["rewards", "community"])("opens the real parent %s section from the URL", view => {
+    const location = memoryLocation({ path: "/dashboard", searchPath: `view=${view}` });
+    render(<Router hook={location.hook} searchHook={location.searchHook}><FokusCareOverview /></Router>);
+    expect(screen.getByTestId(`care-${view}-content`)).toBeTruthy();
+    expect(screen.queryByTestId("fokus-member-day")).toBeNull();
   });
 });

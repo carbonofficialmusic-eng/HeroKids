@@ -18,6 +18,9 @@ type Props<T extends RowTask> = {
   appointments: Appointment[];
   todayKey: string;
   pinboard: ReactNode;
+  loading?: boolean;
+  error?: boolean;
+  onRetry?: () => void;
 };
 
 const FILTERS: FokusDayFilter[] = ["all", "daily", "weekly", "monthly", "onetime"];
@@ -97,7 +100,14 @@ export function FokusMemberDay<T extends RowTask>(p: Props<T>) {
             </div>
           )}
 
-          {p.openTasks.length === 0 ? (
+          {p.loading ? (
+            <div aria-busy="true" className="space-y-2">{[0, 1, 2].map(i => <div key={i} className="fk-skeleton" />)}</div>
+          ) : p.error ? (
+            <div className="fk-empty" role="alert">
+              <p>{t("fokus.loadError")}</p>
+              {p.onRetry && <button type="button" className="fk-mbtn fk-mbtn-outline" onClick={p.onRetry}>{t("fokus.retry")}</button>}
+            </div>
+          ) : p.openTasks.length === 0 ? (
             <div className="fk-day-empty" data-testid="fokus-day-empty">
               <span className="fk-day-empty-icon" aria-hidden="true"><Check className="h-5 w-5" /></span>
               <div>
@@ -109,10 +119,10 @@ export function FokusMemberDay<T extends RowTask>(p: Props<T>) {
             <div className="fk-rows">{p.openTasks.map((task) => <div key={task.id}>{p.renderRow(task)}</div>)}</div>
           )}
 
-          <div className="fk-sums">
+          {!p.loading && !p.error && <div className="fk-sums">
             <Summary tone="pending" label={t("fokus.m.waiting")} tasks={p.pendingTasks} renderRow={p.renderRow} testId="fokus-day-pending" />
             <Summary tone="approved" label={t("fokus.m.approved")} tasks={p.approvedTasks} renderRow={p.renderRow} testId="fokus-day-approved" />
-          </div>
+          </div>}
           <Link href={fokusMemberHref("tasks")} className="fk-mlink" data-testid="link-fokus-all-tasks">
             {t("fokus.m.allTasks")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>

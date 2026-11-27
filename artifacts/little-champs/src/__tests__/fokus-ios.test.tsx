@@ -80,7 +80,7 @@ describe("iOS member frame", () => {
 
 describe("iOS care navigation", () => {
   it("keeps primary care destinations and the nested Fokus poll and calendar pages", () => {
-    const hrefs = new Set([...IOS_CARE_TABS, ...IOS_CARE_MORE].map((x) => x.href.split("#")[0]));
+    const hrefs = new Set([...IOS_CARE_TABS, ...IOS_CARE_MORE].map((x) => x.href.split(/[?#]/)[0]));
     for (const target of FOKUS_CARE_NAV_TARGETS.filter(href => !["/polls", "/calendar"].includes(href))) expect(hrefs.has(target)).toBe(true);
     for (const nested of ["/polls", "/calendar"]) {
       expect(hrefs.has(nested)).toBe(false);
@@ -91,7 +91,7 @@ describe("iOS care navigation", () => {
   it("runs real frame actions and closes the sheet", () => {
     const run = vi.fn();
     renderAt("/dashboard", <FokusIosCareTabBar approvals={3} actions={[{ id: "new-task", icon: Plus, label: "x", run }]} />);
-    expect(screen.getByTestId("link-fokus-ios-dashboard").getAttribute("aria-current")).toBe("page");
+    expect(screen.getByTestId("link-fokus-ios-day").getAttribute("aria-current")).toBe("page");
     expect(screen.getByText("3")).toBeTruthy();
     fireEvent.click(screen.getByTestId("button-fokus-ios-more"));
     fireEvent.click(screen.getByTestId("button-fokus-ios-action-new-task"));

@@ -1,7 +1,8 @@
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { useTranslation } from "react-i18next";
-import { BarChart3, CalendarDays, CheckCircle2, ClipboardList, Gift, Home, ListOrdered, MessageCircle, Mountain, Settings } from "lucide-react";
+import { Settings } from "lucide-react";
 import { FokusAvatar } from "./fokus-avatar";
+import { CARE_PRIMARY_NAV, currentCareView } from "./fokus-care-nav";
 
 type Props = {
   approvals: number;
@@ -13,17 +14,8 @@ type Props = {
 export function FokusCareSidebar({ approvals, memberName, memberColor }: Props) {
   const { t } = useTranslation();
   const [location] = useLocation();
-  const items = [
-    { href: "/dashboard", icon: Home, label: t("fokus.overview") },
-    { href: "/tasks", icon: ClipboardList, label: t("fokus.tasksRoutines") },
-    { href: "/approvals", icon: CheckCircle2, label: t("fokus.approvals"), count: approvals },
-    { href: "/rewards-board", icon: Gift, label: t("fokus.rewards") },
-    { href: "/family-goals", icon: Mountain, label: t("fokus.groupGoals") },
-    { href: "/polls", icon: BarChart3, label: t("fokus.polls") },
-    { href: "/calendar", icon: CalendarDays, label: t("fokus.calendar") },
-    { href: "/chat", icon: MessageCircle, label: t("fokus.chat") },
-    { href: "/leaderboard", icon: ListOrdered, label: t("fokus.ranking") },
-  ];
+  const search = useSearch();
+  const current = currentCareView(location, search);
   return (
     <aside className="fk-sidebar" aria-label={t("fokus.careNav")}>
       <div className="fk-sidebar-brand">
@@ -31,17 +23,17 @@ export function FokusCareSidebar({ approvals, memberName, memberColor }: Props) 
         <span className="fk-sidebar-badge">{t("fokus.badge")}</span>
       </div>
       <nav className="fk-sidebar-nav">
-        {items.map(({ href, icon: Icon, label, count }) => (
+        {CARE_PRIMARY_NAV.map(({ view, href, icon: Icon, key }) => (
           <Link
             key={href}
             href={href}
             className="fk-sidebar-link"
-            aria-current={location === href ? "page" : undefined}
-            data-testid={`link-fokus-nav-${href.replace(/[^a-z]/g, "")}`}
+            aria-current={current === view ? "page" : undefined}
+            data-testid={`link-fokus-nav-${view === "day" ? "dashboard" : view}`}
           >
             <Icon className="h-[1.1rem] w-[1.1rem] shrink-0" aria-hidden="true" />
-            <span className="flex-1 truncate">{label}</span>
-            {!!count && <span className="fk-count">{count}</span>}
+            <span className="flex-1 truncate">{t(key)}</span>
+            {view === "tasks" && approvals > 0 && <span className="fk-count">{approvals}</span>}
           </Link>
         ))}
       </nav>

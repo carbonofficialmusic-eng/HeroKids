@@ -22,7 +22,10 @@ describe("Fokus parent sidebar", () => {
     expect(screen.getByTestId("link-fokus-nav-tasks").getAttribute("href")).toBe("/tasks");
     expect(screen.getByTestId("link-fokus-nav-settings").getAttribute("href")).toBe("/settings");
     expect(screen.getAllByRole("link").filter(link => link.getAttribute("href") === "/settings")).toHaveLength(1);
-    expect(screen.getByTestId("link-fokus-nav-approvals").textContent).toContain("3");
+    expect(screen.getByTestId("link-fokus-nav-tasks").textContent).toContain("3");
     expect(screen.getByTestId("link-fokus-nav-dashboard").getAttribute("aria-current")).toBe("page");
+    expect(screen.getByTestId("link-fokus-nav-rewards").getAttribute("href")).toBe("/dashboard?view=rewards");
+    expect(screen.getByTestId("link-fokus-nav-community").getAttribute("href")).toBe("/dashboard?view=community");
+    expect(screen.getAllByRole("link")).toHaveLength(5);
   });
 });

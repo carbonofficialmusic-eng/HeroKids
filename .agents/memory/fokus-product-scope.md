@@ -67,6 +67,12 @@ Aufgaben müssen direkt auf beiden Fokus-Dashboards ausführbar sein. „Aufgabe
 
 ## Vollständige Fokus-Navigation
 
+Eltern- und Kinderboard sollen dieselben vier Hauptbereiche **„Mein Tag“, „Aufgaben“, „Belohnungen“, „Gemeinschaft“ mit den jeweiligen Seiteninhalten** besitzen. Die Elternfunktionen kommen zusätzlich dazu, nicht als abweichende Hauptstruktur.
+
+**Why:** Der Nutzer hat ausdrücklich die Vereinheitlichung einschließlich der Inhalte freigegeben; allein gleiche Menübezeichnungen reichen nicht.
+
+**How to apply:** Den Tagesaufbau mit Terminen, Aufgaben und zuletzt Pinnwand teilen. Freigaben, Anlegen/Bearbeiten/Löschen, Punktevergabe und Belohnungsverwaltung für Eltern erhalten, ohne Kinderrechte zu erweitern. Auf mobilem Web vier untere Navigationseinträge statt einer horizontal scrollenden Elternnavigation verwenden; nativ dieselben vier Hauptbereiche wie beim Kinderboard und das vorhandene zusätzliche Mehr-Menü beibehalten.
+
 Die linke Fokus-Navigation im Elternprofil zeigt keine eigenen Einträge für Einkaufsliste, Mitglieder oder Bonus-Belohnungen. Einkaufslisten gehören unter Aufgaben & Routinen, Mitglieder unter Familieneinstellungen und Bonus-Belohnungen ins Profil-Dropdown.
 
 **Why:** Der Nutzer hat diese drei zusätzlichen Einträge ausdrücklich als redundant bezeichnet und ihre vorhandenen Zugangswege vorgegeben.

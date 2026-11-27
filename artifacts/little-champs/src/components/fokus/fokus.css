@@ -238,6 +238,13 @@ html.lc-fokus [data-radix-avatar-fallback], html.lc-fokus .rounded-full > span.b
 .fk-settings-gate { font-size: .8rem; margin-top: .3rem; font-weight: 700; color: #8a5a0d; }
 .dark .fk-settings-gate { color: #f0c46c; }
 .fk-settings-error { font-size: .8rem; margin-top: .3rem; font-weight: 700; color: hsl(var(--destructive)); }
+.fk-care-day-header { display: flex; flex-direction: column; gap: .85rem; }
+.fk-care-day-greeting { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.fk-care-day-points { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; color: var(--fk-petrol); }
+.fk-care-day-points strong { font-size: 1.75rem; line-height: 1.1; }
+.fk-care-day-points span { font-size: .72rem; color: #5c7476; }
+.fk-care-day-decisions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6rem; }
+.fk-care-day-decisions .fk-pinbar { margin: 0; gap: .5rem; font-size: .85rem; }
 
 /* Member bottom navigation */
 .fk-member-nav {
