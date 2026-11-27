@@ -79,6 +79,12 @@ Die Erstellaktion heißt wie gewohnt **„+ Belohnung“** und ist grün, auch a
 
 **How to apply:** Diese Platzierung bei späteren Anpassungen der Eltern-Schnellaktionen erhalten; die bestehenden Dialoge und Rechte bleiben gleich.
 
+Auf der Eltern-Aufgabenseite stehen „+ Aufgabe“ und „Freigaben“ nebeneinander direkt unter „Alle Aufgaben“, ohne Kalender-Button und ohne den Erklärungstext innerhalb der Aufgabenkarte.
+
+**Why:** Der Nutzer hat diese kompaktere Anordnung ausdrücklich anhand der mobilen Ansicht vorgegeben.
+
+**How to apply:** Nur diese Karten-Kopfzeile vereinfachen; Kalenderseite, Aufgabenfilter und Aufgabenaktionen erhalten.
+
 Die linke Fokus-Navigation im Elternprofil zeigt keine eigenen Einträge für Einkaufsliste, Mitglieder oder Bonus-Belohnungen. Einkaufslisten gehören unter Aufgaben & Routinen, Mitglieder unter Familieneinstellungen und Bonus-Belohnungen ins Profil-Dropdown.
 
 **Why:** Der Nutzer hat diese drei zusätzlichen Einträge ausdrücklich als redundant bezeichnet und ihre vorhandenen Zugangswege vorgegeben.

@@ -700,6 +700,9 @@ html.lc-fokus #root .lc-kid-dashboard .fk-msections .container { max-width: none
 .fk-icon-btn { display: inline-flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border-radius: .55rem; color: #4b6468; border: 1px solid transparent; }
 .fk-icon-btn:hover { background: var(--fk-soft); color: var(--fk-petrol); border-color: #d4dfdd; }
 .fk-tasklist { gap: 1rem; }
+.fk-care-task-card > .fk-dcard-head { flex-direction: column; align-items: stretch; }
+.fk-care-task-card > .fk-dcard-head > .fk-vlinks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fk-care-task-card > .fk-dcard-head > .fk-vlinks > .fk-btn { min-width: 0; white-space: normal; text-align: center; }
 .fk-list-sec { display: flex; flex-direction: column; }
 .fk-list-sec + .fk-list-sec { border-top: 1px solid #e6edeb; padding-top: .75rem; }
 .fk-list-sec-title { display: flex; align-items: center; gap: .5rem; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5c7476; }
