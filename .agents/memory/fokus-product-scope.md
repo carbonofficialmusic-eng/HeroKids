@@ -49,7 +49,7 @@ Die freigegebene Kinderboard-Vorlage priorisiert offene Aufgaben; eingereichte u
 
 **Why:** Der Nutzer möchte ausdrücklich mehr Ruhe und Platz auf der Startseite, ohne Funktionen zu verlieren.
 
-**How to apply:** Chat, Pinnwand und Abstimmungen unter „Gemeinschaft“ zugänglich halten, eigene und geteilte Belohnungen unter „Belohnungen“. Vorlagenwerte und Namen sind Beispiele; Aufgabenzustände und Punkte stammen unverändert aus den echten Mitgliedsdaten.
+**How to apply:** Chat, Pinnwand und Abstimmungen unter „Gemeinschaft“ zugänglich halten; auf ausdrücklichen Nutzerwunsch die Pinnwand zusätzlich unten in „Mein Tag“ anzeigen. Eigene und geteilte Belohnungen gehören unter „Belohnungen“. Vorlagenwerte und Namen sind Beispiele; Aufgabenzustände und Punkte stammen unverändert aus den echten Mitgliedsdaten.
 
 ## Aufgaben ohne Wechsel zur Spielansicht
 

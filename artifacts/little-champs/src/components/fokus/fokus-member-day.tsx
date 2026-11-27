@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Check, ChevronDown, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, MessageSquare, SlidersHorizontal } from "lucide-react";
 import { fokusMemberHref } from "./fokus-member-nav";
 
 export type FokusDayFilter = "all" | "daily" | "weekly" | "monthly" | "onetime";
@@ -17,6 +17,7 @@ type Props<T extends RowTask> = {
   onFilterChange: (f: FokusDayFilter) => void;
   appointments: Appointment[];
   todayKey: string;
+  pinboard: ReactNode;
 };
 
 const FILTERS: FokusDayFilter[] = ["all", "daily", "weekly", "monthly", "onetime"];
@@ -117,6 +118,13 @@ export function FokusMemberDay<T extends RowTask>(p: Props<T>) {
           </Link>
         </section>
 
+        <section id="pinboard" className="fk-dcard" aria-labelledby="fk-day-pinboard" data-testid="fokus-day-pinboard">
+          <h2 id="fk-day-pinboard" className="fk-dtitle flex items-center gap-2">
+            <MessageSquare className="h-4 w-4" aria-hidden="true" />
+            {t("pinboard.title")}
+          </h2>
+          {p.pinboard}
+        </section>
       </div>
     </div>
   );

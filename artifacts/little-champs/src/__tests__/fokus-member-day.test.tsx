@@ -15,6 +15,7 @@ import { FokusTaskRow } from "../components/fokus/fokus-task-row";
 const base = {
   renderRow: (t: { id: string }) => <span data-testid={`row-${t.id}`}>{t.id}</span>,
   filter: "all" as const, onFilterChange: () => {}, appointments: [], todayKey: "2025-01-01",
+  pinboard: <div data-testid="pinboard-content">Notizen</div>,
 };
 const wrap = (ui: React.ReactNode) => render(<Router hook={memoryLocation({ path: "/kid-dashboard" }).hook}>{ui}</Router>);
 
@@ -37,13 +38,21 @@ describe("Fokus member day", () => {
   });
   it("shows appointments above tasks without duplicate goal or reward previews", () => {
     wrap(<FokusMemberDay {...base} appointments={[{ id: "appt", title: "Arzt", dueDate: "2025-01-01", dueTime: "09:00" }]} openTasks={[{ id: "a" }]} pendingTasks={[]} approvedTasks={[]} />);
-    expect(screen.getAllByRole("heading").map(heading => heading.textContent)).toEqual(["fokus.m.next", "fokus.m.tasksToday"]);
+    expect(screen.getAllByRole("heading").map(heading => heading.textContent)).toEqual(["fokus.m.next", "fokus.m.tasksToday", "pinboard.title"]);
     expect(screen.getByText("Arzt")).toBeTruthy();
     expect(screen.getByText("09:00")).toBeTruthy();
     expect(screen.getByTestId("link-fokus-member-calendar").getAttribute("href")).toBe("/calendar");
     expect(screen.queryByTestId("link-fokus-member-goal")).toBeNull();
     expect(screen.queryByTestId("link-fokus-my-rewards")).toBeNull();
     expect(screen.queryByTestId("button-fokus-request-reward")).toBeNull();
+  });
+  it("renders the live pinboard slot at the bottom with the notification anchor", () => {
+    wrap(<FokusMemberDay {...base} openTasks={[{ id: "a" }]} pendingTasks={[]} approvedTasks={[]} />);
+    const pinboard = screen.getByTestId("fokus-day-pinboard");
+    expect(pinboard.contains(screen.getByTestId("pinboard-content"))).toBe(true);
+    expect(pinboard.id).toBe("pinboard");
+    expect(pinboard.parentElement?.lastElementChild).toBe(pinboard);
+    expect(screen.getAllByTestId("pinboard-content")).toHaveLength(1);
   });
 });
 

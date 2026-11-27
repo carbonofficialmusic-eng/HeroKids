@@ -3588,6 +3588,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
           onFilterChange={setFokusDayFilter}
           appointments={fixedAppointmentTasks}
           todayKey={getLocalDateKey()}
+          pinboard={<Pinboard currentMemberId={member.id} />}
         />
       ) : fokusView === "tasks" ? (
         <FokusTaskList
