@@ -103,6 +103,7 @@ import { useToast } from "@/hooks/use-toast";
 import { ProfileMenu } from "@/components/profile-menu";
 import { NotificationBell } from "@/components/notification-bell";
 import { EditMemberDialog } from "@/components/edit-member-dialog";
+import { FokusProfileControl } from "@/components/fokus/fokus-profile-control";
 import { SwitchMemberDialog } from "@/components/switch-member-dialog";
 import { TaskCompletionDialog } from "@/components/task-completion-dialog";
 import { GoalCompletedModal } from "@/components/GoalCompletedModal";
@@ -3575,6 +3576,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
           onEditProfile={() => { setMemberToEdit(member); setEditMemberDialogOpen(true); }}
           onSwitchMember={() => setSwitchMemberDialogOpen(true)}
         />
+        <FokusProfileControl member={member} />
       </>)}
     >
       {fokusView === "day" ? (

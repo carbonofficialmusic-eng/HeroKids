@@ -17,6 +17,7 @@ import { FokusCareMobileNav } from "./fokus-care-mobile-nav";
 import { FokusIosCareTabBar, useFokusIos } from "./fokus-ios";
 import "./fokus-ios.css";
 import { FokusAvatar } from "./fokus-avatar";
+import { FokusProfileControl } from "./fokus-profile-control";
 import { useFokusDeepLink } from "./use-fokus-deep-link";
 import { useFokusTaskActions } from "./use-fokus-task-actions";
 import { useFokusMemberSwitch } from "./use-fokus-member-switch";
@@ -111,6 +112,7 @@ export function FokusCareFrame({ title, subtitle, back, actions: headerActions, 
         onEditProfile={() => navigate("/settings")}
         onSwitchMember={() => sw.setOpen(true)}
       />
+      <FokusProfileControl member={member} />
     </>
   );
   const pointsValid = recipients.length > 0 && !!pts && pts >= 1 && pts <= 1000;

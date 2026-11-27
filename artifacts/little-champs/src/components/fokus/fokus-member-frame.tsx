@@ -9,6 +9,7 @@ import { useWebSocket } from "@/hooks/useWebSocket";
 import { AppLoadingScreen } from "@/components/app-loading-screen";
 import { FokusMemberShell } from "./fokus-member-shell";
 import { useFokusMemberSwitch } from "./use-fokus-member-switch";
+import { FokusProfileControl } from "./fokus-profile-control";
 
 /** Member Fokus frame for pages outside the member board (same shell, same 4-item nav). */
 export function FokusMemberFrame({ title, back, children }: { title: string; back?: ReactNode; children: ReactNode }) {
@@ -41,6 +42,7 @@ export function FokusMemberFrame({ title, back, children }: { title: string; bac
             onEditProfile={() => navigate("/kid-dashboard?edit=profile")}
             onSwitchMember={() => sw.setOpen(true)}
           />
+          <FokusProfileControl member={member} />
         </>)}
       >
         <div className="fk-embed fk-embed-member">{children}</div>

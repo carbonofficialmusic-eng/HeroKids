@@ -37,7 +37,6 @@ export function FokusMemberShell({ memberName, memberColor, groupName, points, t
           <span className="fki-brand">Little Champs</span>
           <div className="fki-top-actions">
             {actions}
-            <FokusAvatar name={memberName} color={memberColor} size="sm" />
           </div>
         </header>
         <main className="fki-content">

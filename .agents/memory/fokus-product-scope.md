@@ -79,6 +79,12 @@ Im iOS-Fokus-Modus ersetzt bei Eltern und Kindern ein direkter Chat-Tab das bish
 
 **How to apply:** Den fünften Tab direkt zum Chat führen; kein zusätzliches Mehr-Menü wieder einführen. Die übrigen Funktionen bleiben in ihren vorhandenen Hauptbereichen beziehungsweise Profil- und Einstellungsmenüs erreichbar.
 
+Auf beiden Fokus-Boards steht das runde Profilbild rechts neben dem Hamburger-Menü und öffnet direkt das Bearbeitungsfenster des aktiven Profils.
+
+**Why:** Der Nutzer wünscht dieselbe Position und denselben direkten Bearbeitungszugang bei Eltern und Kindern.
+
+**How to apply:** Auch auf Fokus-Unterseiten beibehalten. Das Hamburger-Menü bleibt separat; Profilbearbeitung darf weder Mitgliederwechsel noch Rollenänderungen ermöglichen.
+
 Die Erstellaktion heißt wie gewohnt **„+ Belohnung“** und ist grün, auch auf „Mein Tag“; nicht ausgeschrieben „Belohnung erstellen“ und nicht mit Geschenk-Symbol. „Punkte senden“ steht nicht auf „Mein Tag“. Auf der Belohnungsseite stehen „+ Belohnung“ und „Punkte senden“ nebeneinander unter der Überschrift.
 
 **Why:** Der Nutzer hat die ausgeschriebene Beschriftung ausdrücklich korrigiert: Der Button soll „wie immer + Belohnung heißen“ und grün sein. Die Punktevergabe hat er der Belohnungsseite zugeordnet.
