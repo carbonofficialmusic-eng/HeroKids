@@ -49,6 +49,12 @@ Die freigegebene Kinderboard-Vorlage priorisiert offene Aufgaben; eingereichte u
 
 ## Aufgaben ohne Wechsel zur Spielansicht
 
+Auch die kompakten Fokus-Ansichten zeigen Mitglieder bei Multi-Aufgaben und geteilten Belohnungen sowie die segmentierten grünen Fortschritts-Badges bei Mehrfachaufgaben.
+
+**Why:** Der Nutzer hat diese im ersten Fokus-Layout fehlenden Informationen ausdrücklich eingefordert; die ruhigere Darstellung darf die Zusammenarbeit und den Fortschritt nicht verstecken.
+
+**How to apply:** Für Kinder und Betreuung die tatsächlichen Teilnehmer und ihren jeweiligen Fortschritt erhalten; die bestehende Begrenzung auf drei sichtbare Teilnehmer mit Aufklappen beachten.
+
 Aufgaben müssen direkt auf beiden Fokus-Dashboards ausführbar sein. „Aufgaben verwalten“ und „Alle Aufgaben ansehen“ führen zu vollständigen aktuellen Aufgabenlisten im gleichen ruhigen Listenstil, nicht zum Spiel-Dashboard.
 
 **Why:** Der Nutzer beanstandete ausdrücklich, dass Aufgabenlinks aus der neuen Betreuungssicht zurück zur Spielansicht führten und die vollständige Kinderliste noch Spielkarten zeigte.

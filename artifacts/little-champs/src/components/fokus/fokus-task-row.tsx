@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Camera, Check, Clock, Loader2 } from "lucide-react";
+import { DailyProgressBadge } from "@/components/daily-progress-badge";
 
 export type FokusRowState = "open" | "retry" | "pending" | "approved" | "unavailable";
 
@@ -58,7 +59,10 @@ export function FokusTaskRow({ taskId, title, points, recurrence, recurrenceDays
         </p>
         <p className="fk-row-meta">{meta}</p>
         {dailyProgress && dailyProgress.target > 1 && (
-          <p className="fk-row-note">{t("fokus.m.progress", { done: dailyProgress.done, target: dailyProgress.target })}</p>
+          <div className="fk-row-note" data-testid={`fokus-daily-progress-${taskId}`}>
+            <DailyProgressBadge completed={dailyProgress.done} total={dailyProgress.target} />
+            <span>{dailyProgress.done}/{dailyProgress.target}×</span>
+          </div>
         )}
         {state !== "unavailable" && statusText && state !== "open" && <p className="fk-row-note">{statusText}</p>}
         {requiresProof && actionable && (

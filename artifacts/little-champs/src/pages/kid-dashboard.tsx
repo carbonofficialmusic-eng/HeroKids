@@ -1,4 +1,5 @@
 import { AppLoadingScreen } from "@/components/app-loading-screen";
+import { FokusParticipants } from "@/components/fokus/fokus-participants";
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { visibleTaskParticipants } from "@/lib/task-participants";
 import { TaskParticipantToggle } from "@/components/task-participant-toggle";
@@ -785,9 +786,12 @@ function TaskCard({
               : null),
         ]}
         description={task.description}
-        extra={(task as any).isShoppingList ? (
+        extra={<>
+          <FokusParticipants members={task.assignedMemberCompletions?.length ? task.assignedMemberCompletions : task.sharedMemberCompletions ?? []} currentMemberId={member.id} dailyTarget={dailyTarget} />
+          {(task as any).isShoppingList ? (
           <KidShoppingListSection taskId={task.id} expanded={shoppingListExpanded} onToggle={() => setShoppingListExpanded(v => !v)} />
-        ) : null}
+          ) : null}
+        </>}
       />
     );
   }
@@ -2668,6 +2672,15 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                         </div>
 
                         {/* Initiator */}
+                        {fokusActive && (
+                          <FokusParticipants
+                            members={[
+                              ...(initiatorMember ? [{ memberId: initiatorMember.id, displayName: initiatorMember.displayName }] : []),
+                              ...shared.participants.map(p => ({ memberId: p.memberId, displayName: p.member.displayName })),
+                            ]}
+                            currentMemberId={member?.id}
+                          />
+                        )}
                         {initiatorMember && (
                           <div className="lc-joinable-people" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, marginBottom: shared.participants.length > 0 ? 8 : 0 }}>
                             <span className="lc-kid-joinable-reward-label" style={{ fontSize: 11, color: "#94a3b8" }}>{t("kidDashboard.with")}</span>

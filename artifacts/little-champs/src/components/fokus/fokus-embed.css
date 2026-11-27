@@ -16,6 +16,11 @@
 .fk-embed [class*="-page"] > .container { max-width: none; margin-inline: 0; padding-inline: 0; padding-top: 0 !important; }
 .fk-embed .lc-settings-shell { padding: 0 !important; max-width: none; }
 
+/* The game hero is absent in Fokus; its empty grid must not reserve height. */
+html.lc-fokus .fk-embed .lc-family-goals-overview-header { display: none; }
+html.lc-fokus .fk-embed .lc-family-goals-container > .lc-family-goals-overview-header + * { margin-top: 0 !important; }
+html.lc-fokus .fk-embed .lc-family-goals-page { padding: 0 !important; }
+
 /* Calm typography and surfaces: no cartoon fonts, glows or dark game panels. */
 .fk-embed [style*="Fredoka"] { font-family: "DM Sans", Nunito, sans-serif !important; text-shadow: none !important; }
 .fk-embed .text-white:not(.bg-primary *):not([class*="bg-"]) { color: var(--fk-ink) !important; }

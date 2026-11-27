@@ -27,6 +27,7 @@ import { DailyTaskContributors, type DailyTaskContributor } from "@/components/d
 import { ListChecks as FokusTaskIcon, Pencil, Trash2 } from "lucide-react";
 import { FokusTaskRow, type FokusRowState } from "@/components/fokus/fokus-task-row";
 import { useFokus } from "@/hooks/use-fokus";
+import { FokusParticipants } from "@/components/fokus/fokus-participants";
 
 
 interface TaskCardProps {
@@ -469,9 +470,16 @@ export function TaskCard({
             )}
           </span>
         ) : null}
-        extra={isShopping ? (
+        extra={<>
+          <FokusParticipants
+            members={assignedMembers?.length ? assignedMembers : (task.completions ?? []).map(completion => ({ ...completion, displayName: completion.memberDisplayName }))}
+            currentMemberId={currentMemberId}
+            dailyTarget={task.recurrence === "daily" ? target : 1}
+          />
+          {isShopping ? (
           <ShoppingListSection taskId={task.id} expanded={shoppingListExpanded} onToggle={() => setShoppingListExpanded(v => !v)} />
-        ) : null}
+          ) : null}
+        </>}
       />
     );
   }
