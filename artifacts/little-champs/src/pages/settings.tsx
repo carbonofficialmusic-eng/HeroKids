@@ -1850,6 +1850,7 @@ export default function Settings() {
                   <li>{t('settings.allRewardsRequests')}</li>
                   <li>{t('settings.allPoints')}</li>
                   <li>{t('settings.allSkins')}</li>
+                  <li>{t('settings.allMedals')}</li>
                   <li>{t('settings.allHistory')}</li>
                   <li>{t('settings.googleCalendarReset')}</li>
                 </ul>

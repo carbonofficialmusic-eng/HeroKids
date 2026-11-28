@@ -90,14 +90,31 @@ describe.skipIf(process.env.RUN_FINALE_DB_TESTS !== "1")("Legacy finale database
   });
   it("resets winner and medal together with the family game, not by toggling the mode", async () => {
     const eventId = randomUUID();
+    const otherFamily = `Finale reset isolation ${randomUUID()}`;
+    const otherEvent = randomUUID();
+    await db.insert(tables.families).values({ familyName: otherFamily, joinCode: randomUUID().slice(0, 6) });
+    await db.insert(tables.legacyFinales).values({
+      familyName: otherFamily, winnerEventId: otherEvent, winnerMemberId: "other-winner",
+      winnerDisplayName: "Other winner", wonAt: new Date(), winnerPrize: "Keep this medal",
+    });
+    try {
     await db.update(tables.legacyFinales).set({
       winnerEventId: eventId, winnerMemberId: a.id, winnerDisplayName: a.displayName,
-      wonAt: new Date(), winnerPrize: "Retained until reset",
+      wonAt: new Date(), winnerPrize: "Retained until reset", acknowledgedAt: new Date(),
+      excludedMemberIds: [b.id],
     }).where(eq(tables.legacyFinales.familyName, familyName));
     const { storage } = await import("./storage");
     await storage.resetFamilyToFactory(familyName);
     const [row] = await db.select().from(tables.legacyFinales).where(eq(tables.legacyFinales.familyName, familyName));
-    expect(row).toMatchObject({ enabled: true, winnerEventId: null, winnerMemberId: null, acknowledgedAt: null, excludedMemberIds: [] });
+    expect(row).toMatchObject({
+      enabled: true, winnerEventId: null, winnerMemberId: null, winnerDisplayName: null,
+      wonAt: null, winnerPrize: null, acknowledgedAt: null, excludedMemberIds: [],
+    });
     expect((await api.readLegacyFinale(parent, true)).winner).toBeNull();
+    const [other] = await db.select().from(tables.legacyFinales).where(eq(tables.legacyFinales.familyName, otherFamily));
+    expect(other).toMatchObject({ winnerEventId: otherEvent, winnerMemberId: "other-winner", winnerPrize: "Keep this medal" });
+    } finally {
+      await db.delete(tables.families).where(eq(tables.families.familyName, otherFamily));
+    }
   });
 });

@@ -85,6 +85,17 @@ describe("live/fresh gating", () => {
 });
 
 describe("medal ownership", () => {
+  it("removes an earned medal when factory reset clears the winner", () => {
+    statusMock.current = { ...base };
+    const avatar = () => <LegacyFinaleProvider><WinnerAvatar memberId="m-mila"><span>Mila</span></WinnerAvatar></LegacyFinaleProvider>;
+    const view = render(avatar());
+    expect(screen.getByTestId("img-legacy-medal-m-mila")).toBeTruthy();
+    statusMock.current = { ...base, winner: null };
+    view.rerender(avatar());
+    expect(screen.queryByTestId("img-legacy-medal-m-mila")).toBeNull();
+    expect(document.querySelector("[data-legacy-winner]")).toBeNull();
+    expect(isLegacyWinner(statusMock.current as LegacyFinaleStatus, "m-mila")).toBe(false);
+  });
   it("matches by member id only and survives mode off and acknowledgement", () => {
     expect(isLegacyWinner(base, "m-mila")).toBe(true);
     expect(isLegacyWinner(base, "m-other")).toBe(false);

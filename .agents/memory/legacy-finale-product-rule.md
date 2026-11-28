@@ -23,6 +23,6 @@ Der ausgeschaltete Winner-Modus bedeutet nicht „ohne Wettbewerb“: Die Besten
 
 Ab Gewinn soll beim Sieger eine kleine goldene Sternmedaille mit türkisfarbenem Band am unteren Profilbildrand für alle Familienmitglieder sichtbar sein. Das Profilbild muss größtenteils sichtbar bleiben.
 
-**Why:** Der Nutzer möchte neben der persönlichen Feier eine erkennbare Siegerauszeichnung für die ganze Familie und hat dafür das konkrete Medaillenmotiv geliefert.
+**Why:** Der Nutzer möchte neben der persönlichen Feier eine erkennbare Siegerauszeichnung für die ganze Familie und hat dafür das konkrete Medaillenmotiv geliefert. Er hat ausdrücklich bekräftigt, dass erhaltene Medaillen beim Factory Reset ebenfalls zurückgesetzt werden müssen; sie sind keine vom Spielstand unabhängigen dauerhaften Auszeichnungen.
 
 **How to apply:** Als profilgebundenes Abzeichen verwenden, nicht in Avatar oder Skin einarbeiten; die Anzeige darf nicht erst vom Schließen der persönlichen Feier abhängen. An/Aus startet keine neue Runde und entfernt keine verdiente Medaille. Nur der gemeinsame Familien-Spielstandsreset setzt auch den Sieg zurück. TV-Unlocks zählen, die erste persönliche Feier bleibt Web/iOS vorbehalten.
