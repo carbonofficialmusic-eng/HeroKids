@@ -79,9 +79,9 @@ Im iOS-Fokus-Modus ersetzt bei Eltern und Kindern ein direkter Chat-Tab das bish
 
 **How to apply:** Den fünften Tab direkt zum Chat führen; kein zusätzliches Mehr-Menü wieder einführen. Die übrigen Funktionen bleiben in ihren vorhandenen Hauptbereichen beziehungsweise Profil- und Einstellungsmenüs erreichbar.
 
-Auf beiden Fokus-Boards steht das runde Profilbild rechts neben dem Hamburger-Menü und öffnet direkt das Bearbeitungsfenster des aktiven Profils.
+Auf beiden Fokus-Boards steht das runde Profilbild ganz links vor „Little Champs“ und öffnet direkt das Bearbeitungsfenster des aktiven Profils. Das Hamburger-Menü steht ganz rechts; die Benachrichtigungsglocke bleibt davor.
 
-**Why:** Der Nutzer wünscht dieselbe Position und denselben direkten Bearbeitungszugang bei Eltern und Kindern.
+**Why:** Der Nutzer wünscht denselben direkten Bearbeitungszugang bei Eltern und Kindern und hat die ursprüngliche Position rechts vom Menü ausdrücklich auf links vor dem Markennamen geändert.
 
 **How to apply:** Auch auf Fokus-Unterseiten beibehalten. Das Hamburger-Menü bleibt separat; Profilbearbeitung darf weder Mitgliederwechsel noch Rollenänderungen ermöglichen.
 
@@ -120,3 +120,11 @@ Bei aktivem Fokus müssen **alle** internen Seiten und Rückwege im Fokus-Layout
 **Why:** Der Nutzer wiederholte nach zwei Teilkorrekturen ausdrücklich: „Bei Fokus sollen alle Seiten im Fokus Design sein. Kein Link soll auf die Spiel Seiten führen.“ Einzelne angepasste Startseiten oder übermalte Spiel-Unterseiten erfüllen diese Anforderung nicht.
 
 **How to apply:** Fokus als durchgängige Darstellungs- und Navigationsgrenze behandeln. Alle erreichbaren Ziele und Rücklinks prüfen, echte Funktionsinhalte in Fokus einbetten und doppelte Spiel-Kopfzeilen oder Sammel-Navigation verhindern. Außerhalb von Fokus die bisherigen Ansichten unverändert lassen.
+
+## Aufgabenstatus auf einen Blick
+
+Offene, auf Genehmigung wartende und erledigte Aufgaben sollen im Fokus-Design schon auf den ersten Blick unterscheidbar sein, ausdrücklich dezent im bestehenden Stil.
+
+**Why:** Der Nutzer wünscht eine bessere visuelle Unterscheidung, ohne den ruhigen Fokus-Charakter zu verlieren.
+
+**How to apply:** Status nicht ausschließlich durch Farbe vermitteln; klare Beschriftungen und Symbole beibehalten. Die Darstellung in Eltern- und Kinderansichten konsistent halten, ohne Abschluss- oder Genehmigungsregeln zu ändern.

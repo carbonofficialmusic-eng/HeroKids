@@ -3566,6 +3566,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
       totalEarned={member.totalEarned ?? 0}
       badges={{ community: !!unreadChatData && unreadChatData.count > 0 }}
       title={fokusView === "tasks" ? t("fokus.tasksRoutines") : undefined}
+      profile={<FokusProfileControl member={member} />}
       actions={(<>
         <NotificationBell familyLanguage="en" memberRole={member.role} />
         <ProfileMenu
@@ -3576,7 +3577,6 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
           onEditProfile={() => { setMemberToEdit(member); setEditMemberDialogOpen(true); }}
           onSwitchMember={() => setSwitchMemberDialogOpen(true)}
         />
-        <FokusProfileControl member={member} />
       </>)}
     >
       {fokusView === "day" ? (

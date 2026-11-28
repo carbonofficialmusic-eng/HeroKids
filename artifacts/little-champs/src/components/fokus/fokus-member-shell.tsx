@@ -14,6 +14,8 @@ type Props = {
   totalEarned: number;
   /** Real header actions (notification bell, profile menu incl. profile switch). */
   actions: ReactNode;
+  /** Direct profile editor, placed before the brand rather than in the menu tools. */
+  profile?: ReactNode;
   badges?: Partial<Record<FokusMemberView, boolean>>;
   /** Sub-page title (replaces the greeting) and optional back link. */
   title?: string;
@@ -26,7 +28,7 @@ type Props = {
  * bottom tab bar (mobile, in normal flow at the end of the viewport — nothing
  * else is fixed on top of content).
  */
-export function FokusMemberShell({ memberName, memberColor, groupName, points, totalEarned, actions, badges, title, back, children }: Props) {
+export function FokusMemberShell({ memberName, memberColor, groupName, points, totalEarned, actions, profile, badges, title, back, children }: Props) {
   const { t, i18n } = useTranslation();
   const date = new Intl.DateTimeFormat(i18n.language, { weekday: "long", day: "numeric", month: "long" }).format(new Date());
   const ios = useFokusIos();
@@ -34,7 +36,10 @@ export function FokusMemberShell({ memberName, memberColor, groupName, points, t
     return (
       <div className="fki-shell" data-testid="fokus-member-shell">
         <header className="fki-top">
-          <span className="fki-brand">Little Champs</span>
+          <div className="fk-brand-identity">
+            {profile}
+            <span className="fki-brand">Little Champs</span>
+          </div>
           <div className="fki-top-actions">
             {actions}
           </div>
@@ -70,7 +75,10 @@ export function FokusMemberShell({ memberName, memberColor, groupName, points, t
     <div className="fk-mshell" data-testid="fokus-member-shell">
       <aside className="fk-mside" aria-label={t("fokus.memberNav")}>
         <div className="fk-mside-brand">
-          <span className="fk-sidebar-logo">Little Champs</span>
+          <div className="fk-brand-identity">
+            {profile}
+            <span className="fk-sidebar-logo">Little Champs</span>
+          </div>
           <span className="fk-sidebar-badge">{t("fokus.badge")}</span>
         </div>
         <nav className="fk-mside-nav">

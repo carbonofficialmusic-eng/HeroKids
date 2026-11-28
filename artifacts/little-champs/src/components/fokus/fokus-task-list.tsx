@@ -1,6 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Check, ChevronDown, ListChecks } from "lucide-react";
+import { Check, ChevronDown, Clock, ListChecks } from "lucide-react";
 
 export type FokusListFilter = "all" | "daily" | "weekly" | "monthly" | "onetime";
 export const FOKUS_LIST_FILTERS: FokusListFilter[] = ["all", "daily", "weekly", "monthly", "onetime"];
@@ -57,9 +57,9 @@ function Group<T extends { id: string }>({ section, renderRow }: { section: Foku
     );
   }
   return (
-    <div className="fk-sum" data-testid={`fokus-list-${section.id}`}>
+    <div className={`fk-sum fk-sum-${section.tone}`} data-testid={`fokus-list-${section.id}`}>
       <button type="button" className="fk-sum-head" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>
-        {section.tone === "pending" ? <span className="fk-sum-dot" aria-hidden="true" /> : <span className="fk-sum-check" aria-hidden="true"><Check className="h-3 w-3" /></span>}
+        {section.tone === "pending" ? <span className="fk-sum-clock" aria-hidden="true"><Clock className="h-4 w-4" /></span> : <span className="fk-sum-check" aria-hidden="true"><Check className="h-3 w-3" /></span>}
         <span className="flex-1 text-left">{section.title}</span>
         <span className="fk-sum-count">{section.tasks.length}</span>
         <ChevronDown className={`h-4 w-4 fk-sum-chevron${open ? " is-open" : ""}`} aria-hidden="true" />

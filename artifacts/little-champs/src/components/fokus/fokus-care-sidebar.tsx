@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { useTranslation } from "react-i18next";
 import { Settings } from "lucide-react";
@@ -8,10 +9,11 @@ type Props = {
   approvals: number;
   memberName?: string;
   memberColor?: string;
+  profile?: ReactNode;
 };
 
 /** Care-team navigation. Every entry routes to an existing, fully working page. */
-export function FokusCareSidebar({ approvals, memberName, memberColor }: Props) {
+export function FokusCareSidebar({ approvals, memberName, memberColor, profile }: Props) {
   const { t } = useTranslation();
   const [location] = useLocation();
   const search = useSearch();
@@ -19,7 +21,10 @@ export function FokusCareSidebar({ approvals, memberName, memberColor }: Props) 
   return (
     <aside className="fk-sidebar" aria-label={t("fokus.careNav")}>
       <div className="fk-sidebar-brand">
-        <span className="fk-sidebar-logo">Little Champs</span>
+        <div className="fk-brand-identity">
+          {profile}
+          <span className="fk-sidebar-logo">Little Champs</span>
+        </div>
         <span className="fk-sidebar-badge">{t("fokus.badge")}</span>
       </div>
       <nav className="fk-sidebar-nav">

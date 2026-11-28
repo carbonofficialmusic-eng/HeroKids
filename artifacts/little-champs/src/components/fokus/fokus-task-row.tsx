@@ -1,6 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Camera, Check, Clock, Loader2 } from "lucide-react";
+import { Camera, Check, Circle, Clock, Loader2, LockKeyhole, RotateCcw } from "lucide-react";
 import { DailyProgressBadge } from "@/components/daily-progress-badge";
 
 export type FokusRowState = "open" | "retry" | "pending" | "approved" | "unavailable";
@@ -47,7 +47,8 @@ export function FokusTaskRow({ taskId, title, points, recurrence, recurrenceDays
     approved: t("fokus.m.approved"),
     unavailable: statusText || t("fokus.m.statusUnavailable"),
   }[state];
-  const meta = [stateLabel, rec, ...(metaExtra ?? []), t("fokus.m.pointsShort", { count: points })].filter(Boolean).join(" · ");
+  const StatusIcon = { open: Circle, retry: RotateCcw, pending: Clock, approved: Check, unavailable: LockKeyhole }[state];
+  const meta = [rec, ...(metaExtra ?? []), t("fokus.m.pointsShort", { count: points })].filter(Boolean).join(" · ");
   const desc = description?.trim();
 
   return (
@@ -57,7 +58,13 @@ export function FokusTaskRow({ taskId, title, points, recurrence, recurrenceDays
           <span>{title}</span>
           {important && <span className="fk-row-flag">{t("fokus.m.important")}</span>}
         </p>
-        <p className="fk-row-meta">{meta}</p>
+        <div className="fk-row-statusline">
+          <span className="fk-row-status" data-testid={`fokus-task-status-${taskId}`}>
+            <StatusIcon className="h-3.5 w-3.5" aria-hidden="true" />
+            {stateLabel}
+          </span>
+          <p className="fk-row-meta">{meta}</p>
+        </div>
         {dailyProgress && dailyProgress.target > 1 && (
           <div className="fk-row-note" data-testid={`fokus-daily-progress-${taskId}`}>
             <DailyProgressBadge completed={dailyProgress.done} total={dailyProgress.target} />
@@ -93,10 +100,6 @@ export function FokusTaskRow({ taskId, title, points, recurrence, recurrenceDays
             {completing && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             {completing ? t("fokus.m.completing") : state === "retry" ? t("fokus.m.resubmit") : requiresProof ? t("fokus.m.submitPhoto") : t("fokus.m.submit")}
           </button>
-        ) : state === "pending" ? (
-          <Clock className="h-5 w-5 fk-row-icon-pending" aria-label={t("fokus.m.waiting")} />
-        ) : state === "approved" ? (
-          <Check className="h-5 w-5 fk-row-icon-approved" aria-label={t("fokus.m.approved")} />
         ) : null}
         {actions}
       </div>

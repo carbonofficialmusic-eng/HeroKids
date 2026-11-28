@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Check, ChevronDown, MessageSquare, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Clock, MessageSquare, SlidersHorizontal } from "lucide-react";
 import { fokusMemberHref } from "./fokus-member-nav";
 
 export type FokusDayFilter = "all" | "daily" | "weekly" | "monthly" | "onetime";
@@ -31,9 +31,9 @@ function Summary<T extends RowTask>({ tone, label, tasks, renderRow, testId }: {
   const id = useId();
   if (tasks.length === 0) return null;
   return (
-    <div className="fk-sum" data-testid={testId}>
+    <div className={`fk-sum fk-sum-${tone}`} data-testid={testId}>
       <button type="button" className="fk-sum-head" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>
-        {tone === "pending" ? <span className="fk-sum-dot" aria-hidden="true" /> : <span className="fk-sum-check" aria-hidden="true"><Check className="h-3 w-3" /></span>}
+        {tone === "pending" ? <span className="fk-sum-clock" aria-hidden="true"><Clock className="h-4 w-4" /></span> : <span className="fk-sum-check" aria-hidden="true"><Check className="h-3 w-3" /></span>}
         <span className="flex-1 text-left">{label}</span>
         <span className="fk-sum-count">{tasks.length}</span>
         <ChevronDown className={`h-4 w-4 fk-sum-chevron${open ? " is-open" : ""}`} aria-hidden="true" />

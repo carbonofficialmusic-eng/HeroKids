@@ -32,6 +32,7 @@ export function FokusMemberFrame({ title, back, children }: { title: string; bac
         totalEarned={(member as any).totalEarned ?? 0}
         title={title}
         back={back}
+        profile={<FokusProfileControl member={member} />}
         actions={(<>
           <NotificationBell familyLanguage={family?.language ?? "en"} memberRole={member.role} />
           <ProfileMenu
@@ -42,7 +43,6 @@ export function FokusMemberFrame({ title, back, children }: { title: string; bac
             onEditProfile={() => navigate("/kid-dashboard?edit=profile")}
             onSwitchMember={() => sw.setOpen(true)}
           />
-          <FokusProfileControl member={member} />
         </>)}
       >
         <div className="fk-embed fk-embed-member">{children}</div>

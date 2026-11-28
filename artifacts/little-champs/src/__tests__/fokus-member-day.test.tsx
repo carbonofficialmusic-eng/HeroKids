@@ -30,6 +30,8 @@ describe("Fokus member day", () => {
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByTestId("row-p")).toBeTruthy();
     expect(screen.getByTestId("fokus-day-approved").textContent).toContain("2");
+    expect(screen.getByTestId("fokus-day-pending").classList.contains("fk-sum-pending")).toBe(true);
+    expect(screen.getByTestId("fokus-day-approved").classList.contains("fk-sum-approved")).toBe(true);
   });
   it("shows a calm empty state and hides empty groups", () => {
     wrap(<FokusMemberDay {...base} openTasks={[]} pendingTasks={[]} approvedTasks={[]} />);
@@ -58,6 +60,24 @@ describe("Fokus member day", () => {
 
 describe("Fokus task row", () => {
   const row = { taskId: "t1", title: "Zimmer", points: 12, recurrence: "daily", completing: false };
+  it.each([
+    ["open", "fokus.m.statusOpen"],
+    ["retry", "fokus.m.statusRetry"],
+    ["pending", "fokus.m.waiting"],
+    ["approved", "fokus.m.approved"],
+    ["unavailable", "fokus.m.statusUnavailable"],
+  ] as const)("gives %s its own visible status badge and decorative icon", (state, label) => {
+    render(<FokusTaskRow {...row} state={state} actionable={false} onSubmit={() => {}} />);
+    const badge = screen.getByTestId("fokus-task-status-t1");
+    expect(badge.textContent).toBe(label);
+    expect(badge.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
+    expect(screen.getByTestId("fokus-task-row-t1").classList.contains(`fk-row-${state}`)).toBe(true);
+    expect(document.querySelector(".fk-row-meta")?.textContent).not.toContain(label);
+  });
+  it("preserves the existing reason for an unavailable task", () => {
+    render(<FokusTaskRow {...row} state="unavailable" statusText="Morgen wieder verfügbar" actionable={false} onSubmit={() => {}} />);
+    expect(screen.getByTestId("fokus-task-status-t1").textContent).toBe("Morgen wieder verfügbar");
+  });
   it("offers a photo submit for proof tasks and delegates to the card handler", () => {
     const onSubmit = vi.fn();
     render(<FokusTaskRow {...row} requiresProof state="open" actionable onSubmit={onSubmit} />);

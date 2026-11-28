@@ -112,7 +112,6 @@ export function FokusCareFrame({ title, subtitle, back, actions: headerActions, 
         onEditProfile={() => navigate("/settings")}
         onSwitchMember={() => sw.setOpen(true)}
       />
-      <FokusProfileControl member={member} />
     </>
   );
   const pointsValid = recipients.length > 0 && !!pts && pts >= 1 && pts <= 1000;
@@ -145,7 +144,10 @@ export function FokusCareFrame({ title, subtitle, back, actions: headerActions, 
       {ios ? (
         <div className="fki-shell fki-care" data-testid={testId}>
           <header className="fki-top">
-            <span className="fki-brand">Little Champs</span>
+            <div className="fk-brand-identity">
+              <FokusProfileControl member={member} />
+              <span className="fki-brand">Little Champs</span>
+            </div>
             <div className="fki-top-actions">
               {headerActions}
               {headerTools}
@@ -163,7 +165,7 @@ export function FokusCareFrame({ title, subtitle, back, actions: headerActions, 
         </div>
       ) : (
         <div className="fk-shell" data-testid={testId}>
-          <FokusCareSidebar approvals={approvals} memberName={member.displayName} memberColor={member.color} />
+          <FokusCareSidebar approvals={approvals} memberName={member.displayName} memberColor={member.color} profile={<FokusProfileControl member={member} />} />
           <main className="fk-main" id="main-content">
             <header className="fk-head">
               <div className="min-w-0">

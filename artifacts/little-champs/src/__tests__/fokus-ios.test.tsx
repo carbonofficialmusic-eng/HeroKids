@@ -23,7 +23,7 @@ const renderAt = (path: string, ui: React.ReactNode) => {
   return mem;
 };
 const shell = (title?: string) => (
-  <FokusMemberShell memberName="Mia" groupName="Haus" points={12} totalEarned={40} actions={<button data-testid="real-action">bell</button>} title={title}>
+  <FokusMemberShell memberName="Mia" groupName="Haus" points={12} totalEarned={40} profile={<button data-testid="profile-position">profile</button>} actions={<button data-testid="real-action">bell</button>} title={title}>
     <div data-testid="content" />
   </FokusMemberShell>
 );
@@ -40,6 +40,11 @@ describe("iOS member frame", () => {
     expect(screen.getByTestId("link-fokus-ios-chat").getAttribute("href")).toBe("/chat");
     expect(screen.queryByTestId("button-fokus-ios-more")).toBeNull();
     expect(screen.getAllByTestId("real-action")).toHaveLength(1);
+    const profile = screen.getByTestId("profile-position");
+    expect(profile.parentElement?.classList.contains("fk-brand-identity")).toBe(true);
+    expect(profile.nextElementSibling?.textContent).toBe("Little Champs");
+    expect(document.querySelector(".fki-top-actions")?.lastElementChild).toBe(screen.getByTestId("real-action"));
+    expect(screen.getAllByTestId("profile-position")).toHaveLength(1);
   });
   it("subpages hide the points panel and show the title", () => {
     renderAt("/my-rewards", shell("fokus.m.myRewards"));
@@ -60,6 +65,7 @@ describe("iOS member frame", () => {
     renderAt("/kid-dashboard", shell());
     expect(screen.queryByTestId("nav-fokus-ios")).toBeNull();
     expect(screen.getByTestId("nav-fokus-member-board")).toBeTruthy();
+    expect(screen.getByTestId("profile-position").nextElementSibling?.textContent).toBe("Little Champs");
     fokus.state = { ...fokus.state, ios: true };
   });
 });
