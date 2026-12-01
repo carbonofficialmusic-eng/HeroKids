@@ -170,16 +170,15 @@ export function AvatarSelector({
                 <X className="h-4 w-4" />
               </Button>
             </div>
-          ) : (
-            <>
+          ) : null}
               <Button
                 type="button"
                 variant="outline"
-                className="w-full h-20 border-dashed"
+                className={`w-full border-dashed ${previewUrl ? "mt-3 h-12" : "h-20"}`}
                 onClick={handleUploadClick}
                 data-testid="button-upload-avatar"
               >
-                <div className="flex flex-col items-center gap-2">
+                <div className={`flex items-center gap-2 ${previewUrl ? "" : "flex-col"}`}>
                   <Upload className="h-5 w-5 text-muted-foreground" />
                   <span className="text-sm">{t("avatarSelector.uploadYourPhoto")}</span>
                 </div>
@@ -189,8 +188,6 @@ export function AvatarSelector({
                   {cameraError}
                 </p>
               )}
-            </>
-          )}
         </div>
 
         {/* Pre-made Avatars */}
