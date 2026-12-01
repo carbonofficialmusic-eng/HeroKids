@@ -91,6 +91,12 @@ Eigene hochgeladene Profilfotos sind im Fokus-Modus erlaubt und sollen am Profil
 
 **How to apply:** Die gespeicherte Fotoauswahl und Fotopräferenz berücksichtigen; ein fehlgeschlagener Upload darf nicht als erfolgreicher Profilwechsel behandelt werden.
 
+Im Profil-Bearbeitungsfenster bleiben die letzten drei eigenen Profilfotos sichtbar und erneut auswählbar, auch in Fokus.
+
+**Why:** Der Nutzer hat den fehlenden Fotoverlauf ausdrücklich als verlorene bestehende Funktion beanstandet. Die Ausblendung von Comic-Skins darf persönliche Fotovorschauen nicht verbergen.
+
+**How to apply:** Fotoverlauf nicht mit Skin-Auswahlen verdrängen; Wiederverwendung aktiviert das eigene Foto und benötigt keinen erneuten Upload.
+
 Die Erstellaktion heißt wie gewohnt **„+ Belohnung“** und ist grün, auch auf „Mein Tag“; nicht ausgeschrieben „Belohnung erstellen“ und nicht mit Geschenk-Symbol. „Punkte senden“ steht nicht auf „Mein Tag“. Auf der Belohnungsseite stehen „+ Belohnung“ und „Punkte senden“ nebeneinander unter der Überschrift.
 
 **Why:** Der Nutzer hat die ausgeschriebene Beschriftung ausdrücklich korrigiert: Der Button soll „wie immer + Belohnung heißen“ und grün sein. Die Punktevergabe hat er der Belohnungsseite zugeordnet.

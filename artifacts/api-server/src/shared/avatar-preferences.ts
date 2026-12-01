@@ -7,6 +7,12 @@ export function isUploadedProfilePhoto(value: unknown): value is string {
   return typeof value === "string" && value.startsWith("/objects/");
 }
 
+/** Most recently used photos only; skin/default choices must not evict photos. */
+export function getRecentProfilePhotos(member: MemberAvatarState, nextAvatar?: unknown): string[] {
+  const history = Array.isArray(member.avatarHistory) ? member.avatarHistory : [];
+  return [...new Set([nextAvatar, member.avatarUrl, ...history].filter(isUploadedProfilePhoto))].slice(0, 3);
+}
+
 export function getProfilePhotoObjectPaths(members: MemberAvatarState[]): string[] {
   const paths = new Set<string>();
 

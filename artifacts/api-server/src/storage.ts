@@ -98,7 +98,7 @@ import { toZonedTime, fromZonedTime, formatInTimeZone } from 'date-fns-tz';
 import bcrypt from 'bcrypt';
 import { randomUUID } from "node:crypto";
 import { MIXED_SKIN_ORDER, STARTER_SKIN_ID, TOTAL_HIDDEN_STARS, STARS_PER_LEGACY_AVATAR } from "@shared/skin-config";
-import { getProfilePhotoObjectPaths } from "@shared/avatar-preferences";
+import { getProfilePhotoObjectPaths, getRecentProfilePhotos } from "@shared/avatar-preferences";
 import {
   calculateTaskCompletionCapacity,
   isIndividualRecurringCompletionActive,
@@ -1116,11 +1116,7 @@ export class DatabaseStorage implements IStorage {
       // Manage avatar history if a new avatar is being uploaded
       let finalUpdates: any = { ...safeUpdates, updatedAt: new Date() };
       if (safeUpdates.avatarUrl) {
-        const currentHistory = ((currentMember as any).avatarHistory as string[] | null) || [];
-        
-        // Add new avatar to front of history, keep only last 3
-        const newHistory = [safeUpdates.avatarUrl, ...currentHistory.filter(url => url !== safeUpdates.avatarUrl)].slice(0, 3);
-        finalUpdates.avatarHistory = newHistory;
+        finalUpdates.avatarHistory = getRecentProfilePhotos(currentMember, safeUpdates.avatarUrl);
       }
       
       const [updated] = await tx

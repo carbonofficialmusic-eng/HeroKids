@@ -36,7 +36,9 @@ import { AvatarSelector } from "./avatar-selector";
 import { avatarAssets, colorOptions } from "@/lib/avatarAssets";
 import { getAvatarUrl, SKIN_IMAGES } from "@/lib/skins";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { FokusAvatar } from "@/components/fokus/fokus-avatar";
 import type { FamilyMember } from "@shared/schema";
+import { getRecentProfilePhotos } from "@shared/avatar-preferences";
 import { UserRoundPen } from "lucide-react";
 
 const editMemberSchema = z.object({
@@ -204,6 +206,7 @@ export function EditMemberDialog({
   };
 
   if (!member) return null;
+  const recentAvatars = getRecentProfilePhotos(member);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -324,11 +327,11 @@ export function EditMemberDialog({
               </div>
             )}
 
-            {(member as any).avatarHistory && (member as any).avatarHistory.length > 0 && (
+            {recentAvatars.length > 0 && (
               <div className="space-y-2" data-testid="recent-avatars-section">
                 <FormLabel>{t('memberDialogs.recentAvatars')}</FormLabel>
                 <div className="flex gap-2">
-                  {((member as any).avatarHistory as string[]).map((avatarUrl: string, index: number) => (
+                  {recentAvatars.map((avatarUrl: string, index: number) => (
                     <button
                       key={index}
                       type="button"
@@ -336,18 +339,21 @@ export function EditMemberDialog({
                         setUploadedAvatarUrl(avatarUrl);
                         setUploadedAvatarFile(null);
                         setSelectedAvatar(avatarUrl);
+                        setUseCustomAvatarToggle(true);
                       }}
                       className="relative group"
                       data-testid={`button-recent-avatar-${index}`}
                     >
-                      <Avatar className={`h-14 w-14 border-2 transition-all ${
+                      <FokusAvatar
+                        name={member.displayName}
+                        color={selectedColor}
+                        src={avatarUrl}
+                        className={`!h-14 !w-14 border-2 transition-all ${
                         uploadedAvatarUrl === avatarUrl 
                           ? 'border-primary ring-2 ring-primary ring-offset-2' 
                           : 'border-border hover-elevate'
-                      }`}>
-                        <AvatarImage src={avatarUrl} alt={`Recent avatar ${index + 1}`} />
-                        <AvatarFallback>{member.displayName[0]?.toUpperCase()}</AvatarFallback>
-                      </Avatar>
+                        }`}
+                      />
                     </button>
                   ))}
                 </div>

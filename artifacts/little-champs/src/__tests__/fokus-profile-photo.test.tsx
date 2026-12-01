@@ -9,7 +9,7 @@ const toast = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/queryClient", () => ({ apiRequest: api }));
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast }) }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock("@/hooks/use-fokus", () => ({ memberInitials: () => "TE" }));
+vi.mock("@/hooks/use-fokus", () => ({ memberInitials: () => "TE", useFokus: () => ({ active: true }) }));
 vi.mock("@/lib/skins", () => ({
   getAvatarUrl: (_skin: unknown, url: string) => url,
   SKIN_IMAGES: {},
@@ -28,7 +28,7 @@ import { FokusProfileControl } from "../components/fokus/fokus-profile-control";
 afterEach(() => { cleanup(); vi.clearAllMocks(); vi.unstubAllGlobals(); });
 
 const setup = (role: "parent" | "child", uploadFails = false) => {
-  let serverMember = { id: role, displayName: "Test", role, avatarUrl: "/objects/old-photo.png", useCustomAvatar: true, color: "#123456" } as FamilyMember;
+  let serverMember = { id: role, displayName: "Test", role, avatarUrl: "/objects/old-photo.png", avatarHistory: ["/objects/old-photo.png", "/objects/older-photo.png", "/objects/oldest-photo.png"], useCustomAvatar: true, color: "#123456" } as FamilyMember;
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
   client.setQueryData(["/api/family-members/current"], serverMember);
   api.mockImplementation(async (method, url, body) => {
@@ -78,4 +78,22 @@ it("does not overwrite the saved profile when uploading fails", async () => {
   expect(screen.getByTestId("dialog-edit-member")).toBeTruthy();
   expect(api.mock.calls.some(([, url]) => url === "/api/family-members/child")).toBe(false);
   expect(screen.getByTestId("button-fokus-edit-profile").querySelector("img")?.getAttribute("src")).toBe("/objects/old-photo.png");
+});
+
+it.each(["parent", "child"] as const)("lets the %s reuse any of the last three photos without uploading", async role => {
+  const upload = setup(role);
+  fireEvent.click(screen.getByTestId("button-fokus-edit-profile"));
+  expect(screen.getAllByTestId(/button-recent-avatar-/)).toHaveLength(3);
+  expect(screen.getByTestId("button-recent-avatar-2").querySelector("img")?.getAttribute("src"))
+    .toBe("/objects/oldest-photo.png");
+  fireEvent.click(screen.getByTestId("button-recent-avatar-2"));
+  expect(screen.getByAltText("saved photo preview").getAttribute("src")).toBe("/objects/oldest-photo.png");
+  fireEvent.click(screen.getByTestId("button-submit-edit"));
+  await waitFor(() => expect(screen.queryByTestId("dialog-edit-member")).toBeNull());
+  expect(upload).not.toHaveBeenCalled();
+  expect(api).toHaveBeenCalledWith("PUT", `/api/family-members/${role}`, expect.objectContaining({
+    avatarUrl: "/objects/oldest-photo.png", useCustomAvatar: true,
+  }));
+  fireEvent.click(screen.getByTestId("button-fokus-edit-profile"));
+  expect(screen.getByAltText("saved photo preview").getAttribute("src")).toBe("/objects/oldest-photo.png");
 });
