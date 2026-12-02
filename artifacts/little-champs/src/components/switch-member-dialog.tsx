@@ -17,6 +17,8 @@ import { WinnerAvatar } from "@/components/legacy-finale/legacy-winner-medal";
 import { Check, User, Lock } from "lucide-react";
 import type { FamilyMember, Family } from "@shared/schema";
 import { getAvatarUrl } from "@/lib/skins";
+import { useFokus } from "@/hooks/use-fokus";
+import { FokusAvatar } from "@/components/fokus/fokus-avatar";
 
 interface SwitchMemberDialogProps {
   open: boolean;
@@ -38,6 +40,7 @@ export function SwitchMemberDialog({
   isSubmitting = false
 }: SwitchMemberDialogProps) {
   const { t } = useTranslation();
+  const { active: fokusActive } = useFokus();
   const [selectedMemberId, setSelectedMemberId] = useState<string | null>(currentMember?.id || null);
   const [pinCode, setPinCode] = useState("");
 
@@ -95,12 +98,23 @@ export function SwitchMemberDialog({
                   data-testid={`button-select-member-${member.id}`}
                 >
                   <WinnerAvatar memberId={member.id}>
+                    {fokusActive ? (
+                      <FokusAvatar
+                        name={member.displayName}
+                        color={member.color}
+                        className="!h-10 !w-10"
+                        src={member.useCustomAvatar
+                          ? getAvatarUrl(null, member.avatarUrl, true, member.updatedAt)
+                          : undefined}
+                      />
+                    ) : (
                     <Avatar className="h-10 w-10" style={{ borderWidth: "3px", borderStyle: "solid", borderColor: member.color }}>
                       <AvatarImage src={getAvatarUrl(member.activeSkinId, member.avatarUrl, member.useCustomAvatar, member.updatedAt)} alt={member.displayName} />
                       <AvatarFallback style={{ backgroundColor: member.color }}>
                         <User className="h-5 w-5" />
                       </AvatarFallback>
                     </Avatar>
+                    )}
                   </WinnerAvatar>
                   
                   <div className="flex-1 text-left">

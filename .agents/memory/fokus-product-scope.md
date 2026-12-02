@@ -85,7 +85,7 @@ Auf beiden Fokus-Boards steht das runde Profilbild ganz links vor „Little Cham
 
 **How to apply:** Auch auf Fokus-Unterseiten beibehalten. Das Hamburger-Menü bleibt separat; Profilbearbeitung darf weder Mitgliederwechsel noch Rollenänderungen ermöglichen.
 
-Eigene hochgeladene Profilfotos sind im Fokus-Modus erlaubt und sollen am Profilbutton sichtbar sein; Initialen sind der Ersatz ohne eigenes Foto, nicht ein grundsätzlicher Fotoausschluss.
+Eigene hochgeladene Profilfotos sind im Fokus-Modus erlaubt und sollen am Profilbutton sowie im User Switch sichtbar sein; Initialen sind der Ersatz ohne eigenes Foto, nicht ein grundsätzlicher Fotoausschluss.
 
 **Why:** Der Nutzer erwartet nach dem Speichern sein Foto auf dem Board und beim erneuten Öffnen der Profilbearbeitung. Die ruhige Fokus-Gestaltung soll Comic-Skins ausblenden, nicht persönliche Profilfotos.
 
