@@ -2,22 +2,22 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { ChevronDown } from "lucide-react";
-import { isNativePlatform } from "@/lib/platform";
+import { useScrollableStarterLayout } from "@/hooks/useScrollableStarterLayout";
 import { getParentStartArtworkUrl } from "@/lib/start-artwork";
 import { getKidStarterBannerUrl } from "@/lib/kid-starter-media";
 import "./web-starter-artwork.css";
 
-/** Browser-only artwork in the same scroll flow as the real starter controls. */
+/** Scrollable artwork in the same flow as the real starter controls (browser and native landscape). */
 export function WebStarterArtwork({ surface }: { surface: "parent" | "child" }) {
   const { t, i18n } = useTranslation();
   const language = i18n?.resolvedLanguage || i18n?.language || "en";
-  const native = isNativePlatform();
+  const scrollable = useScrollableStarterLayout();
   const artwork = useRef<HTMLDivElement>(null);
   const [showHint, setShowHint] = useState(false);
   const root = document.getElementById("root");
 
   useEffect(() => {
-    if (native || !root || !artwork.current) return;
+    if (!scrollable || !root || !artwork.current) return;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -40,9 +40,9 @@ export function WebStarterArtwork({ surface }: { surface: "parent" | "child" }) 
       window.visualViewport?.removeEventListener("resize", schedule);
       observer?.disconnect();
     };
-  }, [native, root]);
+  }, [scrollable, root]);
 
-  if (native) return null;
+  if (!scrollable) return null;
   const scrollToSelection = () => {
     const controls = artwork.current?.nextElementSibling;
     if (!root || !controls) return;

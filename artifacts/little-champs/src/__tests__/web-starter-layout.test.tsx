@@ -65,11 +65,44 @@ it("shows a working scroll hint only while the selection is below the viewport",
   expect(screen.queryByTestId("button-starter-scroll-down")).toBeNull();
 });
 
-it("keeps browser-only changes out of native onboarding", () => {
+it("keeps native onboarding fixed in portrait and makes it scrollable in landscape", () => {
   platform.native = true;
-  render(<ParentStartScreen {...parentProps} />);
-  expect(screen.queryByTestId("web-starter-artwork-parent")).toBeNull();
+  let isLandscape = false;
+  const listeners = new Set<() => void>();
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: query === "(orientation: landscape)" ? isLandscape : false,
+    media: query,
+    addEventListener: (_: string, listener: () => void) => listeners.add(listener),
+    removeEventListener: (_: string, listener: () => void) => listeners.delete(listener),
+  }));
+
+  const root = document.createElement("div");
+  root.id = "root";
+  document.body.append(root);
+
+  const view = render(<><ChildStarterBackdrop /><ChildStarterHeroes {...parentProps} starsFound={0} /></>, { container: root });
+  expect(screen.queryByTestId("web-starter-artwork-child")).toBeNull();
   expect(document.querySelector(".lc-web-starter")).toBeNull();
+  expect(screen.getByTestId("fixed-starter-surface")).toBeTruthy();
+
+  isLandscape = true;
+  act(() => {
+    listeners.forEach(listener => listener());
+    window.dispatchEvent(new Event("resize"));
+  });
+  expect(screen.getByTestId("web-starter-artwork-child")).toBeTruthy();
+  expect(document.querySelector(".lc-web-starter")).toBeTruthy();
+  expect(screen.queryByTestId("fixed-starter-surface")).toBeNull();
+
+  isLandscape = false;
+  act(() => {
+    listeners.forEach(listener => listener());
+    window.dispatchEvent(new Event("resize"));
+  });
+  expect(screen.queryByTestId("web-starter-artwork-child")).toBeNull();
+  expect(document.querySelector(".lc-web-starter")).toBeNull();
+  expect(screen.getByTestId("fixed-starter-surface")).toBeTruthy();
+  view.unmount();
 });
 
 it("uses shared web geometry and hides only the inactive normal board sections", () => {

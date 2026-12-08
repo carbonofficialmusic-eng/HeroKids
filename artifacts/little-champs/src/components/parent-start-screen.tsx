@@ -5,7 +5,7 @@ import { getSkinBackgroundUrl, getSkinImageUrl } from "@/lib/skins";
 import { BackgroundLayerPortal } from "@/components/background-layer";
 import { FixedStarterSurface } from "@/components/fixed-starter-surface";
 import { WebStarterArtwork } from "@/components/web-starter-artwork";
-import { isNativePlatform } from "@/lib/platform";
+import { useScrollableStarterLayout } from "@/hooks/useScrollableStarterLayout";
 import { getParentStartArtworkUrl } from "@/lib/start-artwork";
 import "./parent-start-screen.css";
 
@@ -64,8 +64,9 @@ export function StartSkinCard({ id, name, enabled, selecting, onChoose }: { id: 
 
 export function ParentStartBackdrop() {
   const { i18n } = useTranslation();
+  const scrollable = useScrollableStarterLayout();
   const startBg = getParentStartArtworkUrl(i18n.resolvedLanguage || i18n.language || "en");
-  if (!isNativePlatform()) return null;
+  if (scrollable) return null;
   return (
     <BackgroundLayerPortal>
     <div className="lc-start__hero" aria-hidden="true">

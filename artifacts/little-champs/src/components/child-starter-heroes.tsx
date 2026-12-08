@@ -5,7 +5,7 @@ import { Check, ChevronRight, Gift, Loader2, RefreshCw, Star, Trophy } from "luc
 import { BackgroundLayerPortal } from "@/components/background-layer";
 import { FixedStarterSurface } from "@/components/fixed-starter-surface";
 import { WebStarterArtwork } from "@/components/web-starter-artwork";
-import { isNativePlatform } from "@/lib/platform";
+import { useScrollableStarterLayout } from "@/hooks/useScrollableStarterLayout";
 import { isStandardSkin } from "@shared/skin-config";
 import {
   getKidStarterHeroUrl,
@@ -78,8 +78,9 @@ function HeroCard({ id, name, selected, disabled, onSelect, onReady }: {
 
 export function ChildStarterBackdrop() {
   const { t, i18n } = useTranslation();
+  const scrollable = useScrollableStarterLayout();
   const bannerUrl = getKidStarterBannerUrl(i18n.resolvedLanguage || i18n.language || "en");
-  if (!isNativePlatform()) return null;
+  if (scrollable) return null;
   return (
     <BackgroundLayerPortal>
       <div className="lc-kh-hero">

@@ -7,7 +7,7 @@ Im Browser sollen Eltern- und Kinder-Einstieg dieselbe Motivgröße und Anordnun
 
 **Why:** Am 26. Oktober 2026 zeigten die Screenshots unterschiedliche Motivgrößen; beim fixierten Eltern-Einstieg lagen die Buttons unerreichbar unterhalb des Monitors. Der Nutzer hat den gemeinsam scrollbareren Einstieg ausdrücklich genehmigt, allerdings ausschließlich für die Webversion.
 
-**How to apply:** Browser auf allen Bildschirmgrößen von der nativen Capacitor-App unterscheiden, nicht Desktop mit Web gleichsetzen. Native feste Motive, Starterelemente und blass scrollbarere untere Inhalte unverändert lassen. Keine globale Scrollsperre; Originalchat, Header und Dialoge erhalten. Nach erfolgreicher Auswahl wieder das normale Dashboard anzeigen.
+**How to apply:** Browser auf allen Bildschirmgrößen von der nativen Capacitor-App unterscheiden, nicht Desktop mit Web gleichsetzen. In der nativen App bleibt der Einstieg im Hochformat fest (feste Motive, Starterelemente und blass scrollbare untere Inhalte unverändert); im nativen Querformat wechselt der Einstieg ebenfalls in den gemeinsam scrollbaren Ablauf, damit die Auswahl erreichbar bleibt. Keine globale Scrollsperre; Originalchat, Header und Dialoge erhalten. Nach erfolgreicher Auswahl wieder das normale Dashboard anzeigen.
 
 Das Startmotiv soll auch beim Maximieren des Browserfensters bis zur gesamten Fensterbreite skalieren, nicht in einem begrenzten Board-Ausschnitt abgeschnitten werden. Das normale Board nach der ersten Skin-Auswahl darf davon ausdrücklich nicht betroffen sein.
 

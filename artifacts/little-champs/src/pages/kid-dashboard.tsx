@@ -121,6 +121,7 @@ import { UpcomingAppointments } from "@/components/upcoming-appointments";
 import { ChildStarterBackdrop, ChildStarterHeroes } from "@/components/child-starter-heroes";
 import { ParentStartContentGate } from "@/components/parent-start-content-gate";
 import { useParentStartOcclusion } from "@/hooks/useParentStartOcclusion";
+import { useScrollableStarterLayout } from "@/hooks/useScrollableStarterLayout";
 import { ChildStarterCelebration, type ChildStarterSelection } from "@/components/child-starter-celebration";
 import { useStartSkin } from "@/hooks/useStartSkin";
 import { kidStarterVisible } from "@/lib/kid-starter-gate";
@@ -1857,7 +1858,8 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
   else if (kidStarterHeldFor.current && (kidStarterHeldFor.current !== member?.id || kidStart.tourReady)) kidStarterHeldFor.current = null;
   // Held through the image-ready crossfade only for the member who saw the offer.
   const showKidStarter = kidStarterGate(!!member && kidStarterHeldFor.current === member.id).show;
-  useParentStartOcclusion(showKidStarter && isNativePlatform(), "child");
+  const scrollableStarter = useScrollableStarterLayout();
+  useParentStartOcclusion(showKidStarter && !scrollableStarter, "child");
   const memberLoading = memberApiLoading || deviceSessionLoading;
 
   // WebSocket connection for real-time updates
@@ -2500,7 +2502,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
     <>
       {/* Content — paddingTop pushes below fixed header, #root handles scrolling like parent dashboard */}
       <div style={{ paddingTop: fokusOn ? 0 : 'calc(var(--header-h) + var(--sat, env(safe-area-inset-top)))' }}>
-      <div className={`container mx-auto max-w-7xl pt-4 pb-[calc(8rem+env(safe-area-inset-bottom))] relative${showKidStarter && !isNativePlatform() ? " lc-web-start-container" : ""}`} style={{ paddingTop: showKidStarter && !isNativePlatform() ? 0 : undefined, paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
+      <div className={`container mx-auto max-w-7xl pt-4 pb-[calc(8rem+env(safe-area-inset-bottom))] relative${showKidStarter && scrollableStarter ? " lc-web-start-container" : ""}`} style={{ paddingTop: showKidStarter && scrollableStarter ? 0 : undefined, paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
       <div className="lc-dashboard-responsive-layout grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
       <div className={`${showKidStarter || fokusOn ? "lg:col-span-3" : "lg:col-span-2"} space-y-8 min-w-0 overflow-hidden`}>
         {showKidStarter ? (
@@ -3612,7 +3614,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
   );
 
   return (
-    <div className={`lc-kid-dashboard min-h-dvh${showKidStarter ? ` lc-kid-start${!isNativePlatform() ? " lc-web-onboarding" : ""}` : ""}`}>
+    <div className={`lc-kid-dashboard min-h-dvh${showKidStarter ? ` lc-kid-start${scrollableStarter ? " lc-web-onboarding" : ""}` : ""}`}>
       {/* Header — same structure as parent dashboard: fixed, in root stacking context */}
       {!fokusOn && (<header
         data-app-header
