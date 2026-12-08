@@ -45,6 +45,22 @@ describe("care TaskCard fokus-row", () => {
     expect(screen.queryByTestId("button-fokus-submit-t1")).toBeNull();
     expect(screen.getByTestId("fokus-task-row-t1").getAttribute("data-row-state")).toBe("pending");
   });
+  it("keeps the current parent actionable when another assigned participant is pending approval", () => {
+    const onComplete = vi.fn();
+    const task = {
+      ...base,
+      dailyTarget: 2,
+      assignedMemberCompletions: [
+        { memberId: "p1", displayName: "Mama", hasCompleted: false, hasSubmitted: false, status: null, dailyProgress: 0 },
+        { memberId: "kid", displayName: "Namiko", hasCompleted: false, hasSubmitted: true, status: "pending", dailyProgress: 2 },
+        { memberId: "p2", displayName: "Papa", hasCompleted: true, hasSubmitted: true, status: "approved", dailyProgress: 2 },
+      ],
+    };
+    wrap(<TaskCard task={task} variant="fokus-row" currentMemberId="p1" onComplete={onComplete} />);
+    expect(screen.getByTestId("fokus-task-row-t1").getAttribute("data-row-state")).toBe("open");
+    fireEvent.click(screen.getByTestId("button-fokus-submit-t1"));
+    expect(onComplete).toHaveBeenCalledWith("t1");
+  });
   it("does not offer a manual submit for shopping lists", () => {
     wrap(<TaskCard task={{ ...base, isShoppingList: true }} variant="fokus-row" currentMemberId="p1" onComplete={vi.fn()} />);
     expect(screen.queryByTestId("button-fokus-submit-t1")).toBeNull();

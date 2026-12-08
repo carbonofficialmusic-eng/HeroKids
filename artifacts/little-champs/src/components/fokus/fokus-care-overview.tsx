@@ -35,7 +35,7 @@ function FokusCareDay() {
   const { data: appointments = [] } = useQuery<Task[]>({ queryKey: ["/api/appointments"] });
   const pendingTasks = useQuery<{ count: number }>({ queryKey: ["/api/tasks/pending-count"], refetchInterval: 30_000 });
   const pendingRewards = useQuery<{ count: number }>({ queryKey: ["/api/reward-redemptions/pending-count"], refetchInterval: 30_000 });
-  const groups = useMemo(() => groupCareDayTasks(tasksQuery.data ?? []), [tasksQuery.data]);
+  const groups = useMemo(() => groupCareDayTasks(tasksQuery.data ?? [], member.id), [tasksQuery.data, member.id]);
   const familyToday = useMemo(() => {
     try {
       return new Intl.DateTimeFormat("en-CA", { timeZone: family?.timezone || "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());

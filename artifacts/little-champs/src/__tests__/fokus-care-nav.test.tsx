@@ -49,6 +49,20 @@ describe("parent day task grouping", () => {
     expect(careDayTaskState({ ...base, assignedMemberCompletions: [{ status: "approved", hasCompleted: true }, { status: null, hasCompleted: false }] })).toBe("open");
     expect(careDayTaskState({ ...base, assignedMemberCompletions: [{ status: "approved", hasCompleted: true }] })).toBe("approved");
   });
+  it("keeps a multi-member task open for the current parent while another participant is pending", () => {
+    const task = {
+      ...base,
+      recurrence: "daily",
+      dailyTarget: 2,
+      assignedMemberCompletions: [
+        { memberId: "mama", status: null, hasCompleted: false, dailyProgress: 0 },
+        { memberId: "namiko", status: "pending", hasCompleted: false, dailyProgress: 2 },
+        { memberId: "papa", status: "approved", hasCompleted: true, dailyProgress: 2 },
+      ],
+    } as CareDayTask;
+    expect(careDayTaskState(task, "mama")).toBe("open");
+    expect(careDayTaskState(task, "papa")).toBe("pending");
+  });
   it("keeps appointments outside the task groups and recurring approvals visible", () => {
     const groups = groupCareDayTasks([
       base,

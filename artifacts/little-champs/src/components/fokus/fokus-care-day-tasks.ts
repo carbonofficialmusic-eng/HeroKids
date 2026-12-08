@@ -1,18 +1,33 @@
 import type { Task } from "@shared/schema";
 
-type Completion = { status?: string | null; hasCompleted?: boolean };
+type Completion = {
+  memberId?: string;
+  status?: string | null;
+  hasCompleted?: boolean;
+  dailyProgress?: number;
+};
 export type CareDayTask = Task & {
   assignedMemberCompletions?: Completion[];
   sharedMemberCompletions?: Completion[];
   completions?: Completion[];
   memberHasCompleted?: boolean;
   memberCompletionStatus?: string | null;
+  dailyTarget?: number | null;
 };
 
-/** Match the existing parent row's aggregate status, not one child's state. */
-export function careDayTaskState(task: CareDayTask): "open" | "pending" | "approved" {
+/** Match the existing parent row's aggregate status, while keeping the current
+ *  parent's own open assignment actionable in "Open" even if others are pending. */
+export function careDayTaskState(task: CareDayTask, currentMemberId?: string): "open" | "pending" | "approved" {
   const assigned = task.assignedMemberCompletions?.length
     ? task.assignedMemberCompletions : task.sharedMemberCompletions;
+  if (currentMemberId && assigned?.length) {
+    const own = assigned.find(member => member.memberId === currentMemberId);
+    if (own && !own.hasCompleted) {
+      const target = task.dailyTarget || 1;
+      const ownRemainingDaily = task.recurrence === "daily" && target > 1 && (own.dailyProgress ?? 0) < target;
+      if (own.status !== "pending" || ownRemainingDaily) return "open";
+    }
+  }
   const progress = assigned?.length ? assigned : task.completions;
   const pending = progress?.length
     ? progress.some(member => member.status === "pending")
@@ -24,14 +39,14 @@ export function careDayTaskState(task: CareDayTask): "open" | "pending" | "appro
   return approved ? "approved" : "open";
 }
 
-export function groupCareDayTasks(tasks: CareDayTask[]) {
+export function groupCareDayTasks(tasks: CareDayTask[], currentMemberId?: string) {
   const current = tasks.filter(task => !task.dueDate && (
     task.status === "active" || (task.status as string) === "pending_approval"
     || (task.status === "completed" && task.nextAvailableDate != null)
   ));
   return {
-    open: current.filter(task => careDayTaskState(task) === "open"),
-    pending: current.filter(task => careDayTaskState(task) === "pending"),
-    approved: current.filter(task => careDayTaskState(task) === "approved"),
+    open: current.filter(task => careDayTaskState(task, currentMemberId) === "open"),
+    pending: current.filter(task => careDayTaskState(task, currentMemberId) === "pending"),
+    approved: current.filter(task => careDayTaskState(task, currentMemberId) === "approved"),
   };
 }

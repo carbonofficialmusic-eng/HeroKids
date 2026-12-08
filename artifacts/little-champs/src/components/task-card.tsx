@@ -410,12 +410,26 @@ export function TaskCard({
   // rejection guards as the classic card decide whether the row can submit.
   if (variant === "fokus-row") {
     const isShopping = Boolean((task as any).isShoppingList);
+    const target = (task as any).dailyTarget || 1;
+    const isMultiDailyRemaining = task.recurrence === "daily"
+      && target > 1
+      && Boolean(currentMemberProgress)
+      && (currentMemberProgress?.dailyProgress ?? 0) < target;
+    const ownPending = currentMemberProgress
+      ? currentMemberProgress.status === "pending" && !isMultiDailyRemaining
+      : currentMemberStatus === "pending" || taskStatus === "pending_approval";
+    const ownCompleted = currentMemberProgress
+      ? Boolean(currentMemberProgress.hasCompleted)
+      : isCompletedByMember || task.status === "completed";
+    const ownGrayedOut = currentMemberProgress
+      ? (isUnavailable || ownCompleted || dueDateInfo.notYet || dueDateInfo.expired || isWeekendUnavailable || ownPending)
+      : isGrayedOut;
     const actionable = Boolean(onComplete) && !isShopping && !isTaskNotAssigned
-      && !dueDateInfo.notYet && !dueDateInfo.expired && !isGrayedOut
-      && (taskVisualState === "open" || rejection.canRetry);
+      && !dueDateInfo.notYet && !dueDateInfo.expired && !ownGrayedOut
+      && (!ownPending || rejection.canRetry);
     const rowState: FokusRowState = actionable
       ? (rejection.canRetry ? "retry" : "open")
-      : taskVisualState === "submitted" ? "pending"
+      : (ownPending || taskVisualState === "submitted") ? "pending"
       : taskVisualState === "approved" ? "approved"
       : isShopping && !isGrayedOut ? "open"
       : "unavailable";
@@ -438,7 +452,6 @@ export function TaskCard({
     })();
     const unassignedTarget = unassignedDailyTarget;
     const ownProgress = currentMemberProgress?.dailyProgress ?? (task as any).dailyProgress ?? 0;
-    const target = (task as any).dailyTarget || 1;
     return (
       <FokusTaskRow
         taskId={task.id}
