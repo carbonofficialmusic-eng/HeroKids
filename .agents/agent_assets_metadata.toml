@@ -1442,3 +1442,45 @@ mtime_ms = 1795155927506
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/3d7e3a2a-aa1c-4677-a8fa-f20fd99e0bd1/ba88a156-cfad-4c35-822e-ac3eec8c0707"
 storage_version_token = "1795524468939284"
 content_type = "application/vnd.ms-powerpoint"
+
+[[outputs]]
+id = "oBhLktcvUzJKY43_VUNUk"
+uri = "file://generated-artifacts/reels/reel1-01-cover.jpg"
+type = "image"
+title = "Reel 1 – Cover (9:16)"
+description = "Titel-Standbild & Instagram/TikTok-Cover (1080×1920) für Reel 1 im Little-Champs-Design mit Safe Zones."
+logical_id = "8f833af4-c7c8-4e68-8a2c-a98a69e01607"
+content_hash = "sha256:045d158468d8e0112479aca15eb759457a84a8a19f286eede8c2613814c7d6e6"
+size = 118957
+mtime_ms = 1796704188056
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/8f833af4-c7c8-4e68-8a2c-a98a69e01607/706cc971-ef47-4b40-8eef-0a63bcfede10"
+storage_version_token = "1796704206302736"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "bZPDTHZQQ3ZO9eKFcz3PJ"
+uri = "file://generated-artifacts/reels/reel1-02-uebergang.jpg"
+type = "image"
+title = "Reel 1 – Übergangs-Slide (9:16)"
+description = "Problem-zu-Lösung-Standbild (Sek. 0:03–0:06, 1080×1920) mit Aufgabenkarte Zimmer aufräumen."
+logical_id = "6cdb6441-cde1-4d66-b57e-4a892b2fe3a4"
+content_hash = "sha256:9a78d1feed08c02f64f3816c7443925a04f2ce1978edf7d2bba3ee711817b139"
+size = 91901
+mtime_ms = 1796704189640
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/6cdb6441-cde1-4d66-b57e-4a892b2fe3a4/038621f0-fe9d-4eeb-8bdc-541afa829252"
+storage_version_token = "1796704206773110"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "uyl1uM7OXhLCUW_k8ajJS"
+uri = "file://generated-artifacts/reels/reel1-03-endcard.jpg"
+type = "image"
+title = "Reel 1 – Abschluss-Endcard (9:16)"
+description = "Abschluss-Endcard (Sek. 0:19–0:22, 1080×1920) mit Little-Champs-Logo, Held und App-Store-CTA."
+logical_id = "4136add0-efed-4516-849b-a5db53fdeba3"
+content_hash = "sha256:a464206629c3eee72024e9389d0bf15270075647342087cc07b15303b9fb86df"
+size = 114008
+mtime_ms = 1796704191172
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/4136add0-efed-4516-849b-a5db53fdeba3/2252ba05-f491-490b-851a-b8ae1af968cc"
+storage_version_token = "1796704207244852"
+content_type = "image/jpeg"

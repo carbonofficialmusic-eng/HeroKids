@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Reel 1 – Endcard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #091326;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #ffffff;
+    }
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background:
+        radial-gradient(circle at 75% 24%, rgba(0, 194, 209, 0.28), transparent 44%),
+        radial-gradient(circle at 25% 58%, rgba(245, 158, 11, 0.22), transparent 48%),
+        linear-gradient(165deg, #0d1d3c 0%, #091326 58%, #060d1b 100%);
+      padding: 295px 165px 675px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bg-art {
+      position: absolute;
+      inset: 0;
+      background-image: url('./assets/shield-blaze-bg.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+    .brand-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .logo {
+      width: 148px;
+      height: 148px;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
+    }
+    .hero-avatar {
+      width: 136px;
+      height: 136px;
+      border-radius: 32px;
+      object-fit: cover;
+      border: 4px solid rgba(0, 194, 209, 0.7);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+    }
+    .copy {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .headline {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 92px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #ffffff;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+    .headline span {
+      color: #ffb703;
+    }
+    .sub {
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #cbd5e1;
+    }
+    .cta-block {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      padding: 30px 54px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #0b162c;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      box-shadow: 0 18px 40px rgba(245, 158, 11, 0.4);
+    }
+    .platforms {
+      font-size: 28px;
+      font-weight: 700;
+      color: #67e8f9;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="bg-art"></div>
+
+    <div class="brand-row">
+      <img class="logo" src="./assets/logo.webp" alt="Little Champs" />
+      <img class="hero-avatar" src="./assets/shield-blaze.png" alt="Little Champs Held" />
+    </div>
+
+    <div class="copy">
+      <h1 class="headline">
+        Aus Aufgaben<br />
+        werden <span>Abenteuer.</span>
+      </h1>
+      <p class="sub">
+        Punkte sammeln. Wünsche erfüllen. Gemeinsam als Familie.
+      </p>
+    </div>
+
+    <div class="cta-block">
+      <div class="cta">Kostenlos im App Store</div>
+      <div class="platforms">iPhone · iPad · iPhone Duo · Web</div>
+    </div>
+  </div>
+</body>
+</html>
