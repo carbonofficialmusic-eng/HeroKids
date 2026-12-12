@@ -1484,3 +1484,17 @@ mtime_ms = 1796704191172
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/4136add0-efed-4516-849b-a5db53fdeba3/2252ba05-f491-490b-851a-b8ae1af968cc"
 storage_version_token = "1796704207244852"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "utZGy3GzRBE5ZAzNw9zae"
+uri = "file://generated-artifacts/skins/raccoon-girl-bg-v2.png"
+type = "image"
+title = "Waschbärmädchen – neuer Hintergrund (Entwurf)"
+description = "Glühwürmchen-Waldbach bei Abenddämmerung im 2D-Bilderbuchstil der Tier-Skins."
+logical_id = "e9d9a4ee-bec4-4ec3-a0cd-866252559cfb"
+content_hash = "sha256:271ccf764c361963a9b2b8d2dd033c816e0716cc2559675d3137f1b1122cc1d7"
+size = 1481060
+mtime_ms = 1797084107042
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/e9d9a4ee-bec4-4ec3-a0cd-866252559cfb/361b87a6-fc8c-437e-9d5b-44d14878c8a5"
+storage_version_token = "1797084158484981"
+content_type = "image/png"
