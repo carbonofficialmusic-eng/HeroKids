@@ -31,7 +31,7 @@ export function resolveTvSkinAssetUrl(
   if (!/^[a-z0-9-]+$/.test(skinId)) throw new Error('Invalid skin identifier');
   if (packaged) return `./media/skins/${kind}/${skinId}.webp`;
   return resolveTvAssetUrl(
-    `/skins/${kind}/${skinId}.png?v=${kind === 'avatars' ? 10 : 21}`,
+    `/skins/${kind}/${skinId}.png?v=${kind === 'avatars' ? 10 : 22}`,
     apiOrigin,
     devAssetBase,
   );

@@ -53,7 +53,7 @@ describe('TV asset URLs', () => {
       '/skins/avatars/fox.png?v=10',
     );
     expect(resolveTvSkinAssetUrl('forest-home', 'backgrounds', false, 'https://api.example.test')).toBe(
-      'https://api.example.test/skins/backgrounds/forest-home.png?v=21',
+      'https://api.example.test/skins/backgrounds/forest-home.png?v=22',
     );
   });
 
