@@ -2292,5 +2292,72 @@
       "activeRewards": "Premios activos",
       "account": "Perfil y avisos"
     }
+  },
+  "minigames": {
+    "title": "Minijuegos",
+    "hubTitle": "Tus Minijuegos",
+    "hubSubtitle": "1.er juego con 1 ⭐, luego uno nuevo cada 3 estrellas. Tus estrellas se conservan.",
+    "back": "Volver",
+    "backToBoard": "Tablero",
+    "restart": "Reiniciar",
+    "play": "Jugar",
+    "playAgain": "Jugar otra vez",
+    "allGames": "Todos los juegos",
+    "playable": "Disponible",
+    "newBadge": "Nuevo",
+    "pillLabel": "Juegos {{unlocked}}/{{total}}",
+    "starsCount": "{{count}} estrellas",
+    "unlockedSummary": "{{unlocked}} de {{total}} juegos libres",
+    "allUnlocked": "Los {{count}} juegos desbloqueados",
+    "nextUnlockHint": "Faltan {{count}} ⭐ para «{{game}}»",
+    "tapToPlay": "Toca para jugar — sin puntos",
+    "unlockAtStars": "Con {{stars}} ⭐",
+    "unlockedAt": "Libre desde {{stars}} ⭐",
+    "correct": "¡Exacto!",
+    "tryAgain": "¡Otra vez!",
+    "getReady": "Prepárate…",
+    "settingsTitle": "Minijuegos",
+    "settingsLabel": "Mostrar minijuegos en el tablero infantil",
+    "settingsVisibleDesc": "Los niños desbloquean pequeños juegos con sus estrellas — sin puntos de tareas.",
+    "settingsHiddenDesc": "Los minijuegos están ocultos para los niños.",
+    "level": {
+      "easy": "Fácil",
+      "medium": "Medio",
+      "hard": "Difícil"
+    },
+    "games": {
+      "wasFehlt": {
+        "title": "¿Qué falta?",
+        "subtitle": "Recuerda los héroes y descubre cuál desapareció.",
+        "badge": "Memoria visual",
+        "memorizePrompt": "¡Recuerda a estos héroes!",
+        "guessPrompt": "¿Quién desapareció?",
+        "guessShuffledPrompt": "¡Cambiaron de sitio! ¿Quién falta?",
+        "pickHint": "Toca el héroe que falta:",
+        "doneTitle": "¡Gran memoria!",
+        "doneSubtitle": "Completaste las 5 rondas."
+      },
+      "reiheWeiter": {
+        "title": "Sigue la serie",
+        "subtitle": "Descubre el patrón de colores y formas y completa el hueco.",
+        "badge": "Patrones",
+        "prompt": "¿Qué sigue?",
+        "hintEasy": "¡Alternando siempre!",
+        "hintMedium": "¡Se repiten tres pasos!",
+        "hintHard": "¡Fíjate en forma y color!",
+        "pickHint": "Toca la pieza correcta:",
+        "doneTitle": "¡Experto en patrones!",
+        "doneSubtitle": "Completaste las 5 series."
+      },
+      "genauGenug": {
+        "title": "Justo lo justo",
+        "subtitle": "Elige dos cartas que sumen exactamente el objetivo.",
+        "badge": "Cálculo",
+        "pickTwo": "Elige exactamente 2 cartas:",
+        "target": "Objetivo",
+        "doneTitle": "¡Cálculo perfecto!",
+        "doneSubtitle": "Acertaste los 5 objetivos."
+      }
+    }
   }
 }

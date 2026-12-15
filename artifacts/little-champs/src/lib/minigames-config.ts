@@ -1,0 +1,178 @@
+export type MinigameId = "was-fehlt" | "reihe-weiter" | "genau-genug";
+
+export type MinigameDifficulty = "easy" | "medium" | "hard";
+
+export interface MinigameDefinition {
+  id: MinigameId;
+  order: number;
+  unlockStars: number;
+  titleKey: string;
+  subtitleKey: string;
+  badgeKey: string;
+  defaultTitle: string;
+  defaultSubtitle: string;
+  defaultBadge: string;
+  gradient: string;
+  accentColor: "sky" | "amber" | "emerald";
+}
+
+/**
+ * Unlock schedule agreed in the product plan:
+ * Game 1 at 1 star, then every 3 stars (1, 4, 7, 10, 13, 16, 19, 22, 25, 28).
+ */
+export function getMinigameUnlockThreshold(zeroBasedIndex: number): number {
+  return 1 + zeroBasedIndex * 3;
+}
+
+export const MINIGAMES_CATALOG: MinigameDefinition[] = [
+  {
+    id: "was-fehlt",
+    order: 0,
+    unlockStars: getMinigameUnlockThreshold(0), // 1 star
+    titleKey: "minigames.games.wasFehlt.title",
+    subtitleKey: "minigames.games.wasFehlt.subtitle",
+    badgeKey: "minigames.games.wasFehlt.badge",
+    defaultTitle: "Was fehlt?",
+    defaultSubtitle: "Merke dir die Helden und finde heraus, wer verschwunden ist.",
+    defaultBadge: "Visuelles Gedächtnis",
+    gradient: "from-sky-500 to-cyan-500",
+    accentColor: "sky",
+  },
+  {
+    id: "reihe-weiter",
+    order: 1,
+    unlockStars: getMinigameUnlockThreshold(1), // 4 stars
+    titleKey: "minigames.games.reiheWeiter.title",
+    subtitleKey: "minigames.games.reiheWeiter.subtitle",
+    badgeKey: "minigames.games.reiheWeiter.badge",
+    defaultTitle: "Mach die Reihe weiter",
+    defaultSubtitle: "Erkenne das Muster aus Farben und Formen und ergänze die Lücke.",
+    defaultBadge: "Muster erkennen",
+    gradient: "from-amber-400 to-orange-500",
+    accentColor: "amber",
+  },
+  {
+    id: "genau-genug",
+    order: 2,
+    unlockStars: getMinigameUnlockThreshold(2), // 7 stars
+    titleKey: "minigames.games.genauGenug.title",
+    subtitleKey: "minigames.games.genauGenug.subtitle",
+    badgeKey: "minigames.games.genauGenug.badge",
+    defaultTitle: "Genau genug",
+    defaultSubtitle: "Wähle zwei Karten, die zusammen genau die Zielzahl ergeben.",
+    defaultBadge: "Mengen & Rechnen",
+    gradient: "from-emerald-500 to-teal-500",
+    accentColor: "emerald",
+  },
+];
+
+export function isMinigameUnlocked(starsFound: number, unlockStars: number): boolean {
+  return Math.max(0, starsFound) >= unlockStars;
+}
+
+export function getUnlockedMinigames<T extends { unlockStars: number }>(
+  games: readonly T[],
+  starsFound: number,
+): T[] {
+  return games.filter((g) => isMinigameUnlocked(starsFound, g.unlockStars));
+}
+
+export function getNextLockedMinigame<T extends { unlockStars: number }>(
+  games: readonly T[],
+  starsFound: number,
+): { game: T; starsRemaining: number } | null {
+  const locked = games.find((g) => !isMinigameUnlocked(starsFound, g.unlockStars));
+  if (!locked) return null;
+  return {
+    game: locked,
+    starsRemaining: Math.max(1, locked.unlockStars - Math.max(0, starsFound)),
+  };
+}
+
+/**
+ * Adaptive 3-slot Kinderboard preview rule:
+ * - Always returns at most 3 games so the dashboard stays compact even with 10 games.
+ * - While locked games exist: shows the 2 most recently unlocked games + the next locked game
+ *   (or if fewer than 2 are unlocked, all unlocked + next locked games up to 3).
+ * - When all available games are unlocked: shows all 3 in MVP (<= 3 games) or the 3 most
+ *   recently played games once more than 3 games exist.
+ */
+export function getDashboardMinigamePreviewSlots<T extends { id: string; unlockStars: number }>(
+  games: readonly T[],
+  starsFound: number,
+  recentlyPlayedIds: readonly string[] = [],
+): T[] {
+  if (games.length <= 3) return [...games];
+
+  const unlocked = games.filter((g) => isMinigameUnlocked(starsFound, g.unlockStars));
+  const locked = games.filter((g) => !isMinigameUnlocked(starsFound, g.unlockStars));
+
+  if (locked.length > 0) {
+    if (unlocked.length >= 2) {
+      return [...unlocked.slice(-2), locked[0]];
+    }
+    return [...unlocked, ...locked.slice(0, 3 - unlocked.length)];
+  }
+
+  // All available games unlocked (> 3 games): prioritize 3 most recently played
+  const byId = new Map(games.map((g) => [g.id, g]));
+  const picked: T[] = [];
+  for (const id of recentlyPlayedIds) {
+    const match = byId.get(id);
+    if (match && !picked.some((p) => p.id === match.id)) {
+      picked.push(match);
+    }
+    if (picked.length === 3) return picked;
+  }
+  for (let i = unlocked.length - 1; i >= 0 && picked.length < 3; i--) {
+    if (!picked.some((p) => p.id === unlocked[i].id)) {
+      picked.push(unlocked[i]);
+    }
+  }
+  return picked;
+}
+
+const RECENT_KEY_PREFIX = "lc_minigames_recent_";
+const SEEN_KEY_PREFIX = "lc_minigames_seen_count_";
+
+export function getRecentlyPlayedMinigames(memberId?: string | null): string[] {
+  if (!memberId) return [];
+  try {
+    const raw = localStorage.getItem(`${RECENT_KEY_PREFIX}${memberId}`);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+export function recordRecentlyPlayedMinigame(memberId: string | null | undefined, gameId: string): void {
+  if (!memberId) return;
+  try {
+    const prev = getRecentlyPlayedMinigames(memberId).filter((id) => id !== gameId);
+    localStorage.setItem(`${RECENT_KEY_PREFIX}${memberId}`, JSON.stringify([gameId, ...prev].slice(0, 10)));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function getSeenUnlockedMinigameCount(memberId?: string | null): number {
+  if (!memberId) return 0;
+  try {
+    const raw = localStorage.getItem(`${SEEN_KEY_PREFIX}${memberId}`);
+    const parsed = raw ? Number(raw) : 0;
+    return Number.isFinite(parsed) ? parsed : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function markMinigamesSeen(memberId: string | null | undefined, unlockedCount: number): void {
+  if (!memberId) return;
+  try {
+    localStorage.setItem(`${SEEN_KEY_PREFIX}${memberId}`, String(Math.max(0, unlockedCount)));
+  } catch {
+    // ignore storage errors
+  }
+}

@@ -2322,5 +2322,72 @@
       "activeRewards": "Aktiva belöningar",
       "account": "Profil och aviseringar"
     }
+  },
+  "minigames": {
+    "title": "Minispel",
+    "hubTitle": "Dina Minispel",
+    "hubSubtitle": "1:a spelet vid 1 ⭐, sedan ett nytt spel var 3:e stjärna. Dina stjärnor behålls.",
+    "back": "Tillbaka",
+    "backToBoard": "Barnvy",
+    "restart": "Starta om",
+    "play": "Spela",
+    "playAgain": "Spela igen",
+    "allGames": "Alla spel",
+    "playable": "Spelbar",
+    "newBadge": "Nytt",
+    "pillLabel": "Spel {{unlocked}}/{{total}}",
+    "starsCount": "{{count}} stjärnor",
+    "unlockedSummary": "{{unlocked}} av {{total}} spel upplåsta",
+    "allUnlocked": "Alla {{count}} spel upplåsta",
+    "nextUnlockHint": "{{count}} ⭐ kvar till ”{{game}}”",
+    "tapToPlay": "Tryck för att spela – utan poäng",
+    "unlockAtStars": "Vid {{stars}} ⭐",
+    "unlockedAt": "Upplåst vid {{stars}} ⭐",
+    "correct": "Helt rätt!",
+    "tryAgain": "Försök igen!",
+    "getReady": "Gör dig redo…",
+    "settingsTitle": "Minispel",
+    "settingsLabel": "Visa minispel i barnvyn",
+    "settingsVisibleDesc": "Barn låser upp korta tankespel med insamlade stjärnor – inga uppgiftspoäng.",
+    "settingsHiddenDesc": "Minispel är dolda för barn just nu.",
+    "level": {
+      "easy": "Lätt",
+      "medium": "Medel",
+      "hard": "Klurig"
+    },
+    "games": {
+      "wasFehlt": {
+        "title": "Vad saknas?",
+        "subtitle": "Kom ihåg hjältarna och hitta vem som försvann.",
+        "badge": "Visuellt minne",
+        "memorizePrompt": "Kom ihåg de här hjältarna!",
+        "guessPrompt": "Vem försvann?",
+        "guessShuffledPrompt": "Platser bytta – vem saknas?",
+        "pickHint": "Tryck på hjälten som saknas:",
+        "doneTitle": "Toppenminne!",
+        "doneSubtitle": "Du klarade alla 5 rundor!"
+      },
+      "reiheWeiter": {
+        "title": "Fortsätt mönstret",
+        "subtitle": "Hitta mönstret av former och färger och fyll luckan.",
+        "badge": "Mönster",
+        "prompt": "Vad kommer härnäst?",
+        "hintEasy": "Varannan hela tiden!",
+        "hintMedium": "Tre steg upprepas!",
+        "hintHard": "Titta på både form och färg!",
+        "pickHint": "Tryck på rätt bit:",
+        "doneTitle": "Mönsterproffs!",
+        "doneSubtitle": "Du klarade alla 5 mönster."
+      },
+      "genauGenug": {
+        "title": "Precis lagom",
+        "subtitle": "Välj två kort som tillsammans ger exakt måltalet.",
+        "badge": "Räkning",
+        "pickTwo": "Välj exakt 2 kort:",
+        "target": "Mål",
+        "doneTitle": "Perfekt räknat!",
+        "doneSubtitle": "Du träffade alla 5 måltal."
+      }
+    }
   }
 }

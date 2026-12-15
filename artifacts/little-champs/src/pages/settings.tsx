@@ -17,7 +17,8 @@ import { EditMemberDialog } from "@/components/edit-member-dialog";
 import { MemberPauseDialog } from "@/components/member-pause-dialog";
 import { DeviceLinkDialog } from "@/components/device-link-dialog";
 import { TvApproveDialog } from "@/components/tv-approve-dialog";
-import { ChevronLeft, ChevronRight, Trophy, UserPlus, Trash2, RotateCcw, Pencil, Key, Copy, Check, Languages, Smartphone, Tv, BarChart3, Users, Sparkles, CreditCard, ExternalLink, AlertTriangle, UserX, Tag, MapPin, Infinity, HelpCircle, Bell, BellOff, Mail, Globe2, Instagram, Lock, Link2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Trophy, UserPlus, Trash2, RotateCcw, Pencil, Key, Copy, Check, Languages, Smartphone, Tv, BarChart3, Users, Sparkles, CreditCard, ExternalLink, AlertTriangle, UserX, Tag, MapPin, Infinity, HelpCircle, Bell, BellOff, Mail, Globe2, Instagram, Lock, Link2, Gamepad2 } from "lucide-react";
+import { useFeatureFlags } from "@/hooks/useMinigamesFeature";
 import { useLocation, Link } from "wouter";
 import { apiRequest, queryClient, ApiError, clearDevToken } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -177,10 +178,14 @@ export default function Settings() {
     },
   });
 
+  const { data: featureFlags } = useFeatureFlags();
+  const adminMinigamesEnabled = featureFlags?.minigames_enabled === true;
+
   // Update family settings mutation
   const updateSettingsMutation = useMutation({
     mutationFn: async (settings: { 
       showLeaderboard?: boolean;
+      minigamesEnabled?: boolean;
       pushChat?: boolean;
       pushPinboard?: boolean;
       pushTasks?: boolean;
@@ -491,6 +496,10 @@ export default function Settings() {
 
   const handleToggleLeaderboard = (checked: boolean) => {
     updateSettingsMutation.mutate({ showLeaderboard: checked });
+  };
+
+  const handleToggleMinigames = (checked: boolean) => {
+    updateSettingsMutation.mutate({ minigamesEnabled: checked });
   };
 
   const handleToggleSingleDeviceMode = (checked: boolean) => {
@@ -1025,6 +1034,29 @@ export default function Settings() {
                   <p className="text-sm text-muted-foreground">{t('settings.v2.pointsPerCardDesc')}</p>
                 </div>
               </SettingsGroup>
+
+              {adminMinigamesEnabled && familyData?.fokusEnabled !== true && (
+                <SettingsGroup title={t('minigames.settingsTitle', 'Minispiele')} icon={Gamepad2} testId="group-minigames">
+                  <SettingsRow
+                    htmlFor="minigames-enabled"
+                    label={t('minigames.settingsLabel', 'Minispiele im Kinderboard anzeigen')}
+                    description={
+                      familyData?.minigamesEnabled === false
+                        ? t('minigames.settingsHiddenDesc', 'Minispiele sind für Kinder aktuell ausgeblendet.')
+                        : t('minigames.settingsVisibleDesc', 'Kinder schalten mit gesammelten Sternen kleine Lern- und Denkspiele frei – ohne Aufgabenpunkte.')
+                    }
+                    control={
+                      <Switch
+                        id="minigames-enabled"
+                        checked={familyData?.minigamesEnabled ?? true}
+                        onCheckedChange={handleToggleMinigames}
+                        disabled={updateSettingsMutation.isPending}
+                        data-testid="switch-minigames-enabled"
+                      />
+                    }
+                  />
+                </SettingsGroup>
+              )}
 
               <SettingsGroup title={t('settings.leaderboardSettings')} icon={Trophy} testId="group-leaderboard">
                 <SettingsRow

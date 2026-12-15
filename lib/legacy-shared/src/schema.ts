@@ -98,6 +98,7 @@ export const families = pgTable("families", {
   billingSubscriptionId: varchar("billing_subscription_id"), // Stripe subscription ID
   tierExpiresAt: timestamp("tier_expires_at"), // When subscription expires (for grace periods)
   showLeaderboard: boolean("show_leaderboard").notNull().default(true), // Parents can hide leaderboard from children
+  minigamesEnabled: boolean("minigames_enabled").notNull().default(true), // Parents can hide mini-games from children (gated by global admin flag)
   fokusEnabled: boolean("fokus_enabled").notNull().default(false), // Web-only Family Pro appearance, OFF by default
   pushChat: boolean("push_chat").notNull().default(true),
   pushPinboard: boolean("push_pinboard").notNull().default(true),

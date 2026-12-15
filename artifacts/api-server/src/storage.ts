@@ -251,7 +251,7 @@ export interface IStorage {
   updateFamily(familyName: string, updates: Partial<InsertFamily>): Promise<Family>;
   startFamilyTrial(familyName: string): Promise<Family | null>;
   updateFamilyTier(familyName: string, tier: "free" | "family" | "family_plus" | "family_hero"): Promise<void>;
-  updateFamilySettings(familyName: string, settings: Partial<Pick<Family, "showLeaderboard" | "fokusEnabled" | "singleDeviceMode" | "language" | "timezone" | "weeklyPrize" | "monthlyPrize" | "yearlyPrize" | "skinCardCost" | "categoryNames">>): Promise<boolean>;
+  updateFamilySettings(familyName: string, settings: Partial<Pick<Family, "showLeaderboard" | "minigamesEnabled" | "fokusEnabled" | "singleDeviceMode" | "language" | "timezone" | "weeklyPrize" | "monthlyPrize" | "yearlyPrize" | "skinCardCost" | "categoryNames">>): Promise<boolean>;
   deleteFamily(familyName: string): Promise<void>;
 
   // Family member operations
@@ -804,7 +804,7 @@ export class DatabaseStorage implements IStorage {
 
   async updateFamilySettings(
     familyName: string,
-    settings: Partial<Pick<Family, "showLeaderboard" | "fokusEnabled" | "singleDeviceMode" | "language" | "timezone" | "weeklyPrize" | "monthlyPrize" | "yearlyPrize" | "skinCardCost" | "categoryNames">>
+    settings: Partial<Pick<Family, "showLeaderboard" | "minigamesEnabled" | "fokusEnabled" | "singleDeviceMode" | "language" | "timezone" | "weeklyPrize" | "monthlyPrize" | "yearlyPrize" | "skinCardCost" | "categoryNames">>
   ): Promise<boolean> {
     // Check the paid tier in the same write: a concurrent downgrade cannot
     // enable Fokus. Turning it OFF remains possible after a downgrade.

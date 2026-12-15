@@ -1724,6 +1724,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Zod schema for family settings update
   const updateFamilySettingsSchema = z.object({
     showLeaderboard: z.boolean().optional(),
+    minigamesEnabled: z.boolean().optional(),
     fokusEnabled: z.boolean().optional(),
     pushChat: z.boolean().optional(),
     pushPinboard: z.boolean().optional(),
@@ -1749,6 +1750,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }).nullable().optional(),
   }).refine(data => 
     data.showLeaderboard !== undefined || 
+    data.minigamesEnabled !== undefined ||
     data.fokusEnabled !== undefined ||
     data.pushChat !== undefined ||
     data.pushPinboard !== undefined ||
@@ -9132,13 +9134,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Feature Flags (public read)
   // ========================================
 
-  app.get("/api/feature-flags", async (_req, res) => {
+  const parseTestFamilyList = (raw: string | null | undefined): string[] =>
+    (raw ?? "")
+      .split(",")
+      .map((entry) => entry.trim().toLowerCase())
+      .filter(Boolean);
+
+  app.get("/api/feature-flags", async (req: any, res) => {
     try {
-      const raw = await storage.getAppConfig("review_prompt_enabled");
-      res.json({ review_prompt_enabled: raw === "true" });
+      const [reviewRaw, minigamesRaw, minigamesTestFamiliesRaw] = await Promise.all([
+        storage.getAppConfig("review_prompt_enabled"),
+        storage.getAppConfig("minigames_enabled"),
+        storage.getAppConfig("minigames_test_families"),
+      ]);
+      const globalMinigames = minigamesRaw === "true";
+      let minigamesEnabled = globalMinigames;
+      if (!minigamesEnabled) {
+        const allowlist = parseTestFamilyList(minigamesTestFamiliesRaw);
+        if (allowlist.length > 0) {
+          const current = await getCurrentMemberFromRequest(req).catch(() => null);
+          const familyName = current?.member?.familyName?.trim().toLowerCase();
+          if (familyName && allowlist.includes(familyName)) {
+            minigamesEnabled = true;
+          }
+        }
+      }
+      res.json({
+        review_prompt_enabled: reviewRaw === "true",
+        minigames_enabled: minigamesEnabled,
+      });
     } catch (error) {
       console.error("Error fetching feature flags:", error);
-      res.json({ review_prompt_enabled: false });
+      res.json({ review_prompt_enabled: false, minigames_enabled: false });
     }
   });
 
@@ -10163,8 +10190,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/admin/feature-flags", isAdmin, async (_req, res) => {
     try {
-      const raw = await storage.getAppConfig("review_prompt_enabled");
-      res.json({ review_prompt_enabled: raw === "true" });
+      const [reviewRaw, minigamesRaw, minigamesTestFamiliesRaw] = await Promise.all([
+        storage.getAppConfig("review_prompt_enabled"),
+        storage.getAppConfig("minigames_enabled"),
+        storage.getAppConfig("minigames_test_families"),
+      ]);
+      res.json({
+        review_prompt_enabled: reviewRaw === "true",
+        minigames_enabled: minigamesRaw === "true",
+        minigames_test_families: minigamesTestFamiliesRaw ?? "",
+      });
     } catch (error) {
       console.error("Error fetching admin feature flags:", error);
       res.status(500).json({ message: "Failed to fetch feature flags" });
@@ -10173,12 +10208,58 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.patch("/api/admin/feature-flags", isAdmin, async (req, res) => {
     try {
-      const { review_prompt_enabled } = req.body as { review_prompt_enabled?: boolean };
-      if (typeof review_prompt_enabled !== "boolean") {
+      const {
+        review_prompt_enabled,
+        minigames_enabled,
+        minigames_test_families,
+      } = req.body as {
+        review_prompt_enabled?: boolean;
+        minigames_enabled?: boolean;
+        minigames_test_families?: string;
+      };
+
+      const hasAny =
+        review_prompt_enabled !== undefined ||
+        minigames_enabled !== undefined ||
+        minigames_test_families !== undefined;
+      if (!hasAny) {
+        return res.status(400).json({ message: "At least one feature flag field must be provided" });
+      }
+      if (review_prompt_enabled !== undefined && typeof review_prompt_enabled !== "boolean") {
         return res.status(400).json({ message: "review_prompt_enabled must be a boolean" });
       }
-      await storage.setAppConfig("review_prompt_enabled", review_prompt_enabled ? "true" : "false");
-      res.json({ review_prompt_enabled });
+      if (minigames_enabled !== undefined && typeof minigames_enabled !== "boolean") {
+        return res.status(400).json({ message: "minigames_enabled must be a boolean" });
+      }
+      if (minigames_test_families !== undefined && typeof minigames_test_families !== "string") {
+        return res.status(400).json({ message: "minigames_test_families must be a string" });
+      }
+
+      if (review_prompt_enabled !== undefined) {
+        await storage.setAppConfig("review_prompt_enabled", review_prompt_enabled ? "true" : "false");
+      }
+      if (minigames_enabled !== undefined) {
+        await storage.setAppConfig("minigames_enabled", minigames_enabled ? "true" : "false");
+      }
+      if (minigames_test_families !== undefined) {
+        const normalized = minigames_test_families
+          .split(",")
+          .map((entry) => entry.trim())
+          .filter(Boolean)
+          .join(", ");
+        await storage.setAppConfig("minigames_test_families", normalized);
+      }
+
+      const [reviewRaw, minigamesRaw, minigamesTestFamiliesRaw] = await Promise.all([
+        storage.getAppConfig("review_prompt_enabled"),
+        storage.getAppConfig("minigames_enabled"),
+        storage.getAppConfig("minigames_test_families"),
+      ]);
+      res.json({
+        review_prompt_enabled: reviewRaw === "true",
+        minigames_enabled: minigamesRaw === "true",
+        minigames_test_families: minigamesTestFamiliesRaw ?? "",
+      });
     } catch (error) {
       console.error("Error updating feature flags:", error);
       res.status(500).json({ message: "Failed to update feature flags" });

@@ -2351,5 +2351,72 @@
       "activeRewards": "Aktive Belohnungen",
       "account": "Profil und Benachrichtigungen"
     }
+  },
+  "minigames": {
+    "title": "Minispiele",
+    "hubTitle": "Deine Minispiele",
+    "hubSubtitle": "1. Spiel ab 1 ⭐, danach alle 3 Sterne ein neues Spiel. Deine Sterne bleiben erhalten.",
+    "back": "Zurück",
+    "backToBoard": "Kinderboard",
+    "restart": "Neu starten",
+    "play": "Spielen",
+    "playAgain": "Nochmal spielen",
+    "allGames": "Alle Spiele",
+    "playable": "Spielbar",
+    "newBadge": "Neu",
+    "pillLabel": "Spiele {{unlocked}}/{{total}}",
+    "starsCount": "{{count}} Sterne",
+    "unlockedSummary": "{{unlocked}} von {{total}} Spielen frei",
+    "allUnlocked": "Alle {{count}} Spiele freigeschaltet",
+    "nextUnlockHint": "Noch {{count}} ⭐ bis „{{game}}“",
+    "tapToPlay": "Tippe hier zum Spielen – ohne Punkte",
+    "unlockAtStars": "Ab {{stars}} ⭐",
+    "unlockedAt": "Frei ab {{stars}} ⭐",
+    "correct": "Genau richtig!",
+    "tryAgain": "Nochmal!",
+    "getReady": "Gleich geht’s los…",
+    "settingsTitle": "Minispiele",
+    "settingsLabel": "Minispiele im Kinderboard anzeigen",
+    "settingsVisibleDesc": "Kinder schalten mit gesammelten Sternen kleine Lern- und Denkspiele frei – ohne Aufgabenpunkte.",
+    "settingsHiddenDesc": "Minispiele sind für Kinder aktuell ausgeblendet.",
+    "level": {
+      "easy": "Leicht",
+      "medium": "Mittel",
+      "hard": "Knifflig"
+    },
+    "games": {
+      "wasFehlt": {
+        "title": "Was fehlt?",
+        "subtitle": "Merke dir die Helden und finde heraus, wer verschwunden ist.",
+        "badge": "Visuelles Gedächtnis",
+        "memorizePrompt": "Merk dir diese Helden!",
+        "guessPrompt": "Wer ist verschwunden?",
+        "guessShuffledPrompt": "Plätze getauscht – wer fehlt?",
+        "pickHint": "Tippe auf den fehlenden Helden:",
+        "doneTitle": "Klasse gemerkt!",
+        "doneSubtitle": "Du hast alle 5 Runden gemeistert – Lust auf noch eine Runde?"
+      },
+      "reiheWeiter": {
+        "title": "Mach die Reihe weiter",
+        "subtitle": "Erkenne das Muster aus Farben und Formen und ergänze die Lücke.",
+        "badge": "Muster erkennen",
+        "prompt": "Was kommt als Nächstes?",
+        "hintEasy": "Immer abwechselnd!",
+        "hintMedium": "Drei Schritte wiederholen sich!",
+        "hintHard": "Achte auf Form und Farbe!",
+        "pickHint": "Tippe auf das passende Teil:",
+        "doneTitle": "Muster-Profi!",
+        "doneSubtitle": "Du hast alle 5 Muster richtig fortgesetzt."
+      },
+      "genauGenug": {
+        "title": "Genau genug",
+        "subtitle": "Wähle zwei Karten, die zusammen genau die Zielzahl ergeben.",
+        "badge": "Mengen & Rechnen",
+        "pickTwo": "Wähle genau 2 Karten:",
+        "target": "Ziel",
+        "doneTitle": "Perfekt gerechnet!",
+        "doneSubtitle": "Du hast alle 5 Zielzahlen genau getroffen."
+      }
+    }
   }
 }

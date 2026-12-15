@@ -1,0 +1,46 @@
+import { useQuery } from "@tanstack/react-query";
+import { getDevHeaders } from "@/lib/queryClient";
+
+export interface PublicFeatureFlags {
+  review_prompt_enabled: boolean;
+  minigames_enabled: boolean;
+}
+
+export function useFeatureFlags() {
+  return useQuery<PublicFeatureFlags>({
+    queryKey: ["/api/feature-flags"],
+    queryFn: async () => {
+      const res = await fetch("/api/feature-flags", {
+        credentials: "include",
+        headers: getDevHeaders(),
+      });
+      if (!res.ok) {
+        return { review_prompt_enabled: false, minigames_enabled: false };
+      }
+      const data = await res.json();
+      return {
+        review_prompt_enabled: data?.review_prompt_enabled === true,
+        minigames_enabled: data?.minigames_enabled === true,
+      };
+    },
+    staleTime: 60 * 1000,
+    refetchOnWindowFocus: false,
+  });
+}
+
+export function useMinigamesVisibility(options: {
+  fokusActive: boolean;
+  familyMinigamesEnabled?: boolean | null;
+}) {
+  const { data, isLoading } = useFeatureFlags();
+  const adminEnabled = data?.minigames_enabled === true;
+  const visible =
+    adminEnabled &&
+    !options.fokusActive &&
+    options.familyMinigamesEnabled !== false;
+  return {
+    adminEnabled,
+    visible,
+    isLoading,
+  };
+}

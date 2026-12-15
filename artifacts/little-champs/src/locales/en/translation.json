@@ -2348,5 +2348,72 @@
       "activeRewards": "Active rewards",
       "account": "Profile and notifications"
     }
+  },
+  "minigames": {
+    "title": "Mini-Games",
+    "hubTitle": "Your Mini-Games",
+    "hubSubtitle": "1st game at 1 ⭐, then a new game every 3 stars. Your stars are never spent.",
+    "back": "Back",
+    "backToBoard": "Kids Board",
+    "restart": "Restart",
+    "play": "Play",
+    "playAgain": "Play again",
+    "allGames": "All games",
+    "playable": "Playable",
+    "newBadge": "New",
+    "pillLabel": "Games {{unlocked}}/{{total}}",
+    "starsCount": "{{count}} Stars",
+    "unlockedSummary": "{{unlocked}} of {{total}} games unlocked",
+    "allUnlocked": "All {{count}} games unlocked",
+    "nextUnlockHint": "{{count}} more ⭐ to unlock “{{game}}”",
+    "tapToPlay": "Tap to play — no task points",
+    "unlockAtStars": "At {{stars}} ⭐",
+    "unlockedAt": "Unlocked at {{stars}} ⭐",
+    "correct": "Spot on!",
+    "tryAgain": "Try again!",
+    "getReady": "Get ready…",
+    "settingsTitle": "Mini-Games",
+    "settingsLabel": "Show mini-games on the Kids Board",
+    "settingsVisibleDesc": "Kids unlock short thinking games with collected stars — no extra task points.",
+    "settingsHiddenDesc": "Mini-games are currently hidden for kids.",
+    "level": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Tricky"
+    },
+    "games": {
+      "wasFehlt": {
+        "title": "What’s Missing?",
+        "subtitle": "Remember the heroes and spot who disappeared.",
+        "badge": "Visual Memory",
+        "memorizePrompt": "Remember these heroes!",
+        "guessPrompt": "Who disappeared?",
+        "guessShuffledPrompt": "Spots swapped — who’s missing?",
+        "pickHint": "Tap the missing hero:",
+        "doneTitle": "Great memory!",
+        "doneSubtitle": "You solved all 5 rounds — ready for another one?"
+      },
+      "reiheWeiter": {
+        "title": "Continue the Pattern",
+        "subtitle": "Spot the pattern of shapes and colors and fill the gap.",
+        "badge": "Pattern Recognition",
+        "prompt": "What comes next?",
+        "hintEasy": "Back and forth!",
+        "hintMedium": "Three steps repeat!",
+        "hintHard": "Watch both shape and color!",
+        "pickHint": "Tap the matching piece:",
+        "doneTitle": "Pattern Pro!",
+        "doneSubtitle": "You completed all 5 patterns."
+      },
+      "genauGenug": {
+        "title": "Just Enough",
+        "subtitle": "Pick two cards that add up to the exact target.",
+        "badge": "Numbers & Counting",
+        "pickTwo": "Pick exactly 2 cards:",
+        "target": "Target",
+        "doneTitle": "Perfect math!",
+        "doneSubtitle": "You hit all 5 target numbers exactly."
+      }
+    }
   }
 }

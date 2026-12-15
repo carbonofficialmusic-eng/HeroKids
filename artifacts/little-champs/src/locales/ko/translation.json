@@ -2335,5 +2335,72 @@
       "activeRewards": "활성 보상",
       "account": "프로필 및 알림"
     }
+  },
+  "minigames": {
+    "title": "미니게임",
+    "hubTitle": "나의 미니게임",
+    "hubSubtitle": "첫 게임은 1⭐, 그다음은 3⭐마다 열려요. 별은 줄어들지 않아요.",
+    "back": "뒤로",
+    "backToBoard": "키즈 보드",
+    "restart": "다시 시작",
+    "play": "플레이",
+    "playAgain": "다시 하기",
+    "allGames": "모든 게임",
+    "playable": "플레이 가능",
+    "newBadge": "NEW",
+    "pillLabel": "게임 {{unlocked}}/{{total}}",
+    "starsCount": "별 {{count}}개",
+    "unlockedSummary": "{{total}}개 중 {{unlocked}}개 열림",
+    "allUnlocked": "게임 {{count}}개 모두 열림",
+    "nextUnlockHint": "‘{{game}}’까지 ⭐ {{count}}개 남음",
+    "tapToPlay": "눌러서 플레이 (포인트 없음)",
+    "unlockAtStars": "{{stars}} ⭐에 열림",
+    "unlockedAt": "{{stars}} ⭐ 달성",
+    "correct": "정답이에요!",
+    "tryAgain": "다시 해봐요!",
+    "getReady": "곧 시작해요…",
+    "settingsTitle": "미니게임",
+    "settingsLabel": "키즈 보드에 미니게임 표시",
+    "settingsVisibleDesc": "모은 별로 짧은 두뇌 게임을 열 수 있어요 (할 일 포인트는 지급되지 않음).",
+    "settingsHiddenDesc": "현재 미니게임이 숨겨져 있어요.",
+    "level": {
+      "easy": "쉬움",
+      "medium": "보통",
+      "hard": "어려움"
+    },
+    "games": {
+      "wasFehlt": {
+        "title": "누가 사라졌을까?",
+        "subtitle": "영웅들을 기억하고 사라진 친구를 찾아보세요.",
+        "badge": "시각 기억",
+        "memorizePrompt": "영웅들을 잘 기억해요!",
+        "guessPrompt": "누가 사라졌을까요?",
+        "guessShuffledPrompt": "자리가 바뀌었어요! 누가 없나요?",
+        "pickHint": "사라진 영웅을 눌러요:",
+        "doneTitle": "기억력 최고!",
+        "doneSubtitle": "5라운드를 모두 해결했어요!"
+      },
+      "reiheWeiter": {
+        "title": "규칙을 이어봐요",
+        "subtitle": "모양과 색깔 규칙을 찾아 빈칸을 채워요.",
+        "badge": "패턴 찾기",
+        "prompt": "다음엔 무엇이 올까요?",
+        "hintEasy": "번갈아 나와요!",
+        "hintMedium": "세 가지가 반복돼요!",
+        "hintHard": "모양과 색깔을 함께 봐요!",
+        "pickHint": "알맞은 조각을 눌러요:",
+        "doneTitle": "패턴 박사!",
+        "doneSubtitle": "5가지 규칙을 모두 맞혔어요."
+      },
+      "genauGenug": {
+        "title": "딱 맞게 더해요",
+        "subtitle": "합이 목표 숫자가 되는 카드 2장을 골라요.",
+        "badge": "수 감각·암산",
+        "pickTwo": "카드 2장을 골라요:",
+        "target": "목표",
+        "doneTitle": "완벽한 계산!",
+        "doneSubtitle": "목표 숫자 5개를 모두 맞혔어요."
+      }
+    }
   }
 }

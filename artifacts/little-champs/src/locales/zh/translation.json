@@ -2292,5 +2292,72 @@
       "activeRewards": "进行中的奖励",
       "account": "个人资料与通知"
     }
+  },
+  "minigames": {
+    "title": "小游戏",
+    "hubTitle": "你的小游戏",
+    "hubSubtitle": "第1个游戏需1⭐，之后每3颗星解锁一个新游戏。星星不会被消耗。",
+    "back": "返回",
+    "backToBoard": "儿童面板",
+    "restart": "重新开始",
+    "play": "开始玩",
+    "playAgain": "再玩一次",
+    "allGames": "所有游戏",
+    "playable": "可游玩",
+    "newBadge": "新",
+    "pillLabel": "游戏 {{unlocked}}/{{total}}",
+    "starsCount": "{{count}} 颗星",
+    "unlockedSummary": "已解锁 {{unlocked}}/{{total}} 个游戏",
+    "allUnlocked": "全部 {{count}} 个游戏已解锁",
+    "nextUnlockHint": "再收集 {{count}} ⭐ 解锁「{{game}}」",
+    "tapToPlay": "点击游玩（不计任务积分）",
+    "unlockAtStars": "需 {{stars}} ⭐",
+    "unlockedAt": "{{stars}} ⭐ 已解锁",
+    "correct": "答对啦！",
+    "tryAgain": "再试一次！",
+    "getReady": "马上开始…",
+    "settingsTitle": "小游戏",
+    "settingsLabel": "在儿童面板显示小游戏",
+    "settingsVisibleDesc": "孩子可以用收集的星星解锁趣味思维小游戏（不会获得任务积分）。",
+    "settingsHiddenDesc": "目前已对孩子隐藏小游戏。",
+    "level": {
+      "easy": "简单",
+      "medium": "中等",
+      "hard": "挑战"
+    },
+    "games": {
+      "wasFehlt": {
+        "title": "少了谁？",
+        "subtitle": "记住这些英雄，找出谁不见了。",
+        "badge": "视觉记忆",
+        "memorizePrompt": "记住这些英雄！",
+        "guessPrompt": "谁不见了？",
+        "guessShuffledPrompt": "位置换啦——少了谁？",
+        "pickHint": "点击不见了的英雄：",
+        "doneTitle": "记忆力真棒！",
+        "doneSubtitle": "你完成了全部5轮！"
+      },
+      "reiheWeiter": {
+        "title": "接着排下去",
+        "subtitle": "找出颜色和形状的规律，补全空缺。",
+        "badge": "规律识别",
+        "prompt": "下一个是什么？",
+        "hintEasy": "交替出现！",
+        "hintMedium": "三个一组重复！",
+        "hintHard": "同时注意形状和颜色！",
+        "pickHint": "点击正确的一项：",
+        "doneTitle": "规律小达人！",
+        "doneSubtitle": "你完成了全部5道规律题。"
+      },
+      "genauGenug": {
+        "title": "不多不少",
+        "subtitle": "选出两张相加正好等于目标数的卡片。",
+        "badge": "数感与心算",
+        "pickTwo": "请选出2张卡片：",
+        "target": "目标",
+        "doneTitle": "算得真准！",
+        "doneSubtitle": "5个目标数全部答对！"
+      }
+    }
   }
 }

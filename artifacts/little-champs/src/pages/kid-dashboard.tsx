@@ -134,6 +134,8 @@ import { getJoinableRewards } from "@/lib/joinable-rewards";
 import { JoinableRewardsGrid, JoinableRewardsIcon } from "@/components/joinable-rewards-grid";
 import { KidDashboardViewToggle, KidRewardGrid } from "@/components/kid-dashboard-layout";
 import { useMemberDashboardView } from "@/hooks/use-member-dashboard-view";
+import { useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
+import { MinigamesDashboardBox, MinigamesHeaderPill } from "@/components/minigames/MinigamesDashboardBox";
 
 // Extended Task type with metadata from API
 interface TaskWithMeta extends Task {
@@ -1887,6 +1889,11 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
     staleTime: 5 * 60 * 1000,
   });
 
+  const { visible: showMinigames } = useMinigamesVisibility({
+    fokusActive,
+    familyMinigamesEnabled: familyData?.minigamesEnabled,
+  });
+
   const { data: familyMembers = [] } = useQuery<FamilyMember[]>({
     queryKey: ["/api/family-members"],
     enabled: !!member,
@@ -2576,6 +2583,12 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                     </span>
                   </div>
                 </Link>}
+                {showMinigames && (
+                  <MinigamesHeaderPill
+                    memberId={member.id}
+                    starsFound={member.starsFound ?? 0}
+                  />
+                )}
                 <button
                   data-testid="button-scroll-to-pinboard-kid"
                   className={`${isNativePlatform() ? "" : "lg:hidden"} flex items-center gap-2 bg-card px-3 py-1.5 rounded-xl border border-border cursor-pointer hover-elevate`}
@@ -2753,6 +2766,14 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                 })}
             </JoinableRewardsGrid>
           </div>
+        )}
+
+        {/* Minigames Box - gated by Admin feature flag, Family setting, and non-Fokus */}
+        {showMinigames && (
+          <MinigamesDashboardBox
+            memberId={member.id}
+            starsFound={member.starsFound ?? 0}
+          />
         )}
 
         {/* Rewards Section */}

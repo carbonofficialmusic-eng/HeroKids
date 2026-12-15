@@ -2292,5 +2292,72 @@
       "activeRewards": "有効なごほうび",
       "account": "プロフィールと通知"
     }
+  },
+  "minigames": {
+    "title": "ミニゲーム",
+    "hubTitle": "ミニゲーム",
+    "hubSubtitle": "最初のゲームは1⭐、その後は3⭐ごとに解放されます。星は減りません。",
+    "back": "もどる",
+    "backToBoard": "キッズボード",
+    "restart": "もういちど",
+    "play": "あそぶ",
+    "playAgain": "もういちど遊ぶ",
+    "allGames": "ゲーム一覧",
+    "playable": "遊べる",
+    "newBadge": "NEW",
+    "pillLabel": "ゲーム {{unlocked}}/{{total}}",
+    "starsCount": "{{count}} スター",
+    "unlockedSummary": "{{total}}個中 {{unlocked}}個 解放",
+    "allUnlocked": "全{{count}}ゲーム解放済み",
+    "nextUnlockHint": "「{{game}}」まであと {{count}} ⭐",
+    "tapToPlay": "タップして遊ぶ（ポイントなし）",
+    "unlockAtStars": "{{stars}} ⭐で解放",
+    "unlockedAt": "{{stars}} ⭐で解放済み",
+    "correct": "せいかい！",
+    "tryAgain": "もういちど！",
+    "getReady": "もうすぐ始まるよ…",
+    "settingsTitle": "ミニゲーム",
+    "settingsLabel": "キッズボードにミニゲームを表示",
+    "settingsVisibleDesc": "集めた星で短い知育ゲームを解放できます（タスクポイントは付きません）。",
+    "settingsHiddenDesc": "現在ミニゲームは非表示です。",
+    "level": {
+      "easy": "かんたん",
+      "medium": "ふつう",
+      "hard": "むずかしい"
+    },
+    "games": {
+      "wasFehlt": {
+        "title": "どれが消えた？",
+        "subtitle": "ヒーローを覚えて、いなくなった子を見つけよう。",
+        "badge": "記憶力",
+        "memorizePrompt": "ヒーローを覚えよう！",
+        "guessPrompt": "だれがいなくなった？",
+        "guessShuffledPrompt": "場所が変わったよ！だれがいない？",
+        "pickHint": "いないヒーローをタップ：",
+        "doneTitle": "すごい記憶力！",
+        "doneSubtitle": "5ラウンドすべてクリア！"
+      },
+      "reiheWeiter": {
+        "title": "つぎはどれ？",
+        "subtitle": "形と色のならび方を見つけて、つぎを当てよう。",
+        "badge": "パターン",
+        "prompt": "つぎに来るのは？",
+        "hintEasy": "こうごに並んでいるよ！",
+        "hintMedium": "3つずつくり返すよ！",
+        "hintHard": "形と色の両方をよく見よう！",
+        "pickHint": "あてはまるものをタップ：",
+        "doneTitle": "パターン名人！",
+        "doneSubtitle": "5つのパターンをクリア！"
+      },
+      "genauGenug": {
+        "title": "ぴったりいくつ",
+        "subtitle": "合計がぴったり目標になる2枚のカードを選ぼう。",
+        "badge": "かず・けいさん",
+        "pickTwo": "カードを2枚えらんでね：",
+        "target": "もくひょう",
+        "doneTitle": "ぴったり正解！",
+        "doneSubtitle": "5つすべてクリアしたよ！"
+      }
+    }
   }
 }

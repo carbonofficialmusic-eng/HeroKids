@@ -57,6 +57,7 @@ const IosTest = lazy(() => import("@/pages/ios-test"));
 const AccountPage = lazy(() => import("@/pages/account"));
 const AuthClose = lazy(() => import("@/pages/auth-close"));
 const CalendarPage = lazy(() => import("@/pages/calendar"));
+const MinigamesPage = lazy(() => import("@/pages/minigames"));
 
 interface FamilyMember {
   id: number;
@@ -655,6 +656,9 @@ function Router() {
         </Route>
         <Route path="/skins">
           <FokusCollectionGuard><SkinsGallery /></FokusCollectionGuard>
+        </Route>
+        <Route path="/minigames">
+          <FokusCollectionGuard><MinigamesPage /></FokusCollectionGuard>
         </Route>
         <Route path="/pricing"><FokusRoute><Pricing /></FokusRoute></Route>
         <Route path="/analytics">

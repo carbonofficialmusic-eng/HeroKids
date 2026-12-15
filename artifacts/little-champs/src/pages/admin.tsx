@@ -541,7 +541,13 @@ export default function AdminPageImpl() {
     staleTime: 2 * 60 * 1000,
   });
 
-  const { data: featureFlags, refetch: refetchFeatureFlags } = useQuery<{ review_prompt_enabled: boolean }>({
+  const [minigamesTestFamiliesInput, setMinigamesTestFamiliesInput] = useState("");
+
+  const { data: featureFlags, refetch: refetchFeatureFlags } = useQuery<{
+    review_prompt_enabled: boolean;
+    minigames_enabled: boolean;
+    minigames_test_families: string;
+  }>({
     queryKey: ["/api/admin/feature-flags"],
     queryFn: async () => {
       const res = await fetch("/api/admin/feature-flags", {
@@ -554,8 +560,18 @@ export default function AdminPageImpl() {
     staleTime: 60 * 1000,
   });
 
+  useEffect(() => {
+    if (featureFlags?.minigames_test_families !== undefined) {
+      setMinigamesTestFamiliesInput(featureFlags.minigames_test_families);
+    }
+  }, [featureFlags?.minigames_test_families]);
+
   const featureFlagMutation = useMutation({
-    mutationFn: async (flags: { review_prompt_enabled: boolean }) => {
+    mutationFn: async (flags: {
+      review_prompt_enabled?: boolean;
+      minigames_enabled?: boolean;
+      minigames_test_families?: string;
+    }) => {
       const res = await fetch("/api/admin/feature-flags", {
         method: "PATCH",
         headers: {
@@ -1379,7 +1395,7 @@ export default function AdminPageImpl() {
                 </CardTitle>
                 <CardDescription>Enable or disable features without a code deployment</CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="space-y-4">
                 <div className="flex items-center justify-between py-1">
                   <div>
                     <p className="font-medium text-sm">In-App-Review-Prompt</p>
@@ -1395,6 +1411,55 @@ export default function AdminPageImpl() {
                     }
                     data-testid="switch-review-prompt"
                   />
+                </div>
+                <div className="border-t pt-4 space-y-3">
+                  <div className="flex items-center justify-between py-1">
+                    <div>
+                      <p className="font-medium text-sm">Minispiele (global)</p>
+                      <p className="text-xs text-muted-foreground">
+                        Schaltet Minispiele für alle Familien sichtbar. Wenn AUS, komplett unsichtbar (außer Test-Familien unten).
+                      </p>
+                    </div>
+                    <Switch
+                      checked={featureFlags?.minigames_enabled ?? false}
+                      disabled={featureFlagMutation.isPending}
+                      onCheckedChange={(checked) =>
+                        featureFlagMutation.mutate({ minigames_enabled: checked })
+                      }
+                      data-testid="switch-minigames-global"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label htmlFor="minigames-test-families" className="block text-xs font-medium">
+                      Test-Familien (kommagetrennt, z. B. Petersen)
+                    </label>
+                    <div className="flex gap-2">
+                      <Input
+                        id="minigames-test-families"
+                        value={minigamesTestFamiliesInput}
+                        onChange={(e) => setMinigamesTestFamiliesInput(e.target.value)}
+                        placeholder="Familienname1, Familienname2"
+                        className="h-9 text-sm"
+                        data-testid="input-minigames-test-families"
+                      />
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={featureFlagMutation.isPending}
+                        onClick={() =>
+                          featureFlagMutation.mutate({
+                            minigames_test_families: minigamesTestFamiliesInput,
+                          })
+                        }
+                        data-testid="button-save-minigames-test-families"
+                      >
+                        Speichern
+                      </Button>
+                    </div>
+                    <p className="text-[11px] text-muted-foreground">
+                      Diese Familien sehen Minispiele auch dann, wenn der globale Schalter AUS ist.
+                    </p>
+                  </div>
                 </div>
               </CardContent>
             </Card>

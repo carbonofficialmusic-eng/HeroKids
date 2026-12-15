@@ -2292,5 +2292,72 @@
       "activeRewards": "Récompenses actives",
       "account": "Profil et notifications"
     }
+  },
+  "minigames": {
+    "title": "Mini-jeux",
+    "hubTitle": "Tes Mini-jeux",
+    "hubSubtitle": "1er jeu dès 1 ⭐, puis un nouveau jeu toutes les 3 étoiles. Tes étoiles restent acquises.",
+    "back": "Retour",
+    "backToBoard": "Tableau",
+    "restart": "Recommencer",
+    "play": "Jouer",
+    "playAgain": "Rejouer",
+    "allGames": "Tous les jeux",
+    "playable": "Jouable",
+    "newBadge": "Nouveau",
+    "pillLabel": "Jeux {{unlocked}}/{{total}}",
+    "starsCount": "{{count}} étoiles",
+    "unlockedSummary": "{{unlocked}} sur {{total}} jeux débloqués",
+    "allUnlocked": "Les {{count}} jeux sont débloqués",
+    "nextUnlockHint": "Encore {{count}} ⭐ pour « {{game}} »",
+    "tapToPlay": "Touche pour jouer — sans points",
+    "unlockAtStars": "Dès {{stars}} ⭐",
+    "unlockedAt": "Débloqué à {{stars}} ⭐",
+    "correct": "Bravo !",
+    "tryAgain": "Essaie encore !",
+    "getReady": "C’est parti…",
+    "settingsTitle": "Mini-jeux",
+    "settingsLabel": "Afficher les mini-jeux sur le tableau enfant",
+    "settingsVisibleDesc": "Les enfants débloquent de courts jeux avec leurs étoiles — sans points de tâches.",
+    "settingsHiddenDesc": "Les mini-jeux sont actuellement masqués.",
+    "level": {
+      "easy": "Facile",
+      "medium": "Moyen",
+      "hard": "Malin"
+    },
+    "games": {
+      "wasFehlt": {
+        "title": "Qui manque ?",
+        "subtitle": "Mémorise les héros et trouve celui qui a disparu.",
+        "badge": "Mémoire visuelle",
+        "memorizePrompt": "Mémorise ces héros !",
+        "guessPrompt": "Qui a disparu ?",
+        "guessShuffledPrompt": "Places échangées — qui manque ?",
+        "pickHint": "Touche le héros manquant :",
+        "doneTitle": "Super mémoire !",
+        "doneSubtitle": "Tu as réussi les 5 manches !"
+      },
+      "reiheWeiter": {
+        "title": "Continue la suite",
+        "subtitle": "Repère le motif de formes et de couleurs et complète le vide.",
+        "badge": "Motifs",
+        "prompt": "Que vient-il ensuite ?",
+        "hintEasy": "Un sur deux !",
+        "hintMedium": "Trois étapes se répètent !",
+        "hintHard": "Observe la forme et la couleur !",
+        "pickHint": "Touche la bonne pièce :",
+        "doneTitle": "Pro des motifs !",
+        "doneSubtitle": "Tu as complété les 5 suites."
+      },
+      "genauGenug": {
+        "title": "Juste assez",
+        "subtitle": "Choisis deux cartes dont la somme donne exactement la cible.",
+        "badge": "Calcul mental",
+        "pickTwo": "Choisis exactement 2 cartes :",
+        "target": "Cible",
+        "doneTitle": "Calcul parfait !",
+        "doneSubtitle": "Tu as atteint les 5 cibles."
+      }
+    }
   }
 }

@@ -2337,5 +2337,72 @@
       "activeRewards": "Recompensas ativas",
       "account": "Perfil e notificações"
     }
+  },
+  "minigames": {
+    "title": "Minijogos",
+    "hubTitle": "Teus Minijogos",
+    "hubSubtitle": "1.º jogo com 1 ⭐ e depois um novo a cada 3 estrelas. As tuas estrelas ficam guardadas.",
+    "back": "Voltar",
+    "backToBoard": "Painel",
+    "restart": "Reiniciar",
+    "play": "Jogar",
+    "playAgain": "Jogar novamente",
+    "allGames": "Todos os jogos",
+    "playable": "Disponível",
+    "newBadge": "Novo",
+    "pillLabel": "Jogos {{unlocked}}/{{total}}",
+    "starsCount": "{{count}} estrelas",
+    "unlockedSummary": "{{unlocked}} de {{total}} jogos livres",
+    "allUnlocked": "Todos os {{count}} jogos livres",
+    "nextUnlockHint": "Faltam {{count}} ⭐ para “{{game}}”",
+    "tapToPlay": "Toca para jogar — sem pontos",
+    "unlockAtStars": "Com {{stars}} ⭐",
+    "unlockedAt": "Livre desde {{stars}} ⭐",
+    "correct": "Acertaste!",
+    "tryAgain": "Tenta outra vez!",
+    "getReady": "Prepara-te…",
+    "settingsTitle": "Minijogos",
+    "settingsLabel": "Mostrar minijogos no painel infantil",
+    "settingsVisibleDesc": "As crianças desbloqueiam jogos curtos com as suas estrelas — sem pontos extra.",
+    "settingsHiddenDesc": "Os minijogos estão ocultos para as crianças.",
+    "level": {
+      "easy": "Fácil",
+      "medium": "Médio",
+      "hard": "Difícil"
+    },
+    "games": {
+      "wasFehlt": {
+        "title": "O que falta?",
+        "subtitle": "Memoriza os heróis e descobre quem desapareceu.",
+        "badge": "Memória visual",
+        "memorizePrompt": "Memoriza estes heróis!",
+        "guessPrompt": "Quem desapareceu?",
+        "guessShuffledPrompt": "Lugares trocados — quem falta?",
+        "pickHint": "Toca no herói que falta:",
+        "doneTitle": "Ótima memória!",
+        "doneSubtitle": "Completaste as 5 rondas."
+      },
+      "reiheWeiter": {
+        "title": "Continua a sequência",
+        "subtitle": "Descobre o padrão de cores e formas e completa o espaço.",
+        "badge": "Padrões",
+        "prompt": "O que vem a seguir?",
+        "hintEasy": "Sempre alternado!",
+        "hintMedium": "Três passos repetem-se!",
+        "hintHard": "Observa forma e cor!",
+        "pickHint": "Toca na peça certa:",
+        "doneTitle": "Mestre dos padrões!",
+        "doneSubtitle": "Completaste as 5 sequências."
+      },
+      "genauGenug": {
+        "title": "Na medida certa",
+        "subtitle": "Escolhe duas cartas que somem exatamente o alvo.",
+        "badge": "Cálculo",
+        "pickTwo": "Escolhe exatamente 2 cartas:",
+        "target": "Alvo",
+        "doneTitle": "Cálculo perfeito!",
+        "doneSubtitle": "Acertaste os 5 alvos."
+      }
+    }
   }
 }
