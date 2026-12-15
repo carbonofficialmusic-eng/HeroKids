@@ -2552,7 +2552,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
         <div>
           <div className="py-4">
             <div className="flex items-center justify-between flex-wrap gap-5">
-              <div className="flex items-center gap-3 flex-wrap w-full min-w-0">
+              <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap w-full min-w-0">
                 <button
                   onClick={() => { setMemberToEdit(member); setEditMemberDialogOpen(true); }}
                   className={`${fokusActive ? "hidden" : ""} flex-shrink-0 rounded-full cursor-pointer hover-elevate`}
@@ -2573,12 +2573,12 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                     <span className="text-base font-bold">{t("kidDashboard.dayStreak", { count: streak })}</span>
                   </div>
                 )}
-                <div className="flex items-center gap-2 flex-1 min-w-[16rem]" data-testid="kid-dashboard-layout-toolbar">
+                <div className="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0" data-testid="kid-dashboard-layout-toolbar">
                 {/* Star Counter - Links to Skins Gallery (collection; hidden in Fokus) */}
                 {!fokusActive && <Link href="/skins">
-                  <div className="flex items-center gap-2 bg-gradient-to-r from-yellow-500/60 to-orange-500/60 px-4 py-2 rounded-xl border border-yellow-500/70 cursor-pointer hover:from-yellow-500/75 hover:to-orange-500/75 transition-colors" data-testid="link-stars-to-skins">
-                    <Star className="h-6 w-6 fill-yellow-400 text-yellow-400" />
-                    <span className="text-xl font-bold" style={{ fontFamily: "Fredoka, sans-serif" }} data-testid="text-stars-found">
+                  <div className="flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-yellow-500/60 to-orange-500/60 px-2.5 sm:px-4 py-2 rounded-xl border border-yellow-500/70 cursor-pointer hover:from-yellow-500/75 hover:to-orange-500/75 transition-colors whitespace-nowrap shrink-0" data-testid="link-stars-to-skins">
+                    <Star className="h-5 w-5 sm:h-6 sm:w-6 fill-yellow-400 text-yellow-400 shrink-0" />
+                    <span className="text-base sm:text-xl font-bold leading-none" style={{ fontFamily: "Fredoka, sans-serif" }} data-testid="text-stars-found">
                       {member.starsFound ?? 0}/{TOTAL_HIDDEN_STARS}
                     </span>
                   </div>
@@ -2591,7 +2591,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                 )}
                 <button
                   data-testid="button-scroll-to-pinboard-kid"
-                  className={`${isNativePlatform() ? "" : "lg:hidden"} flex items-center gap-2 bg-card px-3 py-1.5 rounded-xl border border-border cursor-pointer hover-elevate`}
+                  className={`${isNativePlatform() ? "" : "lg:hidden"} flex items-center justify-center bg-card px-2.5 sm:px-3 py-2 rounded-xl border border-border cursor-pointer hover-elevate shrink-0`}
                   onClick={() => {
                     const el = document.getElementById("pinboard");
                     if (el) scrollToPinboard(el);

@@ -112,7 +112,8 @@ describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () =>
       </>,
     );
 
-    expect(screen.getByTestId("link-minigames-header-pill").textContent).toContain("Spiele 4/10");
+    expect(screen.getByTestId("link-minigames-header-pill").textContent).toContain("4/10");
+    expect(screen.getByTestId("link-minigames-header-pill").textContent).not.toContain("Spiele");
     expect(screen.getByTestId("badge-minigames-new")).toBeTruthy();
     expect(screen.getByTestId("card-minigames-dashboard-box").textContent).toContain("4 von 10 Spielen frei");
     expect(screen.getByTestId("minigame-preview-slot-genau-genug")).toBeTruthy();

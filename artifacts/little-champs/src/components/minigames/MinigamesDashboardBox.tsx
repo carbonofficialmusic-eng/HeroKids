@@ -29,15 +29,16 @@ export function MinigamesHeaderPill({ memberId, starsFound }: MinigamesWidgetPro
     <Link href="/minigames">
       <div
         data-testid="link-minigames-header-pill"
-        className="relative flex items-center gap-1.5 bg-card/95 text-foreground px-3.5 py-2 rounded-xl border-2 border-cyan-400/80 shadow-sm cursor-pointer hover:bg-card transition-colors"
+        aria-label={t("minigames.pillLabel", {
+          unlocked: unlockedCount,
+          total: totalCount,
+          defaultValue: `Spiele ${unlockedCount}/${totalCount}`,
+        })}
+        className="relative flex items-center gap-1 sm:gap-1.5 bg-card/95 text-foreground px-2.5 sm:px-3 py-2 rounded-xl border-2 border-cyan-400/80 shadow-sm cursor-pointer hover:bg-card transition-colors whitespace-nowrap shrink-0"
       >
-        <Gamepad2 className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
-        <span className="text-base font-bold" style={{ fontFamily: "Fredoka, sans-serif" }}>
-          {t("minigames.pillLabel", {
-            unlocked: unlockedCount,
-            total: totalCount,
-            defaultValue: `Spiele ${unlockedCount}/${totalCount}`,
-          })}
+        <Gamepad2 className="h-5 w-5 text-cyan-600 dark:text-cyan-400 shrink-0" />
+        <span className="text-base sm:text-lg font-bold leading-none" style={{ fontFamily: "Fredoka, sans-serif" }}>
+          {unlockedCount}/{totalCount}
         </span>
         {hasNew && (
           <span
