@@ -106,3 +106,4 @@
 - [Vertrieb in Festlandchina](mainland-china-distribution.md) — China soll verfügbar bleiben; Compliance-Fragen nicht durch ungefragtes Entfernen des Vertriebsgebiets lösen.
 - [Isolierte Duo-Layouts](duo-layout-isolation.md) — zunächst nur eingeklappter Chat; andere Geräte, Themes und Funktionen unverändert lassen.
 - [Fokus für Einrichtungen](fokus-product-scope.md) — Web und iOS, Family-Pro-exklusiv, standardmäßig OFF; durchgängiges eigenes Design und Wechsel ohne Datenverlust.
+- [Minispiele-Produktplan](minigames-product-plan.md) — 1 Stern dann alle 3 (1–28), keine Punkte, alle Tarife mit Eltern-Schalter, 3-Plätze-Box + Header-Button, MVP aus 3 Spielen.
