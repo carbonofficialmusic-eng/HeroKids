@@ -59,6 +59,8 @@ export function MinigamesDashboardBox({ memberId, starsFound }: MinigamesWidgetP
   const { t } = useTranslation();
   const unlocked = getUnlockedMinigames(MINIGAMES_CATALOG, starsFound);
   const unlockedCount = unlocked.length;
+  if (unlockedCount === 0) return null;
+
   const totalCount = MINIGAMES_CATALOG.length;
   const nextLocked = getNextLockedMinigame(MINIGAMES_CATALOG, starsFound);
   const recentIds = getRecentlyPlayedMinigames(memberId);

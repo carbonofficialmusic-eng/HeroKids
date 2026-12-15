@@ -123,9 +123,15 @@ describe("minigames full 12-game catalog (1..48 stars) & adaptive 3-slot dashboa
     ).toEqual(["zahlen-bruecke", "helden-sudoku", "ring-turm"]);
   });
 
-  it("renders the header pill only from 2+ stars and 3-slot box with 12-game progress", () => {
-    const { rerender } = render(<MinigamesHeaderPill memberId="kid-1" starsFound={1} />);
+  it("renders the header pill and 3-slot box only from 2+ stars with 12-game progress", () => {
+    const { rerender } = render(
+      <>
+        <MinigamesHeaderPill memberId="kid-1" starsFound={1} />
+        <MinigamesDashboardBox memberId="kid-1" starsFound={1} />
+      </>,
+    );
     expect(screen.queryByTestId("link-minigames-header-pill")).toBeNull();
+    expect(screen.queryByTestId("card-minigames-dashboard-box")).toBeNull();
 
     rerender(
       <>
