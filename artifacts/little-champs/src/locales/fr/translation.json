@@ -2357,6 +2357,93 @@
         "target": "Cible",
         "doneTitle": "Calcul parfait !",
         "doneSubtitle": "Tu as atteint les 5 cibles."
+      },
+      "sortierExpress": {
+        "badge": "Trier",
+        "buckets": {
+          "amberStar": "Or & Étoile",
+          "animals": "Animaux",
+          "blue": "Bleu",
+          "blueCircle": "Bleu & Cercle",
+          "circle": "Cercle",
+          "fruit": "Fruits",
+          "other": "Tout le reste",
+          "red": "Rouge",
+          "road": "Roule",
+          "sky": "Vole",
+          "square": "Carré",
+          "star": "Étoile",
+          "triangle": "Triangle",
+          "vehicles": "Véhicules",
+          "water": "Nage"
+        },
+        "doneSubtitle": "Chaque carte est dans le bon panier.",
+        "doneTitle": "Trié en un éclair !",
+        "prompt": "Dans quel panier va cette carte ?",
+        "remaining": "Carte {{current}} sur {{total}}",
+        "subtitle": "Range chaque carte dans le bon panier en un éclair.",
+        "title": "Tri Express"
+      },
+      "leuchtfolge": {
+        "badge": "Mémoire",
+        "doneSubtitle": "Tu as réussi toutes les suites lumineuses.",
+        "doneTitle": "Super mémoire !",
+        "repeatPrompt": "À toi ! Répète la suite.",
+        "replay": "Revoir",
+        "subtitle": "Regarde bien et répète la suite de lumières.",
+        "title": "Suite Lumineuse",
+        "watchPrompt": "Regarde bien…"
+      },
+      "spiegelbild": {
+        "badge": "Symétrie",
+        "colorBlue": "Bleu",
+        "colorGold": "Or",
+        "doneSubtitle": "Tu as un vrai œil pour la symétrie.",
+        "doneTitle": "Miroir parfait !",
+        "hintOneColor": "Touche les bonnes cases à droite.",
+        "hintTwoColors": "Choisis une couleur en bas et touche à droite.",
+        "prompt": "Reproduis le motif de gauche en miroir à droite !",
+        "subtitle": "Reproduis le motif en miroir de l'autre côté.",
+        "title": "Effet Miroir"
+      },
+      "schattenDetektiv": {
+        "badge": "Formes",
+        "doneSubtitle": "Tu as démasqué toutes les ombres.",
+        "doneTitle": "Super détective !",
+        "prompt": "Quelle image correspond à cette ombre ?",
+        "rotatedHint": "Attention : l'ombre est tournée !",
+        "subtitle": "Quelle image correspond à cette ombre mystérieuse ?",
+        "title": "Détective d'Ombres"
+      },
+      "findeDenFehler": {
+        "badge": "Observation",
+        "doneSubtitle": "Tu as repéré chaque différence.",
+        "doneTitle": "Œil de lynx !",
+        "foundCount": "{{found}} sur {{total}} trouvées",
+        "prompt": "Touche toutes les différences !",
+        "subtitle": "Compare les deux grilles et touche les différences.",
+        "title": "Trouve les Différences"
+      },
+      "wegZumSchatz": {
+        "badge": "Anticiper",
+        "doneSubtitle": "Tu as parfaitement planifié chaque chemin.",
+        "doneTitle": "Trésor trouvé !",
+        "emptyQueue": "Touche les flèches ci-dessous…",
+        "go": "Go !",
+        "prompt": "Prépare le chemin avec des flèches et appuie sur Go !",
+        "promptWithKey": "D'abord la clé, puis le trésor !",
+        "subtitle": "Trace le chemin avec des flèches jusqu'au trésor.",
+        "title": "Chemin du Trésor"
+      },
+      "heldenWaage": {
+        "badge": "Logique",
+        "doneSubtitle": "Tu as équilibré toutes les balances.",
+        "doneTitle": "Équilibre parfait !",
+        "prompt": "Mets la balance en parfait équilibre !",
+        "starWeight": "Étoile 2",
+        "subtitle": "Équilibre parfaitement la balance avec les bons poids.",
+        "title": "Balance des Héros",
+        "unitWeight": "Pierre 1"
       }
     }
   }

@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowLeft, RotateCcw, Sparkles, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import confetti from "canvas-confetti";
-import type { MinigameDifficulty } from "@/lib/minigames-config";
+import type { MinigameAccent, MinigameDifficulty } from "@/lib/minigames-config";
 
 export function SparkleBurst({ active }: { active: boolean }) {
   const reducedMotion = useReducedMotion();
@@ -40,7 +40,7 @@ export function SparkleBurst({ active }: { active: boolean }) {
 
 interface MiniGameShellProps {
   title: string;
-  accent: "sky" | "amber" | "emerald";
+  accent: MinigameAccent;
   icon: React.ReactNode;
   level: MinigameDifficulty;
   onChangeLevel: (level: MinigameDifficulty) => void;
@@ -56,7 +56,10 @@ interface MiniGameShellProps {
   children: React.ReactNode;
 }
 
-const ACCENT_STYLES = {
+const ACCENT_STYLES: Record<
+  MinigameAccent,
+  { pill: string; activeBtn: string; bar: string; doneBorder: string; cta: string }
+> = {
   sky: {
     pill: "bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200",
     activeBtn: "bg-sky-500 text-white shadow-xs",
@@ -78,7 +81,42 @@ const ACCENT_STYLES = {
     doneBorder: "border-emerald-200 dark:border-emerald-800",
     cta: "from-emerald-500 to-teal-500",
   },
-} as const;
+  violet: {
+    pill: "bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200",
+    activeBtn: "bg-violet-500 text-white shadow-xs",
+    bar: "from-violet-400 to-purple-500",
+    doneBorder: "border-violet-200 dark:border-violet-800",
+    cta: "from-violet-500 to-purple-600",
+  },
+  rose: {
+    pill: "bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200",
+    activeBtn: "bg-rose-500 text-white shadow-xs",
+    bar: "from-rose-400 to-pink-500",
+    doneBorder: "border-rose-200 dark:border-rose-800",
+    cta: "from-rose-500 to-pink-500",
+  },
+  indigo: {
+    pill: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200",
+    activeBtn: "bg-indigo-500 text-white shadow-xs",
+    bar: "from-indigo-400 to-blue-500",
+    doneBorder: "border-indigo-200 dark:border-indigo-800",
+    cta: "from-indigo-500 to-blue-600",
+  },
+  teal: {
+    pill: "bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-200",
+    activeBtn: "bg-teal-500 text-white shadow-xs",
+    bar: "from-teal-400 to-cyan-500",
+    doneBorder: "border-teal-200 dark:border-teal-800",
+    cta: "from-teal-500 to-cyan-600",
+  },
+  orange: {
+    pill: "bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-200",
+    activeBtn: "bg-orange-500 text-white shadow-xs",
+    bar: "from-orange-400 to-red-500",
+    doneBorder: "border-orange-200 dark:border-orange-800",
+    cta: "from-orange-500 to-red-500",
+  },
+};
 
 export function MiniGameShell({
   title,

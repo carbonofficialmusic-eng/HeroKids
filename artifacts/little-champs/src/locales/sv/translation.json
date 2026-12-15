@@ -2387,6 +2387,93 @@
         "target": "Mål",
         "doneTitle": "Perfekt räknat!",
         "doneSubtitle": "Du träffade alla 5 måltal."
+      },
+      "sortierExpress": {
+        "badge": "Sortera",
+        "buckets": {
+          "amberStar": "Guld & Stjärna",
+          "animals": "Djur",
+          "blue": "Blå",
+          "blueCircle": "Blå & Cirkel",
+          "circle": "Cirkel",
+          "fruit": "Frukt",
+          "other": "Allt annat",
+          "red": "Röd",
+          "road": "Kör",
+          "sky": "Flyger",
+          "square": "Kvadrat",
+          "star": "Stjärna",
+          "triangle": "Triangel",
+          "vehicles": "Fordon",
+          "water": "Simmar"
+        },
+        "doneSubtitle": "Varje kort hamnade i helt rätt korg.",
+        "doneTitle": "Blixtsnabbt sorterat!",
+        "prompt": "Vilken korg hör kortet hemma i?",
+        "remaining": "Kort {{current}} av {{total}}",
+        "subtitle": "Sortera varje kort i rätt korg blixtsnabbt.",
+        "title": "Sortera Express"
+      },
+      "leuchtfolge": {
+        "badge": "Minne",
+        "doneSubtitle": "Du klarade alla ljusföljder utan fel.",
+        "doneTitle": "Grymt minne!",
+        "repeatPrompt": "Din tur! Tryck samma ordning.",
+        "replay": "Visa igen",
+        "subtitle": "Titta noga och tryck efter ljusens ordning.",
+        "title": "Ljusföljd",
+        "watchPrompt": "Titta noga…"
+      },
+      "spiegelbild": {
+        "badge": "Symmetri",
+        "colorBlue": "Blå",
+        "colorGold": "Guld",
+        "doneSubtitle": "Du har ett skarpt öga för symmetri.",
+        "doneTitle": "Perfekt speglat!",
+        "hintOneColor": "Tryck på rätt rutor till höger.",
+        "hintTwoColors": "Välj färg nedan och tryck till höger.",
+        "prompt": "Spegla det vänstra mönstret till höger!",
+        "subtitle": "Spegla mönstret exakt på andra sidan.",
+        "title": "Spegelbild"
+      },
+      "schattenDetektiv": {
+        "badge": "Former",
+        "doneSubtitle": "Du avslöjade varje skugga.",
+        "doneTitle": "Mästerdetektiv!",
+        "prompt": "Vilken bild hör till den här skuggan?",
+        "rotatedHint": "Se upp: skuggan är vriden!",
+        "subtitle": "Vilken bild passar exakt till skuggan?",
+        "title": "Skuggdetektiv"
+      },
+      "findeDenFehler": {
+        "badge": "Skarp blick",
+        "doneSubtitle": "Du hittade varenda skillnad.",
+        "doneTitle": "Örnöga!",
+        "foundCount": "{{found}} av {{total}} hittade",
+        "prompt": "Tryck på alla skillnader!",
+        "subtitle": "Jämför båda rutorna och tryck på alla skillnader.",
+        "title": "Finn Felen"
+      },
+      "wegZumSchatz": {
+        "badge": "Planera",
+        "doneSubtitle": "Du planerade varje väg perfekt.",
+        "doneTitle": "Skatten hittad!",
+        "emptyQueue": "Tryck på pilarna nedan…",
+        "go": "Kör!",
+        "prompt": "Planera vägen med pilar och tryck Kör!",
+        "promptWithKey": "Ta nyckeln först, sedan till skatten!",
+        "subtitle": "Planera vägen med pilar och led din hjälte till skatten.",
+        "title": "Vägen till Skatten"
+      },
+      "heldenWaage": {
+        "badge": "Logik",
+        "doneSubtitle": "Du balanserade varenda våg.",
+        "doneTitle": "Perfekt balans!",
+        "prompt": "Få vågen i exakt balans!",
+        "starWeight": "2-stjärna",
+        "subtitle": "Få vågen i perfekt balans med rätt vikter.",
+        "title": "Hjältevågen",
+        "unitWeight": "1-sten"
       }
     }
   }

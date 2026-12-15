@@ -2357,6 +2357,93 @@
         "target": "目标",
         "doneTitle": "算得真准！",
         "doneSubtitle": "5个目标数全部答对！"
+      },
+      "findeDenFehler": {
+        "badge": "细心观察",
+        "doneSubtitle": "你发现了每一处不同。",
+        "doneTitle": "火眼金睛！",
+        "foundCount": "已找到 {{found}} / {{total}}",
+        "prompt": "点出所有不同的地方！",
+        "subtitle": "对比两边格子，点出所有不同的地方。",
+        "title": "找不同"
+      },
+      "heldenWaage": {
+        "badge": "逻辑平衡",
+        "doneSubtitle": "你让每一架天平都平衡了。",
+        "doneTitle": "完美平衡！",
+        "prompt": "让天平正好保持平衡！",
+        "starWeight": "2号星星",
+        "subtitle": "放上合适的砝码，让天平正好平衡。",
+        "title": "英雄天平",
+        "unitWeight": "1号石块"
+      },
+      "leuchtfolge": {
+        "badge": "记忆顺序",
+        "doneSubtitle": "你完美重复了所有亮灯顺序。",
+        "doneTitle": "记忆超棒！",
+        "repeatPrompt": "轮到你了！按顺序点。",
+        "replay": "再看一遍",
+        "subtitle": "仔细看亮灯顺序，然后按顺序点出来。",
+        "title": "记光顺序",
+        "watchPrompt": "仔细看…"
+      },
+      "schattenDetektiv": {
+        "badge": "认形状",
+        "doneSubtitle": "你识破了每一个神秘影子。",
+        "doneTitle": "大侦探！",
+        "prompt": "这个影子属于哪张图？",
+        "rotatedHint": "注意：影子旋转了！",
+        "subtitle": "哪张图和这个神秘影子完全一样？",
+        "title": "影子侦探"
+      },
+      "sortierExpress": {
+        "badge": "分类",
+        "buckets": {
+          "amberStar": "金色星星",
+          "animals": "动物",
+          "blue": "蓝色",
+          "blueCircle": "蓝色圆形",
+          "circle": "圆形",
+          "fruit": "水果",
+          "other": "其他",
+          "red": "红色",
+          "road": "路上跑",
+          "sky": "天上飞",
+          "square": "方形",
+          "star": "星星",
+          "triangle": "三角形",
+          "vehicles": "交通工具",
+          "water": "水里游"
+        },
+        "doneSubtitle": "每张卡片都放进了正确的篮子。",
+        "doneTitle": "分类超快！",
+        "prompt": "这张卡片应该放进哪个篮子？",
+        "remaining": "第 {{current}} / {{total}} 张",
+        "subtitle": "快速把每张卡片放进正确的篮子里。",
+        "title": "分类快车"
+      },
+      "spiegelbild": {
+        "badge": "对称",
+        "colorBlue": "蓝色",
+        "colorGold": "金色",
+        "doneSubtitle": "你对对称的眼光真准。",
+        "doneTitle": "完美对称！",
+        "hintOneColor": "点击右边对应的格子。",
+        "hintTwoColors": "在下方选择颜色，再点击右边格子。",
+        "prompt": "把左边的图案镜像画到右边！",
+        "subtitle": "把左边的彩色图案对称画到右边。",
+        "title": "镜像图案"
+      },
+      "wegZumSchatz": {
+        "badge": "规划路线",
+        "doneSubtitle": "你把每条路线都规划得非常完美。",
+        "doneTitle": "找到宝藏啦！",
+        "emptyQueue": "点击下方箭头…",
+        "go": "出发！",
+        "prompt": "用箭头规划路线，然后点出发！",
+        "promptWithKey": "先拿钥匙，再去宝箱！",
+        "subtitle": "用箭头规划路线，带领英雄找到宝藏。",
+        "title": "寻宝路线"
       }
     }
   }

@@ -2413,6 +2413,93 @@
         "target": "Target",
         "doneTitle": "Perfect math!",
         "doneSubtitle": "You hit all 5 target numbers exactly."
+      },
+      "sortierExpress": {
+        "badge": "Sorting",
+        "buckets": {
+          "amberStar": "Gold & Star",
+          "animals": "Animals",
+          "blue": "Blue",
+          "blueCircle": "Blue & Circle",
+          "circle": "Circle",
+          "fruit": "Fruit",
+          "other": "Everything else",
+          "red": "Red",
+          "road": "Drives",
+          "sky": "Flies",
+          "square": "Square",
+          "star": "Star",
+          "triangle": "Triangle",
+          "vehicles": "Vehicles",
+          "water": "Swims"
+        },
+        "doneSubtitle": "Every card landed in the exact right basket.",
+        "doneTitle": "Sorted in a flash!",
+        "prompt": "Which basket does this card belong in?",
+        "remaining": "Card {{current}} of {{total}}",
+        "subtitle": "Sort every card into the right basket in a flash.",
+        "title": "Sort Express"
+      },
+      "leuchtfolge": {
+        "badge": "Sequence Memory",
+        "doneSubtitle": "You repeated every glowing sequence without a miss.",
+        "doneTitle": "Great memory!",
+        "repeatPrompt": "Your turn! Tap the sequence.",
+        "replay": "Watch again",
+        "subtitle": "Watch closely and tap the glowing sequence back.",
+        "title": "Glow Sequence",
+        "watchPrompt": "Watch closely…"
+      },
+      "spiegelbild": {
+        "badge": "Symmetry",
+        "colorBlue": "Blue",
+        "colorGold": "Gold",
+        "doneSubtitle": "You have a sharp eye for symmetry.",
+        "doneTitle": "Perfectly mirrored!",
+        "hintOneColor": "Tap the matching tiles on the right.",
+        "hintTwoColors": "Pick a color below and tap the tiles on the right.",
+        "prompt": "Mirror the left pattern onto the right!",
+        "subtitle": "Mirror the colorful tile pattern onto the other side.",
+        "title": "Mirror Pattern"
+      },
+      "schattenDetektiv": {
+        "badge": "Shape Matching",
+        "doneSubtitle": "You uncovered every mysterious shadow.",
+        "doneTitle": "Master Detective!",
+        "prompt": "Which picture belongs to this shadow?",
+        "rotatedHint": "Watch out: the shadow is rotated!",
+        "subtitle": "Which picture matches the mysterious shadow?",
+        "title": "Shadow Detective"
+      },
+      "findeDenFehler": {
+        "badge": "Sharp Eyes",
+        "doneSubtitle": "You spotted every single difference.",
+        "doneTitle": "Eagle Eyes!",
+        "foundCount": "{{found}} of {{total}} found",
+        "prompt": "Tap all the differences!",
+        "subtitle": "Compare both grids and tap every difference.",
+        "title": "Spot the Difference"
+      },
+      "wegZumSchatz": {
+        "badge": "Planning Ahead",
+        "doneSubtitle": "You planned every route like a pro.",
+        "doneTitle": "Treasure found!",
+        "emptyQueue": "Tap arrows below…",
+        "go": "Go!",
+        "prompt": "Plan the path with arrows and press Go!",
+        "promptWithKey": "Grab the key first, then reach the treasure!",
+        "subtitle": "Plan the route with arrows and guide your hero to the treasure.",
+        "title": "Path to the Treasure"
+      },
+      "heldenWaage": {
+        "badge": "Logic & Balance",
+        "doneSubtitle": "You balanced every single scale.",
+        "doneTitle": "Perfectly balanced!",
+        "prompt": "Bring the scale into perfect balance!",
+        "starWeight": "2-star",
+        "subtitle": "Balance the scale perfectly with the right weights.",
+        "title": "Hero Scale",
+        "unitWeight": "1-stone"
       }
     }
   }

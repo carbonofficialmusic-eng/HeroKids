@@ -12,6 +12,13 @@ import {
 } from "../lib/minigames-config";
 import { MinigamesDashboardBox, MinigamesHeaderPill } from "../components/minigames/MinigamesDashboardBox";
 import { GameGenauGenug } from "../components/minigames/GameGenauGenug";
+import { GameSortierExpress } from "../components/minigames/GameSortierExpress";
+import { GameLeuchtfolge } from "../components/minigames/GameLeuchtfolge";
+import { GameSpiegelbild } from "../components/minigames/GameSpiegelbild";
+import { GameSchattenDetektiv } from "../components/minigames/GameSchattenDetektiv";
+import { GameFindeDenFehler } from "../components/minigames/GameFindeDenFehler";
+import { GameWegZumSchatz } from "../components/minigames/GameWegZumSchatz";
+import { GameHeldenWaage } from "../components/minigames/GameHeldenWaage";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
@@ -29,76 +36,103 @@ afterEach(() => {
   localStorage.clear();
 });
 
-describe("minigames unlock schedule & adaptive 3-slot dashboard box", () => {
-  it("unlocks game 1 at 1 star and then every 3 stars up to 28", () => {
-    const thresholds = Array.from({ length: 10 }, (_, i) => getMinigameUnlockThreshold(i));
-    expect(thresholds).toEqual([1, 4, 7, 10, 13, 16, 19, 22, 25, 28]);
+describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () => {
+  it("contains all 10 games with unlock thresholds 1, 4, 7, ..., 28", () => {
+    expect(MINIGAMES_CATALOG).toHaveLength(10);
+    expect(MINIGAMES_CATALOG.map((g) => g.unlockStars)).toEqual([
+      1, 4, 7, 10, 13, 16, 19, 22, 25, 28,
+    ]);
+    expect(Array.from({ length: 10 }, (_, i) => getMinigameUnlockThreshold(i))).toEqual([
+      1, 4, 7, 10, 13, 16, 19, 22, 25, 28,
+    ]);
     expect(isMinigameUnlocked(0, 1)).toBe(false);
     expect(isMinigameUnlocked(1, 1)).toBe(true);
-    expect(getUnlockedMinigames(MINIGAMES_CATALOG, 5).map((g) => g.id)).toEqual([
+    expect(getUnlockedMinigames(MINIGAMES_CATALOG, 13).map((g) => g.id)).toEqual([
       "was-fehlt",
       "reihe-weiter",
+      "genau-genug",
+      "sortier-express",
+      "leuchtfolge",
     ]);
-    expect(getNextLockedMinigame(MINIGAMES_CATALOG, 5)).toEqual({
-      game: MINIGAMES_CATALOG[2],
-      starsRemaining: 2,
+    expect(getNextLockedMinigame(MINIGAMES_CATALOG, 13)).toEqual({
+      game: MINIGAMES_CATALOG[5],
+      starsRemaining: 3,
     });
   });
 
   it("keeps the Kinderboard box at 3 slots and shifts forward as 10 games unlock", () => {
-    const tenGames = Array.from({ length: 10 }, (_, i) => ({
-      id: `game-${i + 1}`,
-      unlockStars: getMinigameUnlockThreshold(i),
-    }));
-
     // 0 stars -> games 1, 2, 3
-    expect(getDashboardMinigamePreviewSlots(tenGames, 0).map((g) => g.id)).toEqual([
-      "game-1",
-      "game-2",
-      "game-3",
+    expect(getDashboardMinigamePreviewSlots(MINIGAMES_CATALOG, 0).map((g) => g.id)).toEqual([
+      "was-fehlt",
+      "reihe-weiter",
+      "genau-genug",
     ]);
 
-    // 7 stars (games 1-3 unlocked) -> last 2 unlocked (2, 3) + next locked (4)
-    expect(getDashboardMinigamePreviewSlots(tenGames, 7).map((g) => g.id)).toEqual([
-      "game-2",
-      "game-3",
-      "game-4",
+    // 10 stars (4 unlocked) -> last 2 unlocked (genau-genug, sortier-express) + next locked (leuchtfolge)
+    expect(getDashboardMinigamePreviewSlots(MINIGAMES_CATALOG, 10).map((g) => g.id)).toEqual([
+      "genau-genug",
+      "sortier-express",
+      "leuchtfolge",
     ]);
 
     // 28 stars (all 10 unlocked) -> 3 most recently played games
     expect(
-      getDashboardMinigamePreviewSlots(tenGames, 28, ["game-9", "game-2", "game-6", "game-1"]).map(
-        (g) => g.id,
-      ),
-    ).toEqual(["game-9", "game-2", "game-6"]);
+      getDashboardMinigamePreviewSlots(MINIGAMES_CATALOG, 28, [
+        "weg-zum-schatz",
+        "spiegelbild",
+        "helden-waage",
+        "was-fehlt",
+      ]).map((g) => g.id),
+    ).toEqual(["weg-zum-schatz", "spiegelbild", "helden-waage"]);
   });
 
-  it("renders the Kinderboard header pill and 3-slot box with accurate progress", () => {
+  it("renders the Kinderboard header pill and 3-slot box with 10-game progress", () => {
     render(
       <>
-        <MinigamesHeaderPill memberId="kid-1" starsFound={5} />
-        <MinigamesDashboardBox memberId="kid-1" starsFound={5} />
+        <MinigamesHeaderPill memberId="kid-1" starsFound={10} />
+        <MinigamesDashboardBox memberId="kid-1" starsFound={10} />
       </>,
     );
 
-    expect(screen.getByTestId("link-minigames-header-pill").textContent).toContain("Spiele 2/3");
+    expect(screen.getByTestId("link-minigames-header-pill").textContent).toContain("Spiele 4/10");
     expect(screen.getByTestId("badge-minigames-new")).toBeTruthy();
-    expect(screen.getByTestId("card-minigames-dashboard-box").textContent).toContain("2 von 3 Spielen frei");
-    expect(screen.getByTestId("minigame-preview-slot-was-fehlt")).toBeTruthy();
-    expect(screen.getByTestId("minigame-preview-slot-reihe-weiter")).toBeTruthy();
+    expect(screen.getByTestId("card-minigames-dashboard-box").textContent).toContain("4 von 10 Spielen frei");
     expect(screen.getByTestId("minigame-preview-slot-genau-genug")).toBeTruthy();
+    expect(screen.getByTestId("minigame-preview-slot-sortier-express")).toBeTruthy();
+    expect(screen.getByTestId("minigame-preview-slot-leuchtfolge")).toBeTruthy();
   });
 
-  it("renders GameGenauGenug with 3 difficulty levels and interactive cards", () => {
-    const onBack = vi.fn();
-    render(<GameGenauGenug onBack={onBack} />);
+  it("renders GameGenauGenug and all 7 Phase 2 & 3 games with 3 difficulty levels", () => {
+    const games = [
+      GameGenauGenug,
+      GameSortierExpress,
+      GameLeuchtfolge,
+      GameSpiegelbild,
+      GameSchattenDetektiv,
+      GameFindeDenFehler,
+      GameWegZumSchatz,
+      GameHeldenWaage,
+    ];
 
-    expect(screen.getByTestId("button-minigame-level-easy")).toBeTruthy();
-    expect(screen.getByTestId("button-minigame-level-medium")).toBeTruthy();
-    expect(screen.getByTestId("button-minigame-level-hard")).toBeTruthy();
-    expect(screen.getByTestId("minigame-genau-card-0")).toBeTruthy();
+    for (const GameComp of games) {
+      const onBack = vi.fn();
+      render(<GameComp onBack={onBack} />);
+      expect(screen.getByTestId("button-minigame-level-easy")).toBeTruthy();
+      expect(screen.getByTestId("button-minigame-level-medium")).toBeTruthy();
+      expect(screen.getByTestId("button-minigame-level-hard")).toBeTruthy();
+      fireEvent.click(screen.getByTestId("button-minigame-back"));
+      expect(onBack).toHaveBeenCalledTimes(1);
+      cleanup();
+    }
+  });
 
-    fireEvent.click(screen.getByTestId("button-minigame-back"));
-    expect(onBack).toHaveBeenCalledTimes(1);
+  it("balances GameHeldenWaage when the exact weight is placed", () => {
+    render(<GameHeldenWaage onBack={vi.fn()} />);
+    const plusBtn = screen.getByTestId("button-waage-unit-plus");
+    // Easy round 1 target is 3 units
+    fireEvent.click(plusBtn);
+    fireEvent.click(plusBtn);
+    fireEvent.click(plusBtn);
+    expect(screen.getByTestId("minigame-waage-right-pan").className).toContain("border-amber-400");
   });
 });

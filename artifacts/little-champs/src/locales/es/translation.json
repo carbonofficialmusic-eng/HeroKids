@@ -2357,6 +2357,93 @@
         "target": "Objetivo",
         "doneTitle": "¡Cálculo perfecto!",
         "doneSubtitle": "Acertaste los 5 objetivos."
+      },
+      "sortierExpress": {
+        "badge": "Clasificar",
+        "buckets": {
+          "amberStar": "Oro y Estrella",
+          "animals": "Animales",
+          "blue": "Azul",
+          "blueCircle": "Azul y Círculo",
+          "circle": "Círculo",
+          "fruit": "Fruta",
+          "other": "Lo demás",
+          "red": "Rojo",
+          "road": "Rueda",
+          "sky": "Vuela",
+          "square": "Cuadrado",
+          "star": "Estrella",
+          "triangle": "Triángulo",
+          "vehicles": "Vehículos",
+          "water": "Nada"
+        },
+        "doneSubtitle": "Cada carta cayó en la cesta correcta.",
+        "doneTitle": "¡Ordenado al instante!",
+        "prompt": "¿En qué cesta va esta carta?",
+        "remaining": "Carta {{current}} de {{total}}",
+        "subtitle": "Clasifica cada carta en la cesta correcta.",
+        "title": "Expreso de Orden"
+      },
+      "leuchtfolge": {
+        "badge": "Memoria",
+        "doneSubtitle": "Repetiste todas las secuencias sin errores.",
+        "doneTitle": "¡Gran memoria!",
+        "repeatPrompt": "¡Tu turno! Repite la secuencia.",
+        "replay": "Ver de nuevo",
+        "subtitle": "Mira bien y repite el orden de las luces.",
+        "title": "Secuencia de Luz",
+        "watchPrompt": "Mira con atención…"
+      },
+      "spiegelbild": {
+        "badge": "Simetría",
+        "colorBlue": "Azul",
+        "colorGold": "Oro",
+        "doneSubtitle": "Tienes un gran ojo para la simetría.",
+        "doneTitle": "¡Reflejo perfecto!",
+        "hintOneColor": "Toca las casillas correctas a la derecha.",
+        "hintTwoColors": "Elige un color abajo y toca a la derecha.",
+        "prompt": "¡Refleja el patrón izquierdo a la derecha!",
+        "subtitle": "Refleja el patrón de colores exactamente al otro lado.",
+        "title": "Imagen Espejo"
+      },
+      "schattenDetektiv": {
+        "badge": "Formas",
+        "doneSubtitle": "Descubriste todas las sombras misteriosas.",
+        "doneTitle": "¡Detective maestro!",
+        "prompt": "¿Qué figura corresponde a esta sombra?",
+        "rotatedHint": "¡Cuidado: la sombra está girada!",
+        "subtitle": "¿Qué figura encaja con esta sombra misteriosa?",
+        "title": "Detective de Sombras"
+      },
+      "findeDenFehler": {
+        "badge": "Observación",
+        "doneSubtitle": "Encontraste cada diferencia.",
+        "doneTitle": "¡Ojo de águila!",
+        "foundCount": "{{found}} de {{total}} encontradas",
+        "prompt": "¡Toca todas las diferencias!",
+        "subtitle": "Compara ambos tableros y toca todas las diferencias.",
+        "title": "Encuentra la Diferencia"
+      },
+      "wegZumSchatz": {
+        "badge": "Planificación",
+        "doneSubtitle": "Planeaste cada camino a la perfección.",
+        "doneTitle": "¡Tesoro encontrado!",
+        "emptyQueue": "Toca flechas abajo…",
+        "go": "¡Ir!",
+        "prompt": "¡Planea el camino con flechas y pulsa Ir!",
+        "promptWithKey": "¡Primero la llave, luego al tesoro!",
+        "subtitle": "Planea la ruta con flechas y lleva a tu héroe al tesoro.",
+        "title": "Camino al Tesoro"
+      },
+      "heldenWaage": {
+        "badge": "Lógica",
+        "doneSubtitle": "Equilibraste todas las balanzas.",
+        "doneTitle": "¡Equilibrio perfecto!",
+        "prompt": "¡Pon la balanza en equilibrio exacto!",
+        "starWeight": "Estrella de 2",
+        "subtitle": "Equilibra la balanza con los pesos exactos.",
+        "title": "Balanza de Héroes",
+        "unitWeight": "Piedra de 1"
       }
     }
   }

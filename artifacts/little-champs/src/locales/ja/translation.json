@@ -2357,6 +2357,93 @@
         "target": "もくひょう",
         "doneTitle": "ぴったり正解！",
         "doneSubtitle": "5つすべてクリアしたよ！"
+      },
+      "sortierExpress": {
+        "badge": "分類",
+        "buckets": {
+          "amberStar": "きいろ＆ほし",
+          "animals": "どうぶつ",
+          "blue": "あお",
+          "blueCircle": "あお＆まる",
+          "circle": "まる",
+          "fruit": "くだもの",
+          "other": "そのほか",
+          "red": "あか",
+          "road": "みち",
+          "sky": "そら",
+          "square": "しかく",
+          "star": "ほし",
+          "triangle": "さんかく",
+          "vehicles": "のりもの",
+          "water": "みず"
+        },
+        "doneSubtitle": "すべてのカードが正しいカゴに入ったよ。",
+        "doneTitle": "バッチリ分けたね！",
+        "prompt": "このカードはどのカゴに入る？",
+        "remaining": "カード {{current}} / {{total}}",
+        "subtitle": "カードを正しいカゴにすばやく分けよう。",
+        "title": "わけっこエクスプレス"
+      },
+      "leuchtfolge": {
+        "badge": "きおく",
+        "doneSubtitle": "すべての光の順番をクリアしたよ。",
+        "doneTitle": "すごい記憶力！",
+        "repeatPrompt": "あなたのばん！順番にタップ。",
+        "replay": "もういちど見る",
+        "subtitle": "光る順番をよく見て同じようにタップしよう。",
+        "title": "ひかりのじゅんばん",
+        "watchPrompt": "よく見てね…"
+      },
+      "spiegelbild": {
+        "badge": "たいしょう",
+        "colorBlue": "あお",
+        "colorGold": "ゴールド",
+        "doneSubtitle": "鏡うつしがとても上手だね。",
+        "doneTitle": "かんぺき！",
+        "hintOneColor": "右の合うマスをタップしよう。",
+        "hintTwoColors": "下の色を選んで右をタップしよう。",
+        "prompt": "左の模様を右に鏡うつしにしよう！",
+        "subtitle": "左の模様を右にぴったり鏡うつしにしよう。",
+        "title": "かがみパズル"
+      },
+      "schattenDetektiv": {
+        "badge": "かたち",
+        "doneSubtitle": "すべての影を見破ったよ。",
+        "doneTitle": "めいたんてい！",
+        "prompt": "この影はどの絵かな？",
+        "rotatedHint": "ちゅうい：影が回転しているよ！",
+        "subtitle": "ふしぎな影にぴったりの絵をみつけよう。",
+        "title": "かげたんてい"
+      },
+      "findeDenFehler": {
+        "badge": "かんさつ",
+        "doneSubtitle": "ちがいを全部みつけたよ。",
+        "doneTitle": "すごい観察力！",
+        "foundCount": "{{total}}個中 {{found}}個みつけた",
+        "prompt": "ちがう所を全部タップしよう！",
+        "subtitle": "2つのマスを比べてちがう所をタップしよう。",
+        "title": "まちがいさがし"
+      },
+      "wegZumSchatz": {
+        "badge": "プログラミング",
+        "doneSubtitle": "すべての道をかんぺきに計画できたね。",
+        "doneTitle": "お宝ゲット！",
+        "emptyQueue": "下の矢印をタップ…",
+        "go": "スタート！",
+        "prompt": "矢印で道を作ってスタートを押そう！",
+        "promptWithKey": "まずカギを取ってから宝物へ！",
+        "subtitle": "矢印で道を考えてヒーローをお宝へ導こう。",
+        "title": "おたからへの道"
+      },
+      "heldenWaage": {
+        "badge": "ロジック",
+        "doneSubtitle": "すべてのてんびんをクリアしたよ。",
+        "doneTitle": "ぴったりつりあった！",
+        "prompt": "てんびんをぴったりつりあわせよう！",
+        "starWeight": "2のほし",
+        "subtitle": "おもりをのせててんびんをつりあわせよう。",
+        "title": "ヒーローてんびん",
+        "unitWeight": "1のいし"
       }
     }
   }

@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
-import { Calculator, ChevronRight, Eye, Gamepad2, Lock, Shapes } from "lucide-react";
+import { ChevronRight, Gamepad2, Lock } from "lucide-react";
 import {
   MINIGAMES_CATALOG,
   getDashboardMinigamePreviewSlots,
@@ -10,14 +10,8 @@ import {
   getSeenUnlockedMinigameCount,
   getUnlockedMinigames,
   isMinigameUnlocked,
-  type MinigameId,
 } from "@/lib/minigames-config";
-
-const GAME_ICONS: Record<MinigameId, React.ComponentType<{ className?: string }>> = {
-  "was-fehlt": Eye,
-  "reihe-weiter": Shapes,
-  "genau-genug": Calculator,
-};
+import { MINIGAME_ICONS } from "./minigame-icons";
 
 interface MinigamesWidgetProps {
   memberId?: string | null;
@@ -136,7 +130,7 @@ export function MinigamesDashboardBox({ memberId, starsFound }: MinigamesWidgetP
           {/* Adaptive 3-Slot Preview Row */}
           <div className="mt-3.5 grid grid-cols-3 gap-2">
             {previewSlots.map((game) => {
-              const Icon = GAME_ICONS[game.id];
+              const Icon = MINIGAME_ICONS[game.id];
               const isOpen = isMinigameUnlocked(starsFound, game.unlockStars);
               return (
                 <div

@@ -3,16 +3,7 @@ import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowLeft,
-  Calculator,
-  CheckCircle2,
-  Eye,
-  Gamepad2,
-  Lock,
-  Shapes,
-  Star,
-} from "lucide-react";
+import { ArrowLeft, CheckCircle2, Gamepad2, Lock, Star } from "lucide-react";
 import type { Family, FamilyMember } from "@shared/schema";
 import { useFokus } from "@/hooks/use-fokus";
 import { useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
@@ -25,14 +16,32 @@ import {
   recordRecentlyPlayedMinigame,
   type MinigameId,
 } from "@/lib/minigames-config";
+import { MINIGAME_ICONS } from "@/components/minigames/minigame-icons";
 import { GameWasFehlt } from "@/components/minigames/GameWasFehlt";
 import { GameMachDieReiheWeiter } from "@/components/minigames/GameMachDieReiheWeiter";
 import { GameGenauGenug } from "@/components/minigames/GameGenauGenug";
+import { GameSortierExpress } from "@/components/minigames/GameSortierExpress";
+import { GameLeuchtfolge } from "@/components/minigames/GameLeuchtfolge";
+import { GameSpiegelbild } from "@/components/minigames/GameSpiegelbild";
+import { GameSchattenDetektiv } from "@/components/minigames/GameSchattenDetektiv";
+import { GameFindeDenFehler } from "@/components/minigames/GameFindeDenFehler";
+import { GameWegZumSchatz } from "@/components/minigames/GameWegZumSchatz";
+import { GameHeldenWaage } from "@/components/minigames/GameHeldenWaage";
 
-const GAME_ICONS: Record<MinigameId, React.ComponentType<{ className?: string }>> = {
-  "was-fehlt": Eye,
-  "reihe-weiter": Shapes,
-  "genau-genug": Calculator,
+const GAME_COMPONENTS: Record<
+  MinigameId,
+  React.ComponentType<{ heroAvatarUrl?: string; onBack: () => void }>
+> = {
+  "was-fehlt": GameWasFehlt,
+  "reihe-weiter": GameMachDieReiheWeiter,
+  "genau-genug": GameGenauGenug,
+  "sortier-express": GameSortierExpress,
+  "leuchtfolge": GameLeuchtfolge,
+  "spiegelbild": GameSpiegelbild,
+  "schatten-detektiv": GameSchattenDetektiv,
+  "finde-den-fehler": GameFindeDenFehler,
+  "weg-zum-schatz": GameWegZumSchatz,
+  "helden-waage": GameHeldenWaage,
 };
 
 export default function MinigamesPage() {
@@ -87,24 +96,11 @@ export default function MinigamesPage() {
     setActiveGame(gameId);
   };
 
-  if (activeGame === "was-fehlt") {
+  if (activeGame) {
+    const ActiveGameComponent = GAME_COMPONENTS[activeGame];
     return (
       <div className="min-h-screen bg-background">
-        <GameWasFehlt heroAvatarUrl={heroAvatarUrl} onBack={() => setActiveGame(null)} />
-      </div>
-    );
-  }
-  if (activeGame === "reihe-weiter") {
-    return (
-      <div className="min-h-screen bg-background">
-        <GameMachDieReiheWeiter heroAvatarUrl={heroAvatarUrl} onBack={() => setActiveGame(null)} />
-      </div>
-    );
-  }
-  if (activeGame === "genau-genug") {
-    return (
-      <div className="min-h-screen bg-background">
-        <GameGenauGenug heroAvatarUrl={heroAvatarUrl} onBack={() => setActiveGame(null)} />
+        <ActiveGameComponent heroAvatarUrl={heroAvatarUrl} onBack={() => setActiveGame(null)} />
       </div>
     );
   }
@@ -145,15 +141,15 @@ export default function MinigamesPage() {
           <p className="text-xs font-semibold text-muted-foreground mt-1.5">
             {t(
               "minigames.hubSubtitle",
-              "1. Spiel ab 1 ⭐, danach alle 3 Sterne ein neues Spiel. Deine Sterne bleiben erhalten."
+              "1. Spiel ab 1 ⭐, danach alle 3 Sterne ein neues Spiel. Deine Sterne bleiben erhalten.",
             )}
           </p>
         </div>
 
-        {/* MVP Game Cards */}
+        {/* All 10 Game Cards */}
         <div className="space-y-4">
           {MINIGAMES_CATALOG.map((game, index) => {
-            const Icon = GAME_ICONS[game.id];
+            const Icon = MINIGAME_ICONS[game.id];
             const isOpen = isMinigameUnlocked(starsFound, game.unlockStars);
             const progressPct = Math.min(100, Math.round((starsFound / game.unlockStars) * 100));
 
@@ -162,7 +158,7 @@ export default function MinigamesPage() {
                 key={game.id}
                 initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.06 }}
+                transition={{ delay: Math.min(index, 6) * 0.04 }}
                 data-testid={`minigame-card-${game.id}`}
                 className={`rounded-3xl border-2 p-4 shadow-xs transition-shadow ${
                   isOpen

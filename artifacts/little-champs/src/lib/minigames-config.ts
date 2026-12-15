@@ -1,6 +1,26 @@
-export type MinigameId = "was-fehlt" | "reihe-weiter" | "genau-genug";
+export type MinigameId =
+  | "was-fehlt"
+  | "reihe-weiter"
+  | "genau-genug"
+  | "sortier-express"
+  | "leuchtfolge"
+  | "spiegelbild"
+  | "schatten-detektiv"
+  | "finde-den-fehler"
+  | "weg-zum-schatz"
+  | "helden-waage";
 
 export type MinigameDifficulty = "easy" | "medium" | "hard";
+
+export type MinigameAccent =
+  | "sky"
+  | "amber"
+  | "emerald"
+  | "violet"
+  | "rose"
+  | "indigo"
+  | "teal"
+  | "orange";
 
 export interface MinigameDefinition {
   id: MinigameId;
@@ -13,7 +33,7 @@ export interface MinigameDefinition {
   defaultSubtitle: string;
   defaultBadge: string;
   gradient: string;
-  accentColor: "sky" | "amber" | "emerald";
+  accentColor: MinigameAccent;
 }
 
 /**
@@ -63,6 +83,97 @@ export const MINIGAMES_CATALOG: MinigameDefinition[] = [
     defaultBadge: "Mengen & Rechnen",
     gradient: "from-emerald-500 to-teal-500",
     accentColor: "emerald",
+  },
+  {
+    id: "sortier-express",
+    order: 3,
+    unlockStars: getMinigameUnlockThreshold(3), // 10 stars
+    titleKey: "minigames.games.sortierExpress.title",
+    subtitleKey: "minigames.games.sortierExpress.subtitle",
+    badgeKey: "minigames.games.sortierExpress.badge",
+    defaultTitle: "Sortier-Express",
+    defaultSubtitle: "Sortiere jede Karte blitzschnell in den richtigen Korb.",
+    defaultBadge: "Kategorisieren",
+    gradient: "from-violet-500 to-purple-600",
+    accentColor: "violet",
+  },
+  {
+    id: "leuchtfolge",
+    order: 4,
+    unlockStars: getMinigameUnlockThreshold(4), // 13 stars
+    titleKey: "minigames.games.leuchtfolge.title",
+    subtitleKey: "minigames.games.leuchtfolge.subtitle",
+    badgeKey: "minigames.games.leuchtfolge.badge",
+    defaultTitle: "Leuchtfolge merken",
+    defaultSubtitle: "Sieh genau hin und tippe die leuchtende Reihenfolge nach.",
+    defaultBadge: "Merkfolge",
+    gradient: "from-rose-500 to-pink-500",
+    accentColor: "rose",
+  },
+  {
+    id: "spiegelbild",
+    order: 5,
+    unlockStars: getMinigameUnlockThreshold(5), // 16 stars
+    titleKey: "minigames.games.spiegelbild.title",
+    subtitleKey: "minigames.games.spiegelbild.subtitle",
+    badgeKey: "minigames.games.spiegelbild.badge",
+    defaultTitle: "Spiegelbild",
+    defaultSubtitle: "Spiegele das bunte Kachelmuster exakt auf die andere Seite.",
+    defaultBadge: "Symmetrie",
+    gradient: "from-indigo-500 to-blue-600",
+    accentColor: "indigo",
+  },
+  {
+    id: "schatten-detektiv",
+    order: 6,
+    unlockStars: getMinigameUnlockThreshold(6), // 19 stars
+    titleKey: "minigames.games.schattenDetektiv.title",
+    subtitleKey: "minigames.games.schattenDetektiv.subtitle",
+    badgeKey: "minigames.games.schattenDetektiv.badge",
+    defaultTitle: "Schatten-Detektiv",
+    defaultSubtitle: "Welches Motiv passt genau zu dem geheimnisvollen Schatten?",
+    defaultBadge: "Formen erkennen",
+    gradient: "from-teal-500 to-cyan-600",
+    accentColor: "teal",
+  },
+  {
+    id: "finde-den-fehler",
+    order: 7,
+    unlockStars: getMinigameUnlockThreshold(7), // 22 stars
+    titleKey: "minigames.games.findeDenFehler.title",
+    subtitleKey: "minigames.games.findeDenFehler.subtitle",
+    badgeKey: "minigames.games.findeDenFehler.badge",
+    defaultTitle: "Finde den Fehler",
+    defaultSubtitle: "Vergleiche beide Felder und tippe alle Unterschiede an.",
+    defaultBadge: "Genau hinsehen",
+    gradient: "from-orange-500 to-red-500",
+    accentColor: "orange",
+  },
+  {
+    id: "weg-zum-schatz",
+    order: 8,
+    unlockStars: getMinigameUnlockThreshold(8), // 25 stars
+    titleKey: "minigames.games.wegZumSchatz.title",
+    subtitleKey: "minigames.games.wegZumSchatz.subtitle",
+    badgeKey: "minigames.games.wegZumSchatz.badge",
+    defaultTitle: "Weg zum Schatz",
+    defaultSubtitle: "Plane den Weg mit Pfeilen und führe deinen Helden zum Schatz.",
+    defaultBadge: "Vorausdenken",
+    gradient: "from-cyan-500 to-blue-600",
+    accentColor: "sky",
+  },
+  {
+    id: "helden-waage",
+    order: 9,
+    unlockStars: getMinigameUnlockThreshold(9), // 28 stars
+    titleKey: "minigames.games.heldenWaage.title",
+    subtitleKey: "minigames.games.heldenWaage.subtitle",
+    badgeKey: "minigames.games.heldenWaage.badge",
+    defaultTitle: "Helden-Waage",
+    defaultSubtitle: "Bringe die Waage mit den richtigen Gewichten genau ins Gleichgewicht.",
+    defaultBadge: "Logik & Balance",
+    gradient: "from-amber-500 to-yellow-500",
+    accentColor: "amber",
   },
 ];
 

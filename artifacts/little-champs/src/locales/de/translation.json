@@ -2416,6 +2416,93 @@
         "target": "Ziel",
         "doneTitle": "Perfekt gerechnet!",
         "doneSubtitle": "Du hast alle 5 Zielzahlen genau getroffen."
+      },
+      "sortierExpress": {
+        "badge": "Kategorisieren",
+        "buckets": {
+          "amberStar": "Gelb & Stern",
+          "animals": "Tiere",
+          "blue": "Blau",
+          "blueCircle": "Blau & Kreis",
+          "circle": "Kreis",
+          "fruit": "Obst",
+          "other": "Alles andere",
+          "red": "Rot",
+          "road": "Fährt",
+          "sky": "Fliegt",
+          "square": "Viereck",
+          "star": "Stern",
+          "triangle": "Dreieck",
+          "vehicles": "Fahrzeuge",
+          "water": "Schwimmt"
+        },
+        "doneSubtitle": "Jede Karte ist im genau richtigen Korb gelandet.",
+        "doneTitle": "Blitzschnell sortiert!",
+        "prompt": "In welchen Korb gehört diese Karte?",
+        "remaining": "Karte {{current}} von {{total}}",
+        "subtitle": "Sortiere jede Karte blitzschnell in den richtigen Korb.",
+        "title": "Sortier-Express"
+      },
+      "leuchtfolge": {
+        "badge": "Merkfolge",
+        "doneSubtitle": "Du hast alle Leuchtfolgen fehlerfrei nachgespielt.",
+        "doneTitle": "Super gemerkt!",
+        "repeatPrompt": "Jetzt bist du dran! Tippe nach.",
+        "replay": "Nochmal ansehen",
+        "subtitle": "Sieh genau hin und tippe die leuchtende Reihenfolge nach.",
+        "title": "Leuchtfolge merken",
+        "watchPrompt": "Schau genau hin…"
+      },
+      "spiegelbild": {
+        "badge": "Symmetrie",
+        "colorBlue": "Blau",
+        "colorGold": "Gold",
+        "doneSubtitle": "Du hast ein echtes Auge für Symmetrie.",
+        "doneTitle": "Perfekt gespiegelt!",
+        "hintOneColor": "Tippe rechts auf die passenden Felder.",
+        "hintTwoColors": "Wähle unten die Farbe und tippe rechts die Kacheln an.",
+        "prompt": "Spiegele das linke Muster nach rechts!",
+        "subtitle": "Spiegele das bunte Kachelmuster exakt auf die andere Seite.",
+        "title": "Spiegelbild"
+      },
+      "schattenDetektiv": {
+        "badge": "Formen erkennen",
+        "doneSubtitle": "Du hast jeden geheimnisvollen Schatten enttarnt.",
+        "doneTitle": "Meister-Detektiv!",
+        "prompt": "Welches Motiv gehört zu diesem Schatten?",
+        "rotatedHint": "Achtung: Der Schatten ist gedreht!",
+        "subtitle": "Welches Motiv passt genau zu dem geheimnisvollen Schatten?",
+        "title": "Schatten-Detektiv"
+      },
+      "findeDenFehler": {
+        "badge": "Genau hinsehen",
+        "doneSubtitle": "Du hast wirklich jeden Unterschied entdeckt.",
+        "doneTitle": "Adlerauge!",
+        "foundCount": "{{found}} von {{total}} gefunden",
+        "prompt": "Tippe alle Unterschiede an!",
+        "subtitle": "Vergleiche beide Felder und tippe alle Unterschiede an.",
+        "title": "Finde den Fehler"
+      },
+      "wegZumSchatz": {
+        "badge": "Vorausdenken",
+        "doneSubtitle": "Du hast jeden Weg perfekt vorausgeplant.",
+        "doneTitle": "Schatz gefunden!",
+        "emptyQueue": "Tippe unten Pfeile an…",
+        "go": "Los!",
+        "prompt": "Plane den Weg mit Pfeilen und drücke Los!",
+        "promptWithKey": "Erst den Schlüssel, dann zum Schatz!",
+        "subtitle": "Plane den Weg mit Pfeilen und führe deinen Helden zum Schatz.",
+        "title": "Weg zum Schatz"
+      },
+      "heldenWaage": {
+        "badge": "Logik & Balance",
+        "doneSubtitle": "Du hast jede Waage exakt ausgeglichen.",
+        "doneTitle": "Perfekt im Gleichgewicht!",
+        "prompt": "Bringe die Waage genau ins Gleichgewicht!",
+        "starWeight": "2er-Stern",
+        "subtitle": "Bringe die Waage mit den richtigen Gewichten genau ins Gleichgewicht.",
+        "title": "Helden-Waage",
+        "unitWeight": "1er-Stein"
       }
     }
   }
