@@ -1,0 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap");
+
+.lc-mg-root {
+  font-family: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #0f2744;
+  background: #f4f7fb;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lc-mg-display {
+  font-family: "Fredoka", "Nunito", sans-serif;
+}
+
+@keyframes lc-pulse-ring {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+  }
+}
+
+.lc-mg-pulse-slot {
+  animation: lc-pulse-ring 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-mg-pulse-slot {
+    animation: none;
+  }
+}
