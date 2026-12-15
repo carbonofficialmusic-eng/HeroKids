@@ -1255,13 +1255,22 @@ export function TaskDialog({
                       <FormControl>
                         <Input
                           type="number"
+                          inputMode="numeric"
                           className="block w-full min-w-0 max-w-full"
                           min="1"
                           max="1440"
-                          step="5"
+                          step="1"
                           placeholder="60"
                           value={field.value ?? ""}
-                          onChange={(event) => field.onChange(event.target.value ? Number(event.target.value) : undefined)}
+                          onChange={(event) => {
+                            const raw = event.target.value.trim();
+                            if (!raw) {
+                              field.onChange(undefined);
+                              return;
+                            }
+                            const parsed = Number(raw);
+                            field.onChange(Number.isFinite(parsed) ? parsed : undefined);
+                          }}
                           onFocus={(event) => scrollFieldIntoView(event.currentTarget)}
                           data-testid="input-duration-minutes"
                         />
