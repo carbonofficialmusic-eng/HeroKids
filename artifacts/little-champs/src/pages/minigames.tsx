@@ -25,10 +25,10 @@ import { GameGenauGenug } from "@/components/minigames/GameGenauGenug";
 import { GameSortierExpress } from "@/components/minigames/GameSortierExpress";
 import { GameLeuchtfolge } from "@/components/minigames/GameLeuchtfolge";
 import { GameSpiegelbild } from "@/components/minigames/GameSpiegelbild";
-import { GameSchattenDetektiv } from "@/components/minigames/GameSchattenDetektiv";
+import { GameHeldenMemory } from "@/components/minigames/GameHeldenMemory";
 import { GameFindeDenFehler } from "@/components/minigames/GameFindeDenFehler";
 import { GameWegZumSchatz } from "@/components/minigames/GameWegZumSchatz";
-import { GameHeldenWaage } from "@/components/minigames/GameHeldenWaage";
+import { GameFarbVerbindung } from "@/components/minigames/GameFarbVerbindung";
 
 const GAME_COMPONENTS: Record<
   MinigameId,
@@ -40,10 +40,10 @@ const GAME_COMPONENTS: Record<
   "sortier-express": GameSortierExpress,
   "leuchtfolge": GameLeuchtfolge,
   "spiegelbild": GameSpiegelbild,
-  "schatten-detektiv": GameSchattenDetektiv,
+  "helden-memory": GameHeldenMemory,
   "finde-den-fehler": GameFindeDenFehler,
   "weg-zum-schatz": GameWegZumSchatz,
-  "helden-waage": GameHeldenWaage,
+  "farb-verbindung": GameFarbVerbindung,
 };
 
 export default function MinigamesPage() {

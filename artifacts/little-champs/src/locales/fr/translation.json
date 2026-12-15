@@ -2407,15 +2407,6 @@
         "subtitle": "Reproduis le motif en miroir de l'autre côté.",
         "title": "Effet Miroir"
       },
-      "schattenDetektiv": {
-        "badge": "Formes",
-        "doneSubtitle": "Tu as démasqué toutes les ombres.",
-        "doneTitle": "Super détective !",
-        "prompt": "Quelle image correspond à cette ombre ?",
-        "rotatedHint": "Attention : l'ombre est tournée !",
-        "subtitle": "Quelle image correspond à cette ombre mystérieuse ?",
-        "title": "Détective d'Ombres"
-      },
       "findeDenFehler": {
         "badge": "Observation",
         "doneSubtitle": "Tu as repéré chaque différence.",
@@ -2436,15 +2427,23 @@
         "subtitle": "Trace le chemin avec des flèches jusqu'au trésor.",
         "title": "Chemin du Trésor"
       },
-      "heldenWaage": {
-        "badge": "Logique",
-        "doneSubtitle": "Tu as équilibré toutes les balances.",
-        "doneTitle": "Équilibre parfait !",
-        "prompt": "Mets la balance en parfait équilibre !",
-        "starWeight": "Étoile 2",
-        "subtitle": "Équilibre parfaitement la balance avec les bons poids.",
-        "title": "Balance des Héros",
-        "unitWeight": "Pierre 1"
+      "farbVerbindung": {
+        "badge": "Puzzle Flow",
+        "clearBoard": "Effacer la grille",
+        "doneSubtitle": "Tu as relié toutes les couleurs sans croisement.",
+        "doneTitle": "Tout est relié !",
+        "prompt": "Relie les mêmes couleurs !",
+        "subtitle": "Relie les points de même couleur sans croiser les chemins.",
+        "title": "Flux de Couleurs"
+      },
+      "heldenMemory": {
+        "badge": "Paires",
+        "doneSubtitle": "Bravo – résolu en {{moves}} coups !",
+        "doneTitle": "Toutes les paires !",
+        "pairsFound": "{{found}}/{{total}} paires",
+        "prompt": "Trouve toutes les paires !",
+        "subtitle": "Retourne les cartes et trouve toutes les paires de héros.",
+        "title": "Mémoire des Héros"
       }
     },
     "mysteryBadge": "Jeu mystère",

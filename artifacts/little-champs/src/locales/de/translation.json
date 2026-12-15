@@ -2466,15 +2466,6 @@
         "subtitle": "Spiegele das bunte Kachelmuster exakt auf die andere Seite.",
         "title": "Spiegelbild"
       },
-      "schattenDetektiv": {
-        "badge": "Formen erkennen",
-        "doneSubtitle": "Du hast jeden geheimnisvollen Schatten enttarnt.",
-        "doneTitle": "Meister-Detektiv!",
-        "prompt": "Welches Motiv gehört zu diesem Schatten?",
-        "rotatedHint": "Achtung: Der Schatten ist gedreht!",
-        "subtitle": "Welches Motiv passt genau zu dem geheimnisvollen Schatten?",
-        "title": "Schatten-Detektiv"
-      },
       "findeDenFehler": {
         "badge": "Genau hinsehen",
         "doneSubtitle": "Du hast wirklich jeden Unterschied entdeckt.",
@@ -2495,15 +2486,23 @@
         "subtitle": "Plane den Weg mit Pfeilen und führe deinen Helden zum Schatz.",
         "title": "Weg zum Schatz"
       },
-      "heldenWaage": {
-        "badge": "Logik & Balance",
-        "doneSubtitle": "Du hast jede Waage exakt ausgeglichen.",
-        "doneTitle": "Perfekt im Gleichgewicht!",
-        "prompt": "Bringe die Waage genau ins Gleichgewicht!",
-        "starWeight": "2er-Stern",
-        "subtitle": "Bringe die Waage mit den richtigen Gewichten genau ins Gleichgewicht.",
-        "title": "Helden-Waage",
-        "unitWeight": "1er-Stein"
+      "farbVerbindung": {
+        "badge": "Flow-Puzzle",
+        "clearBoard": "Feld leeren",
+        "doneSubtitle": "Du hast alle Farb-Leitungen ohne Kreuzung verbunden.",
+        "doneTitle": "Alles verbunden!",
+        "prompt": "Verbinde gleiche Farben!",
+        "subtitle": "Verbinde gleiche Farbpunkte im Gitter, ohne dass sich Wege kreuzen.",
+        "title": "Farb-Verbindung"
+      },
+      "heldenMemory": {
+        "badge": "Paare finden",
+        "doneSubtitle": "Stark gemerkt – in {{moves}} Zügen gelöst!",
+        "doneTitle": "Alle Paare gefunden!",
+        "pairsFound": "{{found}}/{{total}} Paare",
+        "prompt": "Finde alle Helden-Paare!",
+        "subtitle": "Decke Karten auf und finde alle passenden Helden-Paare.",
+        "title": "Helden-Memory"
       }
     },
     "mysteryBadge": "Geheimes Spiel",

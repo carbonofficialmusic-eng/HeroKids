@@ -2452,15 +2452,6 @@
         "subtitle": "Espelhe o padrão colorido exatamente no outro lado.",
         "title": "Espelho Mágico"
       },
-      "schattenDetektiv": {
-        "badge": "Formas",
-        "doneSubtitle": "Você descobriu todas as sombras.",
-        "doneTitle": "Super detetive!",
-        "prompt": "Qual figura pertence a esta sombra?",
-        "rotatedHint": "Atenção: a sombra está girada!",
-        "subtitle": "Qual figura combina com esta sombra misteriosa?",
-        "title": "Detetive de Sombras"
-      },
       "findeDenFehler": {
         "badge": "Atenção",
         "doneSubtitle": "Você encontrou cada diferença.",
@@ -2481,15 +2472,23 @@
         "subtitle": "Planeje a rota com setas e guie seu herói ao tesouro.",
         "title": "Caminho do Tesouro"
       },
-      "heldenWaage": {
-        "badge": "Lógica",
-        "doneSubtitle": "Você equilibrou todas as balanças.",
-        "doneTitle": "Equilíbrio perfeito!",
-        "prompt": "Deixe a balança em equilíbrio exato!",
-        "starWeight": "Estrela 2",
-        "subtitle": "Equilibre a balança com os pesos certos.",
-        "title": "Balança dos Heróis",
-        "unitWeight": "Pedra 1"
+      "farbVerbindung": {
+        "badge": "Flow Puzzle",
+        "clearBoard": "Limpar tabuleiro",
+        "doneSubtitle": "Você ligou todas as cores sem cruzar caminhos.",
+        "doneTitle": "Tudo conectado!",
+        "prompt": "Ligue as mesmas cores!",
+        "subtitle": "Ligue os pontos da mesma cor sem cruzar os caminhos.",
+        "title": "Conexão de Cores"
+      },
+      "heldenMemory": {
+        "badge": "Encontrar pares",
+        "doneSubtitle": "Ótima memória – resolvido em {{moves}} jogadas!",
+        "doneTitle": "Todos os pares!",
+        "pairsFound": "{{found}}/{{total}} pares",
+        "prompt": "Encontre todos os pares!",
+        "subtitle": "Vire as cartas e encontre todos os pares de heróis.",
+        "title": "Memória dos Heróis"
       }
     },
     "mysteryBadge": "Jogo secreto",

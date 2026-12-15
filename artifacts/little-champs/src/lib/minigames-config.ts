@@ -5,10 +5,10 @@ export type MinigameId =
   | "sortier-express"
   | "leuchtfolge"
   | "spiegelbild"
-  | "schatten-detektiv"
+  | "helden-memory"
   | "finde-den-fehler"
   | "weg-zum-schatz"
-  | "helden-waage";
+  | "farb-verbindung";
 
 export type MinigameDifficulty = "easy" | "medium" | "hard";
 
@@ -124,15 +124,15 @@ export const MINIGAMES_CATALOG: MinigameDefinition[] = [
     accentColor: "indigo",
   },
   {
-    id: "schatten-detektiv",
+    id: "helden-memory",
     order: 6,
     unlockStars: getMinigameUnlockThreshold(6), // 19 stars
-    titleKey: "minigames.games.schattenDetektiv.title",
-    subtitleKey: "minigames.games.schattenDetektiv.subtitle",
-    badgeKey: "minigames.games.schattenDetektiv.badge",
-    defaultTitle: "Schatten-Detektiv",
-    defaultSubtitle: "Welches Motiv passt genau zu dem geheimnisvollen Schatten?",
-    defaultBadge: "Formen erkennen",
+    titleKey: "minigames.games.heldenMemory.title",
+    subtitleKey: "minigames.games.heldenMemory.subtitle",
+    badgeKey: "minigames.games.heldenMemory.badge",
+    defaultTitle: "Helden-Memory",
+    defaultSubtitle: "Decke Karten auf und finde alle passenden Helden-Paare.",
+    defaultBadge: "Paare finden",
     gradient: "from-teal-500 to-cyan-600",
     accentColor: "teal",
   },
@@ -163,15 +163,15 @@ export const MINIGAMES_CATALOG: MinigameDefinition[] = [
     accentColor: "sky",
   },
   {
-    id: "helden-waage",
+    id: "farb-verbindung",
     order: 9,
     unlockStars: getMinigameUnlockThreshold(9), // 28 stars
-    titleKey: "minigames.games.heldenWaage.title",
-    subtitleKey: "minigames.games.heldenWaage.subtitle",
-    badgeKey: "minigames.games.heldenWaage.badge",
-    defaultTitle: "Helden-Waage",
-    defaultSubtitle: "Bringe die Waage mit den richtigen Gewichten genau ins Gleichgewicht.",
-    defaultBadge: "Logik & Balance",
+    titleKey: "minigames.games.farbVerbindung.title",
+    subtitleKey: "minigames.games.farbVerbindung.subtitle",
+    badgeKey: "minigames.games.farbVerbindung.badge",
+    defaultTitle: "Farb-Verbindung",
+    defaultSubtitle: "Verbinde gleiche Farbpunkte im Gitter, ohne dass sich Wege kreuzen.",
+    defaultBadge: "Flow-Puzzle",
     gradient: "from-amber-500 to-yellow-500",
     accentColor: "amber",
   },

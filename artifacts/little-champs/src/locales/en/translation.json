@@ -2463,15 +2463,6 @@
         "subtitle": "Mirror the colorful tile pattern onto the other side.",
         "title": "Mirror Pattern"
       },
-      "schattenDetektiv": {
-        "badge": "Shape Matching",
-        "doneSubtitle": "You uncovered every mysterious shadow.",
-        "doneTitle": "Master Detective!",
-        "prompt": "Which picture belongs to this shadow?",
-        "rotatedHint": "Watch out: the shadow is rotated!",
-        "subtitle": "Which picture matches the mysterious shadow?",
-        "title": "Shadow Detective"
-      },
       "findeDenFehler": {
         "badge": "Sharp Eyes",
         "doneSubtitle": "You spotted every single difference.",
@@ -2492,15 +2483,23 @@
         "subtitle": "Plan the route with arrows and guide your hero to the treasure.",
         "title": "Path to the Treasure"
       },
-      "heldenWaage": {
-        "badge": "Logic & Balance",
-        "doneSubtitle": "You balanced every single scale.",
-        "doneTitle": "Perfectly balanced!",
-        "prompt": "Bring the scale into perfect balance!",
-        "starWeight": "2-star",
-        "subtitle": "Balance the scale perfectly with the right weights.",
-        "title": "Hero Scale",
-        "unitWeight": "1-stone"
+      "farbVerbindung": {
+        "badge": "Flow Puzzle",
+        "clearBoard": "Clear board",
+        "doneSubtitle": "You connected every color path without crossing.",
+        "doneTitle": "All connected!",
+        "prompt": "Connect matching colors!",
+        "subtitle": "Connect matching color dots on the grid without crossing paths.",
+        "title": "Color Flow"
+      },
+      "heldenMemory": {
+        "badge": "Find Pairs",
+        "doneSubtitle": "Great memory – solved in {{moves}} moves!",
+        "doneTitle": "All pairs found!",
+        "pairsFound": "{{found}}/{{total}} pairs",
+        "prompt": "Find all hero pairs!",
+        "subtitle": "Flip cards and find all matching hero pairs.",
+        "title": "Hero Memory"
       }
     },
     "mysteryBadge": "Mystery Game",

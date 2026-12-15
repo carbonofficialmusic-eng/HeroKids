@@ -19,10 +19,10 @@ import { generatePatternRounds } from "../components/minigames/GameMachDieReiheW
 import { GameSortierExpress } from "../components/minigames/GameSortierExpress";
 import { GameLeuchtfolge } from "../components/minigames/GameLeuchtfolge";
 import { GameSpiegelbild } from "../components/minigames/GameSpiegelbild";
-import { GameSchattenDetektiv } from "../components/minigames/GameSchattenDetektiv";
+import { GameHeldenMemory, buildMemoryDeck } from "../components/minigames/GameHeldenMemory";
 import { GameFindeDenFehler } from "../components/minigames/GameFindeDenFehler";
 import { GameWegZumSchatz } from "../components/minigames/GameWegZumSchatz";
-import { GameHeldenWaage } from "../components/minigames/GameHeldenWaage";
+import { GameFarbVerbindung, buildFlowPuzzles } from "../components/minigames/GameFarbVerbindung";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
@@ -100,10 +100,10 @@ describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () =>
       getDashboardMinigamePreviewSlots(MINIGAMES_CATALOG, 28, [
         "weg-zum-schatz",
         "spiegelbild",
-        "helden-waage",
+        "farb-verbindung",
         "was-fehlt",
       ]).map((g) => g.id),
-    ).toEqual(["weg-zum-schatz", "spiegelbild", "helden-waage"]);
+    ).toEqual(["weg-zum-schatz", "spiegelbild", "farb-verbindung"]);
   });
 
   it("renders the Kinderboard header pill and 3-slot box with 10-game progress", () => {
@@ -129,10 +129,10 @@ describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () =>
       GameSortierExpress,
       GameLeuchtfolge,
       GameSpiegelbild,
-      GameSchattenDetektiv,
+      GameHeldenMemory,
       GameFindeDenFehler,
       GameWegZumSchatz,
-      GameHeldenWaage,
+      GameFarbVerbindung,
     ];
 
     for (const GameComp of games) {
@@ -147,14 +147,24 @@ describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () =>
     }
   });
 
-  it("balances GameHeldenWaage when the exact weight is placed", () => {
-    render(<GameHeldenWaage onBack={vi.fn()} />);
-    const plusBtn = screen.getByTestId("button-waage-unit-plus");
-    // Easy round 1 target is 3 units
-    fireEvent.click(plusBtn);
-    fireEvent.click(plusBtn);
-    fireEvent.click(plusBtn);
-    expect(screen.getByTestId("minigame-waage-right-pan").className).toContain("border-amber-400");
+  it("builds valid decks for GameHeldenMemory and 5 puzzles per level for GameFarbVerbindung", () => {
+    expect(buildMemoryDeck("easy")).toHaveLength(6);
+    expect(buildMemoryDeck("medium")).toHaveLength(12);
+    expect(buildMemoryDeck("hard")).toHaveLength(16);
+
+    for (const lvl of ["easy", "medium", "hard"] as const) {
+      const puzzles = buildFlowPuzzles(lvl);
+      expect(puzzles).toHaveLength(5);
+      for (const p of puzzles) {
+        const seen = new Set<string>();
+        for (const pair of p.pairs) {
+          seen.add(`${pair.start.r}-${pair.start.c}`);
+          seen.add(`${pair.end.r}-${pair.end.c}`);
+        }
+        // All endpoints must occupy distinct cells
+        expect(seen.size).toBe(p.pairs.length * 2);
+      }
+    }
   });
 
   it("prevents pure elimination in GameWasFehlt across easy, medium, and hard", () => {

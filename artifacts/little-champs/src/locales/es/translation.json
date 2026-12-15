@@ -2407,15 +2407,6 @@
         "subtitle": "Refleja el patrón de colores exactamente al otro lado.",
         "title": "Imagen Espejo"
       },
-      "schattenDetektiv": {
-        "badge": "Formas",
-        "doneSubtitle": "Descubriste todas las sombras misteriosas.",
-        "doneTitle": "¡Detective maestro!",
-        "prompt": "¿Qué figura corresponde a esta sombra?",
-        "rotatedHint": "¡Cuidado: la sombra está girada!",
-        "subtitle": "¿Qué figura encaja con esta sombra misteriosa?",
-        "title": "Detective de Sombras"
-      },
       "findeDenFehler": {
         "badge": "Observación",
         "doneSubtitle": "Encontraste cada diferencia.",
@@ -2436,15 +2427,23 @@
         "subtitle": "Planea la ruta con flechas y lleva a tu héroe al tesoro.",
         "title": "Camino al Tesoro"
       },
-      "heldenWaage": {
-        "badge": "Lógica",
-        "doneSubtitle": "Equilibraste todas las balanzas.",
-        "doneTitle": "¡Equilibrio perfecto!",
-        "prompt": "¡Pon la balanza en equilibrio exacto!",
-        "starWeight": "Estrella de 2",
-        "subtitle": "Equilibra la balanza con los pesos exactos.",
-        "title": "Balanza de Héroes",
-        "unitWeight": "Piedra de 1"
+      "farbVerbindung": {
+        "badge": "Puzzle Flow",
+        "clearBoard": "Limpiar tablero",
+        "doneSubtitle": "Conectaste todos los caminos sin cruzarlos.",
+        "doneTitle": "¡Todo conectado!",
+        "prompt": "¡Une los mismos colores!",
+        "subtitle": "Une los puntos del mismo color sin cruzar los caminos.",
+        "title": "Conexión de Color"
+      },
+      "heldenMemory": {
+        "badge": "Parejas",
+        "doneSubtitle": "¡Gran memoria – resuelto en {{moves}} jugadas!",
+        "doneTitle": "¡Todas las parejas!",
+        "pairsFound": "{{found}}/{{total}} parejas",
+        "prompt": "¡Encuentra todas las parejas!",
+        "subtitle": "Voltea las cartas y encuentra todas las parejas de héroes.",
+        "title": "Memoria de Héroes"
       }
     },
     "mysteryBadge": "Juego secreto",

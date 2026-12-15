@@ -2437,15 +2437,6 @@
         "subtitle": "Spegla mönstret exakt på andra sidan.",
         "title": "Spegelbild"
       },
-      "schattenDetektiv": {
-        "badge": "Former",
-        "doneSubtitle": "Du avslöjade varje skugga.",
-        "doneTitle": "Mästerdetektiv!",
-        "prompt": "Vilken bild hör till den här skuggan?",
-        "rotatedHint": "Se upp: skuggan är vriden!",
-        "subtitle": "Vilken bild passar exakt till skuggan?",
-        "title": "Skuggdetektiv"
-      },
       "findeDenFehler": {
         "badge": "Skarp blick",
         "doneSubtitle": "Du hittade varenda skillnad.",
@@ -2466,15 +2457,23 @@
         "subtitle": "Planera vägen med pilar och led din hjälte till skatten.",
         "title": "Vägen till Skatten"
       },
-      "heldenWaage": {
-        "badge": "Logik",
-        "doneSubtitle": "Du balanserade varenda våg.",
-        "doneTitle": "Perfekt balans!",
-        "prompt": "Få vågen i exakt balans!",
-        "starWeight": "2-stjärna",
-        "subtitle": "Få vågen i perfekt balans med rätt vikter.",
-        "title": "Hjältevågen",
-        "unitWeight": "1-sten"
+      "farbVerbindung": {
+        "badge": "Flow-pussel",
+        "clearBoard": "Rensa brädet",
+        "doneSubtitle": "Du kopplade alla färger utan korsning.",
+        "doneTitle": "Allt ihopkopplat!",
+        "prompt": "Koppla ihop lika färger!",
+        "subtitle": "Koppla ihop lika färgpunkter utan att linjerna korsas.",
+        "title": "Färgkoppling"
+      },
+      "heldenMemory": {
+        "badge": "Hitta par",
+        "doneSubtitle": "Grymt minne – löst på {{moves}} drag!",
+        "doneTitle": "Alla par hittade!",
+        "pairsFound": "{{found}}/{{total}} par",
+        "prompt": "Hitta alla hjältepar!",
+        "subtitle": "Vänd korten och hitta alla matchande hjältepar.",
+        "title": "Hjälte-Memory"
       }
     },
     "mysteryBadge": "Hemligt spel",

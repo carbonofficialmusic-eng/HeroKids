@@ -5,11 +5,11 @@ import {
   Compass,
   Eye,
   FlipHorizontal2,
-  Scale,
+  Grid2x2,
   Search,
   Shapes,
   Sparkles,
-  SunMoon,
+  Waypoints,
 } from "lucide-react";
 import type { MinigameId } from "@/lib/minigames-config";
 
@@ -20,8 +20,8 @@ export const MINIGAME_ICONS: Record<MinigameId, React.ComponentType<{ className?
   "sortier-express": Boxes,
   "leuchtfolge": Sparkles,
   "spiegelbild": FlipHorizontal2,
-  "schatten-detektiv": SunMoon,
+  "helden-memory": Grid2x2,
   "finde-den-fehler": Search,
   "weg-zum-schatz": Compass,
-  "helden-waage": Scale,
+  "farb-verbindung": Waypoints,
 };
