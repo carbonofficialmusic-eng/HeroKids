@@ -13,6 +13,7 @@ import {
   isMinigameUnlocked,
 } from "../lib/minigames-config";
 import { MinigamesDashboardBox, MinigamesHeaderPill } from "../components/minigames/MinigamesDashboardBox";
+import { MinigameCoverCard } from "../components/minigames/MinigameCoverCard";
 import { GameGenauGenug } from "../components/minigames/GameGenauGenug";
 import { generateWasFehltRounds } from "../components/minigames/GameWasFehlt";
 import { generatePatternRounds } from "../components/minigames/GameMachDieReiheWeiter";
@@ -209,6 +210,53 @@ describe("minigames full 12-game catalog (1..48 stars) & adaptive 3-slot dashboa
         expect(r.stones.length).toBeGreaterThanOrEqual(5);
       }
     }
+  });
+
+  it("renders MinigameCoverCard cleanly for unlocked, locked, and mystery states", () => {
+    const onSelect = vi.fn();
+    const { rerender } = render(
+      <MinigameCoverCard
+        game={MINIGAMES_CATALOG[0]}
+        indexOnPage={0}
+        unlocked={true}
+        revealed={true}
+        revealStars={0}
+        shouldCelebrateUnlock={false}
+        onSelect={onSelect}
+      />,
+    );
+    expect(screen.getByTestId("card-minigame-was-fehlt")).toBeTruthy();
+    expect(screen.getByTestId("button-play-minigame-was-fehlt")).toBeTruthy();
+    fireEvent.click(screen.getByTestId("card-minigame-was-fehlt"));
+    expect(onSelect).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <MinigameCoverCard
+        game={MINIGAMES_CATALOG[1]}
+        indexOnPage={1}
+        unlocked={false}
+        revealed={true}
+        revealStars={0}
+        shouldCelebrateUnlock={false}
+        onSelect={onSelect}
+      />,
+    );
+    expect(screen.getByTestId("card-minigame-reihe-weiter")).toBeTruthy();
+    expect(screen.queryByTestId("button-play-minigame-reihe-weiter")).toBeNull();
+
+    rerender(
+      <MinigameCoverCard
+        game={MINIGAMES_CATALOG[9]}
+        indexOnPage={3}
+        unlocked={false}
+        revealed={false}
+        revealStars={33}
+        shouldCelebrateUnlock={false}
+        onSelect={onSelect}
+      />,
+    );
+    expect(screen.getByTestId("card-minigame-mystery-ring-turm")).toBeTruthy();
+    expect(screen.queryByTestId("button-play-minigame-ring-turm")).toBeNull();
   });
 
   it("builds valid decks for GameHeldenMemory and enforces Tower of Hanoi rules in GameRingTurm", () => {

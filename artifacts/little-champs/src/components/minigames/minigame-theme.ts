@@ -109,3 +109,13 @@ export function getWorldBackdropUrl(): string {
   const base = import.meta.env.BASE_URL || "/";
   return `${base.endsWith("/") ? base : `${base}/`}skins/minigames/world-backdrop.webp`;
 }
+
+/**
+ * Individual WebP cover path mapped strictly by MinigameId.
+ * Drop final cover images into `artifacts/little-champs/public/minigame-covers/<id>.webp`
+ * and they will automatically replace the gradient+icon fallback.
+ */
+export function getMinigameCoverUrl(gameId: string): string {
+  const base = import.meta.env.BASE_URL || "/";
+  return `${base.endsWith("/") ? base : `${base}/`}minigame-covers/${gameId}.webp`;
+}

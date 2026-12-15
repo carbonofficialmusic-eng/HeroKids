@@ -1,18 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
-  CheckCircle2,
+  ChevronLeft,
   ChevronRight,
   Gamepad2,
-  HelpCircle,
   Lock,
-  Play,
-  Sparkles,
   Star,
+  X,
 } from "lucide-react";
 import type { Family, FamilyMember } from "@shared/schema";
 import { useFokus } from "@/hooks/use-fokus";
@@ -21,21 +19,16 @@ import { getAvatarUrl } from "@/lib/skins";
 import {
   MINIGAMES_CATALOG,
   getMinigameRevealStars,
-  getNextLockedMinigame,
   getUnlockedMinigames,
   isMinigameRevealed,
   isMinigameUnlocked,
   markMinigamesSeen,
   recordRecentlyPlayedMinigame,
+  type MinigameDefinition,
   type MinigameId,
 } from "@/lib/minigames-config";
-import { MINIGAME_ICONS } from "@/components/minigames/minigame-icons";
 import { GameBackground } from "@/components/minigames/GameBackground";
-import {
-  MINIGAME_ACCENT_TOKENS,
-  MINIGAME_SURFACES,
-  getWorldBackdropUrl,
-} from "@/components/minigames/minigame-theme";
+import { MinigameCoverCard } from "@/components/minigames/MinigameCoverCard";
 import { GameWasFehlt } from "@/components/minigames/GameWasFehlt";
 import { GameMachDieReiheWeiter } from "@/components/minigames/GameMachDieReiheWeiter";
 import { GameGenauGenug } from "@/components/minigames/GameGenauGenug";
@@ -67,12 +60,44 @@ const GAME_COMPONENTS: Record<
   "zahlen-bruecke": GameZahlenBruecke,
 };
 
+const GAMES_PER_PAGE = 6;
+const CELEBRATED_KEY_PREFIX = "lc_minigames_celebrated_";
+
+function readCelebratedIds(memberId?: string | null): Set<string> | null {
+  if (!memberId) return null;
+  try {
+    const raw = localStorage.getItem(`${CELEBRATED_KEY_PREFIX}${memberId}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? new Set(parsed.filter((x): x is string => typeof x === "string"))
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCelebratedIds(memberId: string | null | undefined, ids: Set<string>): void {
+  if (!memberId) return;
+  try {
+    localStorage.setItem(`${CELEBRATED_KEY_PREFIX}${memberId}`, JSON.stringify(Array.from(ids)));
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export default function MinigamesPage() {
   const { t } = useTranslation();
   const [, setLocation] = useLocation();
   const reducedMotion = useReducedMotion();
   const { active: fokusActive } = useFokus();
+
   const [activeGame, setActiveGame] = useState<MinigameId | null>(null);
+  const [page, setPage] = useState(0);
+  const [pageDirection, setPageDirection] = useState<1 | -1>(1);
+  const [lockedModalGame, setLockedModalGame] = useState<MinigameDefinition | null>(null);
+  const [newlyUnlockedIds, setNewlyUnlockedIds] = useState<Set<string>>(() => new Set());
+  const touchStartX = useRef<number | null>(null);
 
   const { data: member, isLoading: memberLoading } = useQuery<FamilyMember>({
     queryKey: ["/api/family-members/current"],
@@ -89,27 +114,78 @@ export default function MinigamesPage() {
 
   const starsFound = member?.starsFound ?? 0;
   const totalCount = MINIGAMES_CATALOG.length;
-  const unlockedCount = getUnlockedMinigames(MINIGAMES_CATALOG, starsFound).length;
-  const nextLocked = getNextLockedMinigame(MINIGAMES_CATALOG, starsFound);
+  const unlockedGames = getUnlockedMinigames(MINIGAMES_CATALOG, starsFound);
+  const unlockedCount = unlockedGames.length;
   const unlockPct = Math.round((unlockedCount / totalCount) * 100);
+  const totalPages = Math.max(1, Math.ceil(totalCount / GAMES_PER_PAGE));
 
+  // Redirect if hidden
   useEffect(() => {
     if (!flagsLoading && !familyLoading && !visible) {
       setLocation(member?.role === "parent" ? "/dashboard" : "/kid-dashboard");
     }
   }, [flagsLoading, familyLoading, visible, member?.role, setLocation]);
 
+  // Mark seen & determine which games should play their one-time unlock animation
   useEffect(() => {
-    if (visible && member?.id) {
-      markMinigamesSeen(member.id, unlockedCount);
+    if (!visible || !member?.id) return;
+    markMinigamesSeen(member.id, unlockedCount);
+
+    const stored = readCelebratedIds(member.id);
+    if (stored === null) {
+      // First visit on this device: treat already-unlocked games as known so we don't blast 12 animations at once
+      writeCelebratedIds(member.id, new Set(unlockedGames.map((g) => g.id)));
+      setNewlyUnlockedIds(new Set());
+      return;
+    }
+
+    const fresh = new Set(unlockedGames.filter((g) => !stored.has(g.id)).map((g) => g.id));
+    if (fresh.size > 0) {
+      setNewlyUnlockedIds(fresh);
     }
   }, [visible, member?.id, unlockedCount]);
+
+  const handleUnlockCelebrated = (gameId: string) => {
+    if (!member?.id) return;
+    const stored = readCelebratedIds(member.id) ?? new Set<string>();
+    stored.add(gameId);
+    writeCelebratedIds(member.id, stored);
+    setNewlyUnlockedIds((prev) => {
+      if (!prev.has(gameId)) return prev;
+      const next = new Set(prev);
+      next.delete(gameId);
+      return next;
+    });
+  };
+
+  const goToPage = (nextPage: number) => {
+    const clamped = Math.max(0, Math.min(totalPages - 1, nextPage));
+    if (clamped === page) return;
+    setPageDirection(clamped > page ? 1 : -1);
+    setPage(clamped);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (delta <= -45 && page < totalPages - 1) {
+      goToPage(page + 1);
+    } else if (delta >= 45 && page > 0) {
+      goToPage(page - 1);
+    }
+  };
 
   if (flagsLoading || memberLoading || familyLoading || !visible) {
     return (
       <GameBackground>
         <div className="min-h-screen flex items-center justify-center">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#00C9E8]" />
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#00D9F5]" />
         </div>
       </GameBackground>
     );
@@ -133,287 +209,246 @@ export default function MinigamesPage() {
     );
   }
 
-  const backdropUrl = getWorldBackdropUrl();
+  const pageGames = MINIGAMES_CATALOG.slice(
+    page * GAMES_PER_PAGE,
+    page * GAMES_PER_PAGE + GAMES_PER_PAGE,
+  );
 
   return (
     <GameBackground>
-      <div className="max-w-lg lg:max-w-2xl mx-auto px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))]">
-        {/* Top Bar: Back + Gold Star Pill */}
-        <div className="flex items-center justify-between gap-2 mb-3.5">
-          <motion.button
-            type="button"
-            whileTap={reducedMotion ? undefined : { scale: 0.94 }}
-            onClick={() => setLocation(member?.role === "parent" ? "/dashboard" : "/kid-dashboard")}
-            data-testid="button-minigames-hub-back"
-            className={`inline-flex items-center gap-1.5 min-h-[42px] rounded-full px-3.5 py-2 text-xs font-bold cursor-pointer transition-colors ${MINIGAME_SURFACES.secondaryBtn}`}
-          >
-            <ArrowLeft className="h-4 w-4" />
-            {t("minigames.backToBoard", "Zurück")}
-          </motion.button>
-
-          <div className="inline-flex items-center gap-1.5 min-h-[42px] rounded-full bg-gradient-to-r from-[#FFC947]/25 to-[#F59E0B]/20 border border-[#FFC947]/65 px-3.5 py-1.5 shadow-[0_2px_12px_-4px_rgba(255,201,71,0.45)]">
-            <Star className="h-4 w-4 fill-[#FFC947] text-[#F59E0B]" />
-            <span
-              className="text-sm font-bold text-amber-900 dark:text-[#FFE28A] tabular-nums"
-              style={{ fontFamily: "Fredoka, sans-serif" }}
+      <div
+        className="min-h-screen max-w-3xl lg:max-w-5xl mx-auto px-3.5 sm:px-5 pt-[max(0.85rem,env(safe-area-inset-top))] pb-[max(1.75rem,env(safe-area-inset-bottom))] flex flex-col"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        {/* 1. COMPACT ARCADE HEADER */}
+        <header className="space-y-2.5 mb-4">
+          {/* Top Row: Back | Centered Title | Gold Stars Pill */}
+          <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2">
+            <motion.button
+              type="button"
+              whileTap={reducedMotion ? undefined : { scale: 0.94 }}
+              onClick={() => setLocation(member?.role === "parent" ? "/dashboard" : "/kid-dashboard")}
+              data-testid="button-minigames-hub-back"
+              className="inline-flex items-center gap-1.5 min-h-[40px] rounded-full bg-[#0B2944]/85 hover:bg-[#0B2944] border border-[#00D9F5]/40 px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white backdrop-blur-md shadow-sm cursor-pointer transition-colors"
             >
-              {t("minigames.starsCount", { count: starsFound, defaultValue: `${starsFound} Sterne` })}
-            </span>
-          </div>
-        </div>
+              <ArrowLeft className="h-4 w-4 text-[#00D9F5]" />
+              <span>{t("minigames.backToBoard", "Zurück")}</span>
+            </motion.button>
 
-        {/* Compact Atmospheric Adventure Header */}
-        <div
-          className={`relative overflow-hidden rounded-3xl border p-4 mb-4 ${MINIGAME_SURFACES.card}`}
-        >
-          {/* Subtle World Backdrop Slice */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-20 dark:opacity-30 bg-cover bg-center"
-            style={{
-              backgroundImage: `url(${backdropUrl})`,
-              maskImage: "linear-gradient(to left, rgba(0,0,0,0.85) 0%, transparent 78%)",
-              WebkitMaskImage: "linear-gradient(to left, rgba(0,0,0,0.85) 0%, transparent 78%)",
-            }}
-          />
-
-          <div className="relative z-10 flex items-center justify-between gap-3">
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 mb-0.5">
-                <span className="h-7 w-7 rounded-xl bg-gradient-to-br from-[#00C9E8] to-[#00A8C8] flex items-center justify-center text-white shadow-xs shrink-0">
-                  <Gamepad2 className="h-4 w-4" />
-                </span>
-                <h1
-                  className={`text-xl sm:text-2xl font-bold leading-tight truncate ${MINIGAME_SURFACES.heading}`}
-                  style={{ fontFamily: "Fredoka, sans-serif" }}
-                >
-                  {t("minigames.hubTitle", "Deine Minispiele")}
-                </h1>
-              </div>
-
-              <p className="text-xs sm:text-sm font-bold text-[#008BA3] dark:text-[#00D9CD] mt-0.5">
-                {t("minigames.hubTagline", "Spiele, rätsle und trainiere dein Köpfchen!")}
-              </p>
-              <p className={`text-[11px] font-medium mt-0.5 leading-snug ${MINIGAME_SURFACES.subtext}`}>
-                {t(
-                  "minigames.hubHint",
-                  "Schalte mit deinen Sternen neue Spiele frei. Deine Sterne bleiben erhalten.",
-                )}
-              </p>
+            <div className="flex items-center justify-center gap-2 min-w-0">
+              <span className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-gradient-to-br from-[#00E5D4] to-[#00D9F5] flex items-center justify-center text-[#061B32] shadow-[0_0_16px_rgba(0,217,245,0.45)] shrink-0">
+                <Gamepad2 className="h-4 w-4 sm:h-5 sm:w-5" />
+              </span>
+              <h1
+                className="text-lg sm:text-2xl font-bold text-white truncate drop-shadow-[0_2px_8px_rgba(6,27,50,0.75)]"
+                style={{ fontFamily: "Fredoka, sans-serif" }}
+              >
+                {t("minigames.hubTitle", "Deine Minispiele")}
+              </h1>
             </div>
 
-            {heroAvatarUrl && (
-              <div className="relative shrink-0 hidden xs:block sm:block">
-                <Sparkles className="h-3.5 w-3.5 text-[#FFC947] absolute -top-1 -left-1" />
-                <img
-                  src={heroAvatarUrl}
-                  alt=""
-                  className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl object-contain bg-white/60 dark:bg-[#0B192B]/60 border border-[#CFE0EE] dark:border-[#344D63] p-1 shadow-sm"
-                />
-              </div>
-            )}
+            <div className="inline-flex items-center gap-1.5 min-h-[40px] rounded-full bg-[#0B2944]/85 border border-[#FFC94A]/75 px-3 sm:px-3.5 py-1.5 backdrop-blur-md shadow-[0_2px_14px_-4px_rgba(255,201,74,0.45)]">
+              <Star className="h-4 w-4 fill-[#FFC94A] text-[#FFC94A] shrink-0" />
+              <span
+                className="text-xs sm:text-sm font-bold text-[#FFE28A] tabular-nums whitespace-nowrap"
+                style={{ fontFamily: "Fredoka, sans-serif" }}
+              >
+                {t("minigames.starsCount", {
+                  count: starsFound,
+                  defaultValue: `${starsFound} Sterne`,
+                })}
+              </span>
+            </div>
           </div>
 
-          {/* Compact Dynamic Unlock Progress Bar */}
-          <div className="relative z-10 mt-3 pt-2.5 border-t border-[#D7E6F3] dark:border-[#344D63]/70 flex items-center gap-3">
-            <span className={`text-[11px] font-bold whitespace-nowrap ${MINIGAME_SURFACES.heading}`}>
+          {/* Slim Translucent Unlock Progress Bar */}
+          <div className="rounded-full bg-[#061B32]/80 border border-[#00D9F5]/25 px-3.5 py-2 backdrop-blur-md flex items-center gap-3 shadow-sm">
+            <span className="text-xs sm:text-sm font-bold text-white/95 whitespace-nowrap">
               {t("minigames.hubProgress", {
                 unlocked: unlockedCount,
                 total: totalCount,
-                defaultValue: `${unlockedCount} von ${totalCount} Spielen freigeschaltet`,
+                defaultValue: `${unlockedCount} von ${totalCount} freigeschaltet`,
               })}
             </span>
-            <div className="flex-1 h-2 rounded-full bg-[#D7E6F3] dark:bg-[#0B192B] overflow-hidden">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-[#00C9E8] via-[#00D9CD] to-[#24DBA0] transition-all duration-300"
-                style={{ width: `${unlockPct}%` }}
+            <div className="flex-1 h-2.5 rounded-full bg-[#0B2944] overflow-hidden">
+              <motion.div
+                initial={reducedMotion ? { width: `${unlockPct}%` } : { width: "0%" }}
+                animate={{ width: `${unlockPct}%` }}
+                transition={{ duration: 0.65, ease: "easeOut" }}
+                className="h-full rounded-full bg-gradient-to-r from-[#00D9F5] to-[#00E5D4] shadow-[0_0_12px_rgba(0,229,212,0.55)]"
               />
             </div>
           </div>
+        </header>
+
+        {/* 2. RESPONSIVE ARCADE GRID (2 cols mobile/tablet portrait, 3 cols tablet landscape/desktop, 6 per page) */}
+        <div className="relative overflow-hidden py-1">
+          <AnimatePresence mode="wait" initial={false} custom={pageDirection}>
+            <motion.div
+              key={`page-${page}`}
+              custom={pageDirection}
+              initial={
+                reducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 0, x: pageDirection * 36 }
+              }
+              animate={{ opacity: 1, x: 0 }}
+              exit={
+                reducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, x: -pageDirection * 36 }
+              }
+              transition={{ duration: 0.28, ease: "easeOut" }}
+              className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"
+            >
+              {pageGames.map((game, idx) => {
+                const unlocked = isMinigameUnlocked(starsFound, game.unlockStars);
+                const revealed = isMinigameRevealed(game.order, starsFound);
+                const revealStars = getMinigameRevealStars(game.order);
+
+                return (
+                  <MinigameCoverCard
+                    key={game.id}
+                    game={game}
+                    indexOnPage={idx}
+                    unlocked={unlocked}
+                    revealed={revealed}
+                    revealStars={revealStars}
+                    shouldCelebrateUnlock={newlyUnlockedIds.has(game.id)}
+                    onUnlockCelebrated={handleUnlockCelebrated}
+                    onSelect={() => {
+                      if (unlocked) {
+                        handleOpenGame(game.id);
+                      } else {
+                        setLockedModalGame(game);
+                      }
+                    }}
+                  />
+                );
+              })}
+            </motion.div>
+          </AnimatePresence>
         </div>
 
-        {/* Compact High-Craft Game Cards (3-4 visible at once on mobile) */}
-        <div className="space-y-2.5">
-          {MINIGAMES_CATALOG.map((game, index) => {
-            const Icon = MINIGAME_ICONS[game.id];
-            const accent = MINIGAME_ACCENT_TOKENS[game.accentColor];
-            const isRevealed = isMinigameRevealed(game.order, starsFound);
-            const revealStars = getMinigameRevealStars(game.order);
-            const isOpen = isRevealed && isMinigameUnlocked(starsFound, game.unlockStars);
-            const isNextLocked = nextLocked?.game.id === game.id;
-
-            // Unrevealed Mystery "?" Card (preserves 3-tier reveal: 1-3, 4-6 at 7★, 7-10 at 16★)
-            if (!isRevealed) {
-              const revealPct = Math.min(100, Math.round((starsFound / Math.max(1, revealStars)) * 100));
-              return (
-                <motion.div
-                  key={game.id}
-                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: Math.min(index, 6) * 0.03 }}
-                  data-testid={`minigame-card-mystery-${game.id}`}
-                  className="rounded-2xl border border-dashed border-[#B7CEE2] dark:border-[#344D63]/80 bg-white/55 dark:bg-[#132334]/70 px-3.5 py-3"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="h-12 w-12 rounded-2xl flex items-center justify-center shrink-0 bg-gradient-to-br from-[#DCE9F5] to-[#C6DAEC] dark:from-[#1D3248] dark:to-[#132334] text-[#526A82] dark:text-[#FFC947]/80 border border-[#C6DAEC] dark:border-[#344D63]">
-                      <HelpCircle className="h-6 w-6" />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wide text-[#526A82] dark:text-[#A7B8CB]">
-                          {t("minigames.mysteryBadge", "Geheimes Spiel")}
-                        </span>
-                      </div>
-                      <h2
-                        className="text-base font-bold text-[#526A82] dark:text-[#A7B8CB] leading-tight"
-                        style={{ fontFamily: "Fredoka, sans-serif" }}
-                      >
-                        ???
-                      </h2>
-                      <div className="mt-1.5 flex items-center gap-2">
-                        <div className="flex-1 h-1.5 rounded-full bg-[#D7E6F3] dark:bg-[#0B192B] overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-[#FFC947]/70 transition-all"
-                            style={{ width: `${revealPct}%` }}
-                          />
-                        </div>
-                        <span className="text-[10px] font-bold text-[#526A82] dark:text-[#A7B8CB] whitespace-nowrap tabular-nums">
-                          {t("minigames.revealAtStars", {
-                            stars: revealStars,
-                            defaultValue: `Aufdecken ab ${revealStars} ⭐`,
-                          })}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            }
-
-            // Unlocked Game Card -> Entire card is clickable!
-            if (isOpen) {
-              return (
-                <motion.button
-                  key={game.id}
-                  type="button"
-                  onClick={() => handleOpenGame(game.id)}
-                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: Math.min(index, 6) * 0.03 }}
-                  whileTap={reducedMotion ? undefined : { scale: 0.985 }}
-                  data-testid={`minigame-card-${game.id}`}
-                  className={`w-full text-left rounded-2xl border px-3.5 py-3 cursor-pointer transition-all hover:border-[#00C9E8]/70 dark:hover:border-[#00C9E8]/60 ${MINIGAME_SURFACES.card}`}
-                >
-                  <div className="flex items-center gap-3">
-                    {/* Colorful 3D-feel Game Icon */}
-                    <div
-                      className={`h-12 w-12 rounded-2xl bg-gradient-to-br ${accent.iconBg} text-white flex items-center justify-center shrink-0 shadow-[0_6px_14px_-4px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.4)]`}
-                    >
-                      <Icon className="h-6 w-6" />
-                    </div>
-
-                    {/* Title, Category, Short Description, Unlocked Status */}
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className={`text-[10px] font-bold uppercase tracking-wide ${MINIGAME_SURFACES.subtext}`}>
-                          {t(game.badgeKey, game.defaultBadge)}
-                        </span>
-                        <span className="text-[#94ABC0] dark:text-[#4B6680]">•</span>
-                        <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-emerald-600 dark:text-[#24DBA0]">
-                          <CheckCircle2 className="h-3 w-3" />
-                          {t("minigames.unlockedStatus", "Freigeschaltet")}
-                        </span>
-                      </div>
-
-                      <h2
-                        className={`text-base sm:text-lg font-bold leading-tight truncate mt-0.5 ${MINIGAME_SURFACES.heading}`}
-                        style={{ fontFamily: "Fredoka, sans-serif" }}
-                      >
-                        {t(game.titleKey, game.defaultTitle)}
-                      </h2>
-                      <p className={`text-xs font-medium line-clamp-1 mt-0.5 ${MINIGAME_SURFACES.subtext}`}>
-                        {t(game.subtitleKey, game.defaultSubtitle)}
-                      </p>
-                    </div>
-
-                    {/* Play Indicator */}
-                    <div
-                      data-testid={`button-play-minigame-${game.id}`}
-                      className="h-9 w-9 rounded-full bg-[#00C9E8]/12 dark:bg-[#00C9E8]/18 border border-[#00C9E8]/35 flex items-center justify-center text-[#008BA3] dark:text-[#00C9E8] shrink-0"
-                    >
-                      <Play className="h-4 w-4 fill-current ml-0.5" />
-                    </div>
-                  </div>
-                </motion.button>
-              );
-            }
-
-            // Revealed but Locked Game Card
-            const progressPct = Math.min(100, Math.round((starsFound / game.unlockStars) * 100));
-            return (
-              <motion.div
-                key={game.id}
-                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: Math.min(index, 6) * 0.03 }}
-                data-testid={`minigame-card-${game.id}`}
-                className="rounded-2xl border border-[#CFE0EE]/80 dark:border-[#2C4257] bg-white/65 dark:bg-[#132233]/85 px-3.5 py-3 opacity-85"
+        {/* 3. CENTERED PAGINATION BAR (< 1 / 2 >) */}
+        {totalPages > 1 && (
+          <nav
+            aria-label="Minispiele Seitennavigation"
+            className="mt-5 flex items-center justify-center"
+          >
+            <div className="inline-flex items-center gap-3 rounded-full bg-[#061B32]/80 border border-[#00D9F5]/30 px-2 py-1.5 backdrop-blur-md shadow-md">
+              <button
+                type="button"
+                disabled={page === 0}
+                onClick={() => goToPage(page - 1)}
+                data-testid="button-minigames-page-prev"
+                aria-label="Vorherige Seite"
+                className="h-9 w-9 rounded-full bg-[#0B2944]/90 hover:bg-[#0B2944] border border-[#00D9F5]/45 flex items-center justify-center text-[#00D9F5] cursor-pointer transition-all disabled:opacity-35 disabled:cursor-not-allowed active:scale-95"
               >
-                <div className="flex items-center gap-3">
-                  {/* Recognizable dimmed icon with small lock badge */}
-                  <div className="relative shrink-0">
-                    <div
-                      className={`h-12 w-12 rounded-2xl bg-gradient-to-br ${accent.iconBg} text-white flex items-center justify-center opacity-55`}
-                    >
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <span className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full bg-[#0E2238] dark:bg-[#081522] border border-[#344D63] flex items-center justify-center text-[#FFC947]">
-                      <Lock className="h-2.5 w-2.5" />
-                    </span>
-                  </div>
+                <ChevronLeft className="h-5 w-5" />
+              </button>
 
-                  <div className="min-w-0 flex-1">
-                    <span className={`text-[10px] font-bold uppercase tracking-wide ${MINIGAME_SURFACES.subtext}`}>
-                      {t(game.badgeKey, game.defaultBadge)}
-                    </span>
+              <span
+                data-testid="text-minigames-page-indicator"
+                className="min-w-[48px] text-center text-sm font-bold text-white tabular-nums"
+                style={{ fontFamily: "Fredoka, sans-serif" }}
+              >
+                {page + 1} / {totalPages}
+              </span>
+
+              <button
+                type="button"
+                disabled={page >= totalPages - 1}
+                onClick={() => goToPage(page + 1)}
+                data-testid="button-minigames-page-next"
+                aria-label="Nächste Seite"
+                className="h-9 w-9 rounded-full bg-[#0B2944]/90 hover:bg-[#0B2944] border border-[#00D9F5]/45 flex items-center justify-center text-[#00D9F5] cursor-pointer transition-all disabled:opacity-35 disabled:cursor-not-allowed active:scale-95"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+          </nav>
+        )}
+      </div>
+
+      {/* 4. LOCKED GAME INFO MODAL (keeps star reassurance & game description accessible) */}
+      <AnimatePresence>
+        {lockedModalGame && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLockedModalGame(null)}
+            className="fixed inset-0 z-50 bg-[#061B32]/75 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.92, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 8 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              data-testid="dialog-minigame-locked"
+              className="relative w-full max-w-sm rounded-3xl bg-[#0B2944] border border-[#00D9F5]/40 p-5 text-center text-white shadow-[0_24px_60px_rgba(6,27,50,0.85)]"
+            >
+              <button
+                type="button"
+                onClick={() => setLockedModalGame(null)}
+                aria-label="Schließen"
+                className="absolute top-3.5 right-3.5 h-8 w-8 rounded-full bg-[#061B32]/70 border border-white/15 flex items-center justify-center text-white/80 hover:text-white cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <div className="mx-auto mb-3 h-14 w-14 rounded-2xl bg-[#FFC94A]/18 border border-[#FFC94A]/55 flex items-center justify-center">
+                <Lock className="h-7 w-7 text-[#FFC94A]" />
+              </div>
+
+              {(() => {
+                const isRev = isMinigameRevealed(lockedModalGame.order, starsFound);
+                const missingStars = Math.max(1, lockedModalGame.unlockStars - starsFound);
+                const revealAt = getMinigameRevealStars(lockedModalGame.order);
+                return (
+                  <>
                     <h2
-                      className={`text-base font-bold leading-tight truncate ${MINIGAME_SURFACES.heading}`}
+                      className="text-xl font-bold text-white mb-1"
                       style={{ fontFamily: "Fredoka, sans-serif" }}
                     >
-                      {t(game.titleKey, game.defaultTitle)}
+                      {isRev
+                        ? t(lockedModalGame.titleKey, lockedModalGame.defaultTitle)
+                        : t("minigames.mysteryBadge", "Geheimes Spiel")}
                     </h2>
-                    <p className={`text-xs font-medium line-clamp-1 mt-0.5 ${MINIGAME_SURFACES.subtext}`}>
-                      {isNextLocked && nextLocked
-                        ? t("minigames.starsMissingHint", {
-                            count: nextLocked.starsRemaining,
-                            defaultValue: `Noch ${nextLocked.starsRemaining} ⭐ bis zur Freischaltung`,
-                          })
-                        : t(game.subtitleKey, game.defaultSubtitle)}
+
+                    <p className="text-sm text-white/80 mb-3.5">
+                      {isRev
+                        ? t(lockedModalGame.subtitleKey, lockedModalGame.defaultSubtitle)
+                        : t("minigames.mysterySubtitle", {
+                            stars: revealAt,
+                            defaultValue: `Wird aufgedeckt, sobald du ${revealAt} ⭐ gefunden hast.`,
+                          })}
                     </p>
 
-                    {isNextLocked && (
-                      <div className="mt-1.5 h-1.5 w-full rounded-full bg-[#D7E6F3] dark:bg-[#0B192B] overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#FFC947] to-[#F59E0B] transition-all"
-                          style={{ width: `${progressPct}%` }}
-                        />
-                      </div>
-                    )}
-                  </div>
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFC94A]/20 border border-[#FFC94A]/55 px-3.5 py-1.5 text-sm font-bold text-[#FFE28A] mb-3">
+                      <Star className="h-4 w-4 fill-[#FFC94A] text-[#FFC94A]" />
+                      {t("minigames.starsMissingHint", {
+                        count: missingStars,
+                        defaultValue: `Noch ${missingStars} ⭐ bis zur Freischaltung`,
+                      })}
+                    </div>
 
-                  {/* Gold Star Requirement Pill */}
-                  <div className="inline-flex items-center gap-1 rounded-full bg-[#FFC947]/15 border border-[#FFC947]/45 px-2.5 py-1 text-[11px] font-extrabold text-amber-800 dark:text-[#FFC947] shrink-0 tabular-nums">
-                    <Star className="h-3 w-3 fill-[#FFC947] text-[#F59E0B]" />
-                    <span>{game.unlockStars}</span>
-                    <ChevronRight className="h-3 w-3 opacity-50 hidden" />
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
+                    <p className="text-xs text-[#9CC2DC]">
+                      {t(
+                        "minigames.hubHint",
+                        "Schalte mit deinen Sternen neue Spiele frei. Deine Sterne bleiben erhalten.",
+                      )}
+                    </p>
+                  </>
+                );
+              })()}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </GameBackground>
   );
 }
