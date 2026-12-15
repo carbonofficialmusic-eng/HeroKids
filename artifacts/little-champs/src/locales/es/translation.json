@@ -2447,6 +2447,26 @@
         "subtitle": "Apila todos los aros en el poste meta: ¡solo pequeños sobre grandes!",
         "tapHint": "Toca un poste para levantar el aro superior y luego el poste destino.",
         "title": "Torre de Aros"
+      },
+      "heldenSudoku": {
+        "badge": "Lógica",
+        "conflictHint": "¡Ese símbolo ya está en esta fila, columna o bloque!",
+        "doneSubtitle": "¡Cada fila, columna y bloque encajó a la perfección!",
+        "doneTitle": "¡Crack del Sudoku!",
+        "erase": "Borrar casilla",
+        "prompt": "¡Cada símbolo una vez por fila, columna y bloque!",
+        "subtitle": "Coloca cada símbolo una sola vez en cada fila, columna y bloque.",
+        "title": "Sudoku de Héroes"
+      },
+      "zahlenBruecke": {
+        "badge": "Gran Final",
+        "clear": "Devolver piedras",
+        "currentSum": "Total actual",
+        "doneSubtitle": "¡Construiste cada puente exactamente hasta el tesoro!",
+        "doneTitle": "¡Maestro de Puentes!",
+        "prompt": "¡Construye el puente exactamente hasta {{target}}!",
+        "subtitle": "Combina piedras numéricas para llegar exactamente al objetivo.",
+        "title": "Puente de Números"
       }
     },
     "mysteryBadge": "Juego secreto",

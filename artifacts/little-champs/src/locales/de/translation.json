@@ -2506,6 +2506,26 @@
         "subtitle": "Stapele alle bunten Ringe auf den Ziel-Stab – nur Klein auf Groß!",
         "tapHint": "Tippe erst einen Stapel an, um den obersten Ring zu heben, dann den Ziel-Stab.",
         "title": "Ring-Turm"
+      },
+      "heldenSudoku": {
+        "badge": "Logik-Rätsel",
+        "conflictHint": "Dieses Symbol ist in Reihe, Spalte oder Box schon da!",
+        "doneSubtitle": "Jede Reihe, Spalte und Box hat perfekt gepasst!",
+        "doneTitle": "Sudoku-Profi!",
+        "erase": "Feld leeren",
+        "prompt": "Jedes Symbol genau einmal pro Reihe, Spalte & Box!",
+        "subtitle": "Setze jedes Symbol genau einmal in jede Reihe, Spalte und Box.",
+        "title": "Helden-Sudoku"
+      },
+      "zahlenBruecke": {
+        "badge": "Rechen-Finale",
+        "clear": "Steine zurücklegen",
+        "currentSum": "Aktueller Stand",
+        "doneSubtitle": "Du hast jede Zahlen-Brücke exakt bis zum Schatz gebaut!",
+        "doneTitle": "Brücken-Meister!",
+        "prompt": "Baue die Brücke genau bis {{target}}!",
+        "subtitle": "Kombiniere Zahlensteine und baue die Brücke exakt bis zur Zielzahl.",
+        "title": "Zahlen-Brücke"
       }
     },
     "mysteryBadge": "Geheimes Spiel",

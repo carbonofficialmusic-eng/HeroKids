@@ -2447,6 +2447,26 @@
         "subtitle": "Empile tous les anneaux sur la tige cible : petit sur grand uniquement !",
         "tapHint": "Touche une tige pour soulever l'anneau du haut, puis la tige cible.",
         "title": "Tour d'Anneaux"
+      },
+      "heldenSudoku": {
+        "badge": "Logique",
+        "conflictHint": "Ce symbole est déjà dans cette ligne, colonne ou ce bloc !",
+        "doneSubtitle": "Chaque ligne, colonne et bloc était parfait !",
+        "doneTitle": "Pro du Sudoku !",
+        "erase": "Effacer la case",
+        "prompt": "Chaque symbole une fois par ligne, colonne et bloc !",
+        "subtitle": "Place chaque symbole une seule fois par ligne, colonne et bloc.",
+        "title": "Sudoku des Héros"
+      },
+      "zahlenBruecke": {
+        "badge": "Finale Maths",
+        "clear": "Reposer les pierres",
+        "currentSum": "Total actuel",
+        "doneSubtitle": "Tu as construit chaque pont jusqu’au trésor !",
+        "doneTitle": "Maître du Pont !",
+        "prompt": "Construis le pont exactement jusqu’à {{target}} !",
+        "subtitle": "Combine les pierres pour construire le pont jusqu’au nombre cible.",
+        "title": "Pont des Nombres"
       }
     },
     "mysteryBadge": "Jeu mystère",

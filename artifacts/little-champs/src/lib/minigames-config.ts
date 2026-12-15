@@ -8,7 +8,9 @@ export type MinigameId =
   | "helden-memory"
   | "finde-den-fehler"
   | "weg-zum-schatz"
-  | "ring-turm";
+  | "ring-turm"
+  | "helden-sudoku"
+  | "zahlen-bruecke";
 
 export type MinigameDifficulty = "easy" | "medium" | "hard";
 
@@ -37,11 +39,16 @@ export interface MinigameDefinition {
 }
 
 /**
- * Unlock schedule agreed in the product plan:
- * Game 1 at 1 star, then every 3 stars (1, 4, 7, 10, 13, 16, 19, 22, 25, 28).
+ * Unlock schedule agreed in the product plan for 12 games spanning all 48 Legacy stars:
+ * 1, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48.
  */
+export const MINIGAME_UNLOCK_THRESHOLDS = [1, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48] as const;
+
 export function getMinigameUnlockThreshold(zeroBasedIndex: number): number {
-  return 1 + zeroBasedIndex * 3;
+  if (zeroBasedIndex >= 0 && zeroBasedIndex < MINIGAME_UNLOCK_THRESHOLDS.length) {
+    return MINIGAME_UNLOCK_THRESHOLDS[zeroBasedIndex];
+  }
+  return 48;
 }
 
 export const MINIGAMES_CATALOG: MinigameDefinition[] = [
@@ -165,7 +172,7 @@ export const MINIGAMES_CATALOG: MinigameDefinition[] = [
   {
     id: "ring-turm",
     order: 9,
-    unlockStars: getMinigameUnlockThreshold(9), // 28 stars
+    unlockStars: getMinigameUnlockThreshold(9), // 38 stars
     titleKey: "minigames.games.ringTurm.title",
     subtitleKey: "minigames.games.ringTurm.subtitle",
     badgeKey: "minigames.games.ringTurm.badge",
@@ -175,6 +182,32 @@ export const MINIGAMES_CATALOG: MinigameDefinition[] = [
     gradient: "from-amber-500 to-yellow-500",
     accentColor: "amber",
   },
+  {
+    id: "helden-sudoku",
+    order: 10,
+    unlockStars: getMinigameUnlockThreshold(10), // 43 stars
+    titleKey: "minigames.games.heldenSudoku.title",
+    subtitleKey: "minigames.games.heldenSudoku.subtitle",
+    badgeKey: "minigames.games.heldenSudoku.badge",
+    defaultTitle: "Helden-Sudoku",
+    defaultSubtitle: "Setze jedes Symbol genau einmal in jede Reihe, Spalte und Box.",
+    defaultBadge: "Logik-Rätsel",
+    gradient: "from-indigo-500 to-violet-600",
+    accentColor: "indigo",
+  },
+  {
+    id: "zahlen-bruecke",
+    order: 11,
+    unlockStars: getMinigameUnlockThreshold(11), // 48 stars (Finale)
+    titleKey: "minigames.games.zahlenBruecke.title",
+    subtitleKey: "minigames.games.zahlenBruecke.subtitle",
+    badgeKey: "minigames.games.zahlenBruecke.badge",
+    defaultTitle: "Zahlen-Brücke",
+    defaultSubtitle: "Kombiniere Zahlensteine und baue die Brücke exakt bis zur Zielzahl.",
+    defaultBadge: "Rechen-Finale",
+    gradient: "from-emerald-500 to-cyan-500",
+    accentColor: "emerald",
+  },
 ];
 
 export function isMinigameUnlocked(starsFound: number, unlockStars: number): boolean {
@@ -182,15 +215,17 @@ export function isMinigameUnlocked(starsFound: number, unlockStars: number): boo
 }
 
 /**
- * Progressive mystery-card reveal tiers:
+ * Progressive mystery-card reveal tiers (4 balanced tiers of 3 games):
  * - Games 1-3 (order 0..2): always revealed (0 stars).
- * - Games 4-6 (order 3..5): hidden as "?" cards until Games 1-3 are unlocked (7 stars).
- * - Games 7-10 (order 6..9): hidden as "?" cards until Games 4-6 are unlocked (16 stars).
+ * - Games 4-6 (order 3..5): revealed once Games 1-3 are unlocked (8 stars).
+ * - Games 7-9 (order 6..8): revealed once Games 4-6 are unlocked (20 stars).
+ * - Games 10-12 (order 9..11): revealed once Games 7-9 are unlocked (33 stars).
  */
 export function getMinigameRevealStars(order: number): number {
   if (order < 3) return 0;
-  if (order < 6) return getMinigameUnlockThreshold(2); // 7 stars (Game 3 unlocked)
-  return getMinigameUnlockThreshold(5); // 16 stars (Game 6 unlocked)
+  if (order < 6) return getMinigameUnlockThreshold(2); // 8 stars
+  if (order < 9) return getMinigameUnlockThreshold(5); // 20 stars
+  return getMinigameUnlockThreshold(8); // 33 stars
 }
 
 export function isMinigameRevealed(order: number, starsFound: number): boolean {

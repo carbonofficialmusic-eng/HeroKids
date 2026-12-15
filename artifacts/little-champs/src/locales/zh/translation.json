@@ -2447,6 +2447,26 @@
         "subtitle": "把所有彩色圆环移到最右边的柱子上，只能小环压大环！",
         "tapHint": "先点一根柱子拿起最上面的环，再点目标柱子放下。",
         "title": "套环高塔"
+      },
+      "heldenSudoku": {
+        "badge": "逻辑推理",
+        "conflictHint": "这个符号在这行、这列或这宫里已经有了！",
+        "doneSubtitle": "每一行、每一列和每一宫都完美无缺！",
+        "doneTitle": "数独高手！",
+        "erase": "清除格子",
+        "prompt": "每行、每列、每宫每个符号只能出现一次！",
+        "subtitle": "让每个符号在每行、每列和每宫中各出现一次。",
+        "title": "英雄数独"
+      },
+      "zahlenBruecke": {
+        "badge": "算术终极挑战",
+        "clear": "放回石块",
+        "currentSum": "当前数值",
+        "doneSubtitle": "你把每一座数字之桥都精准连到了宝箱！",
+        "doneTitle": "搭桥大师！",
+        "prompt": "把桥精准搭到 {{target}}！",
+        "subtitle": "组合数字石块，把桥精准搭到目标数字。",
+        "title": "数字之桥"
       }
     },
     "mysteryBadge": "神秘游戏",

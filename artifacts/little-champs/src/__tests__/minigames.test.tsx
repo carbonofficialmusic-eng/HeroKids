@@ -28,6 +28,17 @@ import {
   createInitialPegs,
   isTowerSolved,
 } from "../components/minigames/GameRingTurm";
+import {
+  GameHeldenSudoku,
+  buildSudokuPuzzle,
+  isSudokuComplete,
+  isSudokuMoveValid,
+} from "../components/minigames/GameHeldenSudoku";
+import {
+  GameZahlenBruecke,
+  evaluateBridgeStones,
+  generateBridgeRounds,
+} from "../components/minigames/GameZahlenBruecke";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
@@ -45,47 +56,48 @@ afterEach(() => {
   localStorage.clear();
 });
 
-describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () => {
-  it("contains all 10 games with unlock thresholds 1, 4, 7, ..., 28", () => {
-    expect(MINIGAMES_CATALOG).toHaveLength(10);
+describe("minigames full 12-game catalog (1..48 stars) & adaptive 3-slot dashboard box", () => {
+  it("contains all 12 games spanning 1 to 48 stars", () => {
+    expect(MINIGAMES_CATALOG).toHaveLength(12);
     expect(MINIGAMES_CATALOG.map((g) => g.unlockStars)).toEqual([
-      1, 4, 7, 10, 13, 16, 19, 22, 25, 28,
+      1, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48,
     ]);
-    expect(Array.from({ length: 10 }, (_, i) => getMinigameUnlockThreshold(i))).toEqual([
-      1, 4, 7, 10, 13, 16, 19, 22, 25, 28,
+    expect(Array.from({ length: 12 }, (_, i) => getMinigameUnlockThreshold(i))).toEqual([
+      1, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48,
     ]);
     expect(isMinigameUnlocked(0, 1)).toBe(false);
     expect(isMinigameUnlocked(1, 1)).toBe(true);
-    expect(getUnlockedMinigames(MINIGAMES_CATALOG, 13).map((g) => g.id)).toEqual([
+    expect(getUnlockedMinigames(MINIGAMES_CATALOG, 16).map((g) => g.id)).toEqual([
       "was-fehlt",
       "reihe-weiter",
       "genau-genug",
       "sortier-express",
       "leuchtfolge",
     ]);
-    expect(getNextLockedMinigame(MINIGAMES_CATALOG, 13)).toEqual({
+    expect(getNextLockedMinigame(MINIGAMES_CATALOG, 16)).toEqual({
       game: MINIGAMES_CATALOG[5],
-      starsRemaining: 3,
+      starsRemaining: 4,
     });
   });
 
-  it("reveals games progressively in 3 tiers: 1-3 always, 4-6 at 7 stars, 7-10 at 16 stars", () => {
-    // Games 1-3 (order 0..2) always revealed
+  it("reveals games progressively in 4 tiers of 3: 0, 8, 20, and 33 stars", () => {
     expect([0, 1, 2].map((o) => getMinigameRevealStars(o))).toEqual([0, 0, 0]);
     expect([0, 1, 2].every((o) => isMinigameRevealed(o, 0))).toBe(true);
 
-    // Games 4-6 (order 3..5) hidden until 7 stars (Games 1-3 unlocked)
-    expect([3, 4, 5].map((o) => getMinigameRevealStars(o))).toEqual([7, 7, 7]);
-    expect([3, 4, 5].every((o) => !isMinigameRevealed(o, 6))).toBe(true);
-    expect([3, 4, 5].every((o) => isMinigameRevealed(o, 7))).toBe(true);
+    expect([3, 4, 5].map((o) => getMinigameRevealStars(o))).toEqual([8, 8, 8]);
+    expect([3, 4, 5].every((o) => !isMinigameRevealed(o, 7))).toBe(true);
+    expect([3, 4, 5].every((o) => isMinigameRevealed(o, 8))).toBe(true);
 
-    // Games 7-10 (order 6..9) hidden until 16 stars (Games 4-6 unlocked)
-    expect([6, 7, 8, 9].map((o) => getMinigameRevealStars(o))).toEqual([16, 16, 16, 16]);
-    expect([6, 7, 8, 9].every((o) => !isMinigameRevealed(o, 15))).toBe(true);
-    expect([6, 7, 8, 9].every((o) => isMinigameRevealed(o, 16))).toBe(true);
+    expect([6, 7, 8].map((o) => getMinigameRevealStars(o))).toEqual([20, 20, 20]);
+    expect([6, 7, 8].every((o) => !isMinigameRevealed(o, 19))).toBe(true);
+    expect([6, 7, 8].every((o) => isMinigameRevealed(o, 20))).toBe(true);
+
+    expect([9, 10, 11].map((o) => getMinigameRevealStars(o))).toEqual([33, 33, 33]);
+    expect([9, 10, 11].every((o) => !isMinigameRevealed(o, 32))).toBe(true);
+    expect([9, 10, 11].every((o) => isMinigameRevealed(o, 33))).toBe(true);
   });
 
-  it("keeps the Kinderboard box at 3 slots and shifts forward as 10 games unlock", () => {
+  it("keeps the dashboard box at 3 slots and shifts forward as 12 games unlock", () => {
     // 0 stars -> games 1, 2, 3
     expect(getDashboardMinigamePreviewSlots(MINIGAMES_CATALOG, 0).map((g) => g.id)).toEqual([
       "was-fehlt",
@@ -93,42 +105,42 @@ describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () =>
       "genau-genug",
     ]);
 
-    // 10 stars (4 unlocked) -> last 2 unlocked (genau-genug, sortier-express) + next locked (leuchtfolge)
-    expect(getDashboardMinigamePreviewSlots(MINIGAMES_CATALOG, 10).map((g) => g.id)).toEqual([
+    // 12 stars (4 unlocked) -> last 2 unlocked (genau-genug, sortier-express) + next locked (leuchtfolge)
+    expect(getDashboardMinigamePreviewSlots(MINIGAMES_CATALOG, 12).map((g) => g.id)).toEqual([
       "genau-genug",
       "sortier-express",
       "leuchtfolge",
     ]);
 
-    // 28 stars (all 10 unlocked) -> 3 most recently played games
+    // 48 stars (all 12 unlocked) -> 3 most recently played games
     expect(
-      getDashboardMinigamePreviewSlots(MINIGAMES_CATALOG, 28, [
-        "weg-zum-schatz",
-        "spiegelbild",
+      getDashboardMinigamePreviewSlots(MINIGAMES_CATALOG, 48, [
+        "zahlen-bruecke",
+        "helden-sudoku",
         "ring-turm",
         "was-fehlt",
       ]).map((g) => g.id),
-    ).toEqual(["weg-zum-schatz", "spiegelbild", "ring-turm"]);
+    ).toEqual(["zahlen-bruecke", "helden-sudoku", "ring-turm"]);
   });
 
-  it("renders the Kinderboard header pill and 3-slot box with 10-game progress", () => {
+  it("renders the header pill and 3-slot box with 12-game progress", () => {
     render(
       <>
-        <MinigamesHeaderPill memberId="kid-1" starsFound={10} />
-        <MinigamesDashboardBox memberId="kid-1" starsFound={10} />
+        <MinigamesHeaderPill memberId="kid-1" starsFound={12} />
+        <MinigamesDashboardBox memberId="kid-1" starsFound={12} />
       </>,
     );
 
-    expect(screen.getByTestId("link-minigames-header-pill").textContent).toContain("4/10");
+    expect(screen.getByTestId("link-minigames-header-pill").textContent).toContain("4/12");
     expect(screen.getByTestId("link-minigames-header-pill").textContent).not.toContain("Spiele");
     expect(screen.getByTestId("badge-minigames-new")).toBeTruthy();
-    expect(screen.getByTestId("card-minigames-dashboard-box").textContent).toContain("4 von 10 Spielen frei");
+    expect(screen.getByTestId("card-minigames-dashboard-box").textContent).toContain("4 von 12 Spielen frei");
     expect(screen.getByTestId("minigame-preview-slot-genau-genug")).toBeTruthy();
     expect(screen.getByTestId("minigame-preview-slot-sortier-express")).toBeTruthy();
     expect(screen.getByTestId("minigame-preview-slot-leuchtfolge")).toBeTruthy();
   });
 
-  it("renders GameGenauGenug and all 7 Phase 2 & 3 games with 3 difficulty levels", () => {
+  it("renders GameGenauGenug and all Phase 2, 3 & Finale games with 3 difficulty levels", () => {
     const games = [
       GameGenauGenug,
       GameSortierExpress,
@@ -138,6 +150,8 @@ describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () =>
       GameFindeDenFehler,
       GameWegZumSchatz,
       GameRingTurm,
+      GameHeldenSudoku,
+      GameZahlenBruecke,
     ];
 
     for (const GameComp of games) {
@@ -149,6 +163,42 @@ describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () =>
       fireEvent.click(screen.getByTestId("button-minigame-back"));
       expect(onBack).toHaveBeenCalledTimes(1);
       cleanup();
+    }
+  });
+
+  it("generates valid Hero Sudoku puzzles across 4x4 and 6x6 and validates bridge math", () => {
+    for (const lvl of ["easy", "medium", "hard"] as const) {
+      const puzzle = buildSudokuPuzzle(lvl);
+      expect(puzzle.size).toBe(lvl === "hard" ? 6 : 4);
+      expect(isSudokuComplete(puzzle.solution, puzzle.boxRows, puzzle.boxCols)).toBe(true);
+      expect(isSudokuComplete(puzzle.initial, puzzle.boxRows, puzzle.boxCols)).toBe(false);
+      // Every non-empty clue in initial is valid
+      for (let r = 0; r < puzzle.size; r++) {
+        for (let c = 0; c < puzzle.size; c++) {
+          const v = puzzle.initial[r][c];
+          if (v !== null) {
+            expect(isSudokuMoveValid(puzzle.initial, r, c, v, puzzle.boxRows, puzzle.boxCols)).toBe(true);
+          }
+        }
+      }
+    }
+
+    // Zahlen-Brücke evaluation & round generation
+    expect(
+      evaluateBridgeStones([
+        { id: "a", op: "+", value: 5 },
+        { id: "b", op: "*", value: 3 },
+        { id: "c", op: "-", value: 2 },
+      ]),
+    ).toBe(13);
+
+    for (const lvl of ["easy", "medium", "hard"] as const) {
+      const rounds = generateBridgeRounds(lvl, 5);
+      expect(rounds).toHaveLength(5);
+      for (const r of rounds) {
+        expect(r.target).toBeGreaterThan(0);
+        expect(r.stones.length).toBeGreaterThanOrEqual(5);
+      }
     }
   });
 

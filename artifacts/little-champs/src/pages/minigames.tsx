@@ -46,6 +46,8 @@ import { GameHeldenMemory } from "@/components/minigames/GameHeldenMemory";
 import { GameFindeDenFehler } from "@/components/minigames/GameFindeDenFehler";
 import { GameWegZumSchatz } from "@/components/minigames/GameWegZumSchatz";
 import { GameRingTurm } from "@/components/minigames/GameRingTurm";
+import { GameHeldenSudoku } from "@/components/minigames/GameHeldenSudoku";
+import { GameZahlenBruecke } from "@/components/minigames/GameZahlenBruecke";
 
 const GAME_COMPONENTS: Record<
   MinigameId,
@@ -61,6 +63,8 @@ const GAME_COMPONENTS: Record<
   "finde-den-fehler": GameFindeDenFehler,
   "weg-zum-schatz": GameWegZumSchatz,
   "ring-turm": GameRingTurm,
+  "helden-sudoku": GameHeldenSudoku,
+  "zahlen-bruecke": GameZahlenBruecke,
 };
 
 export default function MinigamesPage() {

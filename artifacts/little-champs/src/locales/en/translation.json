@@ -2503,6 +2503,26 @@
         "subtitle": "Stack all colorful rings onto the goal peg – only small on big!",
         "tapHint": "Tap a peg to lift its top ring, then tap the target peg.",
         "title": "Ring Tower"
+      },
+      "heldenSudoku": {
+        "badge": "Logic Puzzle",
+        "conflictHint": "That symbol is already in this row, column, or box!",
+        "doneSubtitle": "Every row, column, and box fit together perfectly!",
+        "doneTitle": "Sudoku Pro!",
+        "erase": "Clear cell",
+        "prompt": "Each symbol once per row, column & box!",
+        "subtitle": "Place each symbol once in every row, column, and box.",
+        "title": "Hero Sudoku"
+      },
+      "zahlenBruecke": {
+        "badge": "Math Finale",
+        "clear": "Reset stones",
+        "currentSum": "Current total",
+        "doneSubtitle": "You built every number bridge straight to the treasure!",
+        "doneTitle": "Bridge Master!",
+        "prompt": "Build the bridge right up to {{target}}!",
+        "subtitle": "Combine number stones to build the bridge right up to the target.",
+        "title": "Number Bridge"
       }
     },
     "mysteryBadge": "Mystery Game",

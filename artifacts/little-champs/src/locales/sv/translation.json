@@ -2477,6 +2477,26 @@
         "subtitle": "Stapla alla ringar på målpinnen – bara mindre på större!",
         "tapHint": "Tryck på en pinne för att lyfta översta ringen, sedan på målpinnen.",
         "title": "Ringtorn"
+      },
+      "heldenSudoku": {
+        "badge": "Logikpussel",
+        "conflictHint": "Symbolen finns redan i denna rad, kolumn eller ruta!",
+        "doneSubtitle": "Varje rad, kolumn och ruta stämde perfekt!",
+        "doneTitle": "Sudoku-proffs!",
+        "erase": "Rensa ruta",
+        "prompt": "Varje symbol en gång per rad, kolumn och ruta!",
+        "subtitle": "Placera varje symbol en gång i varje rad, kolumn och ruta.",
+        "title": "Hjälte-Sudoku"
+      },
+      "zahlenBruecke": {
+        "badge": "Räknefinal",
+        "clear": "Lägg tillbaka stenar",
+        "currentSum": "Nuvarande summa",
+        "doneSubtitle": "Du byggde varje talbro hela vägen till skatten!",
+        "doneTitle": "Bromästare!",
+        "prompt": "Bygg bron exakt till {{target}}!",
+        "subtitle": "Kombinera talstenar och bygg bron exakt till måltalet.",
+        "title": "Talbron"
       }
     },
     "mysteryBadge": "Hemligt spel",

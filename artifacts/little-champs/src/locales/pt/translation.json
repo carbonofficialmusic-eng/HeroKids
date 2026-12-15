@@ -2492,6 +2492,26 @@
         "subtitle": "Empilhe todas as argolas no pino certo – só menor sobre maior!",
         "tapHint": "Toque em um pino para levantar a argola de cima e depois no destino.",
         "title": "Torre de Argolas"
+      },
+      "heldenSudoku": {
+        "badge": "Lógica",
+        "conflictHint": "Esse símbolo já está nesta linha, coluna ou bloco!",
+        "doneSubtitle": "Cada linha, coluna e bloco encaixou perfeitamente!",
+        "doneTitle": "Mestre do Sudoku!",
+        "erase": "Limpar casa",
+        "prompt": "Cada símbolo uma vez por linha, coluna e bloco!",
+        "subtitle": "Coloque cada símbolo uma vez em cada linha, coluna e bloco.",
+        "title": "Sudoku dos Heróis"
+      },
+      "zahlenBruecke": {
+        "badge": "Final de Contas",
+        "clear": "Devolver pedras",
+        "currentSum": "Total atual",
+        "doneSubtitle": "Você construiu cada ponte direto até o tesouro!",
+        "doneTitle": "Mestre das Pontes!",
+        "prompt": "Construa a ponte exatamente até {{target}}!",
+        "subtitle": "Combine pedras numéricas para construir a ponte até o alvo.",
+        "title": "Ponte dos Números"
       }
     },
     "mysteryBadge": "Jogo secreto",

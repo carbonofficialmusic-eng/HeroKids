@@ -2490,6 +2490,26 @@
         "subtitle": "알록달록 링을 오른쪽 기둥에 모두 옮겨요 – 작은 링만 큰 링 위로!",
         "tapHint": "기둥을 눌러 맨 위 링을 들고, 옮길 기둥을 누르세요.",
         "title": "링 타워"
+      },
+      "heldenSudoku": {
+        "badge": "논리 퍼즐",
+        "conflictHint": "그 기호는 이미 이 줄이나 상자에 있어요!",
+        "doneSubtitle": "모든 줄과 상자가 완벽하게 맞았어요!",
+        "doneTitle": "스도쿠 박사!",
+        "erase": "칸 지우기",
+        "prompt": "가로·세로·상자마다 기호를 한 번씩만!",
+        "subtitle": "가로, 세로, 상자마다 각 기호를 한 번씩만 놓아요.",
+        "title": "히어로 스도쿠"
+      },
+      "zahlenBruecke": {
+        "badge": "연산 피날레",
+        "clear": "돌 되돌리기",
+        "currentSum": "현재 합계",
+        "doneSubtitle": "모든 숫자 다리를 보물까지 정확히 이어 냈어요!",
+        "doneTitle": "다리 장인!",
+        "prompt": "딱 {{target}}이 되도록 다리를 놓아요!",
+        "subtitle": "숫자 돌을 조합해 목표 숫자까지 딱 맞게 다리를 놓아요.",
+        "title": "숫자 다리"
       }
     },
     "mysteryBadge": "비밀 게임",
