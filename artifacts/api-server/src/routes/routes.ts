@@ -24,8 +24,8 @@ import { taskCompletions as tvOverviewCompletions, familyMembers as tvOverviewMe
 import { resolveTvManagementParent } from "../tvParentManagement";
 import { sendPushToMembers, queueChatPush, cancelQueuedChatPush, isChildPushQuietHours } from "../apns";
 import { db } from "../db";
-import { setupAuth, isAuthenticated, isDev, setDevTokenActingAs, resolveWsUserId, deleteDevTokensForUser } from "../replitAuth";
-import { generateTokenPair, refreshAccessToken, revokeRefreshToken, registerPushToken, unregisterPushToken } from "../mobileAuth";
+import { setupAuth, isAuthenticated, isDev, setDevTokenActingAs, resolveWsUserId, deleteDevTokensForUser, getDevTokenEntry } from "../replitAuth";
+import { generateTokenPair, refreshAccessToken, revokeRefreshToken, registerPushToken, unregisterPushToken, verifyAccessToken } from "../mobileAuth";
 import { ObjectStorageService, ObjectNotFoundError } from "../objectStorage";
 import { shouldKeepCustomPhotoWhenSelectingSkin } from "../shared/avatar-preferences";
 import { getDueDateWindow } from "../shared/due-date-policy";
@@ -9152,8 +9152,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!minigamesEnabled) {
         const allowlist = parseTestFamilyList(minigamesTestFamiliesRaw);
         if (allowlist.length > 0) {
+          let familyName: string | undefined;
           const current = await getCurrentMemberFromRequest(req).catch(() => null);
-          const familyName = current?.member?.familyName?.trim().toLowerCase();
+          familyName = current?.member?.familyName?.trim().toLowerCase();
+
+          // Replit preview iframe uses X-Dev-Token because cookies are blocked
+          if (!familyName && isDev) {
+            const devTokenHeader = req.headers["x-dev-token"] as string | undefined;
+            if (devTokenHeader) {
+              const entry = getDevTokenEntry(devTokenHeader);
+              const sub = entry?.user?.claims?.sub;
+              if (sub) {
+                const devMember = await storage.getFamilyMemberByUserId(sub).catch(() => null);
+                familyName = devMember?.familyName?.trim().toLowerCase();
+              }
+            }
+          }
+
+          // Native mobile JWT sessions send Authorization: Bearer <token>
+          if (!familyName && typeof req.headers.authorization === "string" && req.headers.authorization.startsWith("Bearer ")) {
+            const payload = verifyAccessToken(req.headers.authorization.substring(7));
+            if (payload?.memberId) {
+              const mobileMember = await storage.getFamilyMember(payload.memberId).catch(() => null);
+              familyName = mobileMember?.familyName?.trim().toLowerCase();
+            }
+          }
+
           if (familyName && allowlist.includes(familyName)) {
             minigamesEnabled = true;
           }
