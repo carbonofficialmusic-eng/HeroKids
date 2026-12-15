@@ -428,7 +428,7 @@ export function GameSortierExpress({
       </div>
 
       {/* Active Card Stage */}
-      <div className="flex-1 flex items-center justify-center my-2 min-h-[144px] rounded-3xl bg-white/85 dark:bg-[#122234]/95 border-2 border-violet-300/80 dark:border-violet-400/35 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.55)]">
+      <div className="h-48 sm:h-52 flex items-center justify-center my-2 rounded-3xl bg-white/85 dark:bg-[#122234]/95 border-2 border-violet-300/80 dark:border-violet-400/35 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.55)]">
         <AnimatePresence mode="wait">
           {!roundSolved && currentItem && (
             <motion.div

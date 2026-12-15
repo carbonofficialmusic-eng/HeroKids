@@ -139,7 +139,7 @@ export function GameRingTurm({
       </div>
 
       {/* 3 Interactive Pegs */}
-      <div className="flex-1 flex flex-col justify-center py-4">
+      <div className="flex flex-col justify-center py-4">
         <div className="grid grid-cols-3 gap-2.5 items-end">
           {pegs.map((stack, pegIdx) => {
             const isSelected = selectedPeg === pegIdx;

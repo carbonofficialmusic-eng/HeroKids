@@ -222,7 +222,7 @@ export function GameGenauGenug({ heroAvatarUrl, onBack }: GameGenauGenugProps) {
       </div>
 
       {/* Cards Grid */}
-      <div className="mt-auto">
+      <div className="mt-2">
         <div className={`grid gap-3 ${puzzle.cards.length <= 4 ? "grid-cols-2" : "grid-cols-3"}`}>
           {puzzle.cards.map((value, idx) => {
             const isPicked = selected.includes(idx);

@@ -311,7 +311,7 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
       </div>
 
       {/* Choice Cards */}
-      <div className="mt-auto">
+      <div className="mt-2">
         <p className="text-xs font-bold text-[#526A82] dark:text-[#A7B8CB] mb-2 text-center">
           {phase === "memorize" || phase === "flip"
             ? t("minigames.getReady", "Gleich geht’s los…")

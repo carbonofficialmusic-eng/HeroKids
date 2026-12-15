@@ -267,7 +267,7 @@ export function GameMachDieReiheWeiter({ heroAvatarUrl, onBack }: GameMachDieRei
       </div>
 
       {/* Answer Cards */}
-      <div className="mt-auto">
+      <div className="mt-2">
         <p className="text-xs font-bold text-[#526A82] dark:text-[#A7B8CB] mb-2.5 text-center">
           {t("minigames.games.reiheWeiter.pickHint", "Tippe auf das passende Teil:")}
         </p>
