@@ -2445,6 +2445,9 @@
         "subtitle": "用箭头规划路线，带领英雄找到宝藏。",
         "title": "寻宝路线"
       }
-    }
+    },
+    "mysteryBadge": "神秘游戏",
+    "mysterySubtitle": "找到 {{stars}} ⭐ 后就会揭晓。",
+    "revealAtStars": "{{stars}} ⭐ 揭晓"
   }
 }

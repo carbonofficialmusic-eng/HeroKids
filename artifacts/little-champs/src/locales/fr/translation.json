@@ -2445,6 +2445,9 @@
         "title": "Balance des Héros",
         "unitWeight": "Pierre 1"
       }
-    }
+    },
+    "mysteryBadge": "Jeu mystère",
+    "mysterySubtitle": "Dévoilé dès que tu trouves {{stars}} ⭐.",
+    "revealAtStars": "Révélé à {{stars}} ⭐"
   }
 }

@@ -2490,6 +2490,9 @@
         "title": "Balança dos Heróis",
         "unitWeight": "Pedra 1"
       }
-    }
+    },
+    "mysteryBadge": "Jogo secreto",
+    "mysterySubtitle": "Revelado assim que você encontrar {{stars}} ⭐.",
+    "revealAtStars": "Revela com {{stars}} ⭐"
   }
 }

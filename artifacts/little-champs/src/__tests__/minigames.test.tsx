@@ -5,9 +5,11 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import {
   MINIGAMES_CATALOG,
   getDashboardMinigamePreviewSlots,
+  getMinigameRevealStars,
   getMinigameUnlockThreshold,
   getNextLockedMinigame,
   getUnlockedMinigames,
+  isMinigameRevealed,
   isMinigameUnlocked,
 } from "../lib/minigames-config";
 import { MinigamesDashboardBox, MinigamesHeaderPill } from "../components/minigames/MinigamesDashboardBox";
@@ -58,6 +60,22 @@ describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () =>
       game: MINIGAMES_CATALOG[5],
       starsRemaining: 3,
     });
+  });
+
+  it("reveals games progressively in 3 tiers: 1-3 always, 4-6 at 7 stars, 7-10 at 16 stars", () => {
+    // Games 1-3 (order 0..2) always revealed
+    expect([0, 1, 2].map((o) => getMinigameRevealStars(o))).toEqual([0, 0, 0]);
+    expect([0, 1, 2].every((o) => isMinigameRevealed(o, 0))).toBe(true);
+
+    // Games 4-6 (order 3..5) hidden until 7 stars (Games 1-3 unlocked)
+    expect([3, 4, 5].map((o) => getMinigameRevealStars(o))).toEqual([7, 7, 7]);
+    expect([3, 4, 5].every((o) => !isMinigameRevealed(o, 6))).toBe(true);
+    expect([3, 4, 5].every((o) => isMinigameRevealed(o, 7))).toBe(true);
+
+    // Games 7-10 (order 6..9) hidden until 16 stars (Games 4-6 unlocked)
+    expect([6, 7, 8, 9].map((o) => getMinigameRevealStars(o))).toEqual([16, 16, 16, 16]);
+    expect([6, 7, 8, 9].every((o) => !isMinigameRevealed(o, 15))).toBe(true);
+    expect([6, 7, 8, 9].every((o) => isMinigameRevealed(o, 16))).toBe(true);
   });
 
   it("keeps the Kinderboard box at 3 slots and shifts forward as 10 games unlock", () => {

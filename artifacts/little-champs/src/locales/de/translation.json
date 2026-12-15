@@ -2504,6 +2504,9 @@
         "title": "Helden-Waage",
         "unitWeight": "1er-Stein"
       }
-    }
+    },
+    "mysteryBadge": "Geheimes Spiel",
+    "mysterySubtitle": "Wird aufgedeckt, sobald du {{stars}} ⭐ gefunden hast.",
+    "revealAtStars": "Aufdecken ab {{stars}} ⭐"
   }
 }

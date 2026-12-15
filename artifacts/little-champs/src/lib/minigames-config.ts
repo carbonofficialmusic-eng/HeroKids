@@ -181,6 +181,22 @@ export function isMinigameUnlocked(starsFound: number, unlockStars: number): boo
   return Math.max(0, starsFound) >= unlockStars;
 }
 
+/**
+ * Progressive mystery-card reveal tiers:
+ * - Games 1-3 (order 0..2): always revealed (0 stars).
+ * - Games 4-6 (order 3..5): hidden as "?" cards until Games 1-3 are unlocked (7 stars).
+ * - Games 7-10 (order 6..9): hidden as "?" cards until Games 4-6 are unlocked (16 stars).
+ */
+export function getMinigameRevealStars(order: number): number {
+  if (order < 3) return 0;
+  if (order < 6) return getMinigameUnlockThreshold(2); // 7 stars (Game 3 unlocked)
+  return getMinigameUnlockThreshold(5); // 16 stars (Game 6 unlocked)
+}
+
+export function isMinigameRevealed(order: number, starsFound: number): boolean {
+  return Math.max(0, starsFound) >= getMinigameRevealStars(order);
+}
+
 export function getUnlockedMinigames<T extends { unlockStars: number }>(
   games: readonly T[],
   starsFound: number,

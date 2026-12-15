@@ -3,14 +3,16 @@ import { useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, CheckCircle2, Gamepad2, Lock, Star } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Gamepad2, HelpCircle, Lock, Star } from "lucide-react";
 import type { Family, FamilyMember } from "@shared/schema";
 import { useFokus } from "@/hooks/use-fokus";
 import { useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
 import { getAvatarUrl } from "@/lib/skins";
 import {
   MINIGAMES_CATALOG,
+  getMinigameRevealStars,
   getUnlockedMinigames,
+  isMinigameRevealed,
   isMinigameUnlocked,
   markMinigamesSeen,
   recordRecentlyPlayedMinigame,
@@ -150,8 +152,65 @@ export default function MinigamesPage() {
         <div className="space-y-4">
           {MINIGAMES_CATALOG.map((game, index) => {
             const Icon = MINIGAME_ICONS[game.id];
-            const isOpen = isMinigameUnlocked(starsFound, game.unlockStars);
+            const isRevealed = isMinigameRevealed(game.order, starsFound);
+            const revealStars = getMinigameRevealStars(game.order);
+            const isOpen = isRevealed && isMinigameUnlocked(starsFound, game.unlockStars);
             const progressPct = Math.min(100, Math.round((starsFound / game.unlockStars) * 100));
+
+            if (!isRevealed) {
+              const revealPct = Math.min(100, Math.round((starsFound / Math.max(1, revealStars)) * 100));
+              return (
+                <motion.div
+                  key={game.id}
+                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: Math.min(index, 6) * 0.04 }}
+                  data-testid={`minigame-card-mystery-${game.id}`}
+                  className="rounded-3xl border-2 border-dashed border-border/80 bg-muted/40 p-4 shadow-xs"
+                >
+                  <div className="flex items-start gap-3.5">
+                    <div className="h-14 w-14 rounded-2xl flex items-center justify-center shrink-0 bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-800 dark:to-slate-700 text-slate-600 dark:text-slate-300 shadow-inner">
+                      <HelpCircle className="h-7 w-7" />
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <span className="inline-block rounded-full bg-muted px-2.5 py-0.5 text-[10px] font-bold text-muted-foreground mb-1">
+                        {t("minigames.mysteryBadge", "Geheimes Spiel")}
+                      </span>
+                      <h2 className="text-lg font-bold text-muted-foreground leading-tight" style={{ fontFamily: "Fredoka, sans-serif" }}>
+                        ???
+                      </h2>
+                      <p className="text-xs text-muted-foreground/90 font-medium mt-1 leading-snug">
+                        {t("minigames.mysterySubtitle", {
+                          stars: revealStars,
+                          defaultValue: `Wird aufgedeckt, sobald du ${revealStars} ⭐ gefunden hast.`,
+                        })}
+                      </p>
+
+                      <div className="mt-3.5 w-full">
+                        <div className="flex items-center justify-between text-[11px] font-bold text-muted-foreground mb-1">
+                          <span>
+                            {t("minigames.revealAtStars", {
+                              stars: revealStars,
+                              defaultValue: `Aufdecken ab ${revealStars} ⭐`,
+                            })}
+                          </span>
+                          <span>
+                            {starsFound} / {revealStars}
+                          </span>
+                        </div>
+                        <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
+                          <div
+                            className="h-full rounded-full bg-slate-400/70 dark:bg-slate-500 transition-all"
+                            style={{ width: `${revealPct}%` }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            }
 
             return (
               <motion.div

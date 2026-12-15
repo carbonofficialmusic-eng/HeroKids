@@ -2501,6 +2501,9 @@
         "title": "Hero Scale",
         "unitWeight": "1-stone"
       }
-    }
+    },
+    "mysteryBadge": "Mystery Game",
+    "mysterySubtitle": "Revealed as soon as you find {{stars}} ⭐.",
+    "revealAtStars": "Reveals at {{stars}} ⭐"
   }
 }

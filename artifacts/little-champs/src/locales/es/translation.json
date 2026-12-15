@@ -2445,6 +2445,9 @@
         "title": "Balanza de Héroes",
         "unitWeight": "Piedra de 1"
       }
-    }
+    },
+    "mysteryBadge": "Juego secreto",
+    "mysterySubtitle": "Se descubre cuando encuentres {{stars}} ⭐.",
+    "revealAtStars": "Se revela con {{stars}} ⭐"
   }
 }

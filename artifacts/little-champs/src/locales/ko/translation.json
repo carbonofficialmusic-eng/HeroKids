@@ -2488,6 +2488,9 @@
         "subtitle": "화살표로 길을 계획해 영웅을 보물로 이끌어요.",
         "title": "보물 가는 길"
       }
-    }
+    },
+    "mysteryBadge": "비밀 게임",
+    "mysterySubtitle": "{{stars}} ⭐을 찾으면 공개돼요.",
+    "revealAtStars": "{{stars}} ⭐에 공개"
   }
 }

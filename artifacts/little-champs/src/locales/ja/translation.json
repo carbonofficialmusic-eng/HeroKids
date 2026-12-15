@@ -2445,6 +2445,9 @@
         "title": "ヒーローてんびん",
         "unitWeight": "1のいし"
       }
-    }
+    },
+    "mysteryBadge": "ひみつのゲーム",
+    "mysterySubtitle": "{{stars}} ⭐ を見つけると公開されるよ。",
+    "revealAtStars": "{{stars}} ⭐ で公開"
   }
 }

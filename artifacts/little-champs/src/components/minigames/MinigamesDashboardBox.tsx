@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
-import { ChevronRight, Gamepad2, Lock } from "lucide-react";
+import { ChevronRight, Gamepad2, HelpCircle, Lock } from "lucide-react";
 import {
   MINIGAMES_CATALOG,
   getDashboardMinigamePreviewSlots,
@@ -9,6 +9,7 @@ import {
   getRecentlyPlayedMinigames,
   getSeenUnlockedMinigameCount,
   getUnlockedMinigames,
+  isMinigameRevealed,
   isMinigameUnlocked,
 } from "@/lib/minigames-config";
 import { MINIGAME_ICONS } from "./minigame-icons";
@@ -131,7 +132,8 @@ export function MinigamesDashboardBox({ memberId, starsFound }: MinigamesWidgetP
           <div className="mt-3.5 grid grid-cols-3 gap-2">
             {previewSlots.map((game) => {
               const Icon = MINIGAME_ICONS[game.id];
-              const isOpen = isMinigameUnlocked(starsFound, game.unlockStars);
+              const isRevealed = isMinigameRevealed(game.order, starsFound);
+              const isOpen = isRevealed && isMinigameUnlocked(starsFound, game.unlockStars);
               return (
                 <div
                   key={game.id}
@@ -149,10 +151,16 @@ export function MinigamesDashboardBox({ memberId, starsFound }: MinigamesWidgetP
                         : "bg-muted text-muted-foreground"
                     }`}
                   >
-                    {isOpen ? <Icon className="h-4 w-4" /> : <Lock className="h-3.5 w-3.5" />}
+                    {isOpen ? (
+                      <Icon className="h-4 w-4" />
+                    ) : isRevealed ? (
+                      <Lock className="h-3.5 w-3.5" />
+                    ) : (
+                      <HelpCircle className="h-4 w-4" />
+                    )}
                   </div>
                   <p className="text-[11px] font-bold text-foreground leading-tight line-clamp-1">
-                    {t(game.titleKey, game.defaultTitle)}
+                    {isRevealed ? t(game.titleKey, game.defaultTitle) : "???"}
                   </p>
                   <p className="text-[10px] font-semibold text-muted-foreground mt-0.5">
                     {isOpen
