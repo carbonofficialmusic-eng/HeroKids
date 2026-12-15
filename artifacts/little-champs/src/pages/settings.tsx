@@ -1039,11 +1039,11 @@ export default function Settings() {
                 <SettingsGroup title={t('minigames.settingsTitle', 'Minispiele')} icon={Gamepad2} testId="group-minigames">
                   <SettingsRow
                     htmlFor="minigames-enabled"
-                    label={t('minigames.settingsLabel', 'Minispiele im Kinderboard anzeigen')}
+                    label={t('minigames.settingsLabel', 'Minispiele anzeigen')}
                     description={
                       familyData?.minigamesEnabled === false
-                        ? t('minigames.settingsHiddenDesc', 'Minispiele sind für Kinder aktuell ausgeblendet.')
-                        : t('minigames.settingsVisibleDesc', 'Kinder schalten mit gesammelten Sternen kleine Lern- und Denkspiele frei – ohne Aufgabenpunkte.')
+                        ? t('minigames.settingsHiddenDesc', 'Minispiele sind für die Familie aktuell ausgeblendet.')
+                        : t('minigames.settingsVisibleDesc', 'Familienmitglieder schalten mit gesammelten Sternen kleine Lern- und Denkspiele frei – ohne Aufgabenpunkte.')
                     }
                     control={
                       <Switch

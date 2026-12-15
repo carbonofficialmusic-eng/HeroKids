@@ -144,7 +144,7 @@ export default function MinigamesPage() {
             className={`inline-flex items-center gap-1.5 min-h-[42px] rounded-full px-3.5 py-2 text-xs font-bold cursor-pointer transition-colors ${MINIGAME_SURFACES.secondaryBtn}`}
           >
             <ArrowLeft className="h-4 w-4" />
-            {t("minigames.backToBoard", "Kinderboard")}
+            {t("minigames.backToBoard", "Zurück")}
           </motion.button>
 
           <div className="inline-flex items-center gap-1.5 min-h-[42px] rounded-full bg-gradient-to-r from-[#FFC947]/25 to-[#F59E0B]/20 border border-[#FFC947]/65 px-3.5 py-1.5 shadow-[0_2px_12px_-4px_rgba(255,201,71,0.45)]">
