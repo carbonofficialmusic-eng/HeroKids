@@ -2377,7 +2377,8 @@
         "hintHard": "Titta på både form och färg!",
         "pickHint": "Tryck på rätt bit:",
         "doneTitle": "Mönsterproffs!",
-        "doneSubtitle": "Du klarade alla 5 mönster."
+        "doneSubtitle": "Du klarade alla 5 mönster.",
+        "hintHardSize": "Titta på form, färg och storlek!"
       },
       "genauGenug": {
         "title": "Precis lagom",

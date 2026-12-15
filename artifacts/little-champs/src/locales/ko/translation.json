@@ -2390,7 +2390,8 @@
         "hintHard": "모양과 색깔을 함께 봐요!",
         "pickHint": "알맞은 조각을 눌러요:",
         "doneTitle": "패턴 박사!",
-        "doneSubtitle": "5가지 규칙을 모두 맞혔어요."
+        "doneSubtitle": "5가지 규칙을 모두 맞혔어요.",
+        "hintHardSize": "모양, 색, 크기를 모두 살펴보세요!"
       },
       "genauGenug": {
         "title": "딱 맞게 더해요",

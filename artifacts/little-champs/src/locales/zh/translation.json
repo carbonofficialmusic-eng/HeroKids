@@ -2347,7 +2347,8 @@
         "hintHard": "同时注意形状和颜色！",
         "pickHint": "点击正确的一项：",
         "doneTitle": "规律小达人！",
-        "doneSubtitle": "你完成了全部5道规律题。"
+        "doneSubtitle": "你完成了全部5道规律题。",
+        "hintHardSize": "注意形状、颜色和大小！"
       },
       "genauGenug": {
         "title": "不多不少",

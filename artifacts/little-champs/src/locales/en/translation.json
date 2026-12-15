@@ -2403,7 +2403,8 @@
         "hintHard": "Watch both shape and color!",
         "pickHint": "Tap the matching piece:",
         "doneTitle": "Pattern Pro!",
-        "doneSubtitle": "You completed all 5 patterns."
+        "doneSubtitle": "You completed all 5 patterns.",
+        "hintHardSize": "Watch shape, color, and size!"
       },
       "genauGenug": {
         "title": "Just Enough",

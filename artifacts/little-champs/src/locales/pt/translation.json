@@ -2392,7 +2392,8 @@
         "hintHard": "Observa forma e cor!",
         "pickHint": "Toca na peça certa:",
         "doneTitle": "Mestre dos padrões!",
-        "doneSubtitle": "Completaste as 5 sequências."
+        "doneSubtitle": "Completaste as 5 sequências.",
+        "hintHardSize": "Observe a forma, a cor e o tamanho!"
       },
       "genauGenug": {
         "title": "Na medida certa",

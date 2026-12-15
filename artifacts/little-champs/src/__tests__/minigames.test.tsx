@@ -15,6 +15,7 @@ import {
 import { MinigamesDashboardBox, MinigamesHeaderPill } from "../components/minigames/MinigamesDashboardBox";
 import { GameGenauGenug } from "../components/minigames/GameGenauGenug";
 import { generateWasFehltRounds } from "../components/minigames/GameWasFehlt";
+import { generatePatternRounds } from "../components/minigames/GameMachDieReiheWeiter";
 import { GameSortierExpress } from "../components/minigames/GameSortierExpress";
 import { GameLeuchtfolge } from "../components/minigames/GameLeuchtfolge";
 import { GameSpiegelbild } from "../components/minigames/GameSpiegelbild";
@@ -183,6 +184,24 @@ describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () =>
       // Hard: ONLY the missing hero + 3 completely unseen heroes (0 overlap with remaining!)
       expect(r.options.filter((o) => !shownIds.has(o.id))).toHaveLength(3);
       expect(r.options.filter((o) => remainingIds.has(o.id))).toHaveLength(0);
+    }
+  });
+
+  it("scales GameMachDieReiheWeiter: medium uses shape+color and hard adds size with 4 options", () => {
+    const medium = generatePatternRounds("medium", 5);
+    for (const r of medium) {
+      expect(r.seq).toHaveLength(5);
+      expect(r.options).toHaveLength(3);
+      expect(r.seq[0].shape).toBe(r.seq[2].shape);
+      expect(r.seq[0].color).toBe(r.seq[3].color);
+    }
+
+    const hard = generatePatternRounds("hard", 5);
+    for (const r of hard) {
+      expect(r.seq).toHaveLength(5);
+      expect(r.options).toHaveLength(4);
+      expect(r.answer.scale).toBeTruthy();
+      expect(new Set(r.options.map((o) => o.scale)).size).toBe(2);
     }
   });
 });

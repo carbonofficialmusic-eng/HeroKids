@@ -2406,7 +2406,8 @@
         "hintHard": "Achte auf Form und Farbe!",
         "pickHint": "Tippe auf das passende Teil:",
         "doneTitle": "Muster-Profi!",
-        "doneSubtitle": "Du hast alle 5 Muster richtig fortgesetzt."
+        "doneSubtitle": "Du hast alle 5 Muster richtig fortgesetzt.",
+        "hintHardSize": "Achte auf Form, Farbe und Größe!"
       },
       "genauGenug": {
         "title": "Genau genug",

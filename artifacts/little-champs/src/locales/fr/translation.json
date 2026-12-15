@@ -2347,7 +2347,8 @@
         "hintHard": "Observe la forme et la couleur !",
         "pickHint": "Touche la bonne pièce :",
         "doneTitle": "Pro des motifs !",
-        "doneSubtitle": "Tu as complété les 5 suites."
+        "doneSubtitle": "Tu as complété les 5 suites.",
+        "hintHardSize": "Regarde la forme, la couleur et la taille !"
       },
       "genauGenug": {
         "title": "Juste assez",

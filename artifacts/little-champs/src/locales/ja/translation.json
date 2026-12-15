@@ -2347,7 +2347,8 @@
         "hintHard": "形と色の両方をよく見よう！",
         "pickHint": "あてはまるものをタップ：",
         "doneTitle": "パターン名人！",
-        "doneSubtitle": "5つのパターンをクリア！"
+        "doneSubtitle": "5つのパターンをクリア！",
+        "hintHardSize": "形・色・大きさに注目しよう！"
       },
       "genauGenug": {
         "title": "ぴったりいくつ",

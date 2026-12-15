@@ -6,18 +6,21 @@ import type { MinigameDifficulty } from "@/lib/minigames-config";
 import { MiniGameShell } from "./MiniGameShell";
 
 type ShapeKind = "circle" | "star" | "leaf" | "diamond";
+type TokenScale = "sm" | "lg";
 
-interface Token {
+export interface PatternToken {
   shape: ShapeKind;
   color: string;
+  scale?: TokenScale;
 }
 
 const SHAPES: ShapeKind[] = ["leaf", "star", "circle", "diamond"];
 const COLORS = ["#22c55e", "#f59e0b", "#3b82f6", "#ec4899", "#06b6d4"];
 
-function TokenSvg({ token, size = 44 }: { token: Token; size?: number }) {
+function TokenSvg({ token, size = 44 }: { token: PatternToken; size?: number }) {
+  const effectiveSize = token.scale === "sm" ? Math.round(size * 0.62) : size;
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+    <svg width={effectiveSize} height={effectiveSize} viewBox="0 0 48 48" aria-hidden="true">
       {token.shape === "circle" && (
         <circle cx="24" cy="24" r="16" fill={token.color} stroke="#ffffff" strokeWidth="3" />
       )}
@@ -46,14 +49,14 @@ function TokenSvg({ token, size = 44 }: { token: Token; size?: number }) {
   );
 }
 
-interface PatternRound {
-  seq: Token[];
-  answer: Token;
-  options: Token[];
+export interface PatternRound {
+  seq: PatternToken[];
+  answer: PatternToken;
+  options: PatternToken[];
 }
 
-function sameToken(a: Token, b: Token): boolean {
-  return a.shape === b.shape && a.color === b.color;
+function sameToken(a: PatternToken, b: PatternToken): boolean {
+  return a.shape === b.shape && a.color === b.color && (a.scale ?? "lg") === (b.scale ?? "lg");
 }
 
 function shuffle<T>(arr: readonly T[]): T[] {
@@ -65,33 +68,31 @@ function shuffle<T>(arr: readonly T[]): T[] {
   return copy;
 }
 
-function generatePatternRounds(level: MinigameDifficulty, count: number): PatternRound[] {
-  return Array.from({ length: count }).map(() => {
+/**
+ * Progressive pattern difficulty:
+ * - Easy:   ABAB -> A (3 options)
+ * - Medium: Former Hard — Shape alternates (ABABA -> B) while Color cycles (0,1,2,0,1 -> 2) (3 options)
+ * - Hard:   3 simultaneous rules — Shape (3-cycle), Color (2-cycle), AND Size (small/large 3-cycle) with 4 close options
+ */
+export function generatePatternRounds(level: MinigameDifficulty, count: number): PatternRound[] {
+  return Array.from({ length: count }).map((_, roundNum) => {
     const shapes = shuffle(SHAPES);
     const colors = shuffle(COLORS);
 
-    let seq: Token[];
-    let answer: Token;
-    let distractors: Token[];
+    let seq: PatternToken[];
+    let answer: PatternToken;
+    let distractors: PatternToken[];
 
     if (level === "easy") {
       // ABAB -> A
-      const a: Token = { shape: shapes[0], color: colors[0] };
-      const b: Token = { shape: shapes[1], color: colors[1] };
-      const c: Token = { shape: shapes[2], color: colors[2] };
+      const a: PatternToken = { shape: shapes[0], color: colors[0] };
+      const b: PatternToken = { shape: shapes[1], color: colors[1] };
+      const c: PatternToken = { shape: shapes[2], color: colors[2] };
       seq = [a, b, a, b];
       answer = a;
       distractors = [b, c];
     } else if (level === "medium") {
-      // ABCAB -> C
-      const a: Token = { shape: shapes[0], color: colors[0] };
-      const b: Token = { shape: shapes[1], color: colors[1] };
-      const c: Token = { shape: shapes[2], color: colors[2] };
-      seq = [a, b, c, a, b];
-      answer = c;
-      distractors = [a, b];
-    } else {
-      // Shape alternates ABABA -> B, Color cycles 0,1,2,0,1 -> 2
+      // Former Level 3: Shape alternates ABABA -> B, Color cycles 0,1,2,0,1 -> 2
       seq = [0, 1, 2, 3, 4].map((i) => ({
         shape: shapes[i % 2],
         color: colors[i % 3],
@@ -100,6 +101,23 @@ function generatePatternRounds(level: MinigameDifficulty, count: number): Patter
       distractors = [
         { shape: shapes[0], color: colors[2] },
         { shape: shapes[1], color: colors[0] },
+      ];
+    } else {
+      // Hard: Shape (3-cycle) + Color (2-cycle) + Size (small/small/large or large/small/small 3-cycle)
+      const sizeCycle: TokenScale[] =
+        roundNum % 2 === 0 ? ["sm", "lg", "sm"] : ["sm", "sm", "lg"];
+      seq = [0, 1, 2, 3, 4].map((i) => ({
+        shape: shapes[i % 3],
+        color: colors[i % 2],
+        scale: sizeCycle[i % 3],
+      }));
+      const answerScale: TokenScale = sizeCycle[5 % 3];
+      const wrongScale: TokenScale = answerScale === "sm" ? "lg" : "sm";
+      answer = { shape: shapes[2], color: colors[1], scale: answerScale };
+      distractors = [
+        { shape: shapes[2], color: colors[1], scale: wrongScale }, // wrong size only
+        { shape: shapes[2], color: colors[0], scale: answerScale }, // wrong color only
+        { shape: shapes[0], color: colors[1], scale: answerScale }, // wrong shape only
       ];
     }
 
@@ -140,7 +158,7 @@ export function GameMachDieReiheWeiter({ heroAvatarUrl, onBack }: GameMachDieRei
     setDone(false);
   };
 
-  const handlePick = (opt: Token, idx: number) => {
+  const handlePick = (opt: PatternToken, idx: number) => {
     if (solved || done) return;
     if (sameToken(opt, current.answer)) {
       setSolved(true);
@@ -187,8 +205,8 @@ export function GameMachDieReiheWeiter({ heroAvatarUrl, onBack }: GameMachDieRei
             {level === "easy"
               ? t("minigames.games.reiheWeiter.hintEasy", "Immer abwechselnd!")
               : level === "medium"
-              ? t("minigames.games.reiheWeiter.hintMedium", "Drei Schritte wiederholen sich!")
-              : t("minigames.games.reiheWeiter.hintHard", "Achte auf Form und Farbe!")}
+              ? t("minigames.games.reiheWeiter.hintHard", "Achte auf Form und Farbe!")
+              : t("minigames.games.reiheWeiter.hintHardSize", "Achte auf Form, Farbe und Größe!")}
           </p>
         </div>
         {solved && <Sparkles className="h-5 w-5 text-amber-500 shrink-0" />}
@@ -253,7 +271,7 @@ export function GameMachDieReiheWeiter({ heroAvatarUrl, onBack }: GameMachDieRei
         <p className="text-xs font-bold text-muted-foreground mb-2.5 text-center">
           {t("minigames.games.reiheWeiter.pickHint", "Tippe auf das passende Teil:")}
         </p>
-        <div className="grid grid-cols-3 gap-3">
+        <div className={`grid gap-2.5 ${current.options.length === 4 ? "grid-cols-4" : "grid-cols-3"}`}>
           {current.options.map((opt, idx) => {
             const isWrong = wrongIdx === idx;
             const isRight = solved && sameToken(opt, current.answer);

@@ -2347,7 +2347,8 @@
         "hintHard": "¡Fíjate en forma y color!",
         "pickHint": "Toca la pieza correcta:",
         "doneTitle": "¡Experto en patrones!",
-        "doneSubtitle": "Completaste las 5 series."
+        "doneSubtitle": "Completaste las 5 series.",
+        "hintHardSize": "¡Fíjate en la forma, el color y el tamaño!"
       },
       "genauGenug": {
         "title": "Justo lo justo",
