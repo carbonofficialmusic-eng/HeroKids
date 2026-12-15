@@ -2510,6 +2510,13 @@
     },
     "mysteryBadge": "Geheimes Spiel",
     "mysterySubtitle": "Wird aufgedeckt, sobald du {{stars}} ⭐ gefunden hast.",
-    "revealAtStars": "Aufdecken ab {{stars}} ⭐"
+    "revealAtStars": "Aufdecken ab {{stars}} ⭐",
+    "hubHint": "Schalte mit deinen Sternen neue Spiele frei. Deine Sterne bleiben erhalten.",
+    "hubProgress": "{{unlocked}} von {{total}} Spielen freigeschaltet",
+    "hubTagline": "Spiele, rätsle und trainiere dein Köpfchen!",
+    "otherGames": "Andere Spiele",
+    "solvedCount": "{{solved}} von {{total}} geschafft",
+    "starsMissingHint": "Noch {{count}} ⭐ bis zur Freischaltung",
+    "unlockedStatus": "Freigeschaltet"
   }
 }

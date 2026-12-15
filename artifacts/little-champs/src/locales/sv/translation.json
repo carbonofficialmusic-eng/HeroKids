@@ -2481,6 +2481,13 @@
     },
     "mysteryBadge": "Hemligt spel",
     "mysterySubtitle": "Avslöjas så snart du hittat {{stars}} ⭐.",
-    "revealAtStars": "Avslöjas vid {{stars}} ⭐"
+    "revealAtStars": "Avslöjas vid {{stars}} ⭐",
+    "hubHint": "Lås upp nya spel med dina stjärnor. Dina stjärnor finns alltid kvar.",
+    "hubProgress": "{{unlocked}} av {{total}} spel upplåsta",
+    "hubTagline": "Spela, klura och träna hjärnan!",
+    "otherGames": "Andra spel",
+    "solvedCount": "{{solved}} av {{total}} klarade",
+    "starsMissingHint": "{{count}} ⭐ kvar till upplåsning",
+    "unlockedStatus": "Upplåst"
   }
 }

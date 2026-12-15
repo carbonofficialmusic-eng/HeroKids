@@ -205,10 +205,10 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
       onBack={onBack}
       onRestart={() => restart()}
     >
-      {/* Status Banner */}
-      <div className="rounded-2xl bg-card border border-border px-4 py-3 mb-4 shadow-xs">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-base font-bold text-foreground" style={{ fontFamily: "Fredoka, sans-serif" }}>
+      {/* Free-standing Task Prompt */}
+      <div className="text-center mb-3.5">
+        <div className="inline-flex items-center justify-center gap-2">
+          <p className="text-lg font-bold text-[#0E2238] dark:text-[#F4F7FC]" style={{ fontFamily: "Fredoka, sans-serif" }}>
             {phase === "memorize" || phase === "flip"
               ? t("minigames.games.wasFehlt.memorizePrompt", "Merk dir diese Helden!")
               : phase === "correct"
@@ -217,14 +217,14 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
               ? t("minigames.games.wasFehlt.guessPrompt", "Wer ist verschwunden?")
               : t("minigames.games.wasFehlt.guessShuffledPrompt", "Plätze getauscht – wer fehlt?")}
           </p>
-          {phase === "correct" && <Sparkles className="h-5 w-5 text-amber-500 shrink-0" />}
+          {phase === "correct" && <Sparkles className="h-5 w-5 text-[#FFC947] shrink-0" />}
         </div>
 
         {phase === "memorize" && roundImagesReady && (
-          <div className="mt-2 h-2 w-full rounded-full bg-sky-100 dark:bg-sky-950 overflow-hidden">
+          <div className="mt-2 h-2 w-full rounded-full bg-[#D7E6F3] dark:bg-[#1A2C40] overflow-hidden">
             <motion.div
               key={`bar-${sessionId}-${roundIdx}-${level}`}
-              className="h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400"
+              className="h-full rounded-full bg-gradient-to-r from-[#00C9E8] to-[#00D9CD]"
               initial={{ width: "100%" }}
               animate={{ width: "0%" }}
               transition={{ duration: memorizeMs / 1000, ease: "linear" }}
@@ -234,7 +234,7 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
       </div>
 
       {/* Playfield */}
-      <div className="rounded-3xl bg-gradient-to-b from-sky-50 to-card dark:from-sky-950/30 dark:to-card border-2 border-sky-200/80 dark:border-sky-800/70 p-4 mb-5 shadow-xs">
+      <div className="rounded-3xl bg-white/90 dark:bg-[#122234]/95 border-2 border-cyan-300/80 dark:border-[#00C9E8]/35 p-4 mb-4 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.55)]">
         <div className="grid grid-cols-2 gap-3">
           {phase === "memorize" || phase === "flip"
             ? round.shown.map((hero, idx) => (
@@ -253,9 +253,9 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
                     stiffness: 260,
                     damping: 20,
                   }}
-                  className="rounded-2xl bg-card border border-border p-2.5 flex flex-col items-center shadow-xs"
+                  className="rounded-2xl bg-[#F4F9FD] dark:bg-[#1A2C40] border border-[#CFE0EE] dark:border-[#344D63] p-2.5 flex flex-col items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
                 >
-                  <img src={getMinigameHeroThumbUrl(hero.id)} alt={t(hero.labelKey, hero.fallback)} loading="eager" decoding="sync" className="h-20 w-20 object-contain" />
+                  <img src={getMinigameHeroThumbUrl(hero.id)} alt={t(hero.labelKey, hero.fallback)} loading="eager" decoding="sync" className="h-20 w-20 object-contain drop-shadow-md" />
                 </motion.div>
               ))
             : [
@@ -266,9 +266,9 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
                     initial={reducedMotion ? { opacity: 1 } : { rotateY: -90, opacity: 0 }}
                     animate={{ rotateY: 0, opacity: 1 }}
                     transition={{ type: "spring", stiffness: 220, damping: 20 }}
-                    className="rounded-2xl bg-card border border-border p-2.5 flex flex-col items-center shadow-xs"
+                    className="rounded-2xl bg-[#F4F9FD] dark:bg-[#1A2C40] border border-[#CFE0EE] dark:border-[#344D63] p-2.5 flex flex-col items-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
                   >
-                    <img src={getMinigameHeroThumbUrl(hero.id)} alt={t(hero.labelKey, hero.fallback)} loading="eager" decoding="sync" className="h-20 w-20 object-contain" />
+                    <img src={getMinigameHeroThumbUrl(hero.id)} alt={t(hero.labelKey, hero.fallback)} loading="eager" decoding="sync" className="h-20 w-20 object-contain drop-shadow-md" />
                   </motion.div>
                 )),
                 <motion.div
@@ -278,8 +278,8 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
                   animate={{ scale: 1, opacity: 1 }}
                   className={`rounded-2xl p-2.5 flex flex-col items-center justify-center border-2 min-h-[104px] ${
                     phase === "correct"
-                      ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-400"
-                      : "bg-amber-50 dark:bg-amber-950/30 border-dashed border-amber-400"
+                      ? "bg-emerald-50 dark:bg-[#24DBA0]/15 border-[#24DBA0] shadow-[0_0_18px_rgba(36,219,160,0.35)]"
+                      : "bg-amber-50/80 dark:bg-[#FFC947]/10 border-dashed border-[#FFC947]"
                   }`}
                 >
                   {phase === "correct" ? (
@@ -291,16 +291,16 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
                       alt={t(round.missing.labelKey, round.missing.fallback)}
                       loading="eager"
                       decoding="sync"
-                      className="h-20 w-20 object-contain"
+                      className="h-20 w-20 object-contain drop-shadow-md"
                     />
                   ) : (
                     <motion.div
-                      animate={reducedMotion ? undefined : { scale: [1, 1.12, 1] }}
-                      transition={{ repeat: Infinity, duration: 1.6 }}
+                      animate={reducedMotion ? undefined : { scale: [1, 1.1, 1] }}
+                      transition={{ repeat: Infinity, duration: 1.8 }}
                       className="flex flex-col items-center"
                     >
-                      <Star className="h-10 w-10 text-amber-400 fill-amber-200" />
-                      <span className="text-xs font-bold text-amber-700 dark:text-amber-300 mt-1" style={{ fontFamily: "Fredoka, sans-serif" }}>
+                      <Star className="h-10 w-10 text-[#FFC947] fill-[#FFC947]/35 drop-shadow" />
+                      <span className="text-sm font-bold text-amber-700 dark:text-[#FFC947] mt-0.5" style={{ fontFamily: "Fredoka, sans-serif" }}>
                         ?
                       </span>
                     </motion.div>
@@ -312,7 +312,7 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
 
       {/* Choice Cards */}
       <div className="mt-auto">
-        <p className="text-xs font-bold text-muted-foreground mb-2 text-center">
+        <p className="text-xs font-bold text-[#526A82] dark:text-[#A7B8CB] mb-2 text-center">
           {phase === "memorize" || phase === "flip"
             ? t("minigames.getReady", "Gleich geht’s los…")
             : t("minigames.games.wasFehlt.pickHint", "Tippe auf den fehlenden Helden:")}
@@ -331,17 +331,17 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
                 transition={{ duration: 0.35 }}
                 onClick={() => handlePick(opt.id)}
                 data-testid={`minigame-was-fehlt-option-${opt.id}`}
-                className={`rounded-2xl border-2 p-2 flex flex-col items-center transition-colors cursor-pointer ${
+                className={`rounded-2xl border-2 p-2 flex flex-col items-center transition-all cursor-pointer ${
                   isRightReveal
-                    ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 shadow-md"
+                    ? "bg-emerald-50 dark:bg-[#24DBA0]/20 border-[#24DBA0] shadow-[0_0_18px_rgba(36,219,160,0.4)]"
                     : isWrong
-                    ? "bg-rose-50 dark:bg-rose-950/40 border-rose-400"
+                    ? "bg-rose-50 dark:bg-rose-500/20 border-rose-400"
                     : phase !== "guess"
-                    ? "bg-muted/60 border-border opacity-45 cursor-default"
-                    : "bg-card border-border hover:border-sky-400 shadow-xs"
+                    ? "bg-white/50 dark:bg-[#132233]/70 border-[#CFE0EE] dark:border-[#2C4257] opacity-45 cursor-default"
+                    : "bg-white dark:bg-[#1A2C40] border-[#CFE0EE] dark:border-[#344D63] hover:border-[#00C9E8] shadow-xs"
                 }`}
               >
-                <img src={getMinigameHeroThumbUrl(opt.id)} alt={t(opt.labelKey, opt.fallback)} loading="eager" decoding="sync" className="h-16 w-16 object-contain" />
+                <img src={getMinigameHeroThumbUrl(opt.id)} alt={t(opt.labelKey, opt.fallback)} loading="eager" decoding="sync" className="h-16 w-16 object-contain drop-shadow-sm" />
               </motion.button>
             );
           })}

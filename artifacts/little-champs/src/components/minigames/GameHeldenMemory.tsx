@@ -142,11 +142,11 @@ export function GameHeldenMemory({
       onBack={onBack}
       onRestart={() => resetAll(level)}
     >
-      <div className="flex items-center justify-between gap-2 rounded-2xl bg-card border border-border px-4 py-2.5 mb-4 shadow-xs">
-        <p className="text-sm font-bold text-foreground" style={{ fontFamily: "Fredoka, sans-serif" }}>
+      <div className="flex items-center justify-between gap-2 mb-3.5 px-1">
+        <p className="text-lg font-bold text-[#0E2238] dark:text-[#F4F7FC]" style={{ fontFamily: "Fredoka, sans-serif" }}>
           {t("minigames.games.heldenMemory.prompt", "Finde alle Helden-Paare!")}
         </p>
-        <span className="rounded-full bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-200 px-2.5 py-0.5 text-xs font-bold whitespace-nowrap">
+        <span className="rounded-full bg-[#00D9CD]/15 border border-[#00D9CD]/40 text-teal-800 dark:text-[#7EF5EE] px-3 py-1 text-xs font-bold whitespace-nowrap">
           {t("minigames.games.heldenMemory.pairsFound", {
             found: matchedHeroIds.length,
             total: totalPairs,
@@ -176,12 +176,12 @@ export function GameHeldenMemory({
               }
               whileTap={!isFaceUp && !reducedMotion ? { scale: 0.94 } : undefined}
               transition={{ duration: 0.24 }}
-              className={`${cardHeightClass} rounded-2xl border-2 flex items-center justify-center shadow-xs transition-colors cursor-pointer ${
+              className={`${cardHeightClass} rounded-2xl border-2 flex items-center justify-center shadow-sm transition-all cursor-pointer ${
                 isMatched
-                  ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-400"
+                  ? "bg-emerald-50 dark:bg-[#24DBA0]/18 border-[#24DBA0] shadow-[0_0_16px_rgba(36,219,160,0.35)]"
                   : isFaceUp
-                  ? "bg-card border-teal-400"
-                  : "bg-gradient-to-br from-teal-500 to-cyan-600 border-teal-300/80 hover:brightness-105"
+                  ? "bg-white dark:bg-[#1A2C40] border-[#00D9CD]"
+                  : "bg-gradient-to-br from-[#0F2A42] to-[#1A3B58] dark:from-[#16314A] dark:to-[#0E2236] border-[#00D9CD]/45 hover:border-[#00D9CD]"
               }`}
             >
               {isFaceUp ? (
@@ -190,10 +190,10 @@ export function GameHeldenMemory({
                   alt={card.fallback}
                   loading="eager"
                   decoding="sync"
-                  className={level === "hard" ? "h-14 w-14 object-contain" : "h-16 w-16 object-contain"}
+                  className={level === "hard" ? "h-14 w-14 object-contain drop-shadow-md" : "h-16 w-16 object-contain drop-shadow-md"}
                 />
               ) : (
-                <Star className="h-7 w-7 text-white/85 fill-white/30" />
+                <Star className="h-7 w-7 text-[#FFC947] fill-[#FFC947]/35 drop-shadow" />
               )}
             </motion.button>
           );

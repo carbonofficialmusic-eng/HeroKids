@@ -2451,6 +2451,13 @@
     },
     "mysteryBadge": "ひみつのゲーム",
     "mysterySubtitle": "{{stars}} ⭐ を見つけると公開されるよ。",
-    "revealAtStars": "{{stars}} ⭐ で公開"
+    "revealAtStars": "{{stars}} ⭐ で公開",
+    "hubHint": "星を集めて新しいゲームを解放しよう。星はなくならないよ。",
+    "hubProgress": "{{total}}個中 {{unlocked}}個のゲームを解放",
+    "hubTagline": "あそんで、ひらめいて、あたまをきたえよう！",
+    "otherGames": "ほかのゲーム",
+    "solvedCount": "{{total}}問中 {{solved}}問クリア",
+    "starsMissingHint": "解放まであと {{count}} ⭐",
+    "unlockedStatus": "解放ずみ"
   }
 }

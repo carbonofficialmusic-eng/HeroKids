@@ -2494,6 +2494,13 @@
     },
     "mysteryBadge": "비밀 게임",
     "mysterySubtitle": "{{stars}} ⭐을 찾으면 공개돼요.",
-    "revealAtStars": "{{stars}} ⭐에 공개"
+    "revealAtStars": "{{stars}} ⭐에 공개",
+    "hubHint": "별로 새 게임을 열어요. 모은 별은 사라지지 않아요.",
+    "hubProgress": "{{total}}개 중 {{unlocked}}개 게임 열림",
+    "hubTagline": "놀고, 풀고, 머리를 반짝이게 훈련해요!",
+    "otherGames": "다른 게임",
+    "solvedCount": "{{total}}개 중 {{solved}}개 완료",
+    "starsMissingHint": "열기까지 {{count}} ⭐ 남음",
+    "unlockedStatus": "열림"
   }
 }

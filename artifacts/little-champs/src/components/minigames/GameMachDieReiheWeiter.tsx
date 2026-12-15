@@ -194,26 +194,26 @@ export function GameMachDieReiheWeiter({ heroAvatarUrl, onBack }: GameMachDieRei
       onBack={onBack}
       onRestart={() => restart()}
     >
-      <div className="rounded-2xl bg-card border border-border px-4 py-3 mb-5 shadow-xs flex items-center justify-between gap-2">
-        <div>
-          <p className="text-base font-bold text-foreground" style={{ fontFamily: "Fredoka, sans-serif" }}>
+      <div className="text-center mb-4">
+        <div className="inline-flex items-center justify-center gap-2">
+          <p className="text-lg font-bold text-[#0E2238] dark:text-[#F4F7FC]" style={{ fontFamily: "Fredoka, sans-serif" }}>
             {solved
               ? t("minigames.correct", "Genau richtig!")
               : t("minigames.games.reiheWeiter.prompt", "Was kommt als Nächstes?")}
           </p>
-          <p className="text-xs font-medium text-muted-foreground mt-0.5">
-            {level === "easy"
-              ? t("minigames.games.reiheWeiter.hintEasy", "Immer abwechselnd!")
-              : level === "medium"
-              ? t("minigames.games.reiheWeiter.hintHard", "Achte auf Form und Farbe!")
-              : t("minigames.games.reiheWeiter.hintHardSize", "Achte auf Form, Farbe und Größe!")}
-          </p>
+          {solved && <Sparkles className="h-5 w-5 text-[#FFC947] shrink-0" />}
         </div>
-        {solved && <Sparkles className="h-5 w-5 text-amber-500 shrink-0" />}
+        <p className="text-xs font-semibold text-[#526A82] dark:text-[#A7B8CB] mt-0.5">
+          {level === "easy"
+            ? t("minigames.games.reiheWeiter.hintEasy", "Immer abwechselnd!")
+            : level === "medium"
+            ? t("minigames.games.reiheWeiter.hintHard", "Achte auf Form und Farbe!")
+            : t("minigames.games.reiheWeiter.hintHardSize", "Achte auf Form, Farbe und Größe!")}
+        </p>
       </div>
 
       {/* Animated Pattern Strip */}
-      <div className="rounded-3xl bg-gradient-to-b from-amber-50/90 to-card dark:from-amber-950/30 dark:to-card border-2 border-amber-200 dark:border-amber-800/70 p-4 mb-6 shadow-xs">
+      <div className="rounded-3xl bg-white/90 dark:bg-[#122234]/95 border-2 border-amber-300/80 dark:border-[#FFC947]/35 p-4 mb-5 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.55)]">
         <div className="grid grid-cols-3 gap-3">
           {current.seq.map((tok, i) => (
             <motion.div
@@ -230,7 +230,7 @@ export function GameMachDieReiheWeiter({ heroAvatarUrl, onBack }: GameMachDieRei
                 stiffness: 260,
                 damping: 18,
               }}
-              className="h-20 rounded-2xl bg-card border border-border flex items-center justify-center shadow-xs"
+              className="h-20 rounded-2xl bg-[#F4F9FD] dark:bg-[#1A2C40] border border-[#CFE0EE] dark:border-[#344D63] flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
             >
               <TokenSvg token={tok} size={44} />
             </motion.div>
@@ -240,8 +240,8 @@ export function GameMachDieReiheWeiter({ heroAvatarUrl, onBack }: GameMachDieRei
           <div
             className={`h-20 rounded-2xl border-2 flex items-center justify-center ${
               solved
-                ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-400"
-                : "bg-amber-100/70 dark:bg-amber-950/40 border-dashed border-amber-400"
+                ? "bg-emerald-50 dark:bg-[#24DBA0]/15 border-[#24DBA0] shadow-[0_0_18px_rgba(36,219,160,0.35)]"
+                : "bg-amber-50/80 dark:bg-[#FFC947]/10 border-dashed border-[#FFC947]"
             }`}
           >
             {solved ? (
@@ -254,9 +254,9 @@ export function GameMachDieReiheWeiter({ heroAvatarUrl, onBack }: GameMachDieRei
               </motion.div>
             ) : (
               <motion.span
-                animate={reducedMotion ? undefined : { scale: [1, 1.18, 1] }}
-                transition={{ repeat: Infinity, duration: 1.5 }}
-                className="text-2xl font-bold text-amber-600 dark:text-amber-300"
+                animate={reducedMotion ? undefined : { scale: [1, 1.15, 1] }}
+                transition={{ repeat: Infinity, duration: 1.6 }}
+                className="text-2xl font-bold text-amber-600 dark:text-[#FFC947]"
                 style={{ fontFamily: "Fredoka, sans-serif" }}
               >
                 ?
@@ -268,7 +268,7 @@ export function GameMachDieReiheWeiter({ heroAvatarUrl, onBack }: GameMachDieRei
 
       {/* Answer Cards */}
       <div className="mt-auto">
-        <p className="text-xs font-bold text-muted-foreground mb-2.5 text-center">
+        <p className="text-xs font-bold text-[#526A82] dark:text-[#A7B8CB] mb-2.5 text-center">
           {t("minigames.games.reiheWeiter.pickHint", "Tippe auf das passende Teil:")}
         </p>
         <div className={`grid gap-2.5 ${current.options.length === 4 ? "grid-cols-4" : "grid-cols-3"}`}>
@@ -284,12 +284,12 @@ export function GameMachDieReiheWeiter({ heroAvatarUrl, onBack }: GameMachDieRei
                 transition={{ duration: 0.35 }}
                 onClick={() => handlePick(opt, idx)}
                 data-testid={`minigame-reihe-option-${idx}`}
-                className={`h-24 rounded-2xl border-2 flex items-center justify-center cursor-pointer transition-colors ${
+                className={`h-24 rounded-2xl border-2 flex items-center justify-center cursor-pointer transition-all ${
                   isRight
-                    ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 shadow-md"
+                    ? "bg-emerald-50 dark:bg-[#24DBA0]/20 border-[#24DBA0] shadow-[0_0_18px_rgba(36,219,160,0.4)]"
                     : isWrong
-                    ? "bg-rose-50 dark:bg-rose-950/40 border-rose-400"
-                    : "bg-card border-border hover:border-amber-400 shadow-xs"
+                    ? "bg-rose-50 dark:bg-rose-500/20 border-rose-400"
+                    : "bg-white dark:bg-[#1A2C40] border-[#CFE0EE] dark:border-[#344D63] hover:border-[#FFC947] shadow-xs"
                 }`}
               >
                 <TokenSvg token={opt} size={46} />

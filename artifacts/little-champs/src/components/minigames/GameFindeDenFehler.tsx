@@ -145,7 +145,7 @@ export function GameFindeDenFehler({
 
   const renderBoard = (cells: CellSymbol[], side: "top" | "bottom") => (
     <div
-      className="grid gap-1.5 p-2.5 rounded-2xl bg-card border-2 border-border shadow-xs"
+      className="grid gap-1.5 p-2.5 rounded-2xl bg-white/90 dark:bg-[#1A2C40] border-2 border-[#CFE0EE] dark:border-[#344D63] shadow-sm"
       style={{ gridTemplateColumns: `repeat(${round.cols}, minmax(0, 1fr))` }}
     >
       {cells.map((cell, idx) => {
@@ -168,12 +168,12 @@ export function GameFindeDenFehler({
                 : { scale: 1, x: 0 }
             }
             whileTap={reducedMotion ? undefined : { scale: 0.9 }}
-            className={`relative rounded-xl border-2 flex items-center justify-center cursor-pointer transition-colors ${
+            className={`relative rounded-xl border-2 flex items-center justify-center cursor-pointer transition-all ${
               round.cols === 3 ? "h-12 w-12" : "h-10 w-10"
             } ${
               isFound
-                ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 ring-2 ring-emerald-400/60"
-                : "bg-muted/40 border-transparent hover:border-orange-300"
+                ? "bg-emerald-50 dark:bg-[#24DBA0]/20 border-[#24DBA0] ring-2 ring-[#24DBA0]/50"
+                : "bg-[#F2F8FD] dark:bg-[#122234] border-transparent hover:border-orange-400"
             }`}
           >
             <Icon

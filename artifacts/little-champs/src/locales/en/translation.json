@@ -2507,6 +2507,13 @@
     },
     "mysteryBadge": "Mystery Game",
     "mysterySubtitle": "Revealed as soon as you find {{stars}} ⭐.",
-    "revealAtStars": "Reveals at {{stars}} ⭐"
+    "revealAtStars": "Reveals at {{stars}} ⭐",
+    "hubHint": "Unlock new games with your stars. You keep all your stars.",
+    "hubProgress": "{{unlocked}} of {{total}} games unlocked",
+    "hubTagline": "Play, puzzle, and train your brain!",
+    "otherGames": "Other games",
+    "solvedCount": "{{solved}} of {{total}} completed",
+    "starsMissingHint": "{{count}} more ⭐ to unlock",
+    "unlockedStatus": "Unlocked"
   }
 }

@@ -124,15 +124,13 @@ export function GameRingTurm({
       onBack={onBack}
       onRestart={() => resetAll(level)}
     >
-      <div className="flex items-center justify-between gap-2 rounded-2xl bg-card border border-border px-4 py-2.5 mb-3 shadow-xs">
-        <div>
-          <p className="text-sm font-bold text-foreground" style={{ fontFamily: "Fredoka, sans-serif" }}>
-            {wrongPeg !== null
-              ? t("minigames.games.ringTurm.ruleHint", "Nur kleinere Ringe auf größere!")
-              : t("minigames.games.ringTurm.prompt", "Baue den Turm ganz rechts auf!")}
-          </p>
-        </div>
-        <span className="rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-100 px-2.5 py-0.5 text-xs font-bold whitespace-nowrap">
+      <div className="flex items-center justify-between gap-2 mb-3 px-1">
+        <p className="text-base sm:text-lg font-bold text-[#0E2238] dark:text-[#F4F7FC]" style={{ fontFamily: "Fredoka, sans-serif" }}>
+          {wrongPeg !== null
+            ? t("minigames.games.ringTurm.ruleHint", "Nur kleinere Ringe auf größere!")
+            : t("minigames.games.ringTurm.prompt", "Baue den Turm ganz rechts auf!")}
+        </p>
+        <span className="rounded-full bg-[#FFC947]/20 border border-[#FFC947]/45 text-amber-900 dark:text-[#FFE28A] px-3 py-1 text-xs font-bold whitespace-nowrap">
           {t("minigames.games.ringTurm.movesCount", {
             moves,
             defaultValue: `${moves} Züge`,
@@ -166,14 +164,14 @@ export function GameRingTurm({
                     : { x: 0 }
                 }
                 transition={{ duration: 0.32 }}
-                className={`relative h-56 rounded-3xl border-2 px-1.5 pb-3 pt-8 flex flex-col justify-end items-center cursor-pointer transition-colors ${
+                className={`relative h-56 rounded-3xl border-2 px-1.5 pb-3 pt-8 flex flex-col justify-end items-center cursor-pointer transition-all ${
                   isSelected
-                    ? "bg-amber-50/90 dark:bg-amber-950/40 border-amber-400 shadow-md"
+                    ? "bg-amber-50/90 dark:bg-[#FFC947]/15 border-[#FFC947] shadow-[0_0_20px_rgba(255,201,71,0.28)]"
                     : canDropHere
-                    ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-400/80"
+                    ? "bg-emerald-50/80 dark:bg-[#24DBA0]/15 border-[#24DBA0]"
                     : isGoalPeg
-                    ? "bg-amber-50/40 dark:bg-amber-950/20 border-amber-300/70 dark:border-amber-800/70"
-                    : "bg-card border-border hover:border-amber-300"
+                    ? "bg-white/90 dark:bg-[#1A2C40] border-[#FFC947]/55"
+                    : "bg-white/90 dark:bg-[#1A2C40] border-[#CFE0EE] dark:border-[#344D63] hover:border-[#FFC947]/70"
                 }`}
               >
                 {/* Goal Crown Indicator on Right Peg */}

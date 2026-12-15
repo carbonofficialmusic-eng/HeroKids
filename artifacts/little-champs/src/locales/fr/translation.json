@@ -2451,6 +2451,13 @@
     },
     "mysteryBadge": "Jeu mystère",
     "mysterySubtitle": "Dévoilé dès que tu trouves {{stars}} ⭐.",
-    "revealAtStars": "Révélé à {{stars}} ⭐"
+    "revealAtStars": "Révélé à {{stars}} ⭐",
+    "hubHint": "Débloque de nouveaux jeux avec tes étoiles. Tes étoiles restent acquises.",
+    "hubProgress": "{{unlocked}} sur {{total}} jeux débloqués",
+    "hubTagline": "Joue, réfléchis et entraîne ton cerveau !",
+    "otherGames": "Autres jeux",
+    "solvedCount": "{{solved}} sur {{total}} réussies",
+    "starsMissingHint": "Encore {{count}} ⭐ pour débloquer",
+    "unlockedStatus": "Débloqué"
   }
 }

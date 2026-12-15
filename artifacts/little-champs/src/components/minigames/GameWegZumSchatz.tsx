@@ -258,10 +258,10 @@ export function GameWegZumSchatz({
         </h2>
       </div>
 
-      {/* Maze Grid */}
+      {/* Adventure Maze Grid */}
       <div className="flex justify-center mb-3">
         <div
-          className="grid gap-1.5 p-2.5 rounded-2xl bg-card border-2 border-border shadow-xs"
+          className="grid gap-1.5 p-3 rounded-3xl bg-white/90 dark:bg-[#122234]/95 border-2 border-cyan-300/80 dark:border-[#00C9E8]/35 shadow-[0_14px_32px_-14px_rgba(0,0,0,0.65)]"
           style={{ gridTemplateColumns: `repeat(${round.size}, minmax(0, 1fr))` }}
         >
           {Array.from({ length: round.size }).map((_, r) =>
@@ -278,18 +278,18 @@ export function GameWegZumSchatz({
                   key={`${r}-${c}`}
                   className={`${cellSize} rounded-xl border flex items-center justify-center relative ${
                     isObstacle
-                      ? "bg-slate-200 dark:bg-slate-800 border-slate-300 dark:border-slate-700"
+                      ? "bg-slate-200 dark:bg-[#0A1724] border-slate-300 dark:border-[#253B50]"
                       : isGoal
-                      ? "bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700"
-                      : "bg-muted/40 border-border/60"
+                      ? "bg-amber-50 dark:bg-[#FFC947]/15 border-[#FFC947] shadow-[0_0_14px_rgba(255,201,71,0.3)]"
+                      : "bg-[#EEF6FC] dark:bg-[#1A2C40] border-[#CFE0EE] dark:border-[#2D455C]"
                   }`}
                 >
-                  {isObstacle && <Mountain className="h-5 w-5 text-slate-500" />}
-                  {isKey && <KeyRound className="h-5 w-5 text-amber-500" />}
+                  {isObstacle && <Mountain className="h-5 w-5 text-slate-500 dark:text-slate-400" />}
+                  {isKey && <KeyRound className="h-5 w-5 text-[#FFC947] drop-shadow" />}
                   {isGoal && !isHero && (
                     <Trophy
-                      className={`h-5 w-5 ${
-                        round.keyPos && !hasKey ? "text-amber-400/50" : "text-amber-500"
+                      className={`h-5 w-5 drop-shadow ${
+                        round.keyPos && !hasKey ? "text-[#FFC947]/45" : "text-[#FFC947]"
                       }`}
                     />
                   )}
@@ -304,7 +304,7 @@ export function GameWegZumSchatz({
                           : { scale: [0.92, 1.08, 1] }
                       }
                       transition={{ duration: 0.25 }}
-                      className="h-8 w-8 rounded-full bg-sky-500 text-white flex items-center justify-center shadow-md overflow-hidden border-2 border-white"
+                      className="h-8 w-8 rounded-full bg-[#00C9E8] text-white flex items-center justify-center shadow-md overflow-hidden border-2 border-white"
                     >
                       {heroAvatarUrl ? (
                         <img src={heroAvatarUrl} alt="" className="h-full w-full object-cover" />
@@ -321,9 +321,9 @@ export function GameWegZumSchatz({
       </div>
 
       {/* Program Queue */}
-      <div className="min-h-[44px] rounded-2xl bg-card border border-border px-2.5 py-2 flex items-center flex-wrap gap-1.5 mb-3">
+      <div className="min-h-[44px] rounded-2xl bg-white/90 dark:bg-[#1A2C40] border border-[#CFE0EE] dark:border-[#344D63] px-2.5 py-2 flex items-center flex-wrap gap-1.5 mb-3">
         {program.length === 0 ? (
-          <span className="text-xs font-semibold text-muted-foreground mx-auto">
+          <span className="text-xs font-semibold text-[#526A82] dark:text-[#A7B8CB] mx-auto">
             {t("minigames.games.wegZumSchatz.emptyQueue", "Tippe unten Pfeile an…")}
           </span>
         ) : (
@@ -335,8 +335,8 @@ export function GameWegZumSchatz({
                 key={i}
                 className={`h-7 w-7 rounded-lg flex items-center justify-center transition-colors ${
                   isActive
-                    ? "bg-sky-500 text-white scale-110 shadow-xs"
-                    : "bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-200"
+                    ? "bg-[#00C9E8] text-[#081522] scale-110 shadow-xs"
+                    : "bg-cyan-500/15 text-cyan-800 dark:text-[#7CEEFF]"
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -357,7 +357,7 @@ export function GameWegZumSchatz({
               disabled={running || roundSolved}
               onClick={() => addDir(dir)}
               data-testid={`button-schatz-dir-${dir}`}
-              className="rounded-xl bg-card border-2 border-border py-3 flex items-center justify-center text-foreground hover:border-sky-400 active:scale-95 transition cursor-pointer disabled:opacity-40"
+              className="min-h-[48px] rounded-2xl bg-white dark:bg-[#1A2C40] border-2 border-[#CFE0EE] dark:border-[#344D63] py-3 flex items-center justify-center text-[#0E2238] dark:text-[#F4F7FC] hover:border-[#00C9E8] active:scale-95 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition cursor-pointer disabled:opacity-40"
             >
               <Icon className="h-5 w-5" />
             </button>
@@ -371,7 +371,7 @@ export function GameWegZumSchatz({
           disabled={running || program.length === 0}
           onClick={() => setProgram((prev) => prev.slice(0, -1))}
           data-testid="button-schatz-undo"
-          className="rounded-xl bg-muted py-2.5 text-xs font-bold text-foreground flex items-center justify-center gap-1 cursor-pointer disabled:opacity-40"
+          className="min-h-[46px] rounded-2xl bg-white/90 dark:bg-[#1A2C40] border border-[#CFE0EE] dark:border-[#344D63] py-2.5 text-xs font-bold text-[#0E2238] dark:text-[#F4F7FC] flex items-center justify-center gap-1 cursor-pointer disabled:opacity-40"
         >
           <Delete className="h-4 w-4" />
         </button>
@@ -384,7 +384,7 @@ export function GameWegZumSchatz({
             setHasKey(false);
           }}
           data-testid="button-schatz-clear"
-          className="rounded-xl bg-muted py-2.5 text-xs font-bold text-foreground flex items-center justify-center gap-1 cursor-pointer disabled:opacity-40"
+          className="min-h-[46px] rounded-2xl bg-white/90 dark:bg-[#1A2C40] border border-[#CFE0EE] dark:border-[#344D63] py-2.5 text-xs font-bold text-[#0E2238] dark:text-[#F4F7FC] flex items-center justify-center gap-1 cursor-pointer disabled:opacity-40"
         >
           <Trash2 className="h-4 w-4" />
         </button>
@@ -393,10 +393,10 @@ export function GameWegZumSchatz({
           disabled={running || roundSolved || program.length === 0}
           onClick={runProgram}
           data-testid="button-schatz-go"
-          className="rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 text-white py-2.5 text-sm font-bold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-40"
+          className="min-h-[46px] rounded-2xl bg-gradient-to-r from-[#00C9E8] to-[#00D9CD] text-[#081522] py-2.5 text-sm font-extrabold flex items-center justify-center gap-1.5 shadow-[0_6px_18px_-4px_rgba(0,201,232,0.55)] cursor-pointer disabled:opacity-40"
           style={{ fontFamily: "Fredoka, sans-serif" }}
         >
-          <Play className="h-4 w-4 fill-white" />
+          <Play className="h-4 w-4 fill-current" />
           {t("minigames.games.wegZumSchatz.go", "Los!")}
         </button>
       </div>

@@ -2451,6 +2451,13 @@
     },
     "mysteryBadge": "神秘游戏",
     "mysterySubtitle": "找到 {{stars}} ⭐ 后就会揭晓。",
-    "revealAtStars": "{{stars}} ⭐ 揭晓"
+    "revealAtStars": "{{stars}} ⭐ 揭晓",
+    "hubHint": "用星星解锁新游戏，你的星星会一直保留。",
+    "hubProgress": "已解锁 {{unlocked}} / {{total}} 个游戏",
+    "hubTagline": "玩一玩、动动脑，一起变得更聪明！",
+    "otherGames": "其他游戏",
+    "solvedCount": "已完成 {{solved}} / {{total}}",
+    "starsMissingHint": "再集 {{count}} ⭐ 即可解锁",
+    "unlockedStatus": "已解锁"
   }
 }

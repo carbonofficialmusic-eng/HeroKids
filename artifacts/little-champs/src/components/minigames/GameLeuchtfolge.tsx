@@ -16,29 +16,29 @@ interface PadDef {
 const PADS: PadDef[] = [
   {
     id: 0,
-    baseBg: "bg-sky-500/85 hover:bg-sky-500 border-sky-300",
-    litBg: "bg-sky-300 border-white shadow-[0_0_28px_rgba(56,189,248,0.95)]",
+    baseBg: "bg-gradient-to-br from-[#0284C7]/75 to-[#0369A1]/85 border-sky-400/45 shadow-[inset_0_2px_0_rgba(255,255,255,0.25),0_8px_18px_-8px_rgba(0,0,0,0.5)]",
+    litBg: "bg-gradient-to-br from-[#38BDF8] to-[#00C9E8] border-white shadow-[0_0_32px_rgba(0,201,232,0.95),inset_0_2px_0_rgba(255,255,255,0.6)]",
     ring: "ring-sky-300",
     shape: "circle",
   },
   {
     id: 1,
-    baseBg: "bg-amber-400/90 hover:bg-amber-400 border-amber-200",
-    litBg: "bg-amber-200 border-white shadow-[0_0_28px_rgba(251,191,36,0.95)]",
+    baseBg: "bg-gradient-to-br from-[#D97706]/80 to-[#B45309]/85 border-amber-300/45 shadow-[inset_0_2px_0_rgba(255,255,255,0.25),0_8px_18px_-8px_rgba(0,0,0,0.5)]",
+    litBg: "bg-gradient-to-br from-[#FFE07D] to-[#FFC947] border-white shadow-[0_0_32px_rgba(255,201,71,0.95),inset_0_2px_0_rgba(255,255,255,0.6)]",
     ring: "ring-amber-300",
     shape: "star",
   },
   {
     id: 2,
-    baseBg: "bg-emerald-500/85 hover:bg-emerald-500 border-emerald-300",
-    litBg: "bg-emerald-300 border-white shadow-[0_0_28px_rgba(52,211,153,0.95)]",
+    baseBg: "bg-gradient-to-br from-[#059669]/75 to-[#047857]/85 border-emerald-400/45 shadow-[inset_0_2px_0_rgba(255,255,255,0.25),0_8px_18px_-8px_rgba(0,0,0,0.5)]",
+    litBg: "bg-gradient-to-br from-[#5EEAD4] to-[#24DBA0] border-white shadow-[0_0_32px_rgba(36,219,160,0.95),inset_0_2px_0_rgba(255,255,255,0.6)]",
     ring: "ring-emerald-300",
     shape: "triangle",
   },
   {
     id: 3,
-    baseBg: "bg-rose-500/85 hover:bg-rose-500 border-rose-300",
-    litBg: "bg-rose-300 border-white shadow-[0_0_28px_rgba(251,113,133,0.95)]",
+    baseBg: "bg-gradient-to-br from-[#DB2777]/75 to-[#BE185D]/85 border-pink-400/45 shadow-[inset_0_2px_0_rgba(255,255,255,0.25),0_8px_18px_-8px_rgba(0,0,0,0.5)]",
+    litBg: "bg-gradient-to-br from-[#F9A8D4] to-[#F43F5E] border-white shadow-[0_0_32px_rgba(244,63,94,0.95),inset_0_2px_0_rgba(255,255,255,0.6)]",
     ring: "ring-rose-300",
     shape: "diamond",
   },
@@ -280,7 +280,7 @@ export function GameLeuchtfolge({
             setReplayNonce((n) => n + 1);
           }}
           data-testid="button-leuchtfolge-replay"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-muted px-4 py-2 text-xs font-bold text-foreground hover:bg-accent disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center gap-1.5 min-h-[42px] rounded-full bg-white/90 dark:bg-[#1A2C40] border border-[#CFE0EE] dark:border-[#344D63] px-4 py-2 text-xs font-bold text-[#0E2238] dark:text-[#F4F7FC] hover:border-rose-400 disabled:opacity-40 cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           {t("minigames.games.leuchtfolge.replay", "Nochmal ansehen")}

@@ -414,11 +414,11 @@ export function GameSortierExpress({
       onBack={onBack}
       onRestart={() => resetAll(level)}
     >
-      <div className="text-center mb-4">
-        <h2 className="text-xl font-bold text-foreground" style={{ fontFamily: "Fredoka, sans-serif" }}>
+      <div className="text-center mb-3">
+        <h2 className="text-lg font-bold text-[#0E2238] dark:text-[#F4F7FC]" style={{ fontFamily: "Fredoka, sans-serif" }}>
           {t("minigames.games.sortierExpress.prompt", "In welchen Korb gehört diese Karte?")}
         </h2>
-        <p className="text-xs font-semibold text-muted-foreground mt-1">
+        <p className="text-xs font-semibold text-[#526A82] dark:text-[#A7B8CB] mt-0.5">
           {t("minigames.games.sortierExpress.remaining", {
             current: Math.min(itemIdx + 1, round.items.length),
             total: round.items.length,
@@ -428,7 +428,7 @@ export function GameSortierExpress({
       </div>
 
       {/* Active Card Stage */}
-      <div className="flex-1 flex items-center justify-center my-2 min-h-[140px]">
+      <div className="flex-1 flex items-center justify-center my-2 min-h-[144px] rounded-3xl bg-white/85 dark:bg-[#122234]/95 border-2 border-violet-300/80 dark:border-violet-400/35 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.55)]">
         <AnimatePresence mode="wait">
           {!roundSolved && currentItem && (
             <motion.div
@@ -442,7 +442,7 @@ export function GameSortierExpress({
               }
               exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.5 }}
               transition={{ duration: 0.25 }}
-              className="h-32 w-32 rounded-3xl bg-card border-2 border-violet-300 dark:border-violet-700 shadow-lg flex items-center justify-center"
+              className="h-32 w-32 rounded-3xl bg-[#F4F9FD] dark:bg-[#1A2C40] border-2 border-violet-400/70 shadow-lg flex items-center justify-center"
             >
               {currentItem.render(56)}
             </motion.div>

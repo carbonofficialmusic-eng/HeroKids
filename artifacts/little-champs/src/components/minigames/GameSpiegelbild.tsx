@@ -107,10 +107,10 @@ export function GameSpiegelbild({
 
   const tileClass = (val: number) =>
     val === 1
-      ? "bg-indigo-500 border-indigo-300 shadow-xs"
+      ? "bg-gradient-to-br from-indigo-400 to-indigo-600 border-indigo-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_4px_10px_-4px_rgba(99,102,241,0.7)]"
       : val === 2
-      ? "bg-amber-400 border-amber-200 shadow-xs"
-      : "bg-muted/70 border-border";
+      ? "bg-gradient-to-br from-[#FFE07D] to-[#FFC947] border-amber-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_4px_10px_-4px_rgba(255,201,71,0.7)]"
+      : "bg-[#EDF5FC] border-[#CFE0EE] dark:bg-[#132437] dark:border-[#2C445C]";
 
   return (
     <MiniGameShell
@@ -144,7 +144,7 @@ export function GameSpiegelbild({
       <div className="flex items-center justify-center gap-3 my-auto py-3">
         {/* Left Reference Grid */}
         <div
-          className="grid gap-1.5 p-2.5 rounded-2xl bg-card border-2 border-border shadow-xs"
+          className="grid gap-1.5 p-2.5 rounded-2xl bg-white/90 dark:bg-[#1A2C40] border-2 border-[#CFE0EE] dark:border-[#344D63] shadow-sm"
           style={{ gridTemplateColumns: `repeat(${round.size}, minmax(0, 1fr))` }}
         >
           {round.left.map((row, ri) =>
@@ -159,17 +159,17 @@ export function GameSpiegelbild({
 
         {/* Mirror Axis */}
         <motion.div
-          animate={reducedMotion ? undefined : { opacity: [0.55, 1, 0.55] }}
+          animate={reducedMotion ? undefined : { opacity: [0.65, 1, 0.65] }}
           transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
-          className="w-1.5 self-stretch rounded-full bg-gradient-to-b from-cyan-400 via-indigo-400 to-cyan-400"
+          className="w-1.5 self-stretch rounded-full bg-gradient-to-b from-[#00C9E8] via-indigo-400 to-[#00C9E8] shadow-[0_0_12px_rgba(0,201,232,0.65)]"
         />
 
         {/* Right Interactive Grid */}
         <div
-          className={`grid gap-1.5 p-2.5 rounded-2xl border-2 shadow-xs transition-colors ${
+          className={`grid gap-1.5 p-2.5 rounded-2xl border-2 shadow-sm transition-colors ${
             roundSolved
-              ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-400"
-              : "bg-card border-indigo-300 dark:border-indigo-700"
+              ? "bg-emerald-50 dark:bg-[#24DBA0]/15 border-[#24DBA0]"
+              : "bg-white/90 dark:bg-[#1A2C40] border-indigo-400/70"
           }`}
           style={{ gridTemplateColumns: `repeat(${round.size}, minmax(0, 1fr))` }}
         >

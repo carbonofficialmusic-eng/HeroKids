@@ -146,8 +146,8 @@ export function GameGenauGenug({ heroAvatarUrl, onBack }: GameGenauGenugProps) {
       onBack={onBack}
       onRestart={() => restart()}
     >
-      {/* Hero + Target Speech Bubble */}
-      <div className="rounded-3xl bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950/35 dark:to-teal-950/35 border-2 border-emerald-200 dark:border-emerald-800/70 p-4 mb-5 shadow-xs">
+      {/* Hero + Prominent Target Stage */}
+      <div className="rounded-3xl bg-white/90 dark:bg-[#122234]/95 border-2 border-emerald-300/80 dark:border-[#24DBA0]/35 p-4 mb-5 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.55)]">
         <div className="flex items-center gap-3.5">
           {heroAvatarUrl && (
             <motion.img
@@ -159,15 +159,15 @@ export function GameGenauGenug({ heroAvatarUrl, onBack }: GameGenauGenugProps) {
                   : { y: 0, rotate: 0 }
               }
               transition={{ duration: 0.55 }}
-              className="h-20 w-20 object-contain shrink-0"
+              className="h-20 w-20 object-contain shrink-0 drop-shadow-md"
             />
           )}
-          <div className="flex-1 rounded-2xl bg-card border border-emerald-200 dark:border-emerald-800 p-3 shadow-2xs">
-            <p className="text-xs font-bold text-muted-foreground">
+          <div className="flex-1 rounded-2xl bg-[#F4F9FD] dark:bg-[#1A2C40] border border-[#CFE0EE] dark:border-[#344D63] p-3">
+            <p className="text-xs font-bold text-[#526A82] dark:text-[#A7B8CB]">
               {t("minigames.games.genauGenug.pickTwo", "Wähle genau 2 Karten:")}
             </p>
             <div className="mt-1 flex items-center gap-1.5">
-              <span className="text-2xl font-bold text-foreground" style={{ fontFamily: "Fredoka, sans-serif" }}>
+              <span className="text-2xl font-bold text-[#0E2238] dark:text-[#F4F7FC]" style={{ fontFamily: "Fredoka, sans-serif" }}>
                 {t("minigames.games.genauGenug.target", "Ziel")}: {puzzle.target}
               </span>
               <motion.div
@@ -178,33 +178,33 @@ export function GameGenauGenug({ heroAvatarUrl, onBack }: GameGenauGenugProps) {
                 }
                 transition={{ duration: 0.5 }}
               >
-                <Star className="h-6 w-6 fill-amber-400 text-amber-500" />
+                <Star className="h-6 w-6 fill-[#FFC947] text-[#F59E0B]" />
               </motion.div>
             </div>
           </div>
         </div>
 
         {/* Live Sum Bar */}
-        <div className="mt-3.5 rounded-2xl bg-card/90 border border-emerald-200/80 dark:border-emerald-800/70 px-3.5 py-2.5 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-lg font-bold text-foreground" style={{ fontFamily: "Fredoka, sans-serif" }}>
-            <span className="inline-flex h-8 w-10 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200">
+        <div className="mt-3.5 rounded-2xl bg-[#F4F9FD] dark:bg-[#1A2C40] border border-[#CFE0EE] dark:border-[#344D63] px-3.5 py-2.5 flex items-center justify-between">
+          <div className="flex items-center gap-2 text-lg font-bold text-[#0E2238] dark:text-[#F4F7FC]" style={{ fontFamily: "Fredoka, sans-serif" }}>
+            <span className="inline-flex h-8 w-10 items-center justify-center rounded-xl bg-emerald-100 dark:bg-[#24DBA0]/20 text-emerald-800 dark:text-[#6EEFC4]">
               {selected[0] !== undefined ? puzzle.cards[selected[0]] : "?"}
             </span>
-            <span className="text-muted-foreground">+</span>
-            <span className="inline-flex h-8 w-10 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200">
+            <span className="text-[#526A82] dark:text-[#A7B8CB]">+</span>
+            <span className="inline-flex h-8 w-10 items-center justify-center rounded-xl bg-emerald-100 dark:bg-[#24DBA0]/20 text-emerald-800 dark:text-[#6EEFC4]">
               {selected[1] !== undefined ? puzzle.cards[selected[1]] : "?"}
             </span>
-            <span className="text-muted-foreground">=</span>
+            <span className="text-[#526A82] dark:text-[#A7B8CB]">=</span>
             <motion.span
               key={currentSum}
               initial={reducedMotion ? undefined : { scale: 0.78 }}
               animate={{ scale: 1 }}
               className={`inline-flex h-8 min-w-[2.5rem] px-2 items-center justify-center rounded-xl ${
                 status === "correct"
-                  ? "bg-emerald-500 text-white"
+                  ? "bg-[#24DBA0] text-[#081522]"
                   : status === "wrong"
-                  ? "bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-200"
-                  : "bg-muted text-foreground"
+                  ? "bg-rose-100 dark:bg-rose-500/25 text-rose-700 dark:text-rose-200"
+                  : "bg-[#DCEAF6] dark:bg-[#0B192B] text-[#0E2238] dark:text-[#F4F7FC]"
               }`}
             >
               {selected.length > 0 ? currentSum : "0"}
@@ -212,7 +212,7 @@ export function GameGenauGenug({ heroAvatarUrl, onBack }: GameGenauGenugProps) {
           </div>
 
           {status === "correct" ? (
-            <Sparkles className="h-5 w-5 text-amber-500" />
+            <Sparkles className="h-5 w-5 text-[#FFC947]" />
           ) : status === "wrong" ? (
             <span className="text-xs font-bold text-rose-600 dark:text-rose-400">
               {t("minigames.tryAgain", "Nochmal!")}
@@ -237,23 +237,23 @@ export function GameGenauGenug({ heroAvatarUrl, onBack }: GameGenauGenugProps) {
                 transition={{ duration: 0.35 }}
                 onClick={() => toggleCard(idx)}
                 data-testid={`minigame-genau-card-${idx}`}
-                className={`h-24 rounded-2xl border-2 flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                className={`h-24 rounded-2xl border-2 flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-all ${
                   isRight
-                    ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 shadow-md"
+                    ? "bg-emerald-50 dark:bg-[#24DBA0]/20 border-[#24DBA0] shadow-[0_0_18px_rgba(36,219,160,0.4)]"
                     : isWrong
-                    ? "bg-rose-50 dark:bg-rose-950/40 border-rose-400"
+                    ? "bg-rose-50 dark:bg-rose-500/20 border-rose-400"
                     : isPicked
-                    ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-400 shadow-sm"
-                    : "bg-card border-border hover:border-emerald-400 shadow-xs"
+                    ? "bg-emerald-50/80 dark:bg-[#24DBA0]/15 border-[#24DBA0]/80 shadow-sm"
+                    : "bg-white dark:bg-[#1A2C40] border-[#CFE0EE] dark:border-[#344D63] hover:border-[#24DBA0] shadow-xs"
                 }`}
               >
                 {puzzle.dots ? (
                   <>
                     <DotGrid count={value} />
-                    <span className="text-[11px] font-bold text-muted-foreground">{value}</span>
+                    <span className="text-[11px] font-bold text-[#526A82] dark:text-[#A7B8CB]">{value}</span>
                   </>
                 ) : (
-                  <span className="text-3xl font-bold text-foreground" style={{ fontFamily: "Fredoka, sans-serif" }}>
+                  <span className="text-3xl font-bold text-[#0E2238] dark:text-[#F4F7FC]" style={{ fontFamily: "Fredoka, sans-serif" }}>
                     {value}
                   </span>
                 )}
