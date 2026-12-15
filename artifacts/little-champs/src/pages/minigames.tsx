@@ -222,34 +222,34 @@ export default function MinigamesPage() {
         onTouchEnd={handleTouchEnd}
       >
         {/* 1. COMPACT ARCADE HEADER */}
-        <header className="space-y-2.5 mb-4">
+        <header className="space-y-2.5 mb-3">
           {/* Top Row: Back | Centered Title | Gold Stars Pill */}
-          <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2">
+          <div className="grid grid-cols-[auto_1fr_auto] items-center gap-1.5 sm:gap-2">
             <motion.button
               type="button"
               whileTap={reducedMotion ? undefined : { scale: 0.94 }}
               onClick={() => setLocation(member?.role === "parent" ? "/dashboard" : "/kid-dashboard")}
               data-testid="button-minigames-hub-back"
-              className="inline-flex items-center gap-1.5 min-h-[40px] rounded-full bg-[#0B2944]/85 hover:bg-[#0B2944] border border-[#00D9F5]/40 px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white backdrop-blur-md shadow-sm cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 sm:gap-1.5 min-h-[38px] sm:min-h-[40px] rounded-full bg-[#0B2944]/85 hover:bg-[#0B2944] border border-[#00D9F5]/40 px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white backdrop-blur-md shadow-sm cursor-pointer transition-colors"
             >
-              <ArrowLeft className="h-4 w-4 text-[#00D9F5]" />
-              <span>{t("minigames.backToBoard", "Zurück")}</span>
+              <ArrowLeft className="h-4 w-4 text-[#00D9F5] shrink-0" />
+              <span className="hidden xs:inline sm:inline">{t("minigames.backToBoard", "Zurück")}</span>
             </motion.button>
 
-            <div className="flex items-center justify-center gap-2 min-w-0">
-              <span className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-gradient-to-br from-[#00E5D4] to-[#00D9F5] flex items-center justify-center text-[#061B32] shadow-[0_0_16px_rgba(0,217,245,0.45)] shrink-0">
-                <Gamepad2 className="h-4 w-4 sm:h-5 sm:w-5" />
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2 min-w-0">
+              <span className="h-7 w-7 sm:h-9 sm:w-9 rounded-full bg-gradient-to-br from-[#00E5D4] to-[#00D9F5] flex items-center justify-center text-[#061B32] shadow-[0_0_16px_rgba(0,217,245,0.45)] shrink-0">
+                <Gamepad2 className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
               </span>
               <h1
-                className="text-lg sm:text-2xl font-bold text-white truncate drop-shadow-[0_2px_8px_rgba(6,27,50,0.75)]"
+                className="text-[16px] sm:text-2xl font-bold text-white truncate drop-shadow-[0_2px_8px_rgba(6,27,50,0.75)]"
                 style={{ fontFamily: "Fredoka, sans-serif" }}
               >
                 {t("minigames.hubTitle", "Deine Minispiele")}
               </h1>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 min-h-[40px] rounded-full bg-[#0B2944]/85 border border-[#FFC94A]/75 px-3 sm:px-3.5 py-1.5 backdrop-blur-md shadow-[0_2px_14px_-4px_rgba(255,201,74,0.45)]">
-              <Star className="h-4 w-4 fill-[#FFC94A] text-[#FFC94A] shrink-0" />
+            <div className="inline-flex items-center gap-1 sm:gap-1.5 min-h-[38px] sm:min-h-[40px] rounded-full bg-[#0B2944]/85 border border-[#FFC94A]/75 px-2.5 sm:px-3.5 py-1.5 backdrop-blur-md shadow-[0_2px_14px_-4px_rgba(255,201,74,0.45)]">
+              <Star className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-[#FFC94A] text-[#FFC94A] shrink-0" />
               <span
                 className="text-xs sm:text-sm font-bold text-[#FFE28A] tabular-nums whitespace-nowrap"
                 style={{ fontFamily: "Fredoka, sans-serif" }}
@@ -282,7 +282,8 @@ export default function MinigamesPage() {
           </div>
         </header>
 
-        {/* 2. RESPONSIVE ARCADE GRID (2 cols mobile/tablet portrait, 3 cols tablet landscape/desktop, 6 per page) */}
+        {/* 2. CENTERED STAGE: RESPONSIVE ARCADE GRID + PAGINATION */}
+        <div className="flex-1 flex flex-col justify-center">
         <div className="relative overflow-hidden py-1">
           <AnimatePresence mode="wait" initial={false} custom={pageDirection}>
             <motion.div
@@ -370,6 +371,7 @@ export default function MinigamesPage() {
             </div>
           </nav>
         )}
+        </div>
       </div>
 
       {/* 4. LOCKED GAME INFO MODAL (keeps star reassurance & game description accessible) */}
