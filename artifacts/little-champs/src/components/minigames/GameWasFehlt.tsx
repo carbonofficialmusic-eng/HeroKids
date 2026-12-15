@@ -2,9 +2,17 @@ import React, { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Eye, Sparkles, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { getSkinImageUrl } from "@/lib/skins";
 import type { MinigameDifficulty } from "@/lib/minigames-config";
 import { MiniGameShell } from "./MiniGameShell";
+
+/**
+ * Tiny 160px WebP avatar copies (~3-6 KB each) so memorize-phase images appear
+ * instantaneously instead of loading ~500 KB full-size PNGs during a 2.5s timer.
+ */
+export function getMinigameHeroThumbUrl(heroId: string): string {
+  const base = import.meta.env.BASE_URL || "/";
+  return `${base.endsWith("/") ? base : `${base}/`}skins/minigames/${heroId}.webp`;
+}
 
 const HERO_POOL = [
   { id: "raccoon-girl", labelKey: "skins.raccoon-girl", fallback: "Waschbär" },
@@ -82,13 +90,61 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
   const [roundIdx, setRoundIdx] = useState(0);
   const [phase, setPhase] = useState<"memorize" | "flip" | "guess" | "correct" | "done">("memorize");
   const [wrongId, setWrongId] = useState<string | null>(null);
+  const [roundImagesReady, setRoundImagesReady] = useState(false);
 
   const rounds = useMemo(() => generateWasFehltRounds(level, totalRounds), [level, sessionId]);
   const round = rounds[roundIdx];
   const memorizeMs = level === "hard" ? 2500 : level === "medium" ? 2900 : 3200;
 
+  // Preload all 12 tiny (~4 KB) WebP thumbnails once when entering the game
+  useEffect(() => {
+    if (typeof Image === "undefined") return;
+    HERO_POOL.forEach((hero) => {
+      const img = new Image();
+      img.src = getMinigameHeroThumbUrl(hero.id);
+    });
+  }, []);
+
+  // Ensure current round's shown images are loaded before starting the memorize countdown
   useEffect(() => {
     if (phase !== "memorize") return;
+    if (typeof Image === "undefined") {
+      setRoundImagesReady(true);
+      return;
+    }
+    let cancelled = false;
+    setRoundImagesReady(false);
+
+    const urls = round.shown.map((h) => getMinigameHeroThumbUrl(h.id));
+    let loaded = 0;
+    const markReady = () => {
+      if (!cancelled) setRoundImagesReady(true);
+    };
+    const safetyTimer = setTimeout(markReady, 1000);
+
+    urls.forEach((url) => {
+      const img = new Image();
+      const onDone = () => {
+        loaded += 1;
+        if (loaded >= urls.length) {
+          clearTimeout(safetyTimer);
+          markReady();
+        }
+      };
+      img.onload = onDone;
+      img.onerror = onDone;
+      img.src = url;
+      if (img.complete) onDone();
+    });
+
+    return () => {
+      cancelled = true;
+      clearTimeout(safetyTimer);
+    };
+  }, [phase, roundIdx, level, sessionId, round.shown]);
+
+  useEffect(() => {
+    if (phase !== "memorize" || !roundImagesReady) return;
     const timer = setTimeout(() => {
       if (reducedMotion) {
         setPhase("guess");
@@ -97,7 +153,7 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
       }
     }, memorizeMs);
     return () => clearTimeout(timer);
-  }, [phase, roundIdx, level, sessionId, reducedMotion, memorizeMs]);
+  }, [phase, roundImagesReady, roundIdx, level, sessionId, reducedMotion, memorizeMs]);
 
   useEffect(() => {
     if (phase !== "flip") return;
@@ -164,7 +220,7 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
           {phase === "correct" && <Sparkles className="h-5 w-5 text-amber-500 shrink-0" />}
         </div>
 
-        {phase === "memorize" && (
+        {phase === "memorize" && roundImagesReady && (
           <div className="mt-2 h-2 w-full rounded-full bg-sky-100 dark:bg-sky-950 overflow-hidden">
             <motion.div
               key={`bar-${sessionId}-${roundIdx}-${level}`}
@@ -199,7 +255,7 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
                   }}
                   className="rounded-2xl bg-card border border-border p-2.5 flex flex-col items-center shadow-xs"
                 >
-                  <img src={getSkinImageUrl(hero.id)} alt={t(hero.labelKey, hero.fallback)} className="h-20 w-20 object-contain" />
+                  <img src={getMinigameHeroThumbUrl(hero.id)} alt={t(hero.labelKey, hero.fallback)} loading="eager" decoding="sync" className="h-20 w-20 object-contain" />
                 </motion.div>
               ))
             : [
@@ -212,7 +268,7 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
                     transition={{ type: "spring", stiffness: 220, damping: 20 }}
                     className="rounded-2xl bg-card border border-border p-2.5 flex flex-col items-center shadow-xs"
                   >
-                    <img src={getSkinImageUrl(hero.id)} alt={t(hero.labelKey, hero.fallback)} className="h-20 w-20 object-contain" />
+                    <img src={getMinigameHeroThumbUrl(hero.id)} alt={t(hero.labelKey, hero.fallback)} loading="eager" decoding="sync" className="h-20 w-20 object-contain" />
                   </motion.div>
                 )),
                 <motion.div
@@ -231,8 +287,10 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
                       initial={reducedMotion ? undefined : { scale: 0.4, rotate: -12 }}
                       animate={{ scale: 1, rotate: 0 }}
                       transition={{ type: "spring", stiffness: 300, damping: 16 }}
-                      src={getSkinImageUrl(round.missing.id)}
+                      src={getMinigameHeroThumbUrl(round.missing.id)}
                       alt={t(round.missing.labelKey, round.missing.fallback)}
+                      loading="eager"
+                      decoding="sync"
                       className="h-20 w-20 object-contain"
                     />
                   ) : (
@@ -283,7 +341,7 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
                     : "bg-card border-border hover:border-sky-400 shadow-xs"
                 }`}
               >
-                <img src={getSkinImageUrl(opt.id)} alt={t(opt.labelKey, opt.fallback)} className="h-16 w-16 object-contain" />
+                <img src={getMinigameHeroThumbUrl(opt.id)} alt={t(opt.labelKey, opt.fallback)} loading="eager" decoding="sync" className="h-16 w-16 object-contain" />
               </motion.button>
             );
           })}
