@@ -28,7 +28,7 @@ import { GameSpiegelbild } from "@/components/minigames/GameSpiegelbild";
 import { GameHeldenMemory } from "@/components/minigames/GameHeldenMemory";
 import { GameFindeDenFehler } from "@/components/minigames/GameFindeDenFehler";
 import { GameWegZumSchatz } from "@/components/minigames/GameWegZumSchatz";
-import { GameFarbVerbindung } from "@/components/minigames/GameFarbVerbindung";
+import { GameRingTurm } from "@/components/minigames/GameRingTurm";
 
 const GAME_COMPONENTS: Record<
   MinigameId,
@@ -43,7 +43,7 @@ const GAME_COMPONENTS: Record<
   "helden-memory": GameHeldenMemory,
   "finde-den-fehler": GameFindeDenFehler,
   "weg-zum-schatz": GameWegZumSchatz,
-  "farb-verbindung": GameFarbVerbindung,
+  "ring-turm": GameRingTurm,
 };
 
 export default function MinigamesPage() {

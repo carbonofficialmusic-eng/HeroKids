@@ -2427,15 +2427,6 @@
         "subtitle": "用箭头规划路线，带领英雄找到宝藏。",
         "title": "寻宝路线"
       },
-      "farbVerbindung": {
-        "badge": "连线谜题",
-        "clearBoard": "清空棋盘",
-        "doneSubtitle": "你把所有颜色路线都完美连好了。",
-        "doneTitle": "全部连通！",
-        "prompt": "把相同颜色连起来！",
-        "subtitle": "在网格里把相同颜色的圆点连起来，不能交叉。",
-        "title": "彩色连线"
-      },
       "heldenMemory": {
         "badge": "配对记忆",
         "doneSubtitle": "记忆力真棒 – 只用了 {{moves}} 步！",
@@ -2444,6 +2435,18 @@
         "prompt": "找出所有英雄配对！",
         "subtitle": "翻开卡片，找出所有成对的英雄。",
         "title": "英雄翻翻乐"
+      },
+      "ringTurm": {
+        "badge": "逻辑高塔",
+        "doneSubtitle": "所有圆环完美移完，只用了 {{moves}} 步！",
+        "doneTitle": "高塔大师！",
+        "goal": "终点",
+        "movesCount": "{{moves}} 步",
+        "prompt": "在最右边重新搭好高塔！",
+        "ruleHint": "只能把小环放在大环上面！",
+        "subtitle": "把所有彩色圆环移到最右边的柱子上，只能小环压大环！",
+        "tapHint": "先点一根柱子拿起最上面的环，再点目标柱子放下。",
+        "title": "套环高塔"
       }
     },
     "mysteryBadge": "神秘游戏",

@@ -6,10 +6,10 @@ import {
   Eye,
   FlipHorizontal2,
   Grid2x2,
+  Layers,
   Search,
   Shapes,
   Sparkles,
-  Waypoints,
 } from "lucide-react";
 import type { MinigameId } from "@/lib/minigames-config";
 
@@ -23,5 +23,5 @@ export const MINIGAME_ICONS: Record<MinigameId, React.ComponentType<{ className?
   "helden-memory": Grid2x2,
   "finde-den-fehler": Search,
   "weg-zum-schatz": Compass,
-  "farb-verbindung": Waypoints,
+  "ring-turm": Layers,
 };

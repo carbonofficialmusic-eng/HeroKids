@@ -2470,15 +2470,6 @@
         "subtitle": "화살표로 길을 계획해 영웅을 보물로 이끌어요.",
         "title": "보물 가는 길"
       },
-      "farbVerbindung": {
-        "badge": "연결 퍼즐",
-        "clearBoard": "보드 지우기",
-        "doneSubtitle": "겹치지 않고 모든 색을 연결했어요.",
-        "doneTitle": "모두 연결 완료!",
-        "prompt": "같은 색을 연결하세요!",
-        "subtitle": "선이 겹치지 않게 같은 색 점을 이어 보세요.",
-        "title": "컬러 연결"
-      },
       "heldenMemory": {
         "badge": "짝 맞추기",
         "doneSubtitle": "멋진 기억력 – {{moves}}번 만에 완성!",
@@ -2487,6 +2478,18 @@
         "prompt": "영웅 짝을 모두 찾으세요!",
         "subtitle": "카드를 뒤집어 같은 영웅 짝을 모두 찾아요.",
         "title": "영웅 메모리"
+      },
+      "ringTurm": {
+        "badge": "논리 타워",
+        "doneSubtitle": "{{moves}}번 만에 탑을 완벽하게 옮겼어요!",
+        "doneTitle": "타워 마스터!",
+        "goal": "목표",
+        "movesCount": "{{moves}}번",
+        "prompt": "오른쪽 기둥에 탑을 완성하세요!",
+        "ruleHint": "작은 링만 큰 링 위에 올릴 수 있어요!",
+        "subtitle": "알록달록 링을 오른쪽 기둥에 모두 옮겨요 – 작은 링만 큰 링 위로!",
+        "tapHint": "기둥을 눌러 맨 위 링을 들고, 옮길 기둥을 누르세요.",
+        "title": "링 타워"
       }
     },
     "mysteryBadge": "비밀 게임",

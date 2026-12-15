@@ -8,7 +8,7 @@ export type MinigameId =
   | "helden-memory"
   | "finde-den-fehler"
   | "weg-zum-schatz"
-  | "farb-verbindung";
+  | "ring-turm";
 
 export type MinigameDifficulty = "easy" | "medium" | "hard";
 
@@ -163,15 +163,15 @@ export const MINIGAMES_CATALOG: MinigameDefinition[] = [
     accentColor: "sky",
   },
   {
-    id: "farb-verbindung",
+    id: "ring-turm",
     order: 9,
     unlockStars: getMinigameUnlockThreshold(9), // 28 stars
-    titleKey: "minigames.games.farbVerbindung.title",
-    subtitleKey: "minigames.games.farbVerbindung.subtitle",
-    badgeKey: "minigames.games.farbVerbindung.badge",
-    defaultTitle: "Farb-Verbindung",
-    defaultSubtitle: "Verbinde gleiche Farbpunkte im Gitter, ohne dass sich Wege kreuzen.",
-    defaultBadge: "Flow-Puzzle",
+    titleKey: "minigames.games.ringTurm.title",
+    subtitleKey: "minigames.games.ringTurm.subtitle",
+    badgeKey: "minigames.games.ringTurm.badge",
+    defaultTitle: "Ring-Turm",
+    defaultSubtitle: "Stapele alle bunten Ringe auf den Ziel-Stab – nur Klein auf Groß!",
+    defaultBadge: "Logik-Turm",
     gradient: "from-amber-500 to-yellow-500",
     accentColor: "amber",
   },

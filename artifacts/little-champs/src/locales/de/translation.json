@@ -2486,15 +2486,6 @@
         "subtitle": "Plane den Weg mit Pfeilen und führe deinen Helden zum Schatz.",
         "title": "Weg zum Schatz"
       },
-      "farbVerbindung": {
-        "badge": "Flow-Puzzle",
-        "clearBoard": "Feld leeren",
-        "doneSubtitle": "Du hast alle Farb-Leitungen ohne Kreuzung verbunden.",
-        "doneTitle": "Alles verbunden!",
-        "prompt": "Verbinde gleiche Farben!",
-        "subtitle": "Verbinde gleiche Farbpunkte im Gitter, ohne dass sich Wege kreuzen.",
-        "title": "Farb-Verbindung"
-      },
       "heldenMemory": {
         "badge": "Paare finden",
         "doneSubtitle": "Stark gemerkt – in {{moves}} Zügen gelöst!",
@@ -2503,6 +2494,18 @@
         "prompt": "Finde alle Helden-Paare!",
         "subtitle": "Decke Karten auf und finde alle passenden Helden-Paare.",
         "title": "Helden-Memory"
+      },
+      "ringTurm": {
+        "badge": "Logik-Turm",
+        "doneSubtitle": "Alle Ringe perfekt umgestapelt – in {{moves}} Zügen!",
+        "doneTitle": "Turm-Meister!",
+        "goal": "Ziel",
+        "movesCount": "{{moves}} Züge",
+        "prompt": "Baue den Turm ganz rechts auf!",
+        "ruleHint": "Nur kleinere Ringe auf größere!",
+        "subtitle": "Stapele alle bunten Ringe auf den Ziel-Stab – nur Klein auf Groß!",
+        "tapHint": "Tippe erst einen Stapel an, um den obersten Ring zu heben, dann den Ziel-Stab.",
+        "title": "Ring-Turm"
       }
     },
     "mysteryBadge": "Geheimes Spiel",

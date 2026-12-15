@@ -22,7 +22,12 @@ import { GameSpiegelbild } from "../components/minigames/GameSpiegelbild";
 import { GameHeldenMemory, buildMemoryDeck } from "../components/minigames/GameHeldenMemory";
 import { GameFindeDenFehler } from "../components/minigames/GameFindeDenFehler";
 import { GameWegZumSchatz } from "../components/minigames/GameWegZumSchatz";
-import { GameFarbVerbindung, buildFlowPuzzles } from "../components/minigames/GameFarbVerbindung";
+import {
+  GameRingTurm,
+  canPlaceRing,
+  createInitialPegs,
+  isTowerSolved,
+} from "../components/minigames/GameRingTurm";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
@@ -100,10 +105,10 @@ describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () =>
       getDashboardMinigamePreviewSlots(MINIGAMES_CATALOG, 28, [
         "weg-zum-schatz",
         "spiegelbild",
-        "farb-verbindung",
+        "ring-turm",
         "was-fehlt",
       ]).map((g) => g.id),
-    ).toEqual(["weg-zum-schatz", "spiegelbild", "farb-verbindung"]);
+    ).toEqual(["weg-zum-schatz", "spiegelbild", "ring-turm"]);
   });
 
   it("renders the Kinderboard header pill and 3-slot box with 10-game progress", () => {
@@ -132,7 +137,7 @@ describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () =>
       GameHeldenMemory,
       GameFindeDenFehler,
       GameWegZumSchatz,
-      GameFarbVerbindung,
+      GameRingTurm,
     ];
 
     for (const GameComp of games) {
@@ -147,24 +152,18 @@ describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () =>
     }
   });
 
-  it("builds valid decks for GameHeldenMemory and 5 puzzles per level for GameFarbVerbindung", () => {
+  it("builds valid decks for GameHeldenMemory and enforces Tower of Hanoi rules in GameRingTurm", () => {
     expect(buildMemoryDeck("easy")).toHaveLength(6);
     expect(buildMemoryDeck("medium")).toHaveLength(12);
     expect(buildMemoryDeck("hard")).toHaveLength(16);
 
-    for (const lvl of ["easy", "medium", "hard"] as const) {
-      const puzzles = buildFlowPuzzles(lvl);
-      expect(puzzles).toHaveLength(5);
-      for (const p of puzzles) {
-        const seen = new Set<string>();
-        for (const pair of p.pairs) {
-          seen.add(`${pair.start.r}-${pair.start.c}`);
-          seen.add(`${pair.end.r}-${pair.end.c}`);
-        }
-        // All endpoints must occupy distinct cells
-        expect(seen.size).toBe(p.pairs.length * 2);
-      }
-    }
+    const start = createInitialPegs(3);
+    expect(start).toEqual([[3, 2, 1], [], []]);
+    expect(canPlaceRing(start, 0, 2)).toBe(true);
+    expect(canPlaceRing([[3, 2], [], [1]], 0, 2)).toBe(false); // cannot place 2 onto 1
+    expect(canPlaceRing([[3], [2], [1]], 2, 1)).toBe(true); // can place 1 onto 2
+    expect(isTowerSolved([[], [], [3, 2, 1]], 3)).toBe(true);
+    expect(isTowerSolved([[3], [2], [1]], 3)).toBe(false);
   });
 
   it("prevents pure elimination in GameWasFehlt across easy, medium, and hard", () => {

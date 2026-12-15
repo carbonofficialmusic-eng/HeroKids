@@ -2427,15 +2427,6 @@
         "subtitle": "Trace le chemin avec des flèches jusqu'au trésor.",
         "title": "Chemin du Trésor"
       },
-      "farbVerbindung": {
-        "badge": "Puzzle Flow",
-        "clearBoard": "Effacer la grille",
-        "doneSubtitle": "Tu as relié toutes les couleurs sans croisement.",
-        "doneTitle": "Tout est relié !",
-        "prompt": "Relie les mêmes couleurs !",
-        "subtitle": "Relie les points de même couleur sans croiser les chemins.",
-        "title": "Flux de Couleurs"
-      },
       "heldenMemory": {
         "badge": "Paires",
         "doneSubtitle": "Bravo – résolu en {{moves}} coups !",
@@ -2444,6 +2435,18 @@
         "prompt": "Trouve toutes les paires !",
         "subtitle": "Retourne les cartes et trouve toutes les paires de héros.",
         "title": "Mémoire des Héros"
+      },
+      "ringTurm": {
+        "badge": "Tour logique",
+        "doneSubtitle": "Tous les anneaux empilés en {{moves}} coups !",
+        "doneTitle": "Maître de la tour !",
+        "goal": "Cible",
+        "movesCount": "{{moves}} coups",
+        "prompt": "Reconstruis la tour tout à droite !",
+        "ruleHint": "Seulement un plus petit sur un plus grand !",
+        "subtitle": "Empile tous les anneaux sur la tige cible : petit sur grand uniquement !",
+        "tapHint": "Touche une tige pour soulever l'anneau du haut, puis la tige cible.",
+        "title": "Tour d'Anneaux"
       }
     },
     "mysteryBadge": "Jeu mystère",

@@ -2483,15 +2483,6 @@
         "subtitle": "Plan the route with arrows and guide your hero to the treasure.",
         "title": "Path to the Treasure"
       },
-      "farbVerbindung": {
-        "badge": "Flow Puzzle",
-        "clearBoard": "Clear board",
-        "doneSubtitle": "You connected every color path without crossing.",
-        "doneTitle": "All connected!",
-        "prompt": "Connect matching colors!",
-        "subtitle": "Connect matching color dots on the grid without crossing paths.",
-        "title": "Color Flow"
-      },
       "heldenMemory": {
         "badge": "Find Pairs",
         "doneSubtitle": "Great memory – solved in {{moves}} moves!",
@@ -2500,6 +2491,18 @@
         "prompt": "Find all hero pairs!",
         "subtitle": "Flip cards and find all matching hero pairs.",
         "title": "Hero Memory"
+      },
+      "ringTurm": {
+        "badge": "Logic Tower",
+        "doneSubtitle": "Every ring stacked perfectly – in {{moves}} moves!",
+        "doneTitle": "Tower Master!",
+        "goal": "Goal",
+        "movesCount": "{{moves}} moves",
+        "prompt": "Rebuild the tower on the right peg!",
+        "ruleHint": "Only smaller rings on bigger ones!",
+        "subtitle": "Stack all colorful rings onto the goal peg – only small on big!",
+        "tapHint": "Tap a peg to lift its top ring, then tap the target peg.",
+        "title": "Ring Tower"
       }
     },
     "mysteryBadge": "Mystery Game",

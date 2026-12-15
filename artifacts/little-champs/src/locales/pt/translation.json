@@ -2472,15 +2472,6 @@
         "subtitle": "Planeje a rota com setas e guie seu herói ao tesouro.",
         "title": "Caminho do Tesouro"
       },
-      "farbVerbindung": {
-        "badge": "Flow Puzzle",
-        "clearBoard": "Limpar tabuleiro",
-        "doneSubtitle": "Você ligou todas as cores sem cruzar caminhos.",
-        "doneTitle": "Tudo conectado!",
-        "prompt": "Ligue as mesmas cores!",
-        "subtitle": "Ligue os pontos da mesma cor sem cruzar os caminhos.",
-        "title": "Conexão de Cores"
-      },
       "heldenMemory": {
         "badge": "Encontrar pares",
         "doneSubtitle": "Ótima memória – resolvido em {{moves}} jogadas!",
@@ -2489,6 +2480,18 @@
         "prompt": "Encontre todos os pares!",
         "subtitle": "Vire as cartas e encontre todos os pares de heróis.",
         "title": "Memória dos Heróis"
+      },
+      "ringTurm": {
+        "badge": "Torre lógica",
+        "doneSubtitle": "Todas as argolas empilhadas em {{moves}} jogadas!",
+        "doneTitle": "Mestre da torre!",
+        "goal": "Meta",
+        "movesCount": "{{moves}} jogadas",
+        "prompt": "Monte a torre no pino da direita!",
+        "ruleHint": "Apenas argolas menores sobre maiores!",
+        "subtitle": "Empilhe todas as argolas no pino certo – só menor sobre maior!",
+        "tapHint": "Toque em um pino para levantar a argola de cima e depois no destino.",
+        "title": "Torre de Argolas"
       }
     },
     "mysteryBadge": "Jogo secreto",

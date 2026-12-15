@@ -2427,15 +2427,6 @@
         "subtitle": "Planea la ruta con flechas y lleva a tu héroe al tesoro.",
         "title": "Camino al Tesoro"
       },
-      "farbVerbindung": {
-        "badge": "Puzzle Flow",
-        "clearBoard": "Limpiar tablero",
-        "doneSubtitle": "Conectaste todos los caminos sin cruzarlos.",
-        "doneTitle": "¡Todo conectado!",
-        "prompt": "¡Une los mismos colores!",
-        "subtitle": "Une los puntos del mismo color sin cruzar los caminos.",
-        "title": "Conexión de Color"
-      },
       "heldenMemory": {
         "badge": "Parejas",
         "doneSubtitle": "¡Gran memoria – resuelto en {{moves}} jugadas!",
@@ -2444,6 +2435,18 @@
         "prompt": "¡Encuentra todas las parejas!",
         "subtitle": "Voltea las cartas y encuentra todas las parejas de héroes.",
         "title": "Memoria de Héroes"
+      },
+      "ringTurm": {
+        "badge": "Torre lógica",
+        "doneSubtitle": "Todos los aros apilados en {{moves}} jugadas.",
+        "doneTitle": "¡Maestro de la torre!",
+        "goal": "Meta",
+        "movesCount": "{{moves}} jugadas",
+        "prompt": "¡Construye la torre en el poste derecho!",
+        "ruleHint": "¡Solo aros pequeños sobre grandes!",
+        "subtitle": "Apila todos los aros en el poste meta: ¡solo pequeños sobre grandes!",
+        "tapHint": "Toca un poste para levantar el aro superior y luego el poste destino.",
+        "title": "Torre de Aros"
       }
     },
     "mysteryBadge": "Juego secreto",

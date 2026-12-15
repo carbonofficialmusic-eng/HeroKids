@@ -2457,15 +2457,6 @@
         "subtitle": "Planera vägen med pilar och led din hjälte till skatten.",
         "title": "Vägen till Skatten"
       },
-      "farbVerbindung": {
-        "badge": "Flow-pussel",
-        "clearBoard": "Rensa brädet",
-        "doneSubtitle": "Du kopplade alla färger utan korsning.",
-        "doneTitle": "Allt ihopkopplat!",
-        "prompt": "Koppla ihop lika färger!",
-        "subtitle": "Koppla ihop lika färgpunkter utan att linjerna korsas.",
-        "title": "Färgkoppling"
-      },
       "heldenMemory": {
         "badge": "Hitta par",
         "doneSubtitle": "Grymt minne – löst på {{moves}} drag!",
@@ -2474,6 +2465,18 @@
         "prompt": "Hitta alla hjältepar!",
         "subtitle": "Vänd korten och hitta alla matchande hjältepar.",
         "title": "Hjälte-Memory"
+      },
+      "ringTurm": {
+        "badge": "Logiktorn",
+        "doneSubtitle": "Alla ringar staplade på {{moves}} drag!",
+        "doneTitle": "Tornmästare!",
+        "goal": "Mål",
+        "movesCount": "{{moves}} drag",
+        "prompt": "Bygg tornet längst till höger!",
+        "ruleHint": "Bara mindre ringar på större!",
+        "subtitle": "Stapla alla ringar på målpinnen – bara mindre på större!",
+        "tapHint": "Tryck på en pinne för att lyfta översta ringen, sedan på målpinnen.",
+        "title": "Ringtorn"
       }
     },
     "mysteryBadge": "Hemligt spel",
