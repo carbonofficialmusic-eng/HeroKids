@@ -10,7 +10,8 @@ Minispiele werden über bestehende Legacy-Sterne freigeschaltet, vergeben keine 
 **How to apply:**
 - **Freischaltung:** Spiel 1 ab 1 Stern, danach alle 3 Sterne (`1, 4, 7, 10, 13, 16, 19, 22, 25, 28`). Sterne werden nie verbraucht; freigeschaltete Spiele bleiben dauerhaft spielbar.
 - **Keine Aufgabenpunkte:** Spielen erzeugt keine Punkte im Punktekonto.
-- **Tarif & Steuerung:** In allen Tarifen (inkl. Free) verfügbar, mit Eltern-Schalter in den Familieneinstellungen (Standard: An). Im Fokus-Modus ausgeblendet.
+- **Admin-Feature-Flag (Rollout-Schutz):** Globaler Schalter `minigames_enabled` (Standard: AUS) im bestehenden Admin-Feature-Flags-Bereich (`/api/admin/feature-flags`), optional mit gezielter Freischaltung einzelner Test-Familien. Solange aus: nirgendwo sichtbar (kein Button, keine Box, kein Eltern-Schalter, Route leitet zurück).
+- **Tarif & Steuerung:** Sobald per Admin-Flag aktiv, in allen Tarifen (inkl. Free) verfügbar, mit Eltern-Schalter in den Familieneinstellungen (Standard: An). Im Fokus-Modus ausgeblendet.
 - **Kinderboard-Einbindung:** Kompakter Spiele-Button direkt neben dem Stern-Zähler plus kompakte Minispiele-Box mit konstant 3 Vorschau-Plätzen: solange Spiele gesperrt sind die 2 zuletzt freigeschalteten + das nächste gesperrte Spiel mit Stern-Fortschritt; wenn alle verfügbaren frei sind alle 3 (MVP) bzw. die 3 zuletzt gespielten als Schnellstart (bei 10 Spielen). Tipp öffnet die volle Übersicht.
 - **MVP (Phase 1):** Nur die 3 fertigen Spiele sichtbar – 1. Was fehlt? (1 ⭐), 2. Mach die Reihe weiter (4 ⭐), 3. Genau genug (7 ⭐) – jeweils mit 5-Aufgaben-Runden, 3 Schwierigkeitsstufen (Leicht/Mittel/Knifflig) und kleinen, dezenten Mikro-Animationen (`prefers-reduced-motion` beachten).
 - **Spiel 5:** Statt Reimdetektiv ein sprachneutrales visuelles Merkspiel („Leuchtfolge merken“).
