@@ -78,6 +78,8 @@ import { ParentStartBackdrop, ParentStartScreen } from "@/components/parent-star
 import { ParentStartContentGate } from "@/components/parent-start-content-gate";
 import { useStartSkin } from "@/hooks/useStartSkin";
 import { useParentStartOcclusion } from "@/hooks/useParentStartOcclusion";
+import { useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
+import { MinigamesDashboardBox, MinigamesHeaderPill } from "@/components/minigames/MinigamesDashboardBox";
 import { useScrollableStarterLayout } from "@/hooks/useScrollableStarterLayout";
 import { familyGoalPreview } from "@/lib/family-goal-preview";
 import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
@@ -474,6 +476,7 @@ export default function Dashboard() {
     overLimitCount?: number;
     selectionRequired?: boolean;
     showLeaderboard?: boolean;
+    minigamesEnabled?: boolean;
     singleDeviceMode?: boolean;
     weeklyPrize?: string | null;
     monthlyPrize?: string | null;
@@ -486,6 +489,11 @@ export default function Dashboard() {
     queryKey: ["/api/families/current"],
     enabled: !!member,
     staleTime: 5 * 60 * 1000,
+  });
+
+  const { visible: showMinigames } = useMinigamesVisibility({
+    fokusActive,
+    familyMinigamesEnabled: familyData?.minigamesEnabled,
   });
 
   // Refresh the member limit as soon as the in-app Family trial expires, even
@@ -1546,6 +1554,12 @@ export default function Dashboard() {
                         </span>
                       </div>
                     </Link>}
+                    {showMinigames && (
+                      <MinigamesHeaderPill
+                        memberId={member.id}
+                        starsFound={(starData?.starsFound ?? member.starsFound) ?? 0}
+                      />
+                    )}
                     <button
                       data-testid="button-scroll-to-pinboard"
                       data-tour={isNativePlatform() ? "tour-pinboard" : undefined}
@@ -2228,6 +2242,14 @@ export default function Dashboard() {
                   onOpenChange={setPollDialogOpen}
                   isSubmitting={createPollMutation.isPending}
                   onSubmit={(input) => createPollMutation.mutate({ memberId: member.id, input }, { onSuccess: () => setPollDialogOpen(false) })}
+                />
+              )}
+
+              {/* Minigames Box - gated by Admin feature flag, Family setting, and non-Fokus */}
+              {showMinigames && (
+                <MinigamesDashboardBox
+                  memberId={member.id}
+                  starsFound={(starData?.starsFound ?? member.starsFound) ?? 0}
                 />
               )}
 
