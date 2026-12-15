@@ -22,6 +22,8 @@ interface MinigamesWidgetProps {
 export function MinigamesHeaderPill({ memberId, starsFound }: MinigamesWidgetProps) {
   const { t } = useTranslation();
   const unlockedCount = getUnlockedMinigames(MINIGAMES_CATALOG, starsFound).length;
+  if (unlockedCount === 0) return null;
+
   const totalCount = MINIGAMES_CATALOG.length;
   const hasNew = unlockedCount > getSeenUnlockedMinigameCount(memberId);
 

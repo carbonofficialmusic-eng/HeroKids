@@ -57,16 +57,16 @@ afterEach(() => {
 });
 
 describe("minigames full 12-game catalog (1..48 stars) & adaptive 3-slot dashboard box", () => {
-  it("contains all 12 games spanning 1 to 48 stars", () => {
+  it("contains all 12 games spanning 2 to 48 stars", () => {
     expect(MINIGAMES_CATALOG).toHaveLength(12);
     expect(MINIGAMES_CATALOG.map((g) => g.unlockStars)).toEqual([
-      1, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48,
+      2, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48,
     ]);
     expect(Array.from({ length: 12 }, (_, i) => getMinigameUnlockThreshold(i))).toEqual([
-      1, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48,
+      2, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48,
     ]);
-    expect(isMinigameUnlocked(0, 1)).toBe(false);
-    expect(isMinigameUnlocked(1, 1)).toBe(true);
+    expect(isMinigameUnlocked(1, 2)).toBe(false);
+    expect(isMinigameUnlocked(2, 2)).toBe(true);
     expect(getUnlockedMinigames(MINIGAMES_CATALOG, 16).map((g) => g.id)).toEqual([
       "was-fehlt",
       "reihe-weiter",
@@ -123,8 +123,11 @@ describe("minigames full 12-game catalog (1..48 stars) & adaptive 3-slot dashboa
     ).toEqual(["zahlen-bruecke", "helden-sudoku", "ring-turm"]);
   });
 
-  it("renders the header pill and 3-slot box with 12-game progress", () => {
-    render(
+  it("renders the header pill only from 2+ stars and 3-slot box with 12-game progress", () => {
+    const { rerender } = render(<MinigamesHeaderPill memberId="kid-1" starsFound={1} />);
+    expect(screen.queryByTestId("link-minigames-header-pill")).toBeNull();
+
+    rerender(
       <>
         <MinigamesHeaderPill memberId="kid-1" starsFound={12} />
         <MinigamesDashboardBox memberId="kid-1" starsFound={12} />

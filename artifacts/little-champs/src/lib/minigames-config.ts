@@ -40,9 +40,9 @@ export interface MinigameDefinition {
 
 /**
  * Unlock schedule agreed in the product plan for 12 games spanning all 48 Legacy stars:
- * 1, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48.
+ * 2, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48.
  */
-export const MINIGAME_UNLOCK_THRESHOLDS = [1, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48] as const;
+export const MINIGAME_UNLOCK_THRESHOLDS = [2, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48] as const;
 
 export function getMinigameUnlockThreshold(zeroBasedIndex: number): number {
   if (zeroBasedIndex >= 0 && zeroBasedIndex < MINIGAME_UNLOCK_THRESHOLDS.length) {
