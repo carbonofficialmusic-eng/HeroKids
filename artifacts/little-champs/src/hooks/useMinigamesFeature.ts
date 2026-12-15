@@ -37,7 +37,7 @@ export function useMinigamesVisibility(options: {
   const visible =
     adminEnabled &&
     !options.fokusActive &&
-    options.familyMinigamesEnabled !== false;
+    options.familyMinigamesEnabled === true;
   return {
     adminEnabled,
     visible,
