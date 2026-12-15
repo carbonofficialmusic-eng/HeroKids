@@ -15,11 +15,15 @@ const HERO_POOL = [
   { id: "deer-girl", labelKey: "skins.deer-girl", fallback: "Reh" },
   { id: "squirrel-girl", labelKey: "skins.squirrel-girl", fallback: "Eichhörnchen" },
   { id: "puppy-girl", labelKey: "skins.puppy-girl", fallback: "Welpe" },
+  { id: "bat-boy", labelKey: "skins.bat-boy", fallback: "Fledermaus" },
+  { id: "ninja-shadow", labelKey: "skins.ninja-shadow", fallback: "Ninja" },
+  { id: "spirit-fox", labelKey: "skins.spirit-fox", fallback: "Geisterfuchs" },
+  { id: "magical-girl", labelKey: "skins.magical-girl", fallback: "Magierin" },
 ] as const;
 
 type HeroItem = (typeof HERO_POOL)[number];
 
-interface Round {
+export interface WasFehltRound {
   shown: HeroItem[];
   remaining: HeroItem[];
   missing: HeroItem;
@@ -35,19 +39,30 @@ function shuffle<T>(arr: readonly T[]): T[] {
   return copy;
 }
 
-function generateRounds(level: MinigameDifficulty, count: number): Round[] {
+/**
+ * Progressive distractor strategy so kids genuinely use memory instead of pure elimination:
+ * - Easy (3 options):   1 unseen hero + 1 still-visible hero + missing hero
+ * - Medium (4 options): 2 unseen heroes + 1 still-visible hero + missing hero (positions shuffled)
+ * - Hard (4 options):   3 unseen heroes + 0 still-visible heroes + missing hero (5 shown, shuffled)
+ */
+export function generateWasFehltRounds(level: MinigameDifficulty, count: number): WasFehltRound[] {
   const shownCount = level === "hard" ? 5 : 4;
-  const optionCount = level === "easy" ? 3 : 4;
+  const unseenDistractorCount = level === "easy" ? 1 : level === "medium" ? 2 : 3;
+  const visibleDistractorCount = level === "hard" ? 0 : 1;
 
   return Array.from({ length: count }).map(() => {
     const picked = shuffle(HERO_POOL);
     const shown = picked.slice(0, shownCount);
+    const unseenPool = picked.slice(shownCount);
     const missingIdx = Math.floor(Math.random() * shown.length);
     const missing = shown[missingIdx];
     const remainingBase = shown.filter((h) => h.id !== missing.id);
     const remaining = level === "easy" ? remainingBase : shuffle(remainingBase);
-    const distractors = picked.filter((h) => h.id !== missing.id).slice(0, optionCount - 1);
-    const options = shuffle([missing, ...distractors]);
+
+    const unseenDistractors = unseenPool.slice(0, unseenDistractorCount);
+    const visibleDistractors = shuffle(remainingBase).slice(0, visibleDistractorCount);
+    const options = shuffle([missing, ...unseenDistractors, ...visibleDistractors]);
+
     return { shown, remaining, missing, options };
   });
 }
@@ -68,21 +83,21 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
   const [phase, setPhase] = useState<"memorize" | "flip" | "guess" | "correct" | "done">("memorize");
   const [wrongId, setWrongId] = useState<string | null>(null);
 
-  const rounds = useMemo(() => generateRounds(level, totalRounds), [level, sessionId]);
+  const rounds = useMemo(() => generateWasFehltRounds(level, totalRounds), [level, sessionId]);
   const round = rounds[roundIdx];
+  const memorizeMs = level === "hard" ? 2500 : level === "medium" ? 2900 : 3200;
 
   useEffect(() => {
     if (phase !== "memorize") return;
-    const ms = level === "hard" ? 2600 : 3200;
     const timer = setTimeout(() => {
       if (reducedMotion) {
         setPhase("guess");
       } else {
         setPhase("flip");
       }
-    }, ms);
+    }, memorizeMs);
     return () => clearTimeout(timer);
-  }, [phase, roundIdx, level, sessionId, reducedMotion]);
+  }, [phase, roundIdx, level, sessionId, reducedMotion, memorizeMs]);
 
   useEffect(() => {
     if (phase !== "flip") return;
@@ -156,7 +171,7 @@ export function GameWasFehlt({ heroAvatarUrl, onBack }: GameWasFehltProps) {
               className="h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400"
               initial={{ width: "100%" }}
               animate={{ width: "0%" }}
-              transition={{ duration: level === "hard" ? 2.6 : 3.2, ease: "linear" }}
+              transition={{ duration: memorizeMs / 1000, ease: "linear" }}
             />
           </div>
         )}

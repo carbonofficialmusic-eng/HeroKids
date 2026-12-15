@@ -14,6 +14,7 @@ import {
 } from "../lib/minigames-config";
 import { MinigamesDashboardBox, MinigamesHeaderPill } from "../components/minigames/MinigamesDashboardBox";
 import { GameGenauGenug } from "../components/minigames/GameGenauGenug";
+import { generateWasFehltRounds } from "../components/minigames/GameWasFehlt";
 import { GameSortierExpress } from "../components/minigames/GameSortierExpress";
 import { GameLeuchtfolge } from "../components/minigames/GameLeuchtfolge";
 import { GameSpiegelbild } from "../components/minigames/GameSpiegelbild";
@@ -153,5 +154,35 @@ describe("minigames full 10-game catalog & adaptive 3-slot dashboard box", () =>
     fireEvent.click(plusBtn);
     fireEvent.click(plusBtn);
     expect(screen.getByTestId("minigame-waage-right-pan").className).toContain("border-amber-400");
+  });
+
+  it("prevents pure elimination in GameWasFehlt across easy, medium, and hard", () => {
+    const easy = generateWasFehltRounds("easy", 5);
+    for (const r of easy) {
+      const remainingIds = new Set(r.remaining.map((h) => h.id));
+      const shownIds = new Set(r.shown.map((h) => h.id));
+      expect(r.options).toHaveLength(3);
+      expect(r.options.filter((o) => !shownIds.has(o.id))).toHaveLength(1);
+      expect(r.options.filter((o) => remainingIds.has(o.id))).toHaveLength(1);
+    }
+
+    const medium = generateWasFehltRounds("medium", 5);
+    for (const r of medium) {
+      const remainingIds = new Set(r.remaining.map((h) => h.id));
+      const shownIds = new Set(r.shown.map((h) => h.id));
+      expect(r.options).toHaveLength(4);
+      expect(r.options.filter((o) => !shownIds.has(o.id))).toHaveLength(2);
+      expect(r.options.filter((o) => remainingIds.has(o.id))).toHaveLength(1);
+    }
+
+    const hard = generateWasFehltRounds("hard", 5);
+    for (const r of hard) {
+      const remainingIds = new Set(r.remaining.map((h) => h.id));
+      const shownIds = new Set(r.shown.map((h) => h.id));
+      expect(r.options).toHaveLength(4);
+      // Hard: ONLY the missing hero + 3 completely unseen heroes (0 overlap with remaining!)
+      expect(r.options.filter((o) => !shownIds.has(o.id))).toHaveLength(3);
+      expect(r.options.filter((o) => remainingIds.has(o.id))).toHaveLength(0);
+    }
   });
 });
