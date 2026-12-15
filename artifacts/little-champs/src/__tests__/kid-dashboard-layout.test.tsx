@@ -32,7 +32,8 @@ it("one switch changes the shop, treasure and joinable sections and restores the
     if (mode === "grid" || toggle.getAttribute("aria-pressed") === "true") fireEvent.click(toggle);
     const compact = mode === "grid";
     expect(toggle.getAttribute("aria-pressed")).toBe(String(compact));
-    expect(toggle.textContent).toBe(compact ? "Raster" : "Liste");
+    expect(toggle.textContent).toBe("");
+    expect(toggle.getAttribute("aria-label")).toBe(compact ? "Liste" : "Raster");
     for (const section of ["rewards", "treasure"]) {
       const grid = screen.getByTestId(`kid-${section}-layout`);
       expect(grid.dataset.compact).toBe(String(compact));

@@ -12,17 +12,16 @@ export function KidDashboardViewToggle({ view, onChange, gridLabel, listLabel }:
   const grid = view === "grid";
   return (
     <Button
-      size="sm"
+      size="icon"
       variant="ghost"
       onClick={() => onChange(grid ? "list" : "grid")}
       aria-pressed={grid}
       aria-label={grid ? listLabel : gridLabel}
       title={grid ? listLabel : gridLabel}
-      className={`gap-2 bg-card border-2 border-border shadow-sm toggle-elevate${grid ? " toggle-elevated" : ""}`}
+      className={`bg-card border-2 border-border shadow-sm toggle-elevate${grid ? " toggle-elevated" : ""}`}
       data-testid="button-kid-view-toggle"
     >
-      {grid ? <LayoutGrid className="h-4 w-4" /> : <LayoutList className="h-4 w-4" />}
-      {grid ? gridLabel : listLabel}
+      {grid ? <LayoutGrid className="h-5 w-5" /> : <LayoutList className="h-5 w-5" />}
     </Button>
   );
 }
