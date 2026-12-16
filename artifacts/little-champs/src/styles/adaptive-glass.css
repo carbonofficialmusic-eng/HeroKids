@@ -73,8 +73,8 @@ html.lc-glass:not(.lc-fokus):not(.dark) {
   --ag-surface-community: linear-gradient(150deg, rgba(235, 246, 255, 0.95) 0%, rgba(209, 232, 254, 0.94) 100%);
   --ag-border-community: rgba(59, 130, 246, 0.45);
 
-  --ag-surface-bonus: linear-gradient(145deg, rgba(248, 244, 255, 0.95) 0%, rgba(238, 230, 255, 0.93) 100%);
-  --ag-border-bonus: rgba(135, 80, 201, 0.36);
+  --ag-surface-bonus: rgba(255, 255, 255, 0.94);
+  --ag-border-bonus: rgba(217, 176, 74, 0.56);
 
   /* Shadows */
   --ag-shadow-card: 0 4px 14px rgba(24, 50, 77, 0.08), 0 1px 3px rgba(24, 50, 77, 0.05);
@@ -144,8 +144,8 @@ html.lc-glass.dark:not(.lc-fokus) {
   --ag-surface-community: linear-gradient(150deg, rgba(16, 56, 112, 0.93) 0%, rgba(12, 38, 82, 0.95) 100%);
   --ag-border-community: rgba(96, 165, 250, 0.58);
 
-  --ag-surface-bonus: linear-gradient(155deg, rgba(56, 37, 79, 0.94) 0%, rgba(42, 27, 62, 0.95) 100%);
-  --ag-border-bonus: rgba(148, 96, 204, 0.55);
+  --ag-surface-bonus: linear-gradient(155deg, rgba(25, 48, 76, 0.92) 0%, rgba(18, 35, 58, 0.94) 100%);
+  --ag-border-bonus: rgba(217, 176, 74, 0.48);
 
   --ag-shadow-card: 0 6px 20px rgba(4, 12, 24, 0.34), 0 1px 3px rgba(4, 12, 24, 0.24);
   --ag-shadow-soft: 0 3px 10px rgba(4, 12, 24, 0.24);
@@ -421,15 +421,32 @@ html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) [data-t
 }
 
 /* ==========================================================================
-   11. BONUS REWARDS (Section 14)
+   11. BONUS REWARDS (Section 14 — neutral glass with refined gold accent)
    ========================================================================== */
 html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-achievement-card, .lc-kid-achievement-card) {
   background: var(--ag-surface-bonus) !important;
   border-color: var(--ag-border-bonus) !important;
   box-shadow: var(--ag-shadow-card) !important;
+  backdrop-filter: blur(var(--ag-blur));
+  -webkit-backdrop-filter: blur(var(--ag-blur));
 }
-html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-achievement-card, .lc-kid-achievement-card) :is(h3, p, span) {
-  color: #2E1A4A;
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-achievement-card, .lc-kid-achievement-card) h3 {
+  color: var(--ag-ink) !important;
+}
+html.lc-glass.dark:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-achievement-card, .lc-kid-achievement-card) p {
+  color: #F5C85B !important;
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-achievement-card, .lc-kid-achievement-card) p {
+  color: #A36B00 !important;
+}
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-achievement-card, .lc-kid-achievement-card) [data-testid^="button-info-"] {
+  background: rgba(217, 176, 74, 0.14) !important;
+  border-color: rgba(217, 176, 74, 0.36) !important;
+  color: #D9A436 !important;
+}
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-achievement-card, .lc-kid-achievement-card) :is(.lc-achievement-icon, .lc-kid-achievement-icon) {
+  background: linear-gradient(145deg, rgba(217, 176, 74, 0.22), rgba(217, 176, 74, 0.08)) !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.18), 0 4px 10px rgba(0, 0, 0, 0.14) !important;
 }
 
 /* ==========================================================================
