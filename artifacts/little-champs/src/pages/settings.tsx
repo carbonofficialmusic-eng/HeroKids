@@ -588,9 +588,9 @@ export default function Settings() {
   const browserTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const settingsGroups = [
     ["family", Users, "Family & members", "Members, join code and family reset"],
-    ["motivation", Trophy, "Tasks & motivation", "Categories, collectible cards and leaderboard"],
+    ["motivation", Trophy, "Tasks & motivation", "Collectible cards, leaderboard and statistics"],
     ["notifications", Bell, "Notifications", "Push messages and quiet hours for children"],
-    ["app", Smartphone, "App & connections", "Language, time zone, calendar and family TV"],
+    ["app", Smartphone, "App & connections", "Language, time zone, categories, calendar and family TV"],
     ["security", Lock, "Account & security", "Plan, login details and parent PIN"],
     ["help", HelpCircle, "Help & info", "Tour, feedback, contact and legal"],
   ] as const;
@@ -963,39 +963,6 @@ export default function Settings() {
           {activeSection === "motivation" && (
             <>
               <LegacyFinaleSettings />
-              <SettingsGroup title={t('settings.categoryNamesTitle')} description={t('settings.categoryNamesDesc')} icon={Tag} testId="group-categories">
-                <div className="px-4 py-3.5 space-y-3">
-                  {(
-                    [
-                      { key: "household", label: t("dashboard.categoryHousehold") },
-                      { key: "school", label: t("dashboard.categorySchool") },
-                      { key: "selfCare", label: t("dashboard.categorySelfCare") },
-                      { key: "other", label: t("dashboard.categoryOther") },
-                    ] as const
-                  ).map(({ key, label }) => (
-                    <div key={key} className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
-                      <Label htmlFor={`category-name-${key}`} className="sm:w-40 shrink-0 text-sm text-muted-foreground">{label}</Label>
-                      <Input
-                        id={`category-name-${key}`}
-                        value={localCategoryNames[key]}
-                        onChange={(e) =>
-                          setLocalCategoryNames((prev) => ({ ...prev, [key]: e.target.value }))
-                        }
-                        placeholder={label}
-                        maxLength={40}
-                        data-testid={`input-category-name-${key}`}
-                      />
-                    </div>
-                  ))}
-                  <Button
-                    onClick={handleSaveCategoryNames}
-                    disabled={updateSettingsMutation.isPending}
-                    data-testid="button-save-category-names"
-                  >
-                    {t('common.save')}
-                  </Button>
-                </div>
-              </SettingsGroup>
 
               <SettingsGroup title={t('settings.v2.avatarsTitle')} icon={Sparkles} testId="group-avatars">
                 <div className="px-4 py-3.5 space-y-3">
@@ -1356,6 +1323,40 @@ export default function Settings() {
                       </p>
                     )}
                   </SettingsRow>
+                </div>
+              </SettingsGroup>
+
+              <SettingsGroup title={t('settings.categoryNamesTitle')} description={t('settings.categoryNamesDesc')} icon={Tag} testId="group-categories">
+                <div className="px-4 py-3.5 space-y-3">
+                  {(
+                    [
+                      { key: "household", label: t("dashboard.categoryHousehold") },
+                      { key: "school", label: t("dashboard.categorySchool") },
+                      { key: "selfCare", label: t("dashboard.categorySelfCare") },
+                      { key: "other", label: t("dashboard.categoryOther") },
+                    ] as const
+                  ).map(({ key, label }) => (
+                    <div key={key} className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+                      <Label htmlFor={`category-name-${key}`} className="sm:w-40 shrink-0 text-sm text-muted-foreground">{label}</Label>
+                      <Input
+                        id={`category-name-${key}`}
+                        value={localCategoryNames[key]}
+                        onChange={(e) =>
+                          setLocalCategoryNames((prev) => ({ ...prev, [key]: e.target.value }))
+                        }
+                        placeholder={label}
+                        maxLength={40}
+                        data-testid={`input-category-name-${key}`}
+                      />
+                    </div>
+                  ))}
+                  <Button
+                    onClick={handleSaveCategoryNames}
+                    disabled={updateSettingsMutation.isPending}
+                    data-testid="button-save-category-names"
+                  >
+                    {t('common.save')}
+                  </Button>
                 </div>
               </SettingsGroup>
 
