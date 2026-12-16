@@ -11,6 +11,7 @@ import { CheckCircle2, Clock, Gift, Sparkles, Home, Users, UserPlus, Share2, X, 
 import { RewardIconDisplay } from "@/lib/reward-icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
 import { format } from "date-fns";
@@ -324,9 +325,10 @@ export default function RewardsBoard() {
     return dateB - dateA;
   });
 
-  // Dialog states for reward request editing
+  // Dialog states for reward request editing & completed redemption details
   const [requestRewardDialogOpen, setRequestRewardDialogOpen] = useState(false);
   const [requestToEdit, setRequestToEdit] = useState<RewardRequest | null>(null);
+  const [selectedCompletedRedemption, setSelectedCompletedRedemption] = useState<RedemptionWithDetails | null>(null);
 
   // Track which participant counts we've already acknowledged to prevent repeated API calls
   const acknowledgedParticipantsRef = useRef<string>("");
@@ -574,6 +576,8 @@ export default function RewardsBoard() {
   const displayRedemptions = isParent 
     ? redemptions 
     : redemptions.filter(r => r.memberId === member?.id);
+  const activeRedemptions = displayRedemptions.filter(r => r.status !== "completed");
+  const completedRedemptions = displayRedemptions.filter(r => r.status === "completed");
 
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -949,7 +953,7 @@ export default function RewardsBoard() {
 
       {/* Redemptions List — parents only; kids use /my-rewards instead */}
       {isParent && (
-        <div className="space-y-4">
+        <div className="space-y-6">
           {displayRedemptions.length === 0 ? (
           <Card className="lc-empty-state rounded-2xl bg-card/80">
             <CardContent className="flex flex-col items-center justify-center py-12">
@@ -961,8 +965,10 @@ export default function RewardsBoard() {
             </CardContent>
           </Card>
           ) : (
+          <>
+          {activeRedemptions.length > 0 && (
           <div className="grid grid-cols-1 gap-4">
-          {displayRedemptions.map((redemption) => (
+          {activeRedemptions.map((redemption) => (
             <Card key={redemption.id} className="lc-rewards-board-card" data-testid={`card-redemption-${redemption.id}`}>
               <CardHeader>
                 <div className="flex items-start justify-between gap-4">
@@ -1180,10 +1186,193 @@ export default function RewardsBoard() {
           ))}
           </div>
           )}
+
+          {/* Compact frameless tile grid for fulfilled/completed redemptions */}
+          {completedRedemptions.length > 0 && (
+            <div className="space-y-3 pt-2" data-testid="completed-redemptions-section">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+                <h2
+                  className="text-lg font-bold text-white"
+                  style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 1px 4px rgba(0,0,0,0.65)" }}
+                >
+                  {t("rewardsBoard.completed")}
+                </h2>
+                <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs font-bold text-emerald-300">
+                  {completedRedemptions.length}
+                </span>
+              </div>
+              <div
+                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2"
+                data-testid="completed-redemptions-grid"
+              >
+                {completedRedemptions.map((redemption) => (
+                  <div
+                    key={redemption.id}
+                    data-testid={`card-redemption-${redemption.id}`}
+                    onClick={() => setSelectedCompletedRedemption(redemption)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedCompletedRedemption(redemption);
+                      }
+                    }}
+                    className="group relative flex flex-col items-center justify-between gap-2 rounded-xl border-0 bg-card/85 dark:bg-[#132238]/88 backdrop-blur-sm p-3 text-center cursor-pointer transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                  >
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedCompletedRedemption(redemption);
+                      }}
+                      aria-label={t("common.details", "Details")}
+                      data-testid={`button-completed-info-${redemption.id}`}
+                      className="absolute top-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-muted/70 text-muted-foreground hover:bg-primary/15 hover:text-primary transition-colors"
+                    >
+                      <Info className="h-3.5 w-3.5" />
+                    </button>
+
+                    <div className="relative mt-1">
+                      <Avatar className="h-11 w-11">
+                        <AvatarImage
+                          src={getAvatarUrl(
+                            redemption.member.activeSkinId,
+                            redemption.member.avatarUrl,
+                            (redemption.member as any).useCustomAvatar,
+                            (redemption.member as any).updatedAt
+                          )}
+                        />
+                        <AvatarFallback
+                          className="text-white font-bold text-sm"
+                          style={{ backgroundColor: redemption.member.color }}
+                        >
+                          {redemption.member.displayName[0]}
+                        </AvatarFallback>
+                      </Avatar>
+                      <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm">
+                        <Check className="h-2.5 w-2.5 stroke-[3]" />
+                      </span>
+                    </div>
+
+                    <div className="min-w-0 w-full space-y-0.5">
+                      <p className="text-xs sm:text-sm font-bold leading-snug line-clamp-2 text-foreground">
+                        {redemption.reward.title}
+                      </p>
+                      <p className="text-[11px] text-muted-foreground truncate">
+                        {redemption.member.displayName}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          </>
+          )}
         </div>
       )}
         </div>{/* end space-y-8 */}
       </div>{/* end max-w-4xl */}
+
+      {/* Completed Redemption Details Dialog */}
+      <Dialog
+        open={!!selectedCompletedRedemption}
+        onOpenChange={(open) => {
+          if (!open) setSelectedCompletedRedemption(null);
+        }}
+      >
+        <DialogContent className="sm:max-w-md" data-testid="dialog-completed-redemption-details">
+          {selectedCompletedRedemption && (
+            <>
+              <DialogHeader>
+                <div className="flex items-start justify-between gap-3 pr-6">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Avatar className="h-12 w-12 shrink-0">
+                      <AvatarImage
+                        src={getAvatarUrl(
+                          selectedCompletedRedemption.member.activeSkinId,
+                          selectedCompletedRedemption.member.avatarUrl,
+                          (selectedCompletedRedemption.member as any).useCustomAvatar,
+                          (selectedCompletedRedemption.member as any).updatedAt
+                        )}
+                      />
+                      <AvatarFallback
+                        className="text-white font-bold"
+                        style={{ backgroundColor: selectedCompletedRedemption.member.color }}
+                      >
+                        {selectedCompletedRedemption.member.displayName[0]}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="min-w-0">
+                      <DialogTitle className="text-lg font-accent leading-snug">
+                        {selectedCompletedRedemption.reward.title}
+                      </DialogTitle>
+                      <DialogDescription className="mt-0.5">
+                        {t("rewardsBoard.redeemedBy", {
+                          name: selectedCompletedRedemption.member.displayName,
+                          date: format(new Date(selectedCompletedRedemption.redeemedAt), "MMM d, yyyy"),
+                        })}
+                      </DialogDescription>
+                    </div>
+                  </div>
+                  <div className="shrink-0">
+                    {getStatusBadge(selectedCompletedRedemption.status)}
+                  </div>
+                </div>
+              </DialogHeader>
+
+              <div className="space-y-4 pt-1">
+                {selectedCompletedRedemption.reward.description && (
+                  <p className="text-sm text-muted-foreground">
+                    {selectedCompletedRedemption.reward.description}
+                  </p>
+                )}
+
+                <div className="flex items-center gap-2 text-sm flex-wrap">
+                  <Badge variant="outline" className="gap-1.5">
+                    <Sparkles className="h-3 w-3" />
+                    {t("rewardsBoard.pointsSpent", { count: selectedCompletedRedemption.pointsSpent })}
+                  </Badge>
+                  {selectedCompletedRedemption.sharingStatus === "sharing_finalized" && (
+                    <Badge variant="secondary" className="gap-1.5">
+                      <CheckCircle2 className="h-3 w-3" />
+                      {t("rewardsBoard.sharedPointsPerPerson", { count: selectedCompletedRedemption.pointsSpent })}
+                    </Badge>
+                  )}
+                </div>
+
+                {selectedCompletedRedemption.sharingParticipants &&
+                  selectedCompletedRedemption.sharingParticipants.length > 0 && (
+                    <div className="flex items-center gap-2 flex-wrap rounded-xl bg-muted/40 px-3 py-2">
+                      <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                        <Users className="h-3.5 w-3.5" />
+                        <span>{t("rewardsBoard.sharedWith")}:</span>
+                      </div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        {selectedCompletedRedemption.sharingParticipants.map((participant) => (
+                          <div key={participant.id} className="flex items-center gap-1.5">
+                            <Avatar className="h-6 w-6">
+                              <AvatarImage src={getAvatarUrl(participant.activeSkinId, participant.avatarUrl)} />
+                              <AvatarFallback
+                                className="text-white text-xs font-bold"
+                                style={{ backgroundColor: participant.color }}
+                              >
+                                {participant.displayName[0]}
+                              </AvatarFallback>
+                            </Avatar>
+                            <span className="text-sm font-medium">{participant.displayName}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Reward Request Dialog for editing */}
       <RewardRequestDialog
