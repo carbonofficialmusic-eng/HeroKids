@@ -69,16 +69,20 @@ export function MinigamesDashboardBox({ memberId, starsFound }: MinigamesWidgetP
 
   return (
     <div id="section-minigames" className="space-y-3" data-testid="section-minigames">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-cyan-500 to-sky-600 flex items-center justify-center text-white shadow-sm">
-            <Gamepad2 className="h-5 w-5" />
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
+            <img
+              src="/nav-icons/minigames.png"
+              alt=""
+              className="w-full h-full object-contain drop-shadow-sm"
+            />
           </div>
           <h2
             className="text-2xl font-bold text-white"
             style={{
               fontFamily: "Fredoka, sans-serif",
-              textShadow: "0 2px 4px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6)",
+              textShadow: "0 2px 4px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6), 0 0 20px rgba(0,0,0,0.4)",
             }}
           >
             {t("minigames.title", "Minispiele")}
