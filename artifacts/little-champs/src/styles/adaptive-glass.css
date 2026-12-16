@@ -437,15 +437,25 @@ html.lc-glass:not(.lc-fokus) #root .lc-leaderboard-card {
   backdrop-filter: blur(var(--ag-blur));
   -webkit-backdrop-filter: blur(var(--ag-blur));
 }
-html.lc-glass:not(.lc-fokus):not(.dark) #root .lc-leaderboard-card :is(.lc-leaderboard-tabs, .lc-kid-leaderboard-tabs) [data-state="active"] {
+html.lc-glass:not(.lc-fokus) #root :is(.lc-leaderboard-tabs, .lc-kid-leaderboard-tabs) {
+  background: var(--ag-surface-default) !important;
+  border: 1px solid var(--ag-border-default) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--ag-shadow-soft) !important;
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-leaderboard-tabs, .lc-kid-leaderboard-tabs) [data-state="active"] {
   background: var(--ag-brand-orange-grad) !important;
   color: #FFFFFF !important;
+  border-color: transparent !important;
   border-radius: var(--ag-radius-inner) !important;
+  box-shadow: 0 3px 10px rgba(255, 93, 0, 0.24) !important;
 }
-html.lc-glass.dark:not(.lc-fokus) #root .lc-leaderboard-card :is(.lc-leaderboard-tabs, .lc-kid-leaderboard-tabs) [data-state="active"] {
+html.lc-glass.dark:not(.lc-fokus) #root :is(.lc-leaderboard-tabs, .lc-kid-leaderboard-tabs) [data-state="active"] {
   background: var(--ag-accent-grad) !important;
   color: #071929 !important;
+  border-color: transparent !important;
   border-radius: var(--ag-radius-inner) !important;
+  box-shadow: 0 3px 10px rgba(22, 175, 209, 0.26) !important;
 }
 
 /* ==========================================================================
