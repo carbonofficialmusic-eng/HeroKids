@@ -16,15 +16,17 @@ import {
 interface MinigamesWidgetProps {
   memberId?: string | null;
   starsFound: number;
+  variant?: "parent" | "kid";
 }
 
-export function MinigamesHeaderPill({ memberId, starsFound }: MinigamesWidgetProps) {
+export function MinigamesHeaderPill({ memberId, starsFound, variant = "parent" }: MinigamesWidgetProps) {
   const { t } = useTranslation();
   const unlockedCount = getUnlockedMinigames(MINIGAMES_CATALOG, starsFound).length;
   if (unlockedCount === 0) return null;
 
   const totalCount = MINIGAMES_CATALOG.length;
   const hasNew = unlockedCount > getSeenUnlockedMinigameCount(memberId);
+  const isKid = variant === "kid";
 
   return (
     <Link href="/minigames">
@@ -35,10 +37,19 @@ export function MinigamesHeaderPill({ memberId, starsFound }: MinigamesWidgetPro
           total: totalCount,
           defaultValue: `Spiele ${unlockedCount}/${totalCount}`,
         })}
-        className="lc-star-chip lc-star-chip-games relative flex items-center gap-1.5 sm:gap-2 bg-muted/60 px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-cyan-400/80 cursor-pointer hover-elevate whitespace-nowrap shrink-0"
+        className={`lc-star-chip lc-star-chip-games relative flex items-center bg-muted/60 rounded-xl border-2 border-cyan-400/80 cursor-pointer hover-elevate whitespace-nowrap shrink-0 ${
+          isKid ? "gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2" : "gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5"
+        }`}
       >
-        <Gamepad2 className="h-5 w-5 text-cyan-500 dark:text-cyan-400 shrink-0" />
-        <span className="text-base font-semibold leading-none">
+        <Gamepad2
+          className={`text-cyan-500 dark:text-cyan-400 shrink-0 ${
+            isKid ? "h-5 w-5 sm:h-6 sm:w-6" : "h-5 w-5"
+          }`}
+        />
+        <span
+          className={`leading-none ${isKid ? "text-base sm:text-xl font-bold" : "text-base font-semibold"}`}
+          style={isKid ? { fontFamily: "Fredoka, sans-serif" } : undefined}
+        >
           {unlockedCount}/{totalCount}
         </span>
         {hasNew && (
