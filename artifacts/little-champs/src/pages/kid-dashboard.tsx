@@ -2577,7 +2577,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                 <div className="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0" data-testid="kid-dashboard-layout-toolbar">
                 {/* Star Counter - Links to Skins Gallery (collection; hidden in Fokus) */}
                 {!fokusActive && <Link href="/skins">
-                  <div className="flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-yellow-500/60 to-orange-500/60 px-2.5 sm:px-4 py-2 rounded-xl border-2 border-yellow-400/80 cursor-pointer hover:from-yellow-500/75 hover:to-orange-500/75 transition-colors whitespace-nowrap shrink-0" data-testid="link-stars-to-skins">
+                  <div className="flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-yellow-500/60 to-orange-500/60 px-2.5 sm:px-4 py-2 rounded-xl border border-yellow-400/65 cursor-pointer hover:from-yellow-500/75 hover:to-orange-500/75 transition-colors whitespace-nowrap shrink-0" data-testid="link-stars-to-skins">
                     <Star className="h-5 w-5 sm:h-6 sm:w-6 fill-yellow-400 text-yellow-400 shrink-0" />
                     <span className="text-base sm:text-xl font-bold leading-none" style={{ fontFamily: "Fredoka, sans-serif" }} data-testid="text-stars-found">
                       {member.starsFound ?? 0}/{TOTAL_HIDDEN_STARS}

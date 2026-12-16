@@ -1547,7 +1547,7 @@ export default function Dashboard() {
                       </WinnerAvatar>
                     </button>
                     {!fokusActive && <Link href="/skins" data-testid="link-stars-to-skins-parent" data-tour="tour-skins">
-                      <div className="lc-star-chip lc-star-chip-stars flex items-center gap-2 bg-muted/60 px-3 py-1.5 rounded-xl border-2 border-yellow-400/80 cursor-pointer hover-elevate">
+                      <div className="lc-star-chip lc-star-chip-stars flex items-center gap-2 bg-muted/60 px-3 py-1.5 rounded-xl border border-yellow-400/65 cursor-pointer hover-elevate">
                         <Star className="h-5 w-5 fill-yellow-400 text-yellow-400" />
                         <span className="text-base font-semibold leading-none" data-testid="text-parent-stars-header">
                           {(starData?.starsFound ?? member.starsFound) ?? 0}/{TOTAL_HIDDEN_STARS}

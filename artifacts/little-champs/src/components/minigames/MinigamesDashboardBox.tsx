@@ -37,7 +37,7 @@ export function MinigamesHeaderPill({ memberId, starsFound, variant = "parent" }
           total: totalCount,
           defaultValue: `Spiele ${unlockedCount}/${totalCount}`,
         })}
-        className={`lc-star-chip lc-star-chip-games relative flex items-center bg-muted/60 rounded-xl border-2 border-cyan-400/80 cursor-pointer hover-elevate whitespace-nowrap shrink-0 ${
+        className={`lc-star-chip lc-star-chip-games relative flex items-center bg-muted/60 rounded-xl border border-cyan-400/75 cursor-pointer hover-elevate whitespace-nowrap shrink-0 ${
           isKid ? "gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2" : "gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5"
         }`}
       >
