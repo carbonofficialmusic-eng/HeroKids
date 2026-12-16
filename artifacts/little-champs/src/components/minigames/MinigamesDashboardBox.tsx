@@ -12,7 +12,6 @@ import {
   isMinigameRevealed,
   isMinigameUnlocked,
 } from "@/lib/minigames-config";
-import { MINIGAME_ICONS } from "./minigame-icons";
 
 interface MinigamesWidgetProps {
   memberId?: string | null;
@@ -137,48 +136,73 @@ export function MinigamesDashboardBox({ memberId, starsFound }: MinigamesWidgetP
             <ChevronRight className="h-5 w-5 text-cyan-600 dark:text-cyan-400 shrink-0" />
           </div>
 
-          {/* Adaptive 3-Slot Preview Row */}
-          <div className="mt-3.5 grid grid-cols-3 gap-2">
+          {/* Adaptive 3-Slot Preview Row with real cover artwork */}
+          <div className="mt-3.5 grid grid-cols-3 gap-2 sm:gap-2.5">
             {previewSlots.map((game) => {
-              const Icon = MINIGAME_ICONS[game.id];
               const isRevealed = isMinigameRevealed(game.order, starsFound);
               const isOpen = isRevealed && isMinigameUnlocked(starsFound, game.unlockStars);
+              const title = isRevealed ? t(game.titleKey, game.defaultTitle) : "???";
+              const subtitle = isOpen
+                ? t("minigames.playable", "Spielbar")
+                : t("minigames.unlockAtStars", {
+                    stars: game.unlockStars,
+                    defaultValue: `Ab ${game.unlockStars} ⭐`,
+                  });
               return (
                 <div
                   key={game.id}
                   data-testid={`minigame-preview-slot-${game.id}`}
-                  className={`rounded-xl px-2 py-2.5 text-center border ${
+                  className={`relative aspect-[4/3] max-h-28 sm:max-h-32 w-full overflow-hidden rounded-xl border transition-transform ${
                     isOpen
-                      ? "bg-muted/40 border-border"
-                      : "bg-muted/70 border-dashed border-border/80 opacity-75"
+                      ? "border-cyan-400/50 shadow-sm"
+                      : "border-border/80 bg-slate-900/80"
                   }`}
                 >
-                  <div
-                    className={`mx-auto mb-1.5 h-8 w-8 rounded-lg flex items-center justify-center ${
-                      isOpen
-                        ? `bg-gradient-to-br ${game.gradient} text-white shadow-xs`
-                        : "bg-muted text-muted-foreground"
-                    }`}
-                  >
-                    {isOpen ? (
-                      <Icon className="h-4 w-4" />
-                    ) : isRevealed ? (
-                      <Lock className="h-3.5 w-3.5" />
-                    ) : (
-                      <HelpCircle className="h-4 w-4" />
-                    )}
+                  {isRevealed ? (
+                    <img
+                      src={`/minigame-covers/${game.id}.webp`}
+                      alt=""
+                      loading="lazy"
+                      className={`h-full w-full object-cover transition-all ${
+                        isOpen
+                          ? "brightness-95"
+                          : "grayscale brightness-[0.52] contrast-95"
+                      }`}
+                    />
+                  ) : (
+                    <div className="h-full w-full bg-gradient-to-br from-slate-800 to-slate-950 flex items-center justify-center">
+                      <div className="h-8 w-8 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white/75">
+                        <HelpCircle className="h-4 w-4" />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Centered lock indicator for revealed-but-locked previews */}
+                  {isRevealed && !isOpen && (
+                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center pb-5">
+                      <span className="h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-slate-950/75 border border-amber-300/60 flex items-center justify-center text-amber-300 shadow">
+                        <Lock className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Bottom scrim + legible title & status */}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/92 via-slate-950/65 to-transparent px-1.5 sm:px-2 pt-5 pb-1.5 text-center">
+                    <p
+                      className={`text-[11px] sm:text-xs font-bold leading-tight line-clamp-1 drop-shadow-xs ${
+                        isOpen ? "text-white" : "text-white/85"
+                      }`}
+                    >
+                      {title}
+                    </p>
+                    <p
+                      className={`text-[10px] font-semibold mt-0.5 leading-tight ${
+                        isOpen ? "text-cyan-300" : "text-amber-200/90"
+                      }`}
+                    >
+                      {subtitle}
+                    </p>
                   </div>
-                  <p className="text-[11px] font-bold text-foreground leading-tight line-clamp-1">
-                    {isRevealed ? t(game.titleKey, game.defaultTitle) : "???"}
-                  </p>
-                  <p className="text-[10px] font-semibold text-muted-foreground mt-0.5">
-                    {isOpen
-                      ? t("minigames.playable", "Spielbar")
-                      : t("minigames.unlockAtStars", {
-                          stars: game.unlockStars,
-                          defaultValue: `Ab ${game.unlockStars} ⭐`,
-                        })}
-                  </p>
                 </div>
               );
             })}
