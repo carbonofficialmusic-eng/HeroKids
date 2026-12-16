@@ -97,7 +97,7 @@ export function MiniGameShell({
   ];
 
   return (
-    <div className="min-h-screen w-full max-w-md lg:max-w-lg mx-auto px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.75rem,env(safe-area-inset-bottom))] flex flex-col">
+    <div className="min-h-screen w-full max-w-md sm:max-w-lg lg:max-w-xl mx-auto px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.75rem,env(safe-area-inset-bottom))] flex flex-col sm:justify-center">
       <SparkleBurst active={roundSolved} />
 
       {/* GameHeader: circular back left, icon + title center, circular restart right */}
@@ -201,7 +201,7 @@ export function MiniGameShell({
             key="done"
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.94, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            className={`flex-1 flex flex-col items-center justify-center rounded-3xl border-2 p-6 text-center ${MINIGAME_SURFACES.card} ${styles.doneBorder}`}
+            className={`my-auto sm:my-0 flex flex-col items-center justify-center rounded-3xl border-2 px-6 py-8 sm:px-8 sm:py-10 text-center ${MINIGAME_SURFACES.card} ${styles.doneBorder}`}
             data-testid="minigame-done-screen"
           >
             {/* Golden Trophy + Floating Hero */}
@@ -271,7 +271,7 @@ export function MiniGameShell({
             </div>
           </motion.div>
         ) : (
-          <div className="flex-1 flex flex-col">{children}</div>
+          <div className="flex flex-col">{children}</div>
         )}
       </AnimatePresence>
     </div>
