@@ -1,0 +1,538 @@
+/* ==========================================================================
+   Little Champs – Global Adaptive Glass Card Design System
+   --------------------------------------------------------------------------
+   100% isolated CSS layer:
+   - Active ONLY when `html.lc-glass` is set (via Admin flag / test families).
+   - Explicitly excluded from Fokus Mode via `:not(.lc-fokus)` on EVERY rule.
+   - Zero impact on classic Little Champs when disabled; instant rollback.
+   ========================================================================== */
+
+/* 1. DESIGN TOKENS — LIGHT MODE (Landingpage-Orange primary accent) */
+html.lc-glass:not(.lc-fokus):not(.dark) {
+  /* Geometry & Motion */
+  --ag-radius-card: 20px;
+  --ag-radius-inner: 12px;
+  --ag-radius-badge: 8px;
+  --ag-border-width: 1px;
+  --ag-pad: 16px;
+  --ag-gap: 12px;
+  --ag-blur: 5px;
+  --ag-transition: 300ms ease;
+
+  /* Semantic & Brand Palette */
+  --ag-brand-orange: #FF5D00;
+  --ag-brand-orange-grad: linear-gradient(135deg, #FF7A1A 0%, #FF5D00 100%);
+  --ag-accent: #FF5D00;
+  --ag-accent-grad: linear-gradient(135deg, #FF7A1A 0%, #FF5D00 100%);
+  --ag-accent-ink: #FFFFFF;
+  --ag-cyan: #16AFD1;
+  --ag-royal: #2563EB;
+  --ag-petrol: #159A9C;
+  --ag-amber: #E5AB30;
+  --ag-green: #22C55E;
+  --ag-violet: #8750C9;
+  --ag-gold: #D9B04A;
+  --ag-orange: #F58C28;
+  --ag-coral: #EF5868;
+  --ag-slate: #64748B;
+
+  /* Typography */
+  --ag-ink: #18324D;
+  --ag-ink-muted: #526B82;
+  --ag-chip-bg: rgba(255, 255, 255, 0.88);
+  --ag-chip-border: rgba(24, 50, 77, 0.12);
+
+  /* Card Surfaces & Borders */
+  --ag-surface-default: rgba(255, 255, 255, 0.94);
+  --ag-border-default: rgba(206, 220, 232, 0.92);
+  --ag-surface-open: rgba(255, 255, 255, 0.94);
+  --ag-border-open: #DCE6EE;
+
+  /* Adaptive Transparency: Pending (~52%) -> Approved (~18%, no blur) */
+  --ag-surface-pending: rgba(255, 247, 224, 0.54);
+  --ag-border-pending: rgba(229, 171, 48, 0.72);
+  --ag-surface-approved: rgba(34, 197, 94, 0.18);
+  --ag-border-approved: rgba(34, 197, 94, 0.48);
+
+  --ag-surface-rejected: rgba(255, 241, 242, 0.95);
+  --ag-border-rejected: rgba(239, 88, 104, 0.52);
+  --ag-surface-unavailable: rgba(226, 234, 241, 0.60);
+  --ag-border-unavailable: rgba(148, 163, 184, 0.45);
+
+  /* Reward & Special Surfaces */
+  --ag-surface-reward-locked: rgba(255, 255, 255, 0.94);
+  --ag-border-reward-locked: #DCE6EE;
+  --ag-surface-reward-ready: linear-gradient(145deg, rgba(247, 255, 249, 0.96) 0%, rgba(222, 246, 230, 0.95) 100%);
+  --ag-border-reward-ready: rgba(34, 197, 94, 0.45);
+
+  --ag-surface-treasure: linear-gradient(145deg, rgba(255, 252, 240, 0.96) 0%, rgba(254, 243, 209, 0.94) 100%);
+  --ag-border-treasure: rgba(217, 176, 74, 0.58);
+  --ag-surface-treasure-done: rgba(240, 250, 244, 0.88);
+  --ag-border-treasure-done: rgba(34, 197, 94, 0.34);
+
+  --ag-surface-community: linear-gradient(145deg, rgba(240, 252, 252, 0.95) 0%, rgba(222, 246, 247, 0.93) 100%);
+  --ag-border-community: rgba(21, 154, 156, 0.42);
+
+  --ag-surface-bonus: linear-gradient(145deg, rgba(248, 244, 255, 0.95) 0%, rgba(238, 230, 255, 0.93) 100%);
+  --ag-border-bonus: rgba(135, 80, 201, 0.36);
+
+  /* Shadows */
+  --ag-shadow-card: 0 4px 14px rgba(24, 50, 77, 0.08), 0 1px 3px rgba(24, 50, 77, 0.05);
+  --ag-shadow-soft: 0 2px 8px rgba(24, 50, 77, 0.06);
+  --ag-shadow-due: 0 0 0 1px rgba(255, 93, 0, 0.25), 0 6px 18px rgba(255, 93, 0, 0.16);
+}
+
+/* 2. DESIGN TOKENS — DARK MODE (Navy/Slate + Cyan/Turquoise primary accent) */
+html.lc-glass.dark:not(.lc-fokus) {
+  --ag-radius-card: 20px;
+  --ag-radius-inner: 12px;
+  --ag-radius-badge: 8px;
+  --ag-border-width: 1px;
+  --ag-pad: 16px;
+  --ag-gap: 12px;
+  --ag-blur: 5px;
+  --ag-transition: 300ms ease;
+
+  --ag-brand-orange: #FF5D00;
+  --ag-brand-orange-grad: linear-gradient(135deg, #FF7A1A 0%, #FF5D00 100%);
+  --ag-accent: #16AFD1;
+  --ag-accent-grad: linear-gradient(135deg, #1EC4E6 0%, #1192B5 100%);
+  --ag-accent-ink: #071929;
+  --ag-cyan: #16AFD1;
+  --ag-royal: #2563EB;
+  --ag-petrol: #159A9C;
+  --ag-amber: #E5AB30;
+  --ag-green: #22C55E;
+  --ag-violet: #8750C9;
+  --ag-gold: #D9B04A;
+  --ag-orange: #F58C28;
+  --ag-coral: #EF5868;
+  --ag-slate: #64748B;
+
+  --ag-ink: #F2F7FC;
+  --ag-ink-muted: #A9BDD2;
+  --ag-chip-bg: rgba(11, 25, 42, 0.72);
+  --ag-chip-border: rgba(255, 255, 255, 0.14);
+
+  --ag-surface-default: linear-gradient(155deg, rgba(25, 48, 76, 0.92) 0%, rgba(18, 35, 58, 0.94) 100%);
+  --ag-border-default: rgba(114, 157, 198, 0.28);
+  --ag-surface-open: linear-gradient(155deg, rgba(25, 48, 76, 0.92) 0%, rgba(18, 35, 58, 0.94) 100%);
+  --ag-border-open: rgba(114, 157, 198, 0.30);
+
+  /* Adaptive Transparency: Pending (~50%) -> Approved (~18%, no blur) */
+  --ag-surface-pending: rgba(229, 171, 48, 0.48);
+  --ag-border-pending: rgba(229, 171, 48, 0.72);
+  --ag-surface-approved: rgba(34, 197, 94, 0.18);
+  --ag-border-approved: rgba(34, 197, 94, 0.46);
+
+  --ag-surface-rejected: linear-gradient(155deg, rgba(96, 28, 42, 0.94) 0%, rgba(72, 20, 32, 0.95) 100%);
+  --ag-border-rejected: rgba(239, 88, 104, 0.56);
+  --ag-surface-unavailable: rgba(30, 48, 68, 0.60);
+  --ag-border-unavailable: rgba(100, 116, 139, 0.34);
+
+  /* Reward & Special Surfaces */
+  --ag-surface-reward-locked: linear-gradient(155deg, rgba(28, 52, 82, 0.94) 0%, rgba(19, 38, 62, 0.95) 100%);
+  --ag-border-reward-locked: rgba(100, 154, 206, 0.34);
+  --ag-surface-reward-ready: linear-gradient(155deg, rgba(16, 74, 48, 0.94) 0%, rgba(12, 56, 37, 0.95) 100%);
+  --ag-border-reward-ready: rgba(34, 197, 94, 0.52);
+
+  --ag-surface-treasure: linear-gradient(155deg, rgba(64, 46, 14, 0.94) 0%, rgba(44, 31, 10, 0.95) 100%);
+  --ag-border-treasure: rgba(217, 176, 74, 0.55);
+  --ag-surface-treasure-done: rgba(20, 52, 40, 0.86);
+  --ag-border-treasure-done: rgba(34, 197, 94, 0.36);
+
+  --ag-surface-community: linear-gradient(155deg, rgba(16, 62, 68, 0.93) 0%, rgba(12, 44, 52, 0.95) 100%);
+  --ag-border-community: rgba(21, 154, 156, 0.50);
+
+  --ag-surface-bonus: linear-gradient(155deg, rgba(56, 37, 79, 0.94) 0%, rgba(42, 27, 62, 0.95) 100%);
+  --ag-border-bonus: rgba(148, 96, 204, 0.55);
+
+  --ag-shadow-card: 0 6px 20px rgba(4, 12, 24, 0.34), 0 1px 3px rgba(4, 12, 24, 0.24);
+  --ag-shadow-soft: 0 3px 10px rgba(4, 12, 24, 0.24);
+  --ag-shadow-due: 0 0 0 1px rgba(245, 140, 40, 0.35), 0 6px 20px rgba(245, 140, 40, 0.24);
+}
+
+/* ==========================================================================
+   3. SHARED CARD DNA (20px radius, 1px border, smooth 300ms transitions)
+   ========================================================================== */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(
+  [data-testid^="task-card-"],
+  .lc-reward-card,
+  .lc-purchased-reward-card,
+  .lc-kid-joinable-reward-card,
+  .lc-kid-goal-card,
+  .lc-goal-card,
+  .lc-poll-card,
+  .lc-achievement-card,
+  .lc-kid-achievement-card,
+  .lc-leaderboard-card,
+  .lc-pinboard,
+  .lc-points-card,
+  .lc-kid-points-card,
+  [data-testid="card-minigames-dashboard-box"]
+) {
+  border-radius: var(--ag-radius-card) !important;
+  border-width: var(--ag-border-width) !important;
+  border-style: solid !important;
+  transition: background var(--ag-transition), border-color var(--ag-transition), box-shadow var(--ag-transition), transform 180ms ease;
+}
+
+/* ==========================================================================
+   4. TASK CARDS — ALL 6 STATES (Adaptive Transparency)
+   ========================================================================== */
+
+/* 4A. Open */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(
+  [data-task-visual-state="open"],
+  .lc-task-card-open
+) {
+  background: var(--ag-surface-open) !important;
+  border-color: var(--ag-border-open) !important;
+  box-shadow: var(--ag-shadow-card) !important;
+  color: var(--ag-ink) !important;
+  backdrop-filter: blur(var(--ag-blur));
+  -webkit-backdrop-filter: blur(var(--ag-blur));
+}
+
+/* 4B. Due Today — warm Orange in BOTH Light (#FF5D00) and Dark (#F58C28), never coral-red */
+html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-dashboard, .lc-kid-dashboard) .lc-task-due-today {
+  border: 1.5px solid #FF5D00 !important;
+  box-shadow: var(--ag-shadow-due) !important;
+}
+html.lc-glass.dark:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) .lc-task-due-today {
+  border: 1.5px solid #F58C28 !important;
+  box-shadow: var(--ag-shadow-due) !important;
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-dashboard, .lc-kid-dashboard) .lc-due-today-badge {
+  background: var(--ag-brand-orange-grad) !important;
+  color: #FFFFFF !important;
+  border-radius: var(--ag-radius-badge) !important;
+  box-shadow: 0 3px 10px rgba(255, 93, 0, 0.28) !important;
+}
+html.lc-glass.dark:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) .lc-due-today-badge {
+  background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%) !important;
+  color: #FFFFFF !important;
+  border-radius: var(--ag-radius-badge) !important;
+  box-shadow: 0 3px 10px rgba(245, 140, 40, 0.34) !important;
+}
+
+/* 4C. Submitted / Pending Approval — ~52% translucent amber so background shines through */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) [data-task-visual-state="submitted"] {
+  background: var(--ag-surface-pending) !important;
+  border-color: var(--ag-border-pending) !important;
+  box-shadow: var(--ag-shadow-soft) !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-dashboard, .lc-kid-dashboard) [data-task-visual-state="submitted"] :is(h3, [data-testid^="text-task-title-"]) {
+  color: #18324D !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+html.lc-glass.dark:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) [data-task-visual-state="submitted"] :is(h3, [data-testid^="text-task-title-"]) {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(7, 18, 32, 0.85);
+}
+
+/* 4D. Approved / Completed — ~18% transparent green, ZERO blur, background world takes stage */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) [data-task-visual-state="approved"] {
+  background: var(--ag-surface-approved) !important;
+  border-color: var(--ag-border-approved) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-dashboard, .lc-kid-dashboard) [data-task-visual-state="approved"] :is(h3, [data-testid^="text-task-title-"]) {
+  color: #0F293F !important;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.92), 0 0 8px rgba(255, 255, 255, 0.8);
+}
+html.lc-glass.dark:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) [data-task-visual-state="approved"] :is(h3, [data-testid^="text-task-title-"]) {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 4px rgba(5, 14, 26, 0.92), 0 0 10px rgba(5, 14, 26, 0.72);
+}
+/* Local contrast pill for status & next-available info inside transparent approved cards */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) [data-task-visual-state="approved"] :is(.lc-next-date-label, .text-muted-foreground) {
+  background: var(--ag-chip-bg);
+  border-radius: var(--ag-radius-badge);
+  padding: 2px 7px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 4E. Rejected / Try Again — 94% calm coral-red warning surface */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(
+  [data-task-visual-state="rejected"],
+  .lc-task-rejected
+) {
+  background: var(--ag-surface-rejected) !important;
+  border-color: var(--ag-border-rejected) !important;
+  box-shadow: var(--ag-shadow-card) !important;
+  backdrop-filter: blur(var(--ag-blur));
+  -webkit-backdrop-filter: blur(var(--ag-blur));
+}
+
+/* 4F. Weekend / Unavailable — ~60% muted slate-blue surface, full text readability */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) .lc-task-card-weekend-unavailable {
+  background: var(--ag-surface-unavailable) !important;
+  border-color: var(--ag-border-unavailable) !important;
+  box-shadow: var(--ag-shadow-soft) !important;
+  filter: saturate(0.55) !important;
+  opacity: 1 !important;
+}
+
+/* 4G. Semantic Task Badges (Section 6.G) */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) .lc-team-task-label {
+  background: #2563EB !important;
+  border-color: rgba(37, 99, 235, 0.85) !important;
+  color: #FFFFFF !important;
+  border-radius: var(--ag-radius-badge) !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.24) !important;
+}
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) .lc-immediate-task-label {
+  background: #16AFD1 !important;
+  border-color: rgba(22, 175, 209, 0.85) !important;
+  color: #FFFFFF !important;
+  border-radius: var(--ag-radius-badge) !important;
+  box-shadow: 0 2px 6px rgba(22, 175, 209, 0.24) !important;
+}
+
+/* ==========================================================================
+   5. SHOP REWARD CARDS (Section 7)
+   ========================================================================== */
+
+/* Locked (points still needed) — Light: clean neutral + orange bar; Dark: steel-blue + cyan bar */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard, .lc-rewards-board-page) .lc-reward-card[data-reward-visual-state="locked"] {
+  background: var(--ag-surface-reward-locked) !important;
+  border-color: var(--ag-border-reward-locked) !important;
+  box-shadow: var(--ag-shadow-card) !important;
+  backdrop-filter: blur(var(--ag-blur));
+  -webkit-backdrop-filter: blur(var(--ag-blur));
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-dashboard, .lc-kid-dashboard, .lc-rewards-board-page) .lc-reward-card[data-reward-visual-state="locked"] .lc-reward-illustration {
+  background: rgba(255, 93, 0, 0.08) !important;
+  border-color: rgba(255, 93, 0, 0.22) !important;
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-dashboard, .lc-kid-dashboard, .lc-rewards-board-page) .lc-reward-card[data-reward-visual-state="locked"] .lc-reward-points-badge {
+  background: rgba(255, 93, 0, 0.10) !important;
+  border-color: rgba(255, 93, 0, 0.28) !important;
+  color: #C24600 !important;
+  border-radius: var(--ag-radius-badge) !important;
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-dashboard, .lc-kid-dashboard, .lc-rewards-board-page) .lc-reward-card[data-reward-visual-state="locked"] .lc-reward-progress {
+  background: rgba(24, 50, 77, 0.10) !important;
+  border-color: transparent !important;
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-dashboard, .lc-kid-dashboard, .lc-rewards-board-page) .lc-reward-card[data-reward-visual-state="locked"] .lc-reward-progress > div {
+  background: var(--ag-brand-orange-grad) !important;
+  box-shadow: none !important;
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-dashboard, .lc-kid-dashboard, .lc-rewards-board-page) .lc-reward-card[data-reward-visual-state="locked"] .lc-redeem-button:disabled {
+  background: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+  color: #64748B !important;
+  box-shadow: none !important;
+  border-radius: var(--ag-radius-inner) !important;
+}
+html.lc-glass.dark:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard, .lc-rewards-board-page) .lc-reward-card[data-reward-visual-state="locked"] .lc-reward-progress > div {
+  background: linear-gradient(90deg, #16AFD1 0%, #38BDF8 100%) !important;
+}
+
+/* Ready to redeem — motivating green, solid & present */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard, .lc-rewards-board-page) .lc-reward-card[data-reward-visual-state="ready"] {
+  background: var(--ag-surface-reward-ready) !important;
+  border-color: var(--ag-border-reward-ready) !important;
+  box-shadow: var(--ag-shadow-card) !important;
+}
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard, .lc-rewards-board-page) .lc-reward-card[data-reward-visual-state="ready"] .lc-redeem-button:not(:disabled) {
+  background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%) !important;
+  border-color: #16A34A !important;
+  color: #FFFFFF !important;
+  border-radius: var(--ag-radius-inner) !important;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.26) !important;
+}
+
+/* ==========================================================================
+   6. TREASURE CHEST (Section 9)
+   ========================================================================== */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-my-rewards-page, .lc-kid-dashboard) .lc-purchased-reward-card {
+  background: var(--ag-surface-treasure) !important;
+  border-color: var(--ag-border-treasure) !important;
+  box-shadow: var(--ag-shadow-card) !important;
+}
+html.lc-glass.dark:not(.lc-fokus) #root :is(.lc-my-rewards-page, .lc-kid-dashboard) .lc-purchased-reward-card {
+  box-shadow: var(--ag-shadow-card), 0 0 18px rgba(217, 176, 74, 0.14) !important;
+}
+
+/* ==========================================================================
+   7. JOINABLE / COMMUNITY REWARDS (Section 10)
+   ========================================================================== */
+html.lc-glass:not(.lc-fokus) #root .lc-kid-dashboard .lc-kid-joinable-reward-card {
+  background: var(--ag-surface-community) !important;
+  border-color: var(--ag-border-community) !important;
+  box-shadow: var(--ag-shadow-card) !important;
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root .lc-kid-dashboard .lc-kid-joinable-reward-card .lc-kid-joinable-reward-title {
+  color: #123842 !important;
+  text-shadow: none !important;
+}
+
+/* ==========================================================================
+   8. FAMILY GOALS (Section 11)
+   ========================================================================== */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-kid-goal-card, .lc-goal-card) {
+  background: var(--ag-surface-default) !important;
+  border-color: rgba(21, 154, 156, 0.38) !important;
+  box-shadow: var(--ag-shadow-card) !important;
+  backdrop-filter: blur(var(--ag-blur));
+  -webkit-backdrop-filter: blur(var(--ag-blur));
+}
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-kid-goal-card, .lc-goal-card) [role="progressbar"] > div {
+  background: linear-gradient(90deg, #159A9C 0%, #16AFD1 100%) !important;
+}
+
+/* ==========================================================================
+   9. FAMILY POLLS (Section 12)
+   ========================================================================== */
+html.lc-glass:not(.lc-fokus) #root .lc-poll-card {
+  background: var(--ag-surface-default) !important;
+  border: 1.5px solid rgba(21, 154, 156, 0.62) !important;
+  box-shadow: var(--ag-shadow-card) !important;
+  backdrop-filter: blur(var(--ag-blur));
+  -webkit-backdrop-filter: blur(var(--ag-blur));
+}
+html.lc-glass:not(.lc-fokus) #root .lc-poll-card.is-closed {
+  border-color: rgba(21, 154, 156, 0.34) !important;
+  box-shadow: var(--ag-shadow-soft) !important;
+}
+
+/* ==========================================================================
+   10. MINIGAMES DASHBOARD BOX (Section 13)
+   ========================================================================== */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) [data-testid="card-minigames-dashboard-box"] {
+  background: var(--ag-surface-default) !important;
+  border-color: rgba(22, 175, 209, 0.48) !important;
+  box-shadow: var(--ag-shadow-card) !important;
+  backdrop-filter: blur(var(--ag-blur));
+  -webkit-backdrop-filter: blur(var(--ag-blur));
+}
+
+/* ==========================================================================
+   11. BONUS REWARDS (Section 14)
+   ========================================================================== */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-achievement-card, .lc-kid-achievement-card) {
+  background: var(--ag-surface-bonus) !important;
+  border-color: var(--ag-border-bonus) !important;
+  box-shadow: var(--ag-shadow-card) !important;
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-achievement-card, .lc-kid-achievement-card) :is(h3, p, span) {
+  color: #2E1A4A;
+}
+
+/* ==========================================================================
+   12. LEADERBOARD (Section 15)
+   ========================================================================== */
+html.lc-glass:not(.lc-fokus) #root .lc-leaderboard-card {
+  background: var(--ag-surface-default) !important;
+  border-color: rgba(135, 80, 201, 0.30) !important;
+  box-shadow: var(--ag-shadow-card) !important;
+  backdrop-filter: blur(var(--ag-blur));
+  -webkit-backdrop-filter: blur(var(--ag-blur));
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root .lc-leaderboard-card :is(.lc-leaderboard-tabs, .lc-kid-leaderboard-tabs) [data-state="active"] {
+  background: var(--ag-brand-orange-grad) !important;
+  color: #FFFFFF !important;
+  border-radius: var(--ag-radius-inner) !important;
+}
+html.lc-glass.dark:not(.lc-fokus) #root .lc-leaderboard-card :is(.lc-leaderboard-tabs, .lc-kid-leaderboard-tabs) [data-state="active"] {
+  background: var(--ag-accent-grad) !important;
+  color: #071929 !important;
+  border-radius: var(--ag-radius-inner) !important;
+}
+
+/* ==========================================================================
+   13. PINBOARD & STICKY NOTES (Section 16)
+   ========================================================================== */
+html.lc-glass:not(.lc-fokus) #root .lc-pinboard {
+  background: var(--ag-surface-default) !important;
+  border-color: var(--ag-border-default) !important;
+  box-shadow: var(--ag-shadow-card) !important;
+  backdrop-filter: blur(var(--ag-blur));
+  -webkit-backdrop-filter: blur(var(--ag-blur));
+}
+html.lc-glass:not(.lc-fokus) #root .lc-pin-note {
+  border-radius: var(--ag-radius-inner) !important;
+  box-shadow: var(--ag-shadow-soft) !important;
+}
+
+/* ==========================================================================
+   14. POINTS CARDS & FILTER RAILS (Section 17)
+   ========================================================================== */
+html.lc-glass:not(.lc-fokus) #root :is(.lc-points-card, .lc-kid-points-card) {
+  background: var(--ag-surface-default) !important;
+  border-color: var(--ag-border-default) !important;
+  box-shadow: var(--ag-shadow-card) !important;
+  backdrop-filter: blur(var(--ag-blur));
+  -webkit-backdrop-filter: blur(var(--ag-blur));
+}
+html.lc-glass:not(.lc-fokus) #root :is(.lc-segmented, .lc-kid-filter-rail) {
+  background: var(--ag-surface-default) !important;
+  border: 1px solid var(--ag-border-default) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--ag-shadow-soft) !important;
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-filter-button, .lc-kid-filter-button):is([data-state="active"], .bg-primary, [class*="bg-primary"]) {
+  background: var(--ag-brand-orange-grad) !important;
+  color: #FFFFFF !important;
+  border-radius: var(--ag-radius-inner) !important;
+  box-shadow: 0 3px 10px rgba(255, 93, 0, 0.24) !important;
+}
+html.lc-glass.dark:not(.lc-fokus) #root :is(.lc-filter-button, .lc-kid-filter-button):is([data-state="active"], .bg-primary, [class*="bg-primary"]) {
+  background: var(--ag-accent-grad) !important;
+  color: #071929 !important;
+  border-radius: var(--ag-radius-inner) !important;
+  box-shadow: 0 3px 10px rgba(22, 175, 209, 0.26) !important;
+}
+
+/* ==========================================================================
+   15. PARENT DASHBOARD ACTION BUTTONS (Section 18)
+   ========================================================================== */
+html.lc-glass:not(.lc-fokus) #root .lc-dashboard .lc-action-button {
+  border-radius: 14px !important;
+  border-width: 1px !important;
+  min-height: 56px;
+  padding: 12px 16px !important;
+  box-shadow: var(--ag-shadow-soft) !important;
+  transition: transform 160ms ease, box-shadow var(--ag-transition), filter 160ms ease;
+}
+html.lc-glass:not(.lc-fokus) #root .lc-dashboard .lc-action-button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--ag-shadow-card) !important;
+}
+html.lc-glass:not(.lc-fokus) #root .lc-dashboard .lc-action-button:active {
+  transform: translateY(0);
+}
+html.lc-glass:not(.lc-fokus) #root .lc-dashboard .lc-action-button .lc-icon-bubble {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Primary "Add Task" button uses mode's primary accent: Light = Landingpage-Orange, Dark = Cyan */
+html.lc-glass:not(.lc-fokus):not(.dark) #root .lc-dashboard [data-testid="button-add-task"] {
+  background: var(--ag-brand-orange-grad) !important;
+  border-color: #E05200 !important;
+  color: #FFFFFF !important;
+}
+html.lc-glass.dark:not(.lc-fokus) #root .lc-dashboard [data-testid="button-add-task"] {
+  background: var(--ag-accent-grad) !important;
+  border-color: rgba(22, 175, 209, 0.72) !important;
+  color: #071929 !important;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  html.lc-glass:not(.lc-fokus) #root * {
+    transition-duration: 0.01ms !important;
+  }
+}

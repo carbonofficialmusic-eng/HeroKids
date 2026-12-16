@@ -9142,54 +9142,69 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/feature-flags", async (req: any, res) => {
     try {
-      const [reviewRaw, minigamesRaw, minigamesTestFamiliesRaw] = await Promise.all([
+      const [
+        reviewRaw,
+        minigamesRaw,
+        minigamesTestFamiliesRaw,
+        adaptiveGlassRaw,
+        adaptiveGlassTestFamiliesRaw,
+      ] = await Promise.all([
         storage.getAppConfig("review_prompt_enabled"),
         storage.getAppConfig("minigames_enabled"),
         storage.getAppConfig("minigames_test_families"),
+        storage.getAppConfig("adaptive_glass_enabled"),
+        storage.getAppConfig("adaptive_glass_test_families"),
       ]);
       const globalMinigames = minigamesRaw === "true";
+      const globalAdaptiveGlass = adaptiveGlassRaw === "true";
       let minigamesEnabled = globalMinigames;
-      if (!minigamesEnabled) {
-        const allowlist = parseTestFamilyList(minigamesTestFamiliesRaw);
-        if (allowlist.length > 0) {
-          let familyName: string | undefined;
-          const current = await getCurrentMemberFromRequest(req).catch(() => null);
-          familyName = current?.member?.familyName?.trim().toLowerCase();
+      let adaptiveGlassEnabled = globalAdaptiveGlass;
 
-          // Replit preview iframe uses X-Dev-Token because cookies are blocked
-          if (!familyName && isDev) {
-            const devTokenHeader = req.headers["x-dev-token"] as string | undefined;
-            if (devTokenHeader) {
-              const entry = getDevTokenEntry(devTokenHeader);
-              const sub = entry?.user?.claims?.sub;
-              if (sub) {
-                const devMember = await storage.getFamilyMemberByUserId(sub).catch(() => null);
-                familyName = devMember?.familyName?.trim().toLowerCase();
-              }
+      const minigamesAllowlist = minigamesEnabled ? [] : parseTestFamilyList(minigamesTestFamiliesRaw);
+      const adaptiveGlassAllowlist = adaptiveGlassEnabled ? [] : parseTestFamilyList(adaptiveGlassTestFamiliesRaw);
+
+      if (minigamesAllowlist.length > 0 || adaptiveGlassAllowlist.length > 0) {
+        let familyName: string | undefined;
+        const current = await getCurrentMemberFromRequest(req).catch(() => null);
+        familyName = current?.member?.familyName?.trim().toLowerCase();
+
+        // Replit preview iframe uses X-Dev-Token because cookies are blocked
+        if (!familyName && isDev) {
+          const devTokenHeader = req.headers["x-dev-token"] as string | undefined;
+          if (devTokenHeader) {
+            const entry = getDevTokenEntry(devTokenHeader);
+            const sub = entry?.user?.claims?.sub;
+            if (sub) {
+              const devMember = await storage.getFamilyMemberByUserId(sub).catch(() => null);
+              familyName = devMember?.familyName?.trim().toLowerCase();
             }
           }
+        }
 
-          // Native mobile JWT sessions send Authorization: Bearer <token>
-          if (!familyName && typeof req.headers.authorization === "string" && req.headers.authorization.startsWith("Bearer ")) {
-            const payload = verifyAccessToken(req.headers.authorization.substring(7));
-            if (payload?.memberId) {
-              const mobileMember = await storage.getFamilyMember(payload.memberId).catch(() => null);
-              familyName = mobileMember?.familyName?.trim().toLowerCase();
-            }
+        // Native mobile JWT sessions send Authorization: Bearer <token>
+        if (!familyName && typeof req.headers.authorization === "string" && req.headers.authorization.startsWith("Bearer ")) {
+          const payload = verifyAccessToken(req.headers.authorization.substring(7));
+          if (payload?.memberId) {
+            const mobileMember = await storage.getFamilyMember(payload.memberId).catch(() => null);
+            familyName = mobileMember?.familyName?.trim().toLowerCase();
           }
+        }
 
-          if (familyName && allowlist.includes(familyName)) {
-            minigamesEnabled = true;
-          }
+        if (familyName && minigamesAllowlist.includes(familyName)) {
+          minigamesEnabled = true;
+        }
+        if (familyName && adaptiveGlassAllowlist.includes(familyName)) {
+          adaptiveGlassEnabled = true;
         }
       }
       res.json({
         review_prompt_enabled: reviewRaw === "true",
         minigames_enabled: minigamesEnabled,
+        adaptive_glass_enabled: adaptiveGlassEnabled,
       });
     } catch (error) {
       console.error("Error fetching feature flags:", error);
-      res.json({ review_prompt_enabled: false, minigames_enabled: false });
+      res.json({ review_prompt_enabled: false, minigames_enabled: false, adaptive_glass_enabled: false });
     }
   });
 
@@ -10214,15 +10229,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/admin/feature-flags", isAdmin, async (_req, res) => {
     try {
-      const [reviewRaw, minigamesRaw, minigamesTestFamiliesRaw] = await Promise.all([
+      const [
+        reviewRaw,
+        minigamesRaw,
+        minigamesTestFamiliesRaw,
+        adaptiveGlassRaw,
+        adaptiveGlassTestFamiliesRaw,
+      ] = await Promise.all([
         storage.getAppConfig("review_prompt_enabled"),
         storage.getAppConfig("minigames_enabled"),
         storage.getAppConfig("minigames_test_families"),
+        storage.getAppConfig("adaptive_glass_enabled"),
+        storage.getAppConfig("adaptive_glass_test_families"),
       ]);
       res.json({
         review_prompt_enabled: reviewRaw === "true",
         minigames_enabled: minigamesRaw === "true",
         minigames_test_families: minigamesTestFamiliesRaw ?? "",
+        adaptive_glass_enabled: adaptiveGlassRaw === "true",
+        adaptive_glass_test_families: adaptiveGlassTestFamiliesRaw ?? "",
       });
     } catch (error) {
       console.error("Error fetching admin feature flags:", error);
@@ -10236,16 +10261,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         review_prompt_enabled,
         minigames_enabled,
         minigames_test_families,
+        adaptive_glass_enabled,
+        adaptive_glass_test_families,
       } = req.body as {
         review_prompt_enabled?: boolean;
         minigames_enabled?: boolean;
         minigames_test_families?: string;
+        adaptive_glass_enabled?: boolean;
+        adaptive_glass_test_families?: string;
       };
 
       const hasAny =
         review_prompt_enabled !== undefined ||
         minigames_enabled !== undefined ||
-        minigames_test_families !== undefined;
+        minigames_test_families !== undefined ||
+        adaptive_glass_enabled !== undefined ||
+        adaptive_glass_test_families !== undefined;
       if (!hasAny) {
         return res.status(400).json({ message: "At least one feature flag field must be provided" });
       }
@@ -10257,6 +10288,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       if (minigames_test_families !== undefined && typeof minigames_test_families !== "string") {
         return res.status(400).json({ message: "minigames_test_families must be a string" });
+      }
+      if (adaptive_glass_enabled !== undefined && typeof adaptive_glass_enabled !== "boolean") {
+        return res.status(400).json({ message: "adaptive_glass_enabled must be a boolean" });
+      }
+      if (adaptive_glass_test_families !== undefined && typeof adaptive_glass_test_families !== "string") {
+        return res.status(400).json({ message: "adaptive_glass_test_families must be a string" });
       }
 
       if (review_prompt_enabled !== undefined) {
@@ -10273,16 +10310,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
           .join(", ");
         await storage.setAppConfig("minigames_test_families", normalized);
       }
+      if (adaptive_glass_enabled !== undefined) {
+        await storage.setAppConfig("adaptive_glass_enabled", adaptive_glass_enabled ? "true" : "false");
+      }
+      if (adaptive_glass_test_families !== undefined) {
+        const normalized = adaptive_glass_test_families
+          .split(",")
+          .map((entry) => entry.trim())
+          .filter(Boolean)
+          .join(", ");
+        await storage.setAppConfig("adaptive_glass_test_families", normalized);
+      }
 
-      const [reviewRaw, minigamesRaw, minigamesTestFamiliesRaw] = await Promise.all([
+      const [
+        reviewRaw,
+        minigamesRaw,
+        minigamesTestFamiliesRaw,
+        adaptiveGlassRaw,
+        adaptiveGlassTestFamiliesRaw,
+      ] = await Promise.all([
         storage.getAppConfig("review_prompt_enabled"),
         storage.getAppConfig("minigames_enabled"),
         storage.getAppConfig("minigames_test_families"),
+        storage.getAppConfig("adaptive_glass_enabled"),
+        storage.getAppConfig("adaptive_glass_test_families"),
       ]);
       res.json({
         review_prompt_enabled: reviewRaw === "true",
         minigames_enabled: minigamesRaw === "true",
         minigames_test_families: minigamesTestFamiliesRaw ?? "",
+        adaptive_glass_enabled: adaptiveGlassRaw === "true",
+        adaptive_glass_test_families: adaptiveGlassTestFamiliesRaw ?? "",
       });
     } catch (error) {
       console.error("Error updating feature flags:", error);

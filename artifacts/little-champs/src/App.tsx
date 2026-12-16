@@ -21,6 +21,7 @@ import { AppLoadingScreen } from "@/components/app-loading-screen";
 import { LegacyFinaleHost } from "@/components/legacy-finale/legacy-finale-host";
 import { LegacyFinaleProvider } from "@/hooks/useLegacyFinale";
 import { FokusProvider, useFokus } from "@/hooks/use-fokus";
+import { AdaptiveGlassProvider } from "@/hooks/use-adaptive-glass";
 import { FokusCollectionGuard } from "@/components/fokus/fokus-route-guard";
 import { FokusRoute } from "@/components/fokus/fokus-route";
 import { FokusRankingPage } from "@/components/fokus/fokus-ranking-page";
@@ -821,7 +822,9 @@ function App() {
               <Toaster />
               <Suspense fallback={<AppLoadingScreen />}>
                 <FokusProvider>
-                  <Router />
+                  <AdaptiveGlassProvider>
+                    <Router />
+                  </AdaptiveGlassProvider>
                 </FokusProvider>
               </Suspense>
             </ServerStatusGuard>
