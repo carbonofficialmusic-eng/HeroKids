@@ -461,6 +461,7 @@ export function TaskCard({
         recurrenceDays={task.recurrenceDays ?? null}
         important={Boolean((task as any).isImportant)}
         requiresProof={Boolean(task.requiresProof)}
+        iconEmoji={task.iconEmoji ?? null}
         state={rowState}
         statusText={rowState === "unavailable" ? unavailableText : rejectedText}
         dailyProgress={task.recurrence === "daily" && target > 1 ? { done: Math.min(unassignedTarget ? ((task as any).dailyProgress || 0) : ownProgress, target), target } : null}

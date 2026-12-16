@@ -5,9 +5,9 @@ html.lc-fokus-ios {
   --fki-petrol-deep: #174649;
   --fki-ink: #142a2c;
   --fki-muted: #5a7073;
-  --fki-line: #dfe7e5;
-  --fki-paper: #f6f8f6;
-  --fki-card: #fdfefd;
+  --fki-line: #DCE5E3;
+  --fki-paper: #EDF2F1;
+  --fki-card: #FFFFFF;
 }
 /* The old member frame reserves 5rem for its own navigation. The native
    Fokus shell already includes the tab bar, including the home indicator. */
@@ -22,7 +22,7 @@ html.lc-fokus-ios .fki-top {
   position: sticky; top: 0; z-index: 30;
   display: flex; align-items: center; justify-content: space-between; gap: .75rem;
   padding: calc(var(--sat, env(safe-area-inset-top)) + .5rem) max(1rem, env(safe-area-inset-right)) .6rem max(1rem, env(safe-area-inset-left));
-  background: rgba(246, 248, 246, .94);
+  background: rgba(237, 242, 241, .94);
   -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
   border-bottom: 1px solid var(--fki-line);
 }
@@ -55,7 +55,8 @@ html.lc-fokus-ios #root .fki-points-sub {
 
 /* Existing day/task/reward cards adopt the calm iOS card language */
 html.lc-fokus-ios .fki-shell .fk-day { grid-template-columns: 1fr; gap: 1rem; }
-html.lc-fokus-ios .fki-shell .fk-dcard { background: var(--fki-card); border: 1px solid var(--fki-line); border-radius: 1rem; box-shadow: none; }
+html.lc-fokus-ios .fki-shell .fk-dcard:not(.fk-task-container) { background: var(--fki-card); border: 1px solid var(--fki-line); border-radius: 1rem; box-shadow: none; }
+html.lc-fokus-ios .fki-shell .fk-task-container { background: transparent; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
 html.lc-fokus-ios .fki-shell .fk-mbtn { min-height: 2.75rem; }
 html.lc-fokus-ios .fki-shell .fk-row { flex-wrap: wrap; }
 html.lc-fokus-ios .fki-shell .fk-row-side { width: 100%; }

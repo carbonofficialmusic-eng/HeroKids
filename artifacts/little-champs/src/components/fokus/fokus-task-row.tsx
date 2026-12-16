@@ -1,9 +1,21 @@
 import { useId, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Camera, Check, Circle, Clock, Loader2, LockKeyhole, RotateCcw } from "lucide-react";
+import { BookOpen, Camera, Check, Circle, Clock, Heart, Home, Loader2, LockKeyhole, RotateCcw, Star } from "lucide-react";
 import { DailyProgressBadge } from "@/components/daily-progress-badge";
 
 export type FokusRowState = "open" | "retry" | "pending" | "approved" | "unavailable";
+
+const HOUSEHOLD_EMOJIS = new Set(["🧹", "🍽️", "🗑️", "🧺", "🛁", "🧼", "🪣", "🧽"]);
+const SCHOOL_EMOJIS = new Set(["📚", "✏️", "📝", "📖", "🎒", "✍️", "📓", "🎓"]);
+const SELFCARE_EMOJIS = new Set(["🦷", "🚿", "💇", "🛏️", "👕", "👟", "🧴"]);
+
+function getExistingCategoryIcon(iconEmoji: string | null) {
+  const emoji = iconEmoji || "⭐";
+  if (HOUSEHOLD_EMOJIS.has(emoji)) return Home;
+  if (SCHOOL_EMOJIS.has(emoji)) return BookOpen;
+  if (SELFCARE_EMOJIS.has(emoji)) return Heart;
+  return Star;
+}
 
 type Props = {
   taskId: string;
@@ -13,6 +25,8 @@ type Props = {
   recurrenceDays?: number | null;
   important?: boolean;
   requiresProof?: boolean;
+  /** Existing task emoji used to resolve the monochrome category icon. */
+  iconEmoji?: string | null;
   state: FokusRowState;
   /** Existing card status text (e.g. slots taken, available again, waiting for others). */
   statusText?: string;
@@ -33,7 +47,7 @@ type Props = {
  * Compact Fokus task row. Pure presentation: actionability and the submit path
  * (photo dialog vs. direct completion) come from the existing task cards.
  */
-export function FokusTaskRow({ taskId, title, points, recurrence, recurrenceDays, important, requiresProof, state, statusText, dailyProgress, actionable, completing, onSubmit, metaExtra, description, actions, extra }: Props) {
+export function FokusTaskRow({ taskId, title, points, recurrence, recurrenceDays, important, requiresProof, iconEmoji, state, statusText, dailyProgress, actionable, completing, onSubmit, metaExtra, description, actions, extra }: Props) {
   const { t } = useTranslation();
   const [showDetails, setShowDetails] = useState(false);
   const detailsId = useId();
@@ -48,11 +62,17 @@ export function FokusTaskRow({ taskId, title, points, recurrence, recurrenceDays
     unavailable: statusText || t("fokus.m.statusUnavailable"),
   }[state];
   const StatusIcon = { open: Circle, retry: RotateCcw, pending: Clock, approved: Check, unavailable: LockKeyhole }[state];
-  const meta = [rec, ...(metaExtra ?? []), t("fokus.m.pointsShort", { count: points })].filter(Boolean).join(" · ");
+  const CategoryIcon = iconEmoji !== undefined ? getExistingCategoryIcon(iconEmoji) : null;
+  const meta = [rec, ...(metaExtra ?? [])].filter(Boolean).join(" · ");
   const desc = description?.trim();
 
   return (
     <div className={`fk-row fk-row-${state}`} data-testid={`fokus-task-row-${taskId}`} data-row-state={state} id={`task-${taskId}`}>
+      {CategoryIcon && (
+        <span className="fk-row-cat-icon" aria-hidden="true">
+          <CategoryIcon />
+        </span>
+      )}
       <div className="fk-row-main">
         <p className="fk-row-title">
           <span>{title}</span>
@@ -63,7 +83,10 @@ export function FokusTaskRow({ taskId, title, points, recurrence, recurrenceDays
             <StatusIcon className="h-3.5 w-3.5" aria-hidden="true" />
             {stateLabel}
           </span>
-          <p className="fk-row-meta">{meta}</p>
+          <span className="fk-row-points" data-testid={`fokus-task-points-${taskId}`}>
+            {t("fokus.m.pointsShort", { count: points })}
+          </span>
+          {meta && <p className="fk-row-meta">{meta}</p>}
         </div>
         {dailyProgress && dailyProgress.target > 1 && (
           <div className="fk-row-note" data-testid={`fokus-daily-progress-${taskId}`}>

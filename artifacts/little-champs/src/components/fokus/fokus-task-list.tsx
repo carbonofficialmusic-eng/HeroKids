@@ -76,7 +76,7 @@ export function FokusTaskList<T extends { id: string }>({ title, intro, sections
   const plain = sections.filter((s) => !s.tone);
   const groups = sections.filter((s) => s.tone);
   return (
-    <section className={`${cardClassName} fk-tasklist`} aria-labelledby={`${testId}-title`} data-testid={testId} id="section-all-tasks">
+    <section className={`${cardClassName} fk-tasklist fk-task-container`} aria-labelledby={`${testId}-title`} data-testid={testId} id="section-all-tasks">
       <div className="fk-dcard-head">
         <div className="min-w-0">
           <h2 id={`${testId}-title`} className="fk-dtitle">{title}</h2>

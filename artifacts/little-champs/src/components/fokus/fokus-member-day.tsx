@@ -81,7 +81,7 @@ export function FokusMemberDay<T extends RowTask>(p: Props<T>) {
           <Link href="/calendar" className="fk-mlink" data-testid="link-fokus-member-calendar">{t("fokus.m.allAppointments")}</Link>
         </section>
 
-        <section className="fk-dcard" aria-labelledby="fk-day-tasks">
+        <section className="fk-dcard fk-task-container" aria-labelledby="fk-day-tasks">
           <div className="fk-dcard-head">
             <h2 id="fk-day-tasks" className="fk-dtitle">{t("fokus.m.tasksToday")}</h2>
             <button type="button" className="fk-mbtn fk-mbtn-ghost" aria-expanded={filterOpen} aria-controls={filterId} onClick={() => setFilterOpen((v) => !v)} data-testid="button-fokus-day-filter">

@@ -775,6 +775,7 @@ function TaskCard({
         recurrenceDays={(task as any).recurrenceDays ?? null}
         important={!!(task as any).isImportant}
         requiresProof={!!task.requiresProof}
+        iconEmoji={task.iconEmoji ?? null}
         state={rowState}
         statusText={statusMessage || availabilityText || undefined}
         dailyProgress={dailyTarget > 1 ? { done: dailyProgress, target: dailyTarget } : null}
