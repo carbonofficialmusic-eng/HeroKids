@@ -576,6 +576,14 @@ html {
   background: #122440 !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 10px rgba(0,0,0,.22);
 }
+.lc-dashboard .lc-star-chip.lc-star-chip-stars,
+.lc-kid-dashboard .lc-star-chip.lc-star-chip-stars {
+  border-color: rgba(250, 204, 21, .8) !important;
+}
+.lc-dashboard .lc-star-chip.lc-star-chip-games,
+.lc-kid-dashboard .lc-star-chip.lc-star-chip-games {
+  border-color: rgba(34, 211, 238, .8) !important;
+}
 .lc-dashboard .lc-points-card {
   position: relative;
   overflow: hidden;
@@ -3066,6 +3074,14 @@ html:not(.dark) .lc-kid-dashboard .lc-icon-button {
   background: #fff !important;
   border-color: #e4eaf0 !important;
   box-shadow: 0 2px 8px rgba(32, 55, 82, .07);
+}
+html:not(.dark) .lc-dashboard .lc-star-chip.lc-star-chip-stars,
+html:not(.dark) .lc-kid-dashboard .lc-star-chip.lc-star-chip-stars {
+  border-color: rgba(234, 179, 8, .85) !important;
+}
+html:not(.dark) .lc-dashboard .lc-star-chip.lc-star-chip-games,
+html:not(.dark) .lc-kid-dashboard .lc-star-chip.lc-star-chip-games {
+  border-color: rgba(6, 182, 212, .85) !important;
 }
 html:not(.dark) .lc-dashboard .lc-family-badge,
 html:not(.dark) .lc-kid-dashboard .lc-family-badge {

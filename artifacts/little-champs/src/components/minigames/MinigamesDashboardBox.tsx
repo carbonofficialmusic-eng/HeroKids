@@ -35,7 +35,7 @@ export function MinigamesHeaderPill({ memberId, starsFound }: MinigamesWidgetPro
           total: totalCount,
           defaultValue: `Spiele ${unlockedCount}/${totalCount}`,
         })}
-        className="lc-star-chip relative flex items-center gap-1.5 sm:gap-2 bg-muted/60 px-2.5 sm:px-3 py-1.5 rounded-xl border border-border cursor-pointer hover-elevate whitespace-nowrap shrink-0"
+        className="lc-star-chip lc-star-chip-games relative flex items-center gap-1.5 sm:gap-2 bg-muted/60 px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-cyan-400/80 cursor-pointer hover-elevate whitespace-nowrap shrink-0"
       >
         <Gamepad2 className="h-5 w-5 text-cyan-500 dark:text-cyan-400 shrink-0" />
         <span className="text-base font-semibold leading-none">
