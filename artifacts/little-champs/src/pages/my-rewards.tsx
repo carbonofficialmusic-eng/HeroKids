@@ -1,10 +1,13 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import {
+  Check,
   CheckCircle2,
   Home,
   Clock,
@@ -15,6 +18,7 @@ import {
   Gift,
   Sparkles,
   LogOut,
+  Info,
 } from "lucide-react";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
@@ -298,6 +302,8 @@ export default function MyRewards() {
     });
   const joinedSharedIds = new Set(joinedShared.map((s: any) => String(s.id)));
 
+  const [selectedCompletedReward, setSelectedCompletedReward] = useState<any | null>(null);
+
   // Combined chronological list: own acquired + joined shared, newest first
   const allAcquiredRewards: any[] = [
     ...myRedemptions
@@ -309,6 +315,8 @@ export default function MyRewards() {
     const db = b.redeemedAt ? new Date(b.redeemedAt).getTime() : 0;
     return db - da;
   });
+  const activeAcquiredRewards = allAcquiredRewards.filter(r => r.status !== "completed");
+  const completedAcquiredRewards = allAcquiredRewards.filter(r => r.status === "completed");
 
   // Gold sparkle confetti on enter — fires once when rewards are loaded
   const confettiFiredRef = useRef(false);
@@ -380,8 +388,8 @@ export default function MyRewards() {
         </div>
         </LegacyChrome>
 
-        <div className="grid grid-cols-1 landscape:grid-cols-2 gap-4">
-          {allAcquiredRewards.length === 0 ? (
+        {allAcquiredRewards.length === 0 ? (
+          <div className="grid grid-cols-1 gap-4">
             <Card className="lc-empty-state p-8 text-center bg-card/80 backdrop-blur-md rounded-2xl">
               <Gift className="lc-empty-state-icon h-16 w-16 mx-auto mb-4 text-muted-foreground" />
               <p className="lc-empty-state-description text-lg text-muted-foreground">{t("myRewards.noRewards")}</p>
@@ -389,8 +397,12 @@ export default function MyRewards() {
                 {t("myRewards.collectPoints")}
               </p>
             </Card>
-          ) : (
-            allAcquiredRewards.map((redemption: any, index: number) => {
+          </div>
+        ) : (
+          <div className="space-y-6">
+          {activeAcquiredRewards.length > 0 && (
+          <div className="grid grid-cols-1 landscape:grid-cols-2 gap-4">
+          {activeAcquiredRewards.map((redemption: any, index: number) => {
               // Joined shared reward card
               if (redemption._cardType === 'joined') {
                 const sr = redemption;
@@ -665,10 +677,205 @@ export default function MyRewards() {
                   </div>
                 </motion.div>
               );
-            })
+            })}
+          </div>
           )}
-        </div>
+
+          {/* Compact frameless tile grid for fulfilled/completed rewards */}
+          {completedAcquiredRewards.length > 0 && (
+            <div className="space-y-3 pt-2" data-testid="completed-my-rewards-section">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+                <h2
+                  className="text-lg font-bold text-white"
+                  style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 1px 4px rgba(0,0,0,0.65)" }}
+                >
+                  {t("myRewards.fulfilled")}
+                </h2>
+                <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs font-bold text-emerald-300">
+                  {completedAcquiredRewards.length}
+                </span>
+              </div>
+              <div
+                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2"
+                data-testid="completed-my-rewards-grid"
+              >
+                {completedAcquiredRewards.map((item: any) => {
+                  const isJoined = item._cardType === "joined";
+                  const title = isJoined
+                    ? (item.reward?.title || t("kidDashboard.reward"))
+                    : (item.rewardTitle || t("kidDashboard.reward"));
+                  const icon = item.rewardIconEmoji;
+                  const myShare = isJoined
+                    ? item.participants?.find((p: any) => p.memberId === member?.id)
+                    : null;
+                  const points = isJoined
+                    ? (myShare?.pointsContributed ?? Math.ceil((item.originalPointsSpent ?? item.pointsSpent) / ((item.participants?.length || 0) + 1)))
+                    : item.pointsSpent;
+
+                  return (
+                    <div
+                      key={`${item._cardType}-${item.id}`}
+                      data-testid={`card-completed-reward-${item.id}`}
+                      onClick={() => setSelectedCompletedReward(item)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setSelectedCompletedReward(item);
+                        }
+                      }}
+                      className="group relative flex flex-col items-center justify-between gap-2 rounded-xl border-0 bg-card/85 dark:bg-[#132238]/88 backdrop-blur-sm p-3 text-center cursor-pointer transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                    >
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedCompletedReward(item);
+                        }}
+                        aria-label={t("common.details", "Details")}
+                        data-testid={`button-completed-reward-info-${item.id}`}
+                        className="absolute top-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-muted/70 text-muted-foreground hover:bg-primary/15 hover:text-primary transition-colors"
+                      >
+                        <Info className="h-3.5 w-3.5" />
+                      </button>
+
+                      <div className="relative mt-1">
+                        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-amber-500/15">
+                          <RewardIconDisplay
+                            icon={icon}
+                            imgClassName="w-7 h-7 object-contain"
+                            textClassName="text-2xl leading-none"
+                          />
+                        </div>
+                        <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm">
+                          <Check className="h-2.5 w-2.5 stroke-[3]" />
+                        </span>
+                      </div>
+
+                      <div className="min-w-0 w-full space-y-0.5">
+                        <p className="text-xs sm:text-sm font-bold leading-snug line-clamp-2 text-foreground">
+                          {title}
+                        </p>
+                        <p className="text-[11px] text-muted-foreground truncate">
+                          {t("myRewards.pointsSpent", { count: points })}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+          </div>
+        )}
       </div>
+
+      {/* Completed Reward Details Dialog */}
+      <Dialog
+        open={!!selectedCompletedReward}
+        onOpenChange={(open) => {
+          if (!open) setSelectedCompletedReward(null);
+        }}
+      >
+        <DialogContent className="sm:max-w-md" data-testid="dialog-completed-my-reward-details">
+          {selectedCompletedReward && (() => {
+            const isJoined = selectedCompletedReward._cardType === "joined";
+            const title = isJoined
+              ? (selectedCompletedReward.reward?.title || t("kidDashboard.reward"))
+              : (selectedCompletedReward.rewardTitle || t("kidDashboard.reward"));
+            const myShare = isJoined
+              ? selectedCompletedReward.participants?.find((p: any) => p.memberId === member?.id)
+              : null;
+            const points = isJoined
+              ? (myShare?.pointsContributed ?? Math.ceil((selectedCompletedReward.originalPointsSpent ?? selectedCompletedReward.pointsSpent) / ((selectedCompletedReward.participants?.length || 0) + 1)))
+              : selectedCompletedReward.pointsSpent;
+            const participants = isJoined
+              ? (selectedCompletedReward.participants || [])
+              : (selectedCompletedReward.sharingParticipants || []);
+
+            return (
+              <>
+                <DialogHeader>
+                  <div className="flex items-start justify-between gap-3 pr-6">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-500/15">
+                        <RewardIconDisplay
+                          icon={selectedCompletedReward.rewardIconEmoji}
+                          imgClassName="w-8 h-8 object-contain"
+                          textClassName="text-2xl leading-none"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <DialogTitle className="text-lg font-accent leading-snug">
+                          {title}
+                        </DialogTitle>
+                        <DialogDescription className="mt-0.5">
+                          {selectedCompletedReward.redeemedAt
+                            ? new Date(selectedCompletedReward.redeemedAt).toLocaleDateString()
+                            : "-"}
+                        </DialogDescription>
+                      </div>
+                    </div>
+                    <Badge className="shrink-0 gap-1 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/35 hover:bg-emerald-500/15">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      {t("myRewards.fulfilled")}
+                    </Badge>
+                  </div>
+                </DialogHeader>
+
+                <div className="space-y-4 pt-1">
+                  <div className="flex items-center gap-2 text-sm flex-wrap">
+                    <Badge variant="outline" className="gap-1.5">
+                      <Coins className="h-3.5 w-3.5" />
+                      {t("myRewards.pointsSpent", { count: points })}
+                    </Badge>
+                    {(isJoined || selectedCompletedReward.sharingStatus === "sharing_finalized") && (
+                      <Badge variant="secondary" className="gap-1.5">
+                        <Users className="h-3.5 w-3.5" />
+                        {t("kidDashboard.shared")}
+                      </Badge>
+                    )}
+                  </div>
+
+                  {participants.length > 0 && (
+                    <div className="flex items-center gap-2 flex-wrap rounded-xl bg-muted/40 px-3 py-2">
+                      <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                        <Users className="h-3.5 w-3.5" />
+                        <span>
+                          {isJoined && selectedCompletedReward.member?.displayName
+                            ? t("rewardsBoard.sharedBy", { name: selectedCompletedReward.member.displayName })
+                            : `${t("rewardsBoard.sharedWith")}:`}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        {participants.map((p: any) => {
+                          const person = isJoined ? p.member : p;
+                          return (
+                            <div key={p.id} className="flex items-center gap-1.5">
+                              <Avatar className="h-6 w-6">
+                                <AvatarImage src={getAvatarUrl(person?.activeSkinId, person?.avatarUrl, person?.useCustomAvatar, person?.updatedAt)} />
+                                <AvatarFallback
+                                  className="text-white text-xs font-bold"
+                                  style={{ backgroundColor: person?.color }}
+                                >
+                                  {person?.displayName?.[0]}
+                                </AvatarFallback>
+                              </Avatar>
+                              <span className="text-sm font-medium">{person?.displayName}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </>
+            );
+          })()}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
