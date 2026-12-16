@@ -2938,27 +2938,27 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                       )}
 
                       {/* Action buttons */}
-                      {canCancel && (
-                        <Button variant="outline" className="w-full gap-2 h-11 rounded-xl border-red-500/30 text-red-400 bg-red-500/10 font-bold" onClick={() => cancelRedemptionMutation.mutate(typed.id)} disabled={cancelRedemptionMutation.isPending} data-testid={`button-cancel-redemption-kid-${typed.id}`}>
-                          <X className="h-4 w-4" />
-                          {t("rewardsBoard.cancelRedemption")}
-                        </Button>
-                      )}
-                      {(canShare || canFinalize || canCancelSharing) && (
-                        <div className="flex flex-col gap-2">
+                      {(canCancel || canShare || canFinalize || canCancelSharing) && (
+                        <div className="lc-purchased-reward-actions flex flex-col gap-2">
+                          {canCancel && (
+                            <Button variant="outline" className="w-full gap-1.5 h-11 rounded-xl border-red-500/30 text-red-400 bg-red-500/10 font-bold" onClick={() => cancelRedemptionMutation.mutate(typed.id)} disabled={cancelRedemptionMutation.isPending} data-testid={`button-cancel-redemption-kid-${typed.id}`}>
+                              <X className="h-3.5 w-3.5" />
+                              {t("rewardsBoard.cancelRedemption")}
+                            </Button>
+                          )}
                           {canShare && (
-                            <Button className="w-full gap-2 h-11 rounded-xl font-bold" style={{ background: `linear-gradient(135deg, ${rc.textColor}33, ${rc.textColor}22)`, border: `1px solid ${rc.border}`, color: rc.textColor }} onClick={() => startSharingMutation.mutate(typed.id)} disabled={startSharingMutation.isPending} data-testid={`button-start-share-${typed.id}`}>
-                              <Share2 className="h-4 w-4" />{t("kidDashboard.startSharing")}
+                            <Button className="w-full gap-1.5 h-11 rounded-xl font-bold" style={{ background: `linear-gradient(135deg, ${rc.textColor}33, ${rc.textColor}22)`, border: `1px solid ${rc.border}`, color: rc.textColor }} onClick={() => startSharingMutation.mutate(typed.id)} disabled={startSharingMutation.isPending} data-testid={`button-start-share-${typed.id}`}>
+                              <Share2 className="h-3.5 w-3.5" />{t("kidDashboard.startSharing")}
                             </Button>
                           )}
                           {canCancelSharing && (
-                            <Button variant="outline" className="lc-purchased-reward-cancel-share w-full gap-2 h-11 rounded-xl border-white/20 text-white/70 font-bold" onClick={() => cancelSharingMutation.mutate(typed.id)} disabled={cancelSharingMutation.isPending} data-testid={`button-cancel-share-${typed.id}`}>
-                              <X className="h-4 w-4" />{t("kidDashboard.cancelSharing")}
+                            <Button variant="outline" className="lc-purchased-reward-cancel-share w-full gap-1.5 h-11 rounded-xl border-white/20 text-white/70 font-bold" onClick={() => cancelSharingMutation.mutate(typed.id)} disabled={cancelSharingMutation.isPending} data-testid={`button-cancel-share-${typed.id}`}>
+                              <X className="h-3.5 w-3.5" />{t("kidDashboard.cancelSharing")}
                             </Button>
                           )}
                           {canFinalize && (
-                            <Button className="w-full gap-2 h-11 rounded-xl font-bold" onClick={() => finalizeSharingMutation.mutate(typed.id)} disabled={finalizeSharingMutation.isPending} data-testid={`button-finalize-${typed.id}`}>
-                              <CheckCircle2 className="h-4 w-4" />{t("kidDashboard.finalize")}
+                            <Button className="w-full gap-1.5 h-11 rounded-xl font-bold" onClick={() => finalizeSharingMutation.mutate(typed.id)} disabled={finalizeSharingMutation.isPending} data-testid={`button-finalize-${typed.id}`}>
+                              <CheckCircle2 className="h-3.5 w-3.5" />{t("kidDashboard.finalize")}
                             </Button>
                           )}
                         </div>
