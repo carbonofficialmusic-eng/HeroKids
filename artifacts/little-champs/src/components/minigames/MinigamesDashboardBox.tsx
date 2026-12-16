@@ -68,7 +68,7 @@ export function MinigamesDashboardBox({ memberId, starsFound }: MinigamesWidgetP
   const hasNew = unlockedCount > getSeenUnlockedMinigameCount(memberId);
 
   return (
-    <div id="section-minigames" className="space-y-3" data-testid="section-minigames">
+    <div id="section-minigames" className="space-y-4" data-testid="section-minigames">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
@@ -90,7 +90,7 @@ export function MinigamesDashboardBox({ memberId, starsFound }: MinigamesWidgetP
         </div>
       </div>
 
-      <Link href="/minigames">
+      <Link href="/minigames" className="block">
         <div
           data-testid="card-minigames-dashboard-box"
           className="rounded-3xl bg-card/95 backdrop-blur-sm border-2 border-cyan-300/80 dark:border-cyan-700/70 p-4 shadow-md hover:shadow-lg transition-shadow cursor-pointer"

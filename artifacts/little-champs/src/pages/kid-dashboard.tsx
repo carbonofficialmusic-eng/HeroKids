@@ -2777,7 +2777,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
         )}
 
         {/* Rewards Section */}
-        <div className={`space-y-6 mb-4${fv("rewards") ? "" : " hidden"}`} id="section-rewards">
+        <div className={`space-y-4 mb-4${fv("rewards") ? "" : " hidden"}`} id="section-rewards">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
@@ -3449,7 +3449,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
         )}
 
         {/* Pinboard Section — mobile only (desktop version is in right column) */}
-        {!fokusOn && <div id="pinboard" className="lg:hidden space-y-2">
+        {!fokusOn && <div id="pinboard" className="lg:hidden space-y-4">
           <div className="flex items-center gap-3">
             <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
               <img src="/nav-icons/pinboard.png" alt="" className="w-full h-full object-contain drop-shadow-sm" />
@@ -3464,7 +3464,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
 
         {/* Leaderboard Section — mobile only (desktop version is in right column) */}
         {fv("community") && familyData?.showLeaderboard && (
-          <div className={fokusOn ? "space-y-6" : "lg:hidden space-y-6"}>
+          <div className={fokusOn ? "space-y-4" : "lg:hidden space-y-4"}>
             <div className="flex items-center gap-3">
               <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
                 <img src="/nav-icons/trophy.png" alt="" className="w-full h-full object-contain drop-shadow-sm" />
