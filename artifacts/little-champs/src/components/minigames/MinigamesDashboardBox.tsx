@@ -170,16 +170,23 @@ export function MinigamesDashboardBox({ memberId, starsFound }: MinigamesWidgetP
                   }`}
                 >
                   {isRevealed ? (
-                    <img
-                      src={`/minigame-covers/${game.id}.webp`}
-                      alt=""
-                      loading="lazy"
-                      className={`h-full w-full object-cover transition-all ${
-                        isOpen
-                          ? "brightness-95"
-                          : "grayscale brightness-[0.52] contrast-95"
-                      }`}
-                    />
+                    <>
+                      <img
+                        src={`/minigame-covers/${game.id}.webp`}
+                        alt=""
+                        loading="lazy"
+                        className={`h-full w-full object-cover transition-all ${
+                          isOpen
+                            ? "saturate-[0.3] brightness-[0.68] contrast-[0.95]"
+                            : "grayscale brightness-[0.42] contrast-90 opacity-85"
+                        }`}
+                      />
+                      <div
+                        className={`pointer-events-none absolute inset-0 ${
+                          isOpen ? "bg-slate-950/20" : "bg-slate-950/35"
+                        }`}
+                      />
+                    </>
                   ) : (
                     <div className="h-full w-full bg-gradient-to-br from-slate-800 to-slate-950 flex items-center justify-center">
                       <div className="h-8 w-8 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white/75">
