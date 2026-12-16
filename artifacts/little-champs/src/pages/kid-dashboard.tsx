@@ -3341,7 +3341,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
               <FamilyPollsSection key={member.id} member={member} polls={kidPolls.polls} variant="kid" isError={kidPolls.isError} onRetry={() => kidPolls.refetch()} />
             )}
             {goalPreview.visible.length > 0 && (
-            <div className={kidDashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-6"} data-testid="kid-family-goals-grid">
+            <div className={kidDashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-3"} data-testid="kid-family-goals-grid">
             {goalPreview.visible.map((goal) => {
               const progress = calculateProgress(goal);
               const currentPeriod = getCurrentPeriod(goal.contributionPeriod);
@@ -3349,24 +3349,24 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
               
               return (
                 <div key={goal.id}>
-                   <Card className="lc-kid-goal-card p-6 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border-2 border-blue-500/30 rounded-3xl">
-                    <div className="space-y-4">
-                      <div className="lc-goal-summary flex items-start gap-4">
-                         <div className="lc-kid-goal-icon text-5xl flex-shrink-0">{goal.iconEmoji}</div>
+                   <Card className="lc-kid-goal-card p-3.5 sm:p-4 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border-2 border-blue-500/30 rounded-2xl">
+                    <div className="space-y-2.5">
+                      <div className="lc-goal-summary flex items-center gap-3">
+                         <div className="lc-kid-goal-icon text-3xl flex-shrink-0">{goal.iconEmoji}</div>
                         <div className="flex-1 min-w-0">
-                          <h3 className="text-2xl font-bold mb-1" style={{ fontFamily: "Fredoka, sans-serif" }}>
+                          <h3 className="text-base sm:text-lg font-bold leading-tight mb-0.5" style={{ fontFamily: "Fredoka, sans-serif" }}>
                             {goal.title}
                           </h3>
                           {goal.description && (
-                            <p className="text-muted-foreground text-sm mb-2">{goal.description}</p>
+                            <p className="text-muted-foreground text-xs mb-1 line-clamp-1">{goal.description}</p>
                           )}
                           {isCompleted && (
-                            <Badge variant="default" className="gap-1 mb-2">
+                            <Badge variant="default" className="gap-1 mb-1 text-xs">
                               <CheckCircle2 className="h-3 w-3" />
                               {t("kidDashboard.goalAchieved")}
                             </Badge>
                           )}
-                          <div className="flex flex-wrap items-center gap-2 mt-2">
+                          <div className="flex flex-wrap items-center gap-1.5 mt-1">
                             <Badge variant="secondary" className="gap-1 text-xs">
                               <Calendar className="h-3 w-3" />
                               {goal.contributionPeriod === "weekly" ? t("kidDashboard.weeklyLabel") : t("kidDashboard.monthlyLabel")}
@@ -3380,30 +3380,30 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                       </div>
 
                       <div>
-                        <div className="lc-goal-progress-meta flex items-center justify-between mb-2">
-                          <span className="text-sm font-medium">{t("kidDashboard.progressLabel")}</span>
-                          <span className="text-sm font-bold">
+                        <div className="lc-goal-progress-meta flex items-center justify-between mb-1">
+                          <span className="text-xs font-medium">{t("kidDashboard.progressLabel")}</span>
+                          <span className="text-xs font-bold">
                             {t("kidDashboard.goalProgress", { current: goal.currentPoints, target: goal.targetPoints })}
                           </span>
                         </div>
-                         <Progress value={progress} className="lc-kid-goal-progress h-3" />
+                         <Progress value={progress} className="lc-kid-goal-progress h-2" />
                       </div>
 
                       {/* Contributors list - shows who has contributed this period */}
                       {(goal as any).contributions && (goal as any).contributions.length > 0 && (
-                        <div className="lc-goal-contributors flex items-center gap-2 pt-2">
-                          <span className="text-sm text-muted-foreground">{t("familyGoals.contributedThisPeriod")}:</span>
-                          <div className="flex -space-x-2">
+                        <div className="lc-goal-contributors flex items-center gap-2 pt-0.5">
+                          <span className="text-xs text-muted-foreground">{t("familyGoals.contributedThisPeriod")}:</span>
+                          <div className="flex -space-x-1.5">
                             {(goal as any).contributions.map((contribution: any) => {
                               const contributorMember = familyMembers.find(m => m.id === contribution.memberId);
                               return (
                                 <Avatar 
                                   key={contribution.id} 
-                                  className="h-7 w-7 border-2 border-background"
+                                  className="h-6 w-6 border-2 border-background"
                                   title={contributorMember?.displayName}
                                 >
                                   <AvatarFallback 
-                                    className="text-white text-xs font-bold"
+                                    className="text-white text-[10px] font-bold"
                                     style={{ backgroundColor: contributorMember?.color || "#888" }}
                                   >
                                     {contributorMember?.displayName?.charAt(0).toUpperCase() || "?"}
@@ -3415,26 +3415,27 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                         </div>
                       )}
 
-                      <div className="lc-goal-footer flex items-center justify-between pt-4 border-t">
-                        <div className="lc-goal-period text-sm text-muted-foreground">
+                      <div className="lc-goal-footer flex items-center justify-between gap-2 pt-2.5 border-t">
+                        <div className="lc-goal-period text-xs text-muted-foreground">
                           {formatPeriod(currentPeriod, goal.contributionPeriod)}
                         </div>
                         {!isCompleted && member && (
                           (goal as any).contributions?.some((c: any) => c.memberId === member.id) ? (
-                            <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-green-500/10 border border-green-500/30 text-green-600 dark:text-green-400">
-                              <CheckCircle2 className="h-4 w-4" />
-                              <span className="text-sm font-bold">
+                            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-green-500/10 border border-green-500/30 text-green-600 dark:text-green-400">
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              <span className="text-xs font-bold">
                                 {t("familyGoals.nextContribution", { date: getNextContributionDate(goal.contributionPeriod) })}
                               </span>
                             </div>
                           ) : (
                             <Button
+                              size="sm"
                               onClick={() => contributeMutation.mutate(goal.id)}
                               disabled={contributeMutation.isPending || member.totalPoints < goal.contributionAmount}
                               data-testid={`button-contribute-${goal.id}`}
                                className="lc-kid-goal-cta font-bold rounded-xl"
                             >
-                              <TrendingUp className="h-4 w-4 mr-2" />
+                              <TrendingUp className="h-3.5 w-3.5 mr-1.5" />
                               {t("kidDashboard.contributePoints", { count: goal.contributionAmount })}
                             </Button>
                           )
