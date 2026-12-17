@@ -2022,11 +2022,12 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
       )
     : [];
 
-  // Combined chronological list for dashboard "last 2 acquired" section
+  // Combined chronological list for dashboard "last 2 active" section (fulfilled rewards live in /my-rewards)
   const dashboardLastTwo = [
     ...myRedemptions.map(r => ({ ...r, _isOwn: true })),
     ...joinedSharedRewards.map(r => ({ ...r, _isOwn: false })),
   ]
+    .filter((r) => r.status !== "completed")
     .sort((a, b) => {
       const da = a.redeemedAt ? new Date(a.redeemedAt).getTime() : 0;
       const db = b.redeemedAt ? new Date(b.redeemedAt).getTime() : 0;
@@ -2833,6 +2834,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                 </Link>
               </Button>
             </div>
+            {dashboardLastTwo.length > 0 && (
             <KidRewardGrid compact={kidDashboardView === "grid"} section="treasure" listClassName="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {dashboardLastTwo.filter((r: any) => r._isOwn).map((redemption: any, index: number) => {
                 const typed = redemption as RedemptionWithDetails;
@@ -3091,6 +3093,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                 );
               })}
             </KidRewardGrid>
+            )}
           </div>
         )}
 
