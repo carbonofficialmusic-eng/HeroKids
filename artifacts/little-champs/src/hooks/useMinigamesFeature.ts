@@ -5,6 +5,7 @@ export interface PublicFeatureFlags {
   review_prompt_enabled: boolean;
   minigames_enabled: boolean;
   adaptive_glass_enabled: boolean;
+  kid_hub_enabled: boolean;
 }
 
 export function useFeatureFlags() {
@@ -16,13 +17,19 @@ export function useFeatureFlags() {
         headers: getDevHeaders(),
       });
       if (!res.ok) {
-        return { review_prompt_enabled: false, minigames_enabled: false, adaptive_glass_enabled: false };
+        return {
+          review_prompt_enabled: false,
+          minigames_enabled: false,
+          adaptive_glass_enabled: false,
+          kid_hub_enabled: false,
+        };
       }
       const data = await res.json();
       return {
         review_prompt_enabled: data?.review_prompt_enabled === true,
         minigames_enabled: data?.minigames_enabled === true,
         adaptive_glass_enabled: data?.adaptive_glass_enabled === true,
+        kid_hub_enabled: data?.kid_hub_enabled === true,
       };
     },
     staleTime: 60 * 1000,

@@ -134,7 +134,7 @@ import { getJoinableRewards } from "@/lib/joinable-rewards";
 import { JoinableRewardsGrid, JoinableRewardsIcon } from "@/components/joinable-rewards-grid";
 import { KidDashboardViewToggle, KidRewardGrid } from "@/components/kid-dashboard-layout";
 import { useMemberDashboardView } from "@/hooks/use-member-dashboard-view";
-import { useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
+import { useFeatureFlags, useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
 import { MinigamesDashboardBox, MinigamesHeaderPill } from "@/components/minigames/MinigamesDashboardBox";
 import { KidHubBackBar, KidHubHome, parseKidHubView, type KidHubView } from "@/components/kid-hub-home";
 
@@ -1897,11 +1897,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
   });
 
   // Phone-only Kid Hub (strictly gated by Admin feature flag; desktop web & Fokus stay 100% classic)
-  const { data: kidHubFeatureFlags } = useQuery<{ kid_hub_enabled?: boolean }>({
-    queryKey: ["/api/feature-flags"],
-    staleTime: 60_000,
-    retry: false,
-  });
+  const { data: kidHubFeatureFlags } = useFeatureFlags();
   const [isPhoneViewport, setIsPhoneViewport] = useState<boolean>(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
     return window.matchMedia("(max-width: 767px)").matches;
