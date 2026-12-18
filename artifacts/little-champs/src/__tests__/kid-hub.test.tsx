@@ -66,15 +66,15 @@ describe("KidHubHome phone launcher", () => {
 
   it("hides games pill and minigames tile when minigames are disabled or 0 unlocked", () => {
     const { rerender } = render(<KidHubHome {...baseProps} showMinigames={false} />);
-    expect(screen.queryByTestId("kid-hub-stat-games")).toBeNull();
+    expect(screen.queryByTestId("link-minigames-header-pill")).toBeNull();
     expect(screen.queryByTestId("kid-hub-tile-minigames")).toBeNull();
 
     rerender(<KidHubHome {...baseProps} showMinigames={true} starsFound={1} />);
-    expect(screen.queryByTestId("kid-hub-stat-games")).toBeNull();
+    expect(screen.queryByTestId("link-minigames-header-pill")).toBeNull();
     expect(screen.queryByTestId("kid-hub-tile-minigames")).toBeNull();
 
     rerender(<KidHubHome {...baseProps} showMinigames={true} starsFound={2} />);
-    expect(screen.getByTestId("kid-hub-stat-games").textContent).toContain("1/12");
+    expect(screen.getByTestId("link-minigames-header-pill").textContent).toContain("1/12");
     expect(screen.getByTestId("kid-hub-tile-minigames")).toBeTruthy();
   });
 
