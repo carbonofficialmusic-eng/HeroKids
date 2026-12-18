@@ -570,6 +570,113 @@ html.lc-glass.dark:not(.lc-fokus) #root .lc-dashboard [data-testid="button-add-t
   color: #071929 !important;
 }
 
+/* ==========================================================================
+   16. PHONE KID HUB (Adaptive Glass tiles, pills & action buttons)
+   ========================================================================== */
+#root .lc-hub-root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Shared glass surface for Kid Hub (works in Light & Dark, enhanced under html.lc-glass) */
+#root .lc-hub-surface {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(206, 220, 232, 0.92);
+  box-shadow: 0 4px 14px rgba(24, 50, 77, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 150ms ease, box-shadow 220ms ease, border-color 220ms ease, filter 150ms ease;
+}
+html.dark #root .lc-hub-surface {
+  background: linear-gradient(155deg, rgba(25, 48, 76, 0.90) 0%, rgba(16, 33, 55, 0.93) 100%);
+  border: 1px solid rgba(114, 157, 198, 0.34);
+  box-shadow: 0 6px 20px rgba(4, 12, 24, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+#root .lc-hub-surface:active {
+  transform: scale(0.98);
+}
+
+/* Top status pills (Stars, Minigames, Points) */
+#root .lc-hub-pill {
+  border-radius: 16px;
+  min-height: 58px;
+}
+#root .lc-hub-pill-stars {
+  border-color: rgba(234, 179, 8, 0.58) !important;
+}
+html.dark #root .lc-hub-pill-stars {
+  background: linear-gradient(155deg, rgba(46, 44, 24, 0.88) 0%, rgba(24, 34, 52, 0.94) 100%);
+  border-color: rgba(250, 204, 21, 0.55) !important;
+}
+#root .lc-hub-pill-games {
+  border-color: rgba(22, 175, 209, 0.62) !important;
+}
+html.dark #root .lc-hub-pill-games {
+  background: linear-gradient(155deg, rgba(18, 56, 78, 0.90) 0%, rgba(15, 36, 58, 0.94) 100%);
+  border-color: rgba(34, 211, 238, 0.62) !important;
+}
+#root .lc-hub-pill-points {
+  border-color: rgba(217, 176, 74, 0.55) !important;
+}
+html.dark #root .lc-hub-pill-points {
+  border-color: rgba(245, 190, 72, 0.45) !important;
+}
+
+/* Primary hero tiles (Tasks & Rewards) */
+#root .lc-hub-hero {
+  border-radius: 20px;
+  min-height: 176px;
+}
+#root .lc-hub-hero-tasks {
+  border-color: rgba(22, 175, 209, 0.52) !important;
+}
+html.dark #root .lc-hub-hero-tasks {
+  background: linear-gradient(160deg, rgba(20, 56, 86, 0.92) 0%, rgba(14, 34, 58, 0.95) 100%);
+  border-color: rgba(34, 211, 238, 0.48) !important;
+}
+#root .lc-hub-hero-rewards {
+  border-color: rgba(217, 176, 74, 0.58) !important;
+}
+html.dark #root .lc-hub-hero-rewards {
+  background: linear-gradient(160deg, rgba(44, 46, 34, 0.90) 0%, rgba(20, 34, 54, 0.95) 100%);
+  border-color: rgba(245, 190, 72, 0.48) !important;
+}
+
+/* Full-width Schatztruhe bar */
+#root .lc-hub-treasure {
+  border-radius: 18px;
+  min-height: 68px;
+  background: linear-gradient(145deg, rgba(255, 252, 240, 0.95) 0%, rgba(254, 243, 209, 0.93) 100%);
+  border-color: rgba(217, 176, 74, 0.60) !important;
+}
+html.dark #root .lc-hub-treasure {
+  background: linear-gradient(155deg, rgba(64, 46, 16, 0.92) 0%, rgba(36, 30, 18, 0.95) 100%);
+  border-color: rgba(234, 179, 8, 0.50) !important;
+}
+
+/* Secondary 2-column Adaptive Glass action buttons */
+#root .lc-hub-nav-btn {
+  border-radius: 16px;
+  min-height: 64px;
+  padding: 10px 12px;
+}
+#root .lc-hub-icon-well {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(24, 50, 77, 0.06);
+  border: 1px solid rgba(24, 50, 77, 0.08);
+}
+html.dark #root .lc-hub-icon-well {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
 /* Reduced motion safety */
 @media (prefers-reduced-motion: reduce) {
   html.lc-glass:not(.lc-fokus) #root * {
