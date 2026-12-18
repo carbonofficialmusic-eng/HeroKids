@@ -490,6 +490,11 @@ html.lc-glass:not(.lc-fokus) #root .lc-pinboard {
   backdrop-filter: blur(var(--ag-blur));
   -webkit-backdrop-filter: blur(var(--ag-blur));
 }
+html.lc-glass:not(.lc-fokus) #root .lc-pinboard > div:first-child,
+html.lc-glass:not(.lc-fokus) #root .lc-pinboard > div:last-child {
+  background: transparent !important;
+  border-color: var(--ag-border-default) !important;
+}
 html.lc-glass:not(.lc-fokus) #root .lc-pin-note {
   border-radius: var(--ag-radius-inner) !important;
   box-shadow: var(--ag-shadow-soft) !important;
