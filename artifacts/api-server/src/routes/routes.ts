@@ -9150,6 +9150,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         adaptiveGlassTestFamiliesRaw,
         minIosVersionRaw,
         iosUpdateRequiredRaw,
+        kidHubRaw,
+        kidHubTestFamiliesRaw,
       ] = await Promise.all([
         storage.getAppConfig("review_prompt_enabled"),
         storage.getAppConfig("minigames_enabled"),
@@ -9158,16 +9160,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         storage.getAppConfig("adaptive_glass_test_families"),
         storage.getAppConfig("min_ios_version"),
         storage.getAppConfig("ios_update_required"),
+        storage.getAppConfig("kid_hub_enabled"),
+        storage.getAppConfig("kid_hub_test_families"),
       ]);
       const globalMinigames = minigamesRaw === "true";
       const globalAdaptiveGlass = adaptiveGlassRaw === "true";
+      const globalKidHub = kidHubRaw === "true";
       let minigamesEnabled = globalMinigames;
       let adaptiveGlassEnabled = globalAdaptiveGlass;
+      let kidHubEnabled = globalKidHub;
 
       const minigamesAllowlist = minigamesEnabled ? [] : parseTestFamilyList(minigamesTestFamiliesRaw);
       const adaptiveGlassAllowlist = adaptiveGlassEnabled ? [] : parseTestFamilyList(adaptiveGlassTestFamiliesRaw);
+      const kidHubAllowlist = kidHubEnabled ? [] : parseTestFamilyList(kidHubTestFamiliesRaw);
 
-      if (minigamesAllowlist.length > 0 || adaptiveGlassAllowlist.length > 0) {
+      if (minigamesAllowlist.length > 0 || adaptiveGlassAllowlist.length > 0 || kidHubAllowlist.length > 0) {
         let familyName: string | undefined;
         const current = await getCurrentMemberFromRequest(req).catch(() => null);
         familyName = current?.member?.familyName?.trim().toLowerCase();
@@ -9200,11 +9207,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         if (familyName && adaptiveGlassAllowlist.includes(familyName)) {
           adaptiveGlassEnabled = true;
         }
+        if (familyName && kidHubAllowlist.includes(familyName)) {
+          kidHubEnabled = true;
+        }
       }
       res.json({
         review_prompt_enabled: reviewRaw === "true",
         minigames_enabled: minigamesEnabled,
         adaptive_glass_enabled: adaptiveGlassEnabled,
+        kid_hub_enabled: kidHubEnabled,
         min_ios_version: minIosVersionRaw?.trim() ?? "",
         ios_update_required: iosUpdateRequiredRaw === "true",
       });
@@ -9214,6 +9225,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         review_prompt_enabled: false,
         minigames_enabled: false,
         adaptive_glass_enabled: false,
+        kid_hub_enabled: false,
         min_ios_version: "",
         ios_update_required: false,
       });
@@ -10249,6 +10261,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         adaptiveGlassTestFamiliesRaw,
         minIosVersionRaw,
         iosUpdateRequiredRaw,
+        kidHubRaw,
+        kidHubTestFamiliesRaw,
       ] = await Promise.all([
         storage.getAppConfig("review_prompt_enabled"),
         storage.getAppConfig("minigames_enabled"),
@@ -10257,6 +10271,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         storage.getAppConfig("adaptive_glass_test_families"),
         storage.getAppConfig("min_ios_version"),
         storage.getAppConfig("ios_update_required"),
+        storage.getAppConfig("kid_hub_enabled"),
+        storage.getAppConfig("kid_hub_test_families"),
       ]);
       res.json({
         review_prompt_enabled: reviewRaw === "true",
@@ -10264,6 +10280,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         minigames_test_families: minigamesTestFamiliesRaw ?? "",
         adaptive_glass_enabled: adaptiveGlassRaw === "true",
         adaptive_glass_test_families: adaptiveGlassTestFamiliesRaw ?? "",
+        kid_hub_enabled: kidHubRaw === "true",
+        kid_hub_test_families: kidHubTestFamiliesRaw ?? "",
         min_ios_version: minIosVersionRaw?.trim() ?? "",
         ios_update_required: iosUpdateRequiredRaw === "true",
       });
@@ -10281,6 +10299,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         minigames_test_families,
         adaptive_glass_enabled,
         adaptive_glass_test_families,
+        kid_hub_enabled,
+        kid_hub_test_families,
         min_ios_version,
         ios_update_required,
       } = req.body as {
@@ -10289,6 +10309,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         minigames_test_families?: string;
         adaptive_glass_enabled?: boolean;
         adaptive_glass_test_families?: string;
+        kid_hub_enabled?: boolean;
+        kid_hub_test_families?: string;
         min_ios_version?: string;
         ios_update_required?: boolean;
       };
@@ -10299,6 +10321,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         minigames_test_families !== undefined ||
         adaptive_glass_enabled !== undefined ||
         adaptive_glass_test_families !== undefined ||
+        kid_hub_enabled !== undefined ||
+        kid_hub_test_families !== undefined ||
         min_ios_version !== undefined ||
         ios_update_required !== undefined;
       if (!hasAny) {
@@ -10330,6 +10354,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       if (ios_update_required !== undefined && typeof ios_update_required !== "boolean") {
         return res.status(400).json({ message: "ios_update_required must be a boolean" });
+      }
+      if (kid_hub_enabled !== undefined && typeof kid_hub_enabled !== "boolean") {
+        return res.status(400).json({ message: "kid_hub_enabled must be a boolean" });
+      }
+      if (kid_hub_test_families !== undefined && typeof kid_hub_test_families !== "string") {
+        return res.status(400).json({ message: "kid_hub_test_families must be a string" });
       }
 
       if (review_prompt_enabled !== undefined) {
@@ -10363,6 +10393,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (ios_update_required !== undefined) {
         await storage.setAppConfig("ios_update_required", ios_update_required ? "true" : "false");
       }
+      if (kid_hub_enabled !== undefined) {
+        await storage.setAppConfig("kid_hub_enabled", kid_hub_enabled ? "true" : "false");
+      }
+      if (kid_hub_test_families !== undefined) {
+        const normalized = kid_hub_test_families
+          .split(",")
+          .map((entry) => entry.trim())
+          .filter(Boolean)
+          .join(", ");
+        await storage.setAppConfig("kid_hub_test_families", normalized);
+      }
 
       const [
         reviewRaw,
@@ -10372,6 +10413,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         adaptiveGlassTestFamiliesRaw,
         minIosVersionRaw,
         iosUpdateRequiredRaw,
+        kidHubRaw,
+        kidHubTestFamiliesRaw,
       ] = await Promise.all([
         storage.getAppConfig("review_prompt_enabled"),
         storage.getAppConfig("minigames_enabled"),
@@ -10380,6 +10423,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         storage.getAppConfig("adaptive_glass_test_families"),
         storage.getAppConfig("min_ios_version"),
         storage.getAppConfig("ios_update_required"),
+        storage.getAppConfig("kid_hub_enabled"),
+        storage.getAppConfig("kid_hub_test_families"),
       ]);
       res.json({
         review_prompt_enabled: reviewRaw === "true",
@@ -10387,6 +10432,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         minigames_test_families: minigamesTestFamiliesRaw ?? "",
         adaptive_glass_enabled: adaptiveGlassRaw === "true",
         adaptive_glass_test_families: adaptiveGlassTestFamiliesRaw ?? "",
+        kid_hub_enabled: kidHubRaw === "true",
+        kid_hub_test_families: kidHubTestFamiliesRaw ?? "",
         min_ios_version: minIosVersionRaw?.trim() ?? "",
         ios_update_required: iosUpdateRequiredRaw === "true",
       });
