@@ -2522,5 +2522,13 @@
     "solvedCount": "{{total}}개 중 {{solved}}개 완료",
     "starsMissingHint": "열기까지 {{count}} ⭐ 남음",
     "unlockedStatus": "열림"
+  },
+  "appUpdate": {
+    "availableTitle": "새 버전이 있습니다",
+    "requiredTitle": "앱 업데이트가 필요합니다",
+    "availableDescription": "App Store에 개선 사항이 담긴 Little Champs 새 버전이 출시되었습니다.",
+    "requiredDescription": "원활한 사용을 위해 App Store에서 Little Champs를 업데이트해 주세요.",
+    "updateButton": "App Store에서 업데이트",
+    "laterButton": "나중에"
   }
 }

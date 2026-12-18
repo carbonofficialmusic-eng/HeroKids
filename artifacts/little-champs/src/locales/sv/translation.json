@@ -2509,5 +2509,13 @@
     "solvedCount": "{{solved}} av {{total}} klarade",
     "starsMissingHint": "{{count}} ⭐ kvar till upplåsning",
     "unlockedStatus": "Upplåst"
+  },
+  "appUpdate": {
+    "availableTitle": "Ny version tillgänglig",
+    "requiredTitle": "Uppdatering krävs",
+    "availableDescription": "En ny version av Little Champs finns i App Store med förbättringar och buggfixar.",
+    "requiredDescription": "Uppdatera Little Champs i App Store så att allt fortsätter fungera smidigt.",
+    "updateButton": "Uppdatera i App Store",
+    "laterButton": "Senare"
   }
 }

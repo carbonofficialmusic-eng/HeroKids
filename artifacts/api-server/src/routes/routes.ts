@@ -9148,12 +9148,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         minigamesTestFamiliesRaw,
         adaptiveGlassRaw,
         adaptiveGlassTestFamiliesRaw,
+        minIosVersionRaw,
+        iosUpdateRequiredRaw,
       ] = await Promise.all([
         storage.getAppConfig("review_prompt_enabled"),
         storage.getAppConfig("minigames_enabled"),
         storage.getAppConfig("minigames_test_families"),
         storage.getAppConfig("adaptive_glass_enabled"),
         storage.getAppConfig("adaptive_glass_test_families"),
+        storage.getAppConfig("min_ios_version"),
+        storage.getAppConfig("ios_update_required"),
       ]);
       const globalMinigames = minigamesRaw === "true";
       const globalAdaptiveGlass = adaptiveGlassRaw === "true";
@@ -9201,10 +9205,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
         review_prompt_enabled: reviewRaw === "true",
         minigames_enabled: minigamesEnabled,
         adaptive_glass_enabled: adaptiveGlassEnabled,
+        min_ios_version: minIosVersionRaw?.trim() ?? "",
+        ios_update_required: iosUpdateRequiredRaw === "true",
       });
     } catch (error) {
       console.error("Error fetching feature flags:", error);
-      res.json({ review_prompt_enabled: false, minigames_enabled: false, adaptive_glass_enabled: false });
+      res.json({
+        review_prompt_enabled: false,
+        minigames_enabled: false,
+        adaptive_glass_enabled: false,
+        min_ios_version: "",
+        ios_update_required: false,
+      });
     }
   });
 
@@ -10235,12 +10247,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         minigamesTestFamiliesRaw,
         adaptiveGlassRaw,
         adaptiveGlassTestFamiliesRaw,
+        minIosVersionRaw,
+        iosUpdateRequiredRaw,
       ] = await Promise.all([
         storage.getAppConfig("review_prompt_enabled"),
         storage.getAppConfig("minigames_enabled"),
         storage.getAppConfig("minigames_test_families"),
         storage.getAppConfig("adaptive_glass_enabled"),
         storage.getAppConfig("adaptive_glass_test_families"),
+        storage.getAppConfig("min_ios_version"),
+        storage.getAppConfig("ios_update_required"),
       ]);
       res.json({
         review_prompt_enabled: reviewRaw === "true",
@@ -10248,6 +10264,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         minigames_test_families: minigamesTestFamiliesRaw ?? "",
         adaptive_glass_enabled: adaptiveGlassRaw === "true",
         adaptive_glass_test_families: adaptiveGlassTestFamiliesRaw ?? "",
+        min_ios_version: minIosVersionRaw?.trim() ?? "",
+        ios_update_required: iosUpdateRequiredRaw === "true",
       });
     } catch (error) {
       console.error("Error fetching admin feature flags:", error);
@@ -10263,12 +10281,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         minigames_test_families,
         adaptive_glass_enabled,
         adaptive_glass_test_families,
+        min_ios_version,
+        ios_update_required,
       } = req.body as {
         review_prompt_enabled?: boolean;
         minigames_enabled?: boolean;
         minigames_test_families?: string;
         adaptive_glass_enabled?: boolean;
         adaptive_glass_test_families?: string;
+        min_ios_version?: string;
+        ios_update_required?: boolean;
       };
 
       const hasAny =
@@ -10276,7 +10298,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         minigames_enabled !== undefined ||
         minigames_test_families !== undefined ||
         adaptive_glass_enabled !== undefined ||
-        adaptive_glass_test_families !== undefined;
+        adaptive_glass_test_families !== undefined ||
+        min_ios_version !== undefined ||
+        ios_update_required !== undefined;
       if (!hasAny) {
         return res.status(400).json({ message: "At least one feature flag field must be provided" });
       }
@@ -10294,6 +10318,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       if (adaptive_glass_test_families !== undefined && typeof adaptive_glass_test_families !== "string") {
         return res.status(400).json({ message: "adaptive_glass_test_families must be a string" });
+      }
+      if (min_ios_version !== undefined) {
+        if (typeof min_ios_version !== "string") {
+          return res.status(400).json({ message: "min_ios_version must be a string" });
+        }
+        const trimmedVer = min_ios_version.trim();
+        if (trimmedVer !== "" && !/^\d+(\.\d+){0,2}$/.test(trimmedVer)) {
+          return res.status(400).json({ message: "min_ios_version must be empty or a numeric version like 1.4 or 1.4.0" });
+        }
+      }
+      if (ios_update_required !== undefined && typeof ios_update_required !== "boolean") {
+        return res.status(400).json({ message: "ios_update_required must be a boolean" });
       }
 
       if (review_prompt_enabled !== undefined) {
@@ -10321,6 +10357,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
           .join(", ");
         await storage.setAppConfig("adaptive_glass_test_families", normalized);
       }
+      if (min_ios_version !== undefined) {
+        await storage.setAppConfig("min_ios_version", min_ios_version.trim());
+      }
+      if (ios_update_required !== undefined) {
+        await storage.setAppConfig("ios_update_required", ios_update_required ? "true" : "false");
+      }
 
       const [
         reviewRaw,
@@ -10328,12 +10370,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         minigamesTestFamiliesRaw,
         adaptiveGlassRaw,
         adaptiveGlassTestFamiliesRaw,
+        minIosVersionRaw,
+        iosUpdateRequiredRaw,
       ] = await Promise.all([
         storage.getAppConfig("review_prompt_enabled"),
         storage.getAppConfig("minigames_enabled"),
         storage.getAppConfig("minigames_test_families"),
         storage.getAppConfig("adaptive_glass_enabled"),
         storage.getAppConfig("adaptive_glass_test_families"),
+        storage.getAppConfig("min_ios_version"),
+        storage.getAppConfig("ios_update_required"),
       ]);
       res.json({
         review_prompt_enabled: reviewRaw === "true",
@@ -10341,6 +10387,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         minigames_test_families: minigamesTestFamiliesRaw ?? "",
         adaptive_glass_enabled: adaptiveGlassRaw === "true",
         adaptive_glass_test_families: adaptiveGlassTestFamiliesRaw ?? "",
+        min_ios_version: minIosVersionRaw?.trim() ?? "",
+        ios_update_required: iosUpdateRequiredRaw === "true",
       });
     } catch (error) {
       console.error("Error updating feature flags:", error);

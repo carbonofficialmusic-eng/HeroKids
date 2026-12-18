@@ -543,6 +543,7 @@ export default function AdminPageImpl() {
 
   const [minigamesTestFamiliesInput, setMinigamesTestFamiliesInput] = useState("");
   const [adaptiveGlassTestFamiliesInput, setAdaptiveGlassTestFamiliesInput] = useState("");
+  const [minIosVersionInput, setMinIosVersionInput] = useState("");
 
   const { data: featureFlags, refetch: refetchFeatureFlags } = useQuery<{
     review_prompt_enabled: boolean;
@@ -550,6 +551,8 @@ export default function AdminPageImpl() {
     minigames_test_families: string;
     adaptive_glass_enabled: boolean;
     adaptive_glass_test_families: string;
+    min_ios_version: string;
+    ios_update_required: boolean;
   }>({
     queryKey: ["/api/admin/feature-flags"],
     queryFn: async () => {
@@ -575,6 +578,12 @@ export default function AdminPageImpl() {
     }
   }, [featureFlags?.adaptive_glass_test_families]);
 
+  useEffect(() => {
+    if (featureFlags?.min_ios_version !== undefined) {
+      setMinIosVersionInput(featureFlags.min_ios_version);
+    }
+  }, [featureFlags?.min_ios_version]);
+
   const featureFlagMutation = useMutation({
     mutationFn: async (flags: {
       review_prompt_enabled?: boolean;
@@ -582,6 +591,8 @@ export default function AdminPageImpl() {
       minigames_test_families?: string;
       adaptive_glass_enabled?: boolean;
       adaptive_glass_test_families?: string;
+      min_ios_version?: string;
+      ios_update_required?: boolean;
     }) => {
       const res = await fetch("/api/admin/feature-flags", {
         method: "PATCH",
@@ -1520,6 +1531,72 @@ export default function AdminPageImpl() {
                     <p className="text-[11px] text-muted-foreground">
                       Diese Familien sehen das neue Adaptive-Glass-Design auch dann, wenn der globale Schalter AUS ist.
                     </p>
+                  </div>
+                </div>
+                <div className="border-t pt-4 space-y-3">
+                  <div className="space-y-1.5">
+                    <label htmlFor="min-ios-version" className="block text-sm font-medium">
+                      Mindest-App-Version iOS (Update-Hinweis)
+                    </label>
+                    <div className="flex gap-2">
+                      <Input
+                        id="min-ios-version"
+                        value={minIosVersionInput}
+                        onChange={(e) => setMinIosVersionInput(e.target.value)}
+                        placeholder="z. B. 1.4 (leer = aus)"
+                        className="h-9 text-sm"
+                        data-testid="input-min-ios-version"
+                      />
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={featureFlagMutation.isPending}
+                        onClick={() =>
+                          featureFlagMutation.mutate({
+                            min_ios_version: minIosVersionInput.trim(),
+                          })
+                        }
+                        data-testid="button-save-min-ios-version"
+                      >
+                        Speichern
+                      </Button>
+                      {(featureFlags?.min_ios_version ?? "") !== "" && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          disabled={featureFlagMutation.isPending}
+                          onClick={() => {
+                            setMinIosVersionInput("");
+                            featureFlagMutation.mutate({
+                              min_ios_version: "",
+                              ios_update_required: false,
+                            });
+                          }}
+                          data-testid="button-clear-min-ios-version"
+                        >
+                          Aus
+                        </Button>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-muted-foreground">
+                      Nur auf nativen iOS-Apps aktiv, deren installierte Version älter ist als dieser Wert. Erst eintragen, wenn die neue Version im App Store live ist.
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between py-1">
+                    <div>
+                      <p className="font-medium text-sm">iOS-Update erzwingen (Pflicht-Update)</p>
+                      <p className="text-xs text-muted-foreground">
+                        Wenn AUS, erscheint ein wegklickbarer Hinweis („Später“). Wenn AN, blockiert das Fenster veraltete iOS-Versionen bis zum Update im App Store.
+                      </p>
+                    </div>
+                    <Switch
+                      checked={featureFlags?.ios_update_required ?? false}
+                      disabled={featureFlagMutation.isPending || !(featureFlags?.min_ios_version ?? "").trim()}
+                      onCheckedChange={(checked) =>
+                        featureFlagMutation.mutate({ ios_update_required: checked })
+                      }
+                      data-testid="switch-ios-update-required"
+                    />
                   </div>
                 </div>
               </CardContent>

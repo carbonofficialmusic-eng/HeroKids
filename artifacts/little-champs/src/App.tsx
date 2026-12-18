@@ -22,6 +22,7 @@ import { LegacyFinaleHost } from "@/components/legacy-finale/legacy-finale-host"
 import { LegacyFinaleProvider } from "@/hooks/useLegacyFinale";
 import { FokusProvider, useFokus } from "@/hooks/use-fokus";
 import { AdaptiveGlassProvider } from "@/hooks/use-adaptive-glass";
+import { IosUpdateGate } from "@/components/ios-update-gate";
 import { FokusCollectionGuard } from "@/components/fokus/fokus-route-guard";
 import { FokusRoute } from "@/components/fokus/fokus-route";
 import { FokusRankingPage } from "@/components/fokus/fokus-ranking-page";
@@ -819,6 +820,7 @@ function App() {
         <TooltipProvider>
           <LanguageProvider>
             <ServerStatusGuard>
+              <IosUpdateGate />
               <Toaster />
               <Suspense fallback={<AppLoadingScreen />}>
                 <FokusProvider>

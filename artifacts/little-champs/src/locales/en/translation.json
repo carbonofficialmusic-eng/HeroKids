@@ -2535,5 +2535,13 @@
     "solvedCount": "{{solved}} of {{total}} completed",
     "starsMissingHint": "{{count}} more ⭐ to unlock",
     "unlockedStatus": "Unlocked"
+  },
+  "appUpdate": {
+    "availableTitle": "New version available",
+    "requiredTitle": "App update required",
+    "availableDescription": "A new version of Little Champs is waiting in the App Store with improvements and bug fixes.",
+    "requiredDescription": "Please update Little Champs in the App Store so everything keeps running smoothly.",
+    "updateButton": "Update in App Store",
+    "laterButton": "Later"
   }
 }

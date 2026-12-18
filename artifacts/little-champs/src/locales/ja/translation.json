@@ -2479,5 +2479,13 @@
     "solvedCount": "{{total}}問中 {{solved}}問クリア",
     "starsMissingHint": "解放まであと {{count}} ⭐",
     "unlockedStatus": "解放ずみ"
+  },
+  "appUpdate": {
+    "availableTitle": "新しいバージョンがあります",
+    "requiredTitle": "アプリのアップデートが必要です",
+    "availableDescription": "App StoreにLittle Champsの新しいバージョンがあります。",
+    "requiredDescription": "快適に使い続けるため、App StoreからLittle Champsをアップデートしてください。",
+    "updateButton": "App Storeでアップデート",
+    "laterButton": "あとで"
   }
 }

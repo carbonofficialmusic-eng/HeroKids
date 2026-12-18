@@ -2479,5 +2479,13 @@
     "solvedCount": "已完成 {{solved}} / {{total}}",
     "starsMissingHint": "再集 {{count}} ⭐ 即可解锁",
     "unlockedStatus": "已解锁"
+  },
+  "appUpdate": {
+    "availableTitle": "有新版本可用",
+    "requiredTitle": "需要更新应用",
+    "availableDescription": "App Store 现已推出 Little Champs 新版本，包含多项改进和修复。",
+    "requiredDescription": "请前往 App Store 更新 Little Champs，以确保一切正常运行。",
+    "updateButton": "前往 App Store 更新",
+    "laterButton": "稍后"
   }
 }

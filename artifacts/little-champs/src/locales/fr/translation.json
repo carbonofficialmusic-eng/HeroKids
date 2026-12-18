@@ -2479,5 +2479,13 @@
     "solvedCount": "{{solved}} sur {{total}} réussies",
     "starsMissingHint": "Encore {{count}} ⭐ pour débloquer",
     "unlockedStatus": "Débloqué"
+  },
+  "appUpdate": {
+    "availableTitle": "Nouvelle version disponible",
+    "requiredTitle": "Mise à jour requise",
+    "availableDescription": "Une nouvelle version de Little Champs est disponible sur l’App Store avec des améliorations.",
+    "requiredDescription": "Merci de mettre à jour Little Champs sur l’App Store pour que tout fonctionne correctement.",
+    "updateButton": "Mettre à jour sur l’App Store",
+    "laterButton": "Plus tard"
   }
 }
