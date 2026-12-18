@@ -2339,7 +2339,7 @@
   "minigames": {
     "title": "미니게임",
     "hubTitle": "나의 미니게임",
-    "hubSubtitle": "첫 게임은 1⭐, 그다음은 3⭐마다 열려요. 별은 줄어들지 않아요.",
+    "hubSubtitle": "첫 게임은 2⭐, 그다음은 4⭐마다 열려요. 별은 줄어들지 않아요.",
     "back": "뒤로",
     "backToBoard": "뒤로",
     "restart": "다시 시작",

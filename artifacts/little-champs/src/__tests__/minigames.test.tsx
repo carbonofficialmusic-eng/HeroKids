@@ -57,45 +57,45 @@ afterEach(() => {
   localStorage.clear();
 });
 
-describe("minigames full 12-game catalog (1..48 stars) & adaptive 3-slot dashboard box", () => {
-  it("contains all 12 games spanning 2 to 48 stars", () => {
+describe("minigames full 12-game catalog (2..46 stars) & adaptive 3-slot dashboard box", () => {
+  it("contains all 12 games spanning 2 to 46 stars alternating with Legacy heroes", () => {
     expect(MINIGAMES_CATALOG).toHaveLength(12);
     expect(MINIGAMES_CATALOG.map((g) => g.unlockStars)).toEqual([
-      2, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48,
+      2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46,
     ]);
     expect(Array.from({ length: 12 }, (_, i) => getMinigameUnlockThreshold(i))).toEqual([
-      2, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48,
+      2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46,
     ]);
     expect(isMinigameUnlocked(1, 2)).toBe(false);
     expect(isMinigameUnlocked(2, 2)).toBe(true);
-    expect(getUnlockedMinigames(MINIGAMES_CATALOG, 16).map((g) => g.id)).toEqual([
+    expect(getUnlockedMinigames(MINIGAMES_CATALOG, 18).map((g) => g.id)).toEqual([
       "was-fehlt",
       "reihe-weiter",
       "genau-genug",
       "sortier-express",
       "leuchtfolge",
     ]);
-    expect(getNextLockedMinigame(MINIGAMES_CATALOG, 16)).toEqual({
+    expect(getNextLockedMinigame(MINIGAMES_CATALOG, 18)).toEqual({
       game: MINIGAMES_CATALOG[5],
       starsRemaining: 4,
     });
   });
 
-  it("reveals games progressively in 4 tiers of 3: 0, 8, 20, and 33 stars", () => {
+  it("reveals games progressively in 4 tiers of 3: 0, 10, 22, and 34 stars", () => {
     expect([0, 1, 2].map((o) => getMinigameRevealStars(o))).toEqual([0, 0, 0]);
     expect([0, 1, 2].every((o) => isMinigameRevealed(o, 0))).toBe(true);
 
-    expect([3, 4, 5].map((o) => getMinigameRevealStars(o))).toEqual([8, 8, 8]);
-    expect([3, 4, 5].every((o) => !isMinigameRevealed(o, 7))).toBe(true);
-    expect([3, 4, 5].every((o) => isMinigameRevealed(o, 8))).toBe(true);
+    expect([3, 4, 5].map((o) => getMinigameRevealStars(o))).toEqual([10, 10, 10]);
+    expect([3, 4, 5].every((o) => !isMinigameRevealed(o, 9))).toBe(true);
+    expect([3, 4, 5].every((o) => isMinigameRevealed(o, 10))).toBe(true);
 
-    expect([6, 7, 8].map((o) => getMinigameRevealStars(o))).toEqual([20, 20, 20]);
-    expect([6, 7, 8].every((o) => !isMinigameRevealed(o, 19))).toBe(true);
-    expect([6, 7, 8].every((o) => isMinigameRevealed(o, 20))).toBe(true);
+    expect([6, 7, 8].map((o) => getMinigameRevealStars(o))).toEqual([22, 22, 22]);
+    expect([6, 7, 8].every((o) => !isMinigameRevealed(o, 21))).toBe(true);
+    expect([6, 7, 8].every((o) => isMinigameRevealed(o, 22))).toBe(true);
 
-    expect([9, 10, 11].map((o) => getMinigameRevealStars(o))).toEqual([33, 33, 33]);
-    expect([9, 10, 11].every((o) => !isMinigameRevealed(o, 32))).toBe(true);
-    expect([9, 10, 11].every((o) => isMinigameRevealed(o, 33))).toBe(true);
+    expect([9, 10, 11].map((o) => getMinigameRevealStars(o))).toEqual([34, 34, 34]);
+    expect([9, 10, 11].every((o) => !isMinigameRevealed(o, 33))).toBe(true);
+    expect([9, 10, 11].every((o) => isMinigameRevealed(o, 34))).toBe(true);
   });
 
   it("keeps the dashboard box at 3 slots and shifts forward as 12 games unlock", () => {
@@ -106,8 +106,8 @@ describe("minigames full 12-game catalog (1..48 stars) & adaptive 3-slot dashboa
       "genau-genug",
     ]);
 
-    // 12 stars (4 unlocked) -> last 2 unlocked (genau-genug, sortier-express) + next locked (leuchtfolge)
-    expect(getDashboardMinigamePreviewSlots(MINIGAMES_CATALOG, 12).map((g) => g.id)).toEqual([
+    // 14 stars (4 unlocked) -> last 2 unlocked (genau-genug, sortier-express) + next locked (leuchtfolge)
+    expect(getDashboardMinigamePreviewSlots(MINIGAMES_CATALOG, 14).map((g) => g.id)).toEqual([
       "genau-genug",
       "sortier-express",
       "leuchtfolge",
@@ -136,8 +136,8 @@ describe("minigames full 12-game catalog (1..48 stars) & adaptive 3-slot dashboa
 
     rerender(
       <>
-        <MinigamesHeaderPill memberId="kid-1" starsFound={12} />
-        <MinigamesDashboardBox memberId="kid-1" starsFound={12} />
+        <MinigamesHeaderPill memberId="kid-1" starsFound={14} />
+        <MinigamesDashboardBox memberId="kid-1" starsFound={14} />
       </>,
     );
 

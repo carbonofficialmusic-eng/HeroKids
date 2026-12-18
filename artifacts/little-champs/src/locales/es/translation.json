@@ -2296,7 +2296,7 @@
   "minigames": {
     "title": "Minijuegos",
     "hubTitle": "Tus Minijuegos",
-    "hubSubtitle": "1.er juego con 1 ⭐, luego uno nuevo cada 3 estrellas. Tus estrellas se conservan.",
+    "hubSubtitle": "1.er juego con 2 ⭐, luego uno nuevo cada 4 estrellas. Tus estrellas se conservan.",
     "back": "Volver",
     "backToBoard": "Volver",
     "restart": "Reiniciar",

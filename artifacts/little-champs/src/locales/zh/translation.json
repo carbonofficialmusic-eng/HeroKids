@@ -2296,7 +2296,7 @@
   "minigames": {
     "title": "小游戏",
     "hubTitle": "你的小游戏",
-    "hubSubtitle": "第1个游戏需1⭐，之后每3颗星解锁一个新游戏。星星不会被消耗。",
+    "hubSubtitle": "第1个游戏需2⭐，之后每4颗星解锁一个新游戏。星星不会被消耗。",
     "back": "返回",
     "backToBoard": "返回",
     "restart": "重新开始",

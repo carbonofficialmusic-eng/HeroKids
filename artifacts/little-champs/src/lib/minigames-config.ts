@@ -39,16 +39,16 @@ export interface MinigameDefinition {
 }
 
 /**
- * Unlock schedule agreed in the product plan for 12 games spanning all 48 Legacy stars:
- * 2, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48.
+ * Unlock schedule for 12 games alternating every 2 stars with the 12 Legacy Heroes (4, 8, …, 48):
+ * 2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46.
  */
-export const MINIGAME_UNLOCK_THRESHOLDS = [2, 4, 8, 12, 16, 20, 24, 28, 33, 38, 43, 48] as const;
+export const MINIGAME_UNLOCK_THRESHOLDS = [2, 6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46] as const;
 
 export function getMinigameUnlockThreshold(zeroBasedIndex: number): number {
   if (zeroBasedIndex >= 0 && zeroBasedIndex < MINIGAME_UNLOCK_THRESHOLDS.length) {
     return MINIGAME_UNLOCK_THRESHOLDS[zeroBasedIndex];
   }
-  return 48;
+  return 46;
 }
 
 export const MINIGAMES_CATALOG: MinigameDefinition[] = [
@@ -223,9 +223,9 @@ export function isMinigameUnlocked(starsFound: number, unlockStars: number): boo
  */
 export function getMinigameRevealStars(order: number): number {
   if (order < 3) return 0;
-  if (order < 6) return getMinigameUnlockThreshold(2); // 8 stars
-  if (order < 9) return getMinigameUnlockThreshold(5); // 20 stars
-  return getMinigameUnlockThreshold(8); // 33 stars
+  if (order < 6) return getMinigameUnlockThreshold(2); // 10 stars
+  if (order < 9) return getMinigameUnlockThreshold(5); // 22 stars
+  return getMinigameUnlockThreshold(8); // 34 stars
 }
 
 export function isMinigameRevealed(order: number, starsFound: number): boolean {
