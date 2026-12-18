@@ -554,7 +554,7 @@ export function TaskCard({
         whileTap={onClick ? { scale: 0.98 } : undefined}
       >
         <Card
-          className={`relative p-2 transition-all h-full flex flex-col ${
+          className={`relative p-2 overflow-hidden transition-all h-full flex flex-col ${
             taskVisualState === 'approved' ? 'backdrop-blur-none' : 'backdrop-blur-md'
           } ${
             isGrayedOut ? 'bg-card/20' : `bg-card/80 ${taskVisualState === "open" ? "lc-task-card-open" : ""}`
@@ -603,9 +603,9 @@ export function TaskCard({
                 )}
               </div>
               {compactDateText && (
-                <p className={`text-xs truncate leading-tight mt-0.5 ${compactDateText.color} ${
+                <p className={`text-[11px] truncate max-w-full leading-tight mt-0.5 ${compactDateText.color} ${
                   isWeekendUnavailable ? 'lc-weekend-unavailable-label font-semibold' : ''
-                } ${isUnavailable ? 'text-sm font-bold' : ''}`}>
+                } ${isUnavailable ? 'font-semibold' : ''}`}>
                   {compactDateText.text}
                 </p>
               )}

@@ -254,8 +254,11 @@ html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) [data-t
   background: var(--ag-chip-bg);
   border-radius: var(--ag-radius-badge);
   padding: 2px 7px;
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
 }
 
 /* 4E. Rejected / Try Again — 94% calm coral-red warning surface */
