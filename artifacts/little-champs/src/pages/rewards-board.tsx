@@ -656,9 +656,6 @@ export default function RewardsBoard() {
           ) : (
             <div>
               <h1 className="lc-rewards-board-title lc-parent-rewards-board-title text-3xl font-bold text-white" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 2px 4px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6), 0 0 20px rgba(0,0,0,0.4)" }}>{t("rewardsBoard.title")}</h1>
-              <p className="lc-rewards-board-subtitle lc-parent-rewards-board-subtitle text-sm text-white/70" style={{ textShadow: "0 1px 3px rgba(0,0,0,0.8)" }}>
-                {t("rewardsBoard.manageRedemptions")}
-              </p>
             </div>
           )}
         </div>
