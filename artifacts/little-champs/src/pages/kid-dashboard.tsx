@@ -3768,7 +3768,17 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
       >
         <div className="container mx-auto max-w-7xl h-full flex items-center justify-between gap-4" style={{ paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
           <div className="flex items-center gap-3 flex-1 min-w-0">
-            <div className="flex-shrink-0" data-testid="avatar-header-kid">
+            <button
+              type="button"
+              onClick={() => {
+                if (showKidStarter) return;
+                setMemberToEdit(member);
+                setEditMemberDialogOpen(true);
+              }}
+              className="flex-shrink-0 rounded-full cursor-pointer hover-elevate"
+              aria-label={t("profile.editProfile", "Profil bearbeiten")}
+              data-testid="avatar-header-kid"
+            >
               <WinnerAvatar memberId={member.id}>
                 <Avatar className="h-10 w-10 header-avatar" style={{ borderWidth: "3px", borderStyle: "solid", borderColor: member.color }}>
                   <AvatarImage src={getAvatarUrl(member.activeSkinId, member.avatarUrl, member.useCustomAvatar, member.updatedAt)} />
@@ -3777,7 +3787,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                   </AvatarFallback>
                 </Avatar>
               </WinnerAvatar>
-            </div>
+            </button>
             <div className="min-w-0">
               <div className="text-sm text-muted-foreground truncate hidden sm:block header-secondary-text">{member.familyName}</div>
               <div className="font-semibold truncate header-name-text" data-testid="text-user-name">
