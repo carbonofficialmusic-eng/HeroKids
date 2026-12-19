@@ -370,13 +370,13 @@ export function KidHubBackBar({
   title,
   onBack,
 }: {
-  title: string;
+  title?: string;
   onBack: () => void;
 }) {
   const { t } = useTranslation();
   return (
     <div
-      className="mb-4 flex items-center gap-3"
+      className="mb-2 flex items-center gap-3"
       data-testid="kid-hub-subview-header"
     >
       <Button
@@ -389,15 +389,17 @@ export function KidHubBackBar({
         <ArrowLeft className="h-4 w-4" />
         {t("common.back", "Zurück")}
       </Button>
-      <h2
-        className="text-xl font-bold text-white truncate"
-        style={{
-          fontFamily: "Fredoka, sans-serif",
-          textShadow: "0 2px 6px rgba(0,0,0,0.75)",
-        }}
-      >
-        {title}
-      </h2>
+      {title && (
+        <h2
+          className="text-xl font-bold text-white truncate"
+          style={{
+            fontFamily: "Fredoka, sans-serif",
+            textShadow: "0 2px 6px rgba(0,0,0,0.75)",
+          }}
+        >
+          {title}
+        </h2>
+      )}
     </div>
   );
 }

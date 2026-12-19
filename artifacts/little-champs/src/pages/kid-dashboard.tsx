@@ -2720,15 +2720,11 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
         {kidHubActive && hubView !== "home" && (
           <KidHubBackBar
             title={
-              hubView === "tasks"
-                ? t("kidDashboard.tasks")
-                : hubView === "join"
-                  ? t("kidDashboard.joinableRewards")
-                  : hubView === "pinboard"
-                    ? t("pinboard.title")
-                    : hubView === "bonuses"
-                      ? t("kidDashboard.bonusRewards", "Bonus-Belohnungen")
-                      : t("kidDashboard.leaderboard")
+              hubView === "join" && joinableRewards.length === 0
+                ? t("kidDashboard.joinableRewards")
+                : hubView === "bonuses" && specialRewards.length === 0
+                  ? t("kidDashboard.bonusRewards", "Bonus-Belohnungen")
+                  : undefined
             }
             onBack={() => selectHubView("home")}
           />
@@ -2738,6 +2734,14 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
           <Card className="lc-empty-state rounded-2xl bg-card/85 p-8 text-center" data-testid="kid-hub-join-empty">
             <p className="text-base text-muted-foreground">
               {t("kidHub.noJoinableRewards", "Aktuell teilt niemand eine Belohnung.")}
+            </p>
+          </Card>
+        )}
+
+        {kidHubActive && hubView === "bonuses" && specialRewards.length === 0 && (
+          <Card className="lc-empty-state rounded-2xl bg-card/85 p-8 text-center" data-testid="kid-hub-bonuses-empty">
+            <p className="text-base text-muted-foreground">
+              {t("kidHub.noBonusRewards", "Aktuell gibt es noch keine Bonus-Belohnungen.")}
             </p>
           </Card>
         )}
