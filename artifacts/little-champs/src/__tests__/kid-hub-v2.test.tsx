@@ -113,4 +113,39 @@ describe("KidHubV2Home smartphone adventure hub", () => {
       ]),
     ).toBe(1);
   });
+
+  it("renders Mitmachen glass card directly above Schatztruhe only when joinable rewards exist", () => {
+    const onJoinReward = vi.fn();
+    const { rerender } = render(<KidHubV2Home {...baseProps} joinableRewards={[]} />);
+    expect(screen.queryByTestId("kid-hub-v2-join-section")).toBeNull();
+
+    rerender(
+      <KidHubV2Home
+        {...baseProps}
+        onJoinReward={onJoinReward}
+        joinableRewards={[
+          {
+            id: "shared-1",
+            rewardTitle: "Kinoabend",
+            initiatorName: "Liv",
+            originalPointsSpent: 500,
+            pointsPerPerson: 250,
+            participantCount: 1,
+            hasJoined: false,
+            canAfford: true,
+          },
+        ]}
+      />,
+    );
+
+    const joinSection = screen.getByTestId("kid-hub-v2-join-section");
+    const treasureTile = screen.getByTestId("kid-hub-v2-tile-treasure");
+    // Verify DOM order: Mitmachen comes directly before Schatztruhe
+    expect(
+      Boolean(joinSection.compareDocumentPosition(treasureTile) & Node.DOCUMENT_POSITION_FOLLOWING),
+    ).toBe(true);
+
+    fireEvent.click(screen.getByTestId("button-v2-join-shared-1"));
+    expect(onJoinReward).toHaveBeenCalledWith("shared-1");
+  });
 });

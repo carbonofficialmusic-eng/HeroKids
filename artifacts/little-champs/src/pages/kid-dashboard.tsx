@@ -2564,9 +2564,9 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
     if (!anyPhoneHubActive) return true;
     if (hubView !== "home") return sec === hubView;
     if (kidHubV2Active) {
-      // On Kid Hub V2 home: keep screen clean like the reference design;
-      // Mitmachen renders conditionally below ONLY when shared rewards exist (original logic).
-      return sec === "join";
+      // On Kid Hub V2 home: Mitmachen renders directly inside KidHubV2Home above Schatztruhe
+      // whenever shared rewards exist; all other long sections stay hidden on home.
+      return false;
     }
     // On Kid Hub V1 home: hide only the two long sections replaced by the hero buttons (Tasks & Shop Rewards);
     // everything else renders below in the classic dashboard look.
@@ -2745,6 +2745,31 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
               redeemableRewardsCount={activeRewards.filter(r => currentPoints >= r.pointThreshold).length}
               unseenTreasureCount={unseenTreasureCount}
               openPollsCount={kidPolls.polls.filter(p => !p.closedAt).length}
+              joinableRewards={joinableRewards.map((shared) => {
+                const hasJoined =
+                  shared.participants.some(p => p.memberId === member.id) ||
+                  justJoinedIds.has(String(shared.id));
+                const initiatorMember = familyMembers.find(m => m.id === shared.memberId);
+                const totalParticipants = shared.participants.length + 2;
+                const pointsPerPerson = Math.ceil(
+                  ((shared as any).originalPointsSpent ?? shared.reward.pointThreshold) / totalParticipants,
+                );
+                return {
+                  id: String(shared.id),
+                  rewardTitle: shared.reward?.title || t("kidDashboard.reward"),
+                  initiatorName: initiatorMember?.displayName || "",
+                  originalPointsSpent: (shared as any).originalPointsSpent ?? shared.reward.pointThreshold,
+                  pointsPerPerson,
+                  participantCount: shared.participants.length + 1,
+                  hasJoined,
+                  canAfford: (member.totalPoints ?? 0) >= pointsPerPerson,
+                };
+              })}
+              isJoiningReward={joinSharingMutation.isPending}
+              onJoinReward={(sharedId) => {
+                setJustJoinedIds(prev => new Set([...prev, sharedId]));
+                joinSharingMutation.mutate(sharedId);
+              }}
               onEditProfile={() => {
                 setMemberToEdit(member);
                 setEditMemberDialogOpen(true);

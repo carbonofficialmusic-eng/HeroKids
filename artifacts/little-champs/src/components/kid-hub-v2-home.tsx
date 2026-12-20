@@ -16,6 +16,17 @@ import "@/styles/kid-hub-v2.css";
 
 export type KidHubV2SubView = "tasks" | "pinboard" | "leaderboard";
 
+export interface KidHubV2JoinableReward {
+  id: string;
+  rewardTitle: string;
+  initiatorName: string;
+  originalPointsSpent: number;
+  pointsPerPerson: number;
+  participantCount: number;
+  hasJoined: boolean;
+  canAfford: boolean;
+}
+
 export interface KidHubV2HomeProps {
   memberId: string;
   displayName: string;
@@ -35,6 +46,9 @@ export interface KidHubV2HomeProps {
   redeemableRewardsCount: number;
   unseenTreasureCount: number;
   openPollsCount: number;
+  joinableRewards?: KidHubV2JoinableReward[];
+  onJoinReward?: (sharedId: string) => void;
+  isJoiningReward?: boolean;
   onEditProfile: () => void;
   onSelectView: (view: KidHubV2SubView) => void;
 }
@@ -58,6 +72,9 @@ export function KidHubV2Home({
   redeemableRewardsCount,
   unseenTreasureCount,
   openPollsCount,
+  joinableRewards = [],
+  onJoinReward,
+  isJoiningReward = false,
   onEditProfile,
   onSelectView,
 }: KidHubV2HomeProps) {
@@ -324,6 +341,77 @@ export function KidHubV2Home({
           </div>
         </Link>
       </div>
+
+      {/* 3b. Conditional Mitmachen Card(s) — shown directly above Schatztruhe ONLY when shared rewards exist */}
+      {joinableRewards.length > 0 && (
+        <div className="space-y-2.5" data-testid="kid-hub-v2-join-section">
+          {joinableRewards.map((item) => (
+            <div
+              key={item.id}
+              data-testid={`kid-hub-v2-join-card-${item.id}`}
+              className="lc-v2-join-card px-3.5 py-3 flex flex-col gap-2.5"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <img
+                  src="/nav-icons/join-rewards.png"
+                  alt=""
+                  className="h-12 w-12 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)] shrink-0"
+                />
+                <div className="min-w-0 leading-tight">
+                  <div
+                    className="lc-v2-text-shadow text-[19px] font-bold text-white truncate"
+                    style={{ fontFamily: "Fredoka, sans-serif" }}
+                  >
+                    {t("kidDashboard.joinableRewards", "Mitmachen")}
+                  </div>
+                  <div className="lc-v2-text-shadow text-[12px] text-blue-100/95 truncate">
+                    {item.initiatorName
+                      ? `${item.initiatorName}: ${item.rewardTitle}`
+                      : item.rewardTitle}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+                  <span className="lc-v2-join-pill rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums whitespace-nowrap">
+                    {item.originalPointsSpent} {t("common.points", "Punkte")}
+                  </span>
+                  <span className="lc-v2-join-pill rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap">
+                    {t("kidDashboard.participants", {
+                      count: item.participantCount,
+                      defaultValue: `${item.participantCount} Teilnehmer`,
+                    })}
+                  </span>
+                </div>
+
+                {item.hasJoined ? (
+                  <span className="shrink-0 rounded-full bg-emerald-500/25 border border-emerald-400/70 px-3 py-1 text-[12px] font-bold text-emerald-200">
+                    {t("kidDashboard.shared", "Dabei!")}
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={isJoiningReward || !item.canAfford}
+                    onClick={() => onJoinReward?.(item.id)}
+                    data-testid={`button-v2-join-${item.id}`}
+                    className={`shrink-0 rounded-full px-4 py-1 text-[12px] font-bold text-white transition-transform cursor-pointer ${
+                      item.canAfford
+                        ? "lc-v2-join-cta"
+                        : "bg-slate-600/60 border border-white/20 text-white/70 cursor-not-allowed"
+                    }`}
+                    style={{ fontFamily: "Fredoka, sans-serif" }}
+                  >
+                    {item.canAfford
+                      ? `${t("kidDashboard.joinableRewards", "Mitmachen")}!`
+                      : `${item.pointsPerPerson} ${t("common.points", "Punkte")}`}
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* 4. Full-Width Schatztruhe Bar with Golden Unread Purchase Counter */}
       <Link href="/my-rewards" className="block" data-testid="kid-hub-v2-tile-treasure">
