@@ -87,7 +87,7 @@ it("recovers failed card images explicitly and shows selection errors", () => {
   expect(screen.getByTestId("button-retry-starter-t-rex")).toBeTruthy();
   expect(screen.getByTestId("text-starter-error").textContent).toBe("Bitte erneut versuchen");
   fireEvent.click(screen.getByTestId("button-retry-starter-t-rex"));
-  expect(container.querySelector(".lc-kh-card__hero")?.getAttribute("src")).toContain("?r=1");
+  expect(container.querySelector(".lc-kh-card__hero")?.getAttribute("src")).toContain("r=1");
   loadAll(container);
   fireEvent.click(screen.getByTestId("button-select-starter-t-rex"));
   expect((screen.getByTestId("button-confirm-starter") as HTMLButtonElement).disabled).toBe(false);

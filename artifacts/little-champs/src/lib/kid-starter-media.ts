@@ -35,6 +35,7 @@ const CUTOUT_V2_SKIN_IDS = new Set([
   "space-cadet-blue",
   "spinosaurus",
   "swan-ballerina",
+  "t-rex",
   "titan-mech",
   "triceratops",
 ]);

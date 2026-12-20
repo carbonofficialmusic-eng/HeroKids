@@ -19,7 +19,7 @@ it("uses the two on-board illustrations without changing random hero downloads",
   expect(getStartArtworkUrl("parent", "/online-parent.webp")).toBe(window.__LITTLE_CHAMPS_START_ARTWORK__.parent);
   const media = await import("@/lib/kid-starter-media");
   expect(media.getKidStarterBannerUrl("de")).toBe(window.__LITTLE_CHAMPS_START_ARTWORK__.child);
-  expect(media.getKidStarterHeroUrl("t-rex")).toBe("https://littlechamps.net/api/kid-starter-media/v1/t-rex.webp");
+  expect(media.getKidStarterHeroUrl("t-rex")).toBe("https://littlechamps.net/api/kid-starter-media/v1/t-rex.webp?v=2");
   expect(media.KID_STARTER_CARD_BACKGROUND_URL).toContain("https://littlechamps.net/api/");
 });
 
