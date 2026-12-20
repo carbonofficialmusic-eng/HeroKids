@@ -2728,7 +2728,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                 {t("kidDashboard.joinableRewards")}
               </h2>
             </div>
-            <JoinableRewardsGrid count={joinableRewards.length} compact={kidDashboardView === "grid"}>
+            <JoinableRewardsGrid count={joinableRewards.length} compact={kidHubActive || kidDashboardView === "grid"}>
               {joinableRewards
                 .map((shared, index) => {
                   const hasJoined = shared.participants.some(p => p.memberId === member?.id) || justJoinedIds.has(String(shared.id));
@@ -2906,7 +2906,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
               </Button>
             </div>
             {dashboardLastTwo.length > 0 && (
-            <KidRewardGrid compact={kidDashboardView === "grid"} section="treasure" listClassName="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <KidRewardGrid compact={kidHubActive || kidDashboardView === "grid"} section="treasure" listClassName="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {dashboardLastTwo.filter((r: any) => r._isOwn).map((redemption: any, index: number) => {
                 const typed = redemption as RedemptionWithDetails;
                 const participants: any[] = (typed as any).sharingParticipants || [];
@@ -3423,7 +3423,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
               <FamilyPollsSection key={member.id} member={member} polls={kidPolls.polls} variant="kid" isError={kidPolls.isError} onRetry={() => kidPolls.refetch()} />
             )}
             {goalPreview.visible.length > 0 && (
-            <div className={kidDashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-3"} data-testid="kid-family-goals-grid">
+            <div className={kidHubActive || kidDashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-3"} data-testid="kid-family-goals-grid">
             {goalPreview.visible.map((goal) => {
               const progress = calculateProgress(goal);
               const currentPeriod = getCurrentPeriod(goal.contributionPeriod);

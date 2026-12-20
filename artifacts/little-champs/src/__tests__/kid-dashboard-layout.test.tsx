@@ -51,19 +51,18 @@ it("grid can be selected even with fewer than four invitations", () => {
   expect(screen.getByRole("button", { name: "Join" })).toBeTruthy();
 });
 
-it("the real board places its single switch beside the star counter and pinboard link, aligned right", () => {
+it("the real board places its classic switch beside the star counter and keeps Kid Hub board sections compact", () => {
   const dir = path.dirname(fileURLToPath(import.meta.url));
   const source = readFileSync(path.resolve(dir, "../pages/kid-dashboard.tsx"), "utf8");
-  expect(source.match(/<KidDashboardViewToggle/g)).toHaveLength(1);
+  expect(source.match(/<KidDashboardViewToggle/g)).toHaveLength(2);
   const toolbar = source.slice(source.indexOf('data-testid="kid-dashboard-layout-toolbar"'), source.indexOf('className="lc-kid-points-card'));
   expect(toolbar).toContain('data-testid="link-stars-to-skins"');
   expect(toolbar).toContain('data-testid="button-scroll-to-pinboard-kid"');
   expect(toolbar).toContain('<div className="ml-auto flex-shrink-0">');
   expect(toolbar).toContain("<KidDashboardViewToggle");
-  for (const section of ["rewards", "treasure"]) {
-    expect(source).toContain(`compact={kidDashboardView === "grid"} section="${section}"`);
-  }
+  expect(source).toContain('compact={kidDashboardView === "grid"} section="rewards"');
+  expect(source).toContain('compact={kidHubActive || kidDashboardView === "grid"} section="treasure"');
   expect(source).toContain("useMemberDashboardView(member?.id)");
-  expect(source).toContain('<JoinableRewardsGrid count={joinableRewards.length} compact={kidDashboardView === "grid"}>');
+  expect(source).toContain('<JoinableRewardsGrid count={joinableRewards.length} compact={kidHubActive || kidDashboardView === "grid"}>');
   expect(source).toContain('const goalPreview = familyGoalPreview(goals, kidDashboardView)');
 });
