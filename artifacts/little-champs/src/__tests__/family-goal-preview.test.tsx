@@ -20,29 +20,29 @@ function Preview({ goals, view = "list" }: { goals: { id: string; isActive: bool
 }
 const goals = (count: number) => Array.from({ length: count }, (_, i) => ({ id: `goal-${i}`, isActive: true }));
 
-it.each([0, 1, 3, 4, 8])("shows at most three active goals and the right link threshold for %i goals", count => {
+it.each([0, 1, 2, 3, 8])("shows at most two active goals and the right link threshold for %i goals", count => {
   const data = goals(count);
   data.splice(1, 0, { id: "completed", isActive: false });
   const original = data.slice();
   render(<Preview goals={data} />);
   expect(screen.queryAllByTestId("preview-goal").map(el => el.textContent))
-    .toEqual(goals(Math.min(count, 3)).map(goal => goal.id));
-  expect(!!screen.queryByTestId("button-view-all-family-goals")).toBe(count > 3);
+    .toEqual(goals(Math.min(count, 2)).map(goal => goal.id));
+  expect(!!screen.queryByTestId("button-view-all-family-goals")).toBe(count > 2);
   expect(data).toEqual(original);
 });
 
 it("updates immediately when goals are created, completed or removed", () => {
+  const two = goals(2);
+  const { rerender } = render(<Preview goals={two} />);
+  expect(screen.queryByRole("link")).toBeNull();
   const three = goals(3);
-  const { rerender } = render(<Preview goals={three} />);
-  expect(screen.queryByRole("link")).toBeNull();
-  const four = goals(4);
-  rerender(<Preview goals={four} />);
-  expect(screen.getByRole("link").getAttribute("href")).toBe("/family-goals");
-  rerender(<Preview goals={four.map((g, i) => ({ ...g, isActive: i !== 0 }))} />);
-  expect(screen.queryByRole("link")).toBeNull();
-  expect(screen.getAllByTestId("preview-goal").map(el => el.textContent)).toEqual(["goal-1", "goal-2", "goal-3"]);
-  rerender(<Preview goals={four} />);
   rerender(<Preview goals={three} />);
+  expect(screen.getByRole("link").getAttribute("href")).toBe("/family-goals");
+  rerender(<Preview goals={three.map((g, i) => ({ ...g, isActive: i !== 0 }))} />);
+  expect(screen.queryByRole("link")).toBeNull();
+  expect(screen.getAllByTestId("preview-goal").map(el => el.textContent)).toEqual(["goal-1", "goal-2"]);
+  rerender(<Preview goals={three} />);
+  rerender(<Preview goals={two} />);
   expect(screen.queryByRole("link")).toBeNull();
 });
 
@@ -70,7 +70,7 @@ it("uses compact family-goal cards only when each dashboard's grid mode is selec
   const parent = readFileSync(path.resolve(dir, "../pages/dashboard.tsx"), "utf8");
   const child = readFileSync(path.resolve(dir, "../pages/kid-dashboard.tsx"), "utf8");
   expect(parent).toContain('dashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-3"');
-  expect(child).toContain('kidDashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-6"');
+  expect(child).toContain('kidDashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-3"');
   expect(parent).toContain("familyGoalPreview(parentGoals, dashboardView)");
   expect(child).toContain("familyGoalPreview(goals, kidDashboardView)");
   const css = readFileSync(path.resolve(dir, "../components/dashboard-family-goals.css"), "utf8");
@@ -81,25 +81,23 @@ it("uses compact family-goal cards only when each dashboard's grid mode is selec
   for (const [, selector] of selectors) expect(selector.trim()).toMatch(/^\.lc-goals-compact-grid/);
 });
 
-it.each([0, 3, 4, 5, 8])("shows four cards in grid mode and a link only when more exist (%i active)", count => {
+it.each([0, 1, 2, 3, 5])("shows at most two cards in grid mode and a link only when more exist (%i active)", count => {
   const data = [...goals(count), { id: "inactive", isActive: false }];
   render(<Preview goals={data} view="grid" />);
   expect(screen.queryAllByTestId("preview-goal").map(el => el.textContent))
-    .toEqual(goals(Math.min(count, 4)).map(goal => goal.id));
-  expect(!!screen.queryByTestId("button-view-all-family-goals")).toBe(count > 4);
+    .toEqual(goals(Math.min(count, 2)).map(goal => goal.id));
+  expect(!!screen.queryByTestId("button-view-all-family-goals")).toBe(count > 2);
 });
 
-it("switches the limit and link threshold immediately with the selected layout", () => {
+it("keeps the max-two dashboard limit across both list and grid layouts", () => {
   const data = goals(4);
   const { rerender } = render(<Preview goals={data} view="list" />);
-  expect(screen.getAllByTestId("preview-goal")).toHaveLength(3);
+  expect(screen.getAllByTestId("preview-goal")).toHaveLength(2);
   expect(screen.getByRole("link")).toBeTruthy();
   rerender(<Preview goals={data} view="grid" />);
-  expect(screen.getAllByTestId("preview-goal")).toHaveLength(4);
-  expect(screen.queryByRole("link")).toBeNull();
-  rerender(<Preview goals={goals(5)} view="grid" />);
-  expect(screen.getAllByTestId("preview-goal")).toHaveLength(4);
+  expect(screen.getAllByTestId("preview-goal")).toHaveLength(2);
   expect(screen.getByRole("link")).toBeTruthy();
-  rerender(<Preview goals={data} view="list" />);
-  expect(screen.getAllByTestId("preview-goal")).toHaveLength(3);
+  rerender(<Preview goals={goals(2)} view="grid" />);
+  expect(screen.getAllByTestId("preview-goal")).toHaveLength(2);
+  expect(screen.queryByRole("link")).toBeNull();
 });
