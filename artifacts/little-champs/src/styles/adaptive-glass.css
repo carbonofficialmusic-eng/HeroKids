@@ -426,18 +426,32 @@ html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) [data-t
 /* ==========================================================================
    11. BONUS REWARDS (Section 14 — neutral glass with refined gold accent)
    ========================================================================== */
-html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-achievement-card, .lc-kid-achievement-card) {
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard, .lc-achievements-page) :is(.lc-achievement-card, .lc-kid-achievement-card, .lc-achievement-page-card) {
   background: var(--ag-surface-bonus) !important;
   border-color: var(--ag-border-bonus) !important;
+  border-radius: var(--ag-radius-card) !important;
   box-shadow: var(--ag-shadow-card) !important;
   backdrop-filter: blur(var(--ag-blur));
   -webkit-backdrop-filter: blur(var(--ag-blur));
 }
-html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-achievement-card, .lc-kid-achievement-card) h3 {
+html.lc-glass:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard, .lc-achievements-page) :is(.lc-achievement-card, .lc-kid-achievement-card, .lc-achievement-page-card) h3 {
   color: var(--ag-ink) !important;
 }
-html.lc-glass.dark:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-achievement-card, .lc-kid-achievement-card) p {
+html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-dashboard, .lc-kid-dashboard, .lc-achievements-page) :is(.lc-achievement-card, .lc-kid-achievement-card, .lc-achievement-page-card) p {
+  color: #B45309 !important;
+}
+html.lc-glass.dark:not(.lc-fokus) #root :is(.lc-dashboard, .lc-kid-dashboard, .lc-achievements-page) :is(.lc-achievement-card, .lc-kid-achievement-card, .lc-achievement-page-card) p {
   color: #F5C85B !important;
+}
+html.lc-glass:not(.lc-fokus):not(.dark) #root .lc-achievements-page .lc-achievement-page-card .lc-achievement-info {
+  color: rgba(24, 50, 77, 0.55) !important;
+  border-color: rgba(24, 50, 77, 0.16) !important;
+  background: rgba(24, 50, 77, 0.05) !important;
+}
+html.lc-glass.dark:not(.lc-fokus) #root .lc-achievements-page .lc-achievement-page-card .lc-achievement-info {
+  color: rgba(242, 247, 252, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
 }
 html.lc-glass:not(.lc-fokus):not(.dark) #root :is(.lc-dashboard, .lc-kid-dashboard) :is(.lc-achievement-card, .lc-kid-achievement-card) p {
   color: #A36B00 !important;
@@ -568,118 +582,6 @@ html.lc-glass.dark:not(.lc-fokus) #root .lc-dashboard [data-testid="button-add-t
   background: var(--ag-accent-grad) !important;
   border-color: rgba(22, 175, 209, 0.72) !important;
   color: #071929 !important;
-}
-
-/* ==========================================================================
-   16. PHONE KID HUB (Adaptive Glass tiles, luminous glows & playful icons)
-   ========================================================================== */
-#root .lc-hub-root {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-/* Shared glass surface for Kid Hub (works in Light & Dark, enhanced under html.lc-glass) */
-#root .lc-hub-surface {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(206, 220, 232, 0.92);
-  box-shadow: 0 5px 16px rgba(24, 50, 77, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: transform 150ms ease, box-shadow 220ms ease, border-color 220ms ease, filter 150ms ease;
-}
-html.dark #root .lc-hub-surface {
-  background: linear-gradient(155deg, rgba(22, 46, 74, 0.88) 0%, rgba(14, 30, 52, 0.93) 100%);
-  border: 1px solid rgba(114, 157, 198, 0.36);
-  box-shadow: 0 8px 22px rgba(4, 12, 24, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-#root .lc-hub-surface:active {
-  transform: scale(0.98);
-}
-
-/* Compact Points chip matching the classic Stars + Games header chips */
-#root .lc-hub-points-chip {
-  border-radius: 12px;
-  min-height: 40px;
-  border-color: rgba(217, 176, 74, 0.55) !important;
-}
-html.dark #root .lc-hub-points-chip {
-  background: linear-gradient(155deg, rgba(24, 48, 76, 0.90) 0%, rgba(14, 30, 52, 0.94) 100%);
-  border-color: rgba(250, 204, 21, 0.45) !important;
-}
-
-/* Primary hero tiles (Tasks & Rewards) — luminous radial glow behind big 3D icons */
-#root .lc-hub-hero {
-  position: relative;
-  overflow: hidden;
-  border-radius: 22px;
-  min-height: 184px;
-}
-#root .lc-hub-hero-tasks {
-  background: radial-gradient(circle at 50% 34%, rgba(56, 189, 248, 0.20) 0%, rgba(255, 255, 255, 0.93) 68%);
-  border-color: rgba(22, 175, 209, 0.55) !important;
-  box-shadow: 0 8px 22px rgba(22, 175, 209, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-}
-html.dark #root .lc-hub-hero-tasks {
-  background:
-    radial-gradient(circle at 50% 32%, rgba(34, 211, 238, 0.26) 0%, rgba(16, 48, 78, 0.90) 58%, rgba(11, 30, 54, 0.95) 100%);
-  border-color: rgba(56, 189, 248, 0.55) !important;
-  box-shadow: 0 10px 26px rgba(4, 12, 24, 0.42), 0 0 18px rgba(34, 211, 238, 0.12), inset 0 1px 0 rgba(186, 230, 253, 0.24);
-}
-#root .lc-hub-hero-rewards {
-  background: radial-gradient(circle at 50% 34%, rgba(251, 191, 36, 0.24) 0%, rgba(255, 253, 245, 0.94) 68%);
-  border-color: rgba(217, 176, 74, 0.62) !important;
-  box-shadow: 0 8px 22px rgba(217, 176, 74, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-}
-html.dark #root .lc-hub-hero-rewards {
-  background:
-    radial-gradient(circle at 50% 32%, rgba(251, 191, 36, 0.24) 0%, rgba(62, 46, 18, 0.90) 58%, rgba(32, 26, 18, 0.95) 100%);
-  border-color: rgba(250, 204, 21, 0.55) !important;
-  box-shadow: 0 10px 26px rgba(4, 12, 24, 0.42), 0 0 18px rgba(251, 191, 36, 0.12), inset 0 1px 0 rgba(254, 240, 138, 0.24);
-}
-
-/* Full-width Schatztruhe bar — warm treasure glow & slightly overflowing chest */
-#root .lc-hub-treasure {
-  position: relative;
-  border-radius: 18px;
-  min-height: 68px;
-  background: linear-gradient(135deg, rgba(255, 250, 232, 0.96) 0%, rgba(254, 240, 199, 0.94) 100%);
-  border-color: rgba(217, 176, 74, 0.68) !important;
-  box-shadow: 0 8px 20px rgba(217, 176, 74, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-}
-html.dark #root .lc-hub-treasure {
-  background:
-    radial-gradient(circle at 14% 50%, rgba(251, 191, 36, 0.28) 0%, transparent 45%),
-    linear-gradient(135deg, rgba(72, 50, 16, 0.92) 0%, rgba(42, 30, 14, 0.95) 100%);
-  border-color: rgba(250, 204, 21, 0.58) !important;
-  box-shadow: 0 10px 24px rgba(4, 12, 24, 0.42), 0 0 16px rgba(251, 191, 36, 0.12), inset 0 1px 0 rgba(254, 240, 138, 0.25);
-}
-
-/* Secondary 2-column Adaptive Glass action buttons with free-standing 3D icons */
-#root .lc-hub-nav-btn {
-  border-radius: 18px;
-  min-height: 66px;
-  padding: 10px 12px;
-}
-#root .lc-hub-nav-cool {
-  background: linear-gradient(145deg, rgba(244, 251, 255, 0.94) 0%, rgba(232, 245, 254, 0.92) 100%);
-  border-color: rgba(56, 189, 248, 0.40) !important;
-}
-html.dark #root .lc-hub-nav-cool {
-  background:
-    radial-gradient(circle at 18% 50%, rgba(34, 211, 238, 0.16) 0%, transparent 55%),
-    linear-gradient(155deg, rgba(18, 50, 78, 0.90) 0%, rgba(13, 34, 58, 0.94) 100%);
-  border-color: rgba(56, 189, 248, 0.42) !important;
-}
-#root .lc-hub-nav-warm {
-  background: linear-gradient(145deg, rgba(255, 252, 242, 0.94) 0%, rgba(254, 244, 216, 0.92) 100%);
-  border-color: rgba(217, 176, 74, 0.46) !important;
-}
-html.dark #root .lc-hub-nav-warm {
-  background:
-    radial-gradient(circle at 18% 50%, rgba(251, 191, 36, 0.16) 0%, transparent 55%),
-    linear-gradient(155deg, rgba(52, 42, 24, 0.90) 0%, rgba(30, 28, 22, 0.94) 100%);
-  border-color: rgba(250, 204, 21, 0.42) !important;
 }
 
 /* Reduced motion safety */
