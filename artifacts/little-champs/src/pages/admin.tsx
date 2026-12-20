@@ -445,10 +445,73 @@ export default function AdminPageImpl() {
     },
   });
 
-  const logout = () => {
+  const sessionExpiredRef = useRef(false);
+
+  const clearAdminSession = () => {
     setToken(null);
     localStorage.removeItem("admin_token");
+    sessionStorage.removeItem("adminToken");
+    queryClient.removeQueries({
+      predicate: (query) => String(query.queryKey[0] ?? "").startsWith("/api/admin"),
+    });
   };
+
+  const handleSessionExpired = (silent = false) => {
+    if (sessionExpiredRef.current) return;
+    sessionExpiredRef.current = true;
+    clearAdminSession();
+    if (!silent) {
+      toast({
+        title: "Admin-Sitzung abgelaufen",
+        description: "Bitte melde dich erneut an.",
+      });
+    }
+  };
+
+  const logout = () => {
+    sessionExpiredRef.current = false;
+    clearAdminSession();
+  };
+
+  // Automatically return to the Admin Login screen as soon as the session expires
+  useEffect(() => {
+    if (!token) return;
+    sessionExpiredRef.current = false;
+    let cancelled = false;
+
+    const verifySession = async (silentOnFirstCheck = false) => {
+      if (cancelled || document.visibilityState === "hidden") return;
+      try {
+        const res = await fetch("/api/admin/feature-flags", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!cancelled && res.status === 401) {
+          handleSessionExpired(silentOnFirstCheck);
+        }
+      } catch {
+        // Ignore transient network errors
+      }
+    };
+
+    void verifySession(true);
+    const intervalId = window.setInterval(() => {
+      void verifySession(false);
+    }, 60 * 1000);
+    const onResume = () => {
+      if (document.visibilityState === "visible") {
+        void verifySession(false);
+      }
+    };
+    window.addEventListener("focus", onResume);
+    document.addEventListener("visibilitychange", onResume);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(intervalId);
+      window.removeEventListener("focus", onResume);
+      document.removeEventListener("visibilitychange", onResume);
+    };
+  }, [token]);
 
   const { data: stats, isLoading: statsLoading, refetch: refetchStats } = useQuery<AdminStats>({
     queryKey: ["/api/admin/stats"],
@@ -456,6 +519,10 @@ export default function AdminPageImpl() {
       const res = await fetch("/api/admin/stats", {
         headers: { Authorization: `Bearer ${token}` },
       });
+      if (res.status === 401) {
+        handleSessionExpired();
+        throw new Error("Session expired");
+      }
       if (!res.ok) throw new Error("Failed to fetch stats");
       return res.json();
     },
@@ -469,6 +536,10 @@ export default function AdminPageImpl() {
       const res = await fetch("/api/admin/families", {
         headers: { Authorization: `Bearer ${token}` },
       });
+      if (res.status === 401) {
+        handleSessionExpired();
+        throw new Error("Session expired");
+      }
       if (!res.ok) throw new Error("Failed to fetch families");
       return res.json();
     },
@@ -565,6 +636,10 @@ export default function AdminPageImpl() {
       const res = await fetch("/api/admin/feature-flags", {
         headers: { Authorization: `Bearer ${token}` },
       });
+      if (res.status === 401) {
+        handleSessionExpired();
+        throw new Error("Session expired");
+      }
       if (!res.ok) throw new Error("Failed to fetch feature flags");
       return res.json();
     },
@@ -624,6 +699,10 @@ export default function AdminPageImpl() {
         },
         body: JSON.stringify(flags),
       });
+      if (res.status === 401) {
+        handleSessionExpired();
+        throw new Error("Session expired");
+      }
       if (!res.ok) throw new Error("Failed to update feature flags");
       return res.json();
     },
@@ -631,7 +710,8 @@ export default function AdminPageImpl() {
       refetchFeatureFlags();
       toast({ title: "Feature flags updated" });
     },
-    onError: () => {
+    onError: (err: Error) => {
+      if (err.message === "Session expired") return;
       toast({ title: "Failed to update feature flags", variant: "destructive" });
     },
   });
@@ -642,6 +722,10 @@ export default function AdminPageImpl() {
       const res = await fetch("/api/admin/email-health", {
         headers: { Authorization: `Bearer ${token}` },
       });
+      if (res.status === 401) {
+        handleSessionExpired();
+        throw new Error("Session expired");
+      }
       if (!res.ok) throw new Error("Failed to fetch email health");
       return res.json();
     },
