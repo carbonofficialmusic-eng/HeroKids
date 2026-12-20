@@ -8,6 +8,18 @@ import {
   markTreasureRedemptionsSeen,
 } from "../lib/treasure-seen";
 
+const mockLegacyFinale = vi.hoisted(() => ({
+  status: null as { winner?: { memberId: string } | null } | null,
+}));
+
+vi.mock("@/hooks/useLegacyFinale", () => ({
+  useLegacyFinaleStatus: () => ({ data: mockLegacyFinale.status }),
+  isLegacyWinner: (
+    data: { winner?: { memberId: string } | null } | null | undefined,
+    memberId: string | number | null | undefined,
+  ) => Boolean(data?.winner?.memberId && memberId != null && String(data.winner.memberId) === String(memberId)),
+}));
+
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     t: (key: string, opts?: string | { count?: number; defaultValue?: string }) => {
@@ -23,6 +35,7 @@ vi.mock("react-i18next", () => ({
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  mockLegacyFinale.status = null;
 });
 
 const baseProps = {
@@ -171,5 +184,19 @@ describe("KidHubV2Home smartphone adventure hub", () => {
 
     fireEvent.click(screen.getByTestId("button-v2-join-shared-1"));
     expect(onJoinReward).toHaveBeenCalledWith("shared-1");
+  });
+
+  it("renders the Legacy Finale winner medal on the right only for the matching winner memberId", () => {
+    mockLegacyFinale.status = { winner: { memberId: "other-kid" } };
+    const { rerender } = render(<KidHubV2Home {...baseProps} memberId="kid-juri" />);
+    expect(screen.queryByTestId("kid-hub-v2-winner-medal-kid-juri")).toBeNull();
+
+    mockLegacyFinale.status = { winner: { memberId: "kid-juri" } };
+    rerender(<KidHubV2Home {...baseProps} memberId="kid-juri" activeSkinId="shield-blaze" />);
+    const medalWrap = screen.getByTestId("kid-hub-v2-winner-medal-kid-juri");
+    const medalImg = medalWrap.querySelector("img") as HTMLImageElement;
+    expect(medalImg.src).toContain("/brand/legacy-winner-medal.webp");
+    // Legacy Gold cutout remains intact alongside the medal
+    expect(screen.getByTestId("legacy-gold-kid-hub-v2-cutout")).toBeTruthy();
   });
 });

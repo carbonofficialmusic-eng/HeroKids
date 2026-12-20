@@ -12,6 +12,8 @@ import {
 } from "@/lib/minigames-config";
 import { getKidHubV2HeroUrl } from "@/lib/kid-starter-media";
 import { getAvatarUrl } from "@/lib/skins";
+import { LEGACY_WINNER_MEDAL_URL } from "@/components/legacy-finale/legacy-winner-medal";
+import { isLegacyWinner, useLegacyFinaleStatus } from "@/hooks/useLegacyFinale";
 import familyGoalsIcon from "@assets/family-goals-icon.png";
 import "@/styles/kid-hub-v2.css";
 import "@/styles/legacy-gold.css";
@@ -82,6 +84,8 @@ export function KidHubV2Home({
   onSelectView,
 }: KidHubV2HomeProps) {
   const { t } = useTranslation();
+  const { data: legacyFinaleStatus } = useLegacyFinaleStatus();
+  const isWinner = isLegacyWinner(legacyFinaleStatus, memberId);
   const [cutoutFailed, setCutoutFailed] = useState(false);
   const [joinInfoItem, setJoinInfoItem] = useState<KidHubV2JoinableReward | null>(null);
 
@@ -152,9 +156,9 @@ export function KidHubV2Home({
       className="lc-v2-root mx-auto w-full max-w-xl pb-4"
       data-testid="kid-hub-v2-home"
     >
-      {/* 1. Personal Avatar Area — free-standing transparent cutout on left + centered name */}
+      {/* 1. Personal Avatar Area — free-standing transparent cutout on left + centered name + winner medal on right */}
       <div
-        className="relative flex items-center pt-1 pb-0 min-h-[118px]"
+        className="relative flex items-center justify-between pt-1 pb-0 min-h-[118px]"
         data-testid="kid-hub-v2-avatar-area"
       >
         <button
@@ -214,6 +218,21 @@ export function KidHubV2Home({
             {displayName}
           </h1>
         </div>
+
+        {isWinner && (
+          <div
+            className="relative z-10 mr-3 flex shrink-0 items-center justify-center"
+            data-testid={`kid-hub-v2-winner-medal-${memberId}`}
+          >
+            <img
+              src={LEGACY_WINNER_MEDAL_URL}
+              alt={t("legacyFinale.medalAlt", "Gewinner-Medaille")}
+              title={t("legacyFinale.medalAlt", "Gewinner-Medaille")}
+              draggable={false}
+              className="h-16 w-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.5)]"
+            />
+          </div>
+        )}
       </div>
 
       {/* 2. Top Counter Strip: Legacy-Sterne | Minispiele (conditional) | Deine Punkte */}
