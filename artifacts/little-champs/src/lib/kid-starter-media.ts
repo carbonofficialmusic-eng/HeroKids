@@ -6,9 +6,43 @@ import { getChildStartArtworkUrl } from "@/lib/start-artwork";
 const mediaBase = isNativePlatform()
   ? "https://littlechamps.net/api/kid-starter-media/v1/"
   : `${import.meta.env.BASE_URL}api/kid-starter-media/v1/`;
+// Skins whose transparent WebP cutouts were refined in v2; cache-busted so browsers/iOS bypass 1y immutable cache.
+const CUTOUT_V2_SKIN_IDS = new Set([
+  "anhanguera",
+  "bat-boy",
+  "brachiosaurus",
+  "brave-knight",
+  "cat-girl",
+  "fire-hero",
+  "galaxy-scout",
+  "ice-hero",
+  "junior-champion",
+  "kitchen-hero",
+  "level-boss",
+  "magical-girl",
+  "mint-ballerina",
+  "nature-guardian",
+  "nature-scout",
+  "peach-ballerina",
+  "pirate-captain",
+  "plasma-bot",
+  "purple-ballerina",
+  "raccoon-girl",
+  "robot-astronaut",
+  "rock-star",
+  "shadow-ninja",
+  "shield-hero",
+  "space-cadet-blue",
+  "spinosaurus",
+  "swan-ballerina",
+  "titan-mech",
+  "triceratops",
+]);
+
 export function getKidStarterHeroUrl(id: string): string {
   if (!isStandardSkin(id)) throw new Error("Only standard heroes belong in the starter selection");
-  return `${mediaBase}${encodeURIComponent(id)}.webp`;
+  const versionSuffix = CUTOUT_V2_SKIN_IDS.has(id) ? "?v=2" : "";
+  return `${mediaBase}${encodeURIComponent(id)}.webp${versionSuffix}`;
 }
 
 export const KID_STARTER_CARD_BACKGROUND_URL = `${mediaBase}card-background.webp`;
