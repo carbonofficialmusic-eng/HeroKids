@@ -3543,14 +3543,6 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
           </div>
         )}
 
-        {/* Minigames Box - directly below Family Goals, gated by Admin feature flag, Family setting, and non-Fokus */}
-        {showMinigames && showHubSection("minigames") && (
-          <MinigamesDashboardBox
-            memberId={member.id}
-            starsFound={member.starsFound ?? 0}
-          />
-        )}
-
         {/* Pinboard Section — mobile only (desktop version is in right column) */}
         {!fokusOn && showHubSection("pinboard") && <div id="pinboard" className="lg:hidden space-y-4">
           <div className="flex items-center gap-3">
@@ -3563,6 +3555,15 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
           </div>
           <Pinboard currentMemberId={member?.id ?? null} />
         </div>}
+
+        {/* Minigames Box - directly below Pinboard, gated by Admin feature flag, Family setting, and non-Fokus */}
+        {showMinigames && showHubSection("minigames") && (
+          <MinigamesDashboardBox
+            memberId={member.id}
+            starsFound={member.starsFound ?? 0}
+          />
+        )}
+
         {fv("community") && showHubSection("bonuses") && <KidBonusRewards achievements={specialRewards} />}
 
         {/* Leaderboard Section — mobile only (desktop version is in right column) */}
