@@ -26,6 +26,7 @@ const CUTOUT_V2_SKIN_IDS = new Set([
   "peach-ballerina",
   "pirate-captain",
   "plasma-bot",
+  "princess-tiara",
   "purple-ballerina",
   "raccoon-girl",
   "robot-astronaut",
