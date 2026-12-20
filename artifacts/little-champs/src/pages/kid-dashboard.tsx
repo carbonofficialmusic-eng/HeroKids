@@ -1898,19 +1898,33 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
     familyMinigamesEnabled: familyData?.minigamesEnabled,
   });
 
-  // Phone-only Kid Hub (strictly gated by Admin feature flag; desktop web & Fokus stay 100% classic)
+  // Phone-only Kid Hub (strictly gated by Admin feature flag; desktop web, iPad & Fokus stay 100% classic)
+  // V2 also stays active on phones rotated to landscape (short side <= 500px, width <= 1024px)
+  const PHONE_PORTRAIT_MQ = "(max-width: 767px)";
+  const PHONE_ANY_ORIENTATION_MQ = "(max-width: 767px), (max-height: 500px) and (max-width: 1024px) and (orientation: landscape)";
   const { data: kidHubFeatureFlags } = useFeatureFlags();
   const [isPhoneViewport, setIsPhoneViewport] = useState<boolean>(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
-    return window.matchMedia("(max-width: 767px)").matches;
+    return window.matchMedia(PHONE_PORTRAIT_MQ).matches;
+  });
+  const [isPhoneV2Viewport, setIsPhoneV2Viewport] = useState<boolean>(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
+    return window.matchMedia(PHONE_ANY_ORIENTATION_MQ).matches;
   });
   useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
-    const mq = window.matchMedia("(max-width: 767px)");
-    const onChange = (e: MediaQueryListEvent) => setIsPhoneViewport(e.matches);
-    setIsPhoneViewport(mq.matches);
-    mq.addEventListener?.("change", onChange);
-    return () => mq.removeEventListener?.("change", onChange);
+    const mqPortrait = window.matchMedia(PHONE_PORTRAIT_MQ);
+    const mqV2 = window.matchMedia(PHONE_ANY_ORIENTATION_MQ);
+    const onPortraitChange = (e: MediaQueryListEvent) => setIsPhoneViewport(e.matches);
+    const onV2Change = (e: MediaQueryListEvent) => setIsPhoneV2Viewport(e.matches);
+    setIsPhoneViewport(mqPortrait.matches);
+    setIsPhoneV2Viewport(mqV2.matches);
+    mqPortrait.addEventListener?.("change", onPortraitChange);
+    mqV2.addEventListener?.("change", onV2Change);
+    return () => {
+      mqPortrait.removeEventListener?.("change", onPortraitChange);
+      mqV2.removeEventListener?.("change", onV2Change);
+    };
   }, []);
   const [hubView, setHubView] = useState<KidHubView>(() =>
     typeof window !== "undefined" ? parseKidHubView(window.location.search) : "home",
@@ -2555,7 +2569,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
   // ---------- Fokus member board (web, Family Pro, active only) ----------
   const fokusOn = fokusState.active && !showKidStarter;
   const fv = (view: "tasks" | "rewards" | "community") => !fokusOn || fokusView === view;
-  const kidHubV2Active = !fokusOn && !showKidStarter && isPhoneViewport && Boolean(kidHubFeatureFlags?.kid_hub_v2_enabled);
+  const kidHubV2Active = !fokusOn && !showKidStarter && isPhoneV2Viewport && Boolean(kidHubFeatureFlags?.kid_hub_v2_enabled);
   const kidHubActive = !kidHubV2Active && !fokusOn && !showKidStarter && isPhoneViewport && Boolean(kidHubFeatureFlags?.kid_hub_enabled);
   const anyPhoneHubActive = kidHubV2Active || kidHubActive;
   const showHubSection = (
@@ -2593,7 +2607,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
       <div style={{ paddingTop: fokusOn ? 0 : 'calc(var(--header-h) + var(--sat, env(safe-area-inset-top)))' }}>
       <div className={`container mx-auto max-w-7xl pt-4 pb-[calc(8rem+env(safe-area-inset-bottom))] relative${showKidStarter && scrollableStarter ? " lc-web-start-container" : ""}`} style={{ paddingTop: showKidStarter && scrollableStarter ? 0 : undefined, paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
       <div className="lc-dashboard-responsive-layout grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-      <div className={`${showKidStarter || fokusOn ? "lg:col-span-3" : "lg:col-span-2"} space-y-8 min-w-0 overflow-hidden`}>
+      <div className={`${showKidStarter || fokusOn || kidHubV2Active ? "lg:col-span-3" : "lg:col-span-2"} space-y-8 min-w-0 overflow-hidden`}>
         {showKidStarter ? (
           <><ChildStarterBackdrop />
           <ChildStarterHeroes

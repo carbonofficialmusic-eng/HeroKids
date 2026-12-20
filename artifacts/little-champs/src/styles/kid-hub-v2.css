@@ -9,6 +9,14 @@
   gap: 11px;
 }
 
+/* On phones rotated to landscape: keep the V2 adventure hub centered so more of the skin background shows left & right */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) {
+  #root .lc-v2-root {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+}
+
 /* Subtle readability scrim behind content on bright skin worlds */
 #root .lc-v2-hero-name {
   font-family: "Fredoka", sans-serif;
