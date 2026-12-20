@@ -1,5 +1,5 @@
 import { isNativePlatform } from "@/lib/platform";
-import { isStandardSkin } from "@shared/skin-config";
+import { isLegacySkin, isStandardSkin } from "@shared/skin-config";
 import { getChildStartArtworkUrl } from "@/lib/start-artwork";
 
 // Dedicated artwork, never a replacement for the regular avatar/background pair.
@@ -44,6 +44,18 @@ export function getKidStarterHeroUrl(id: string): string {
   if (!isStandardSkin(id)) throw new Error("Only standard heroes belong in the starter selection");
   const versionSuffix = CUTOUT_V2_SKIN_IDS.has(id) ? "?v=2" : "";
   return `${mediaBase}${encodeURIComponent(id)}.webp${versionSuffix}`;
+}
+
+export const LEGACY_GOLD_VERSION = "legacy-gold-1";
+
+export function getKidHubV2HeroUrl(id: string): string | null {
+  if (isStandardSkin(id)) {
+    return getKidStarterHeroUrl(id);
+  }
+  if (isLegacySkin(id)) {
+    return `${mediaBase}${encodeURIComponent(id)}.webp?v=${LEGACY_GOLD_VERSION}`;
+  }
+  return null;
 }
 
 export const KID_STARTER_CARD_BACKGROUND_URL = `${mediaBase}card-background.webp`;

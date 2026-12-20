@@ -1,12 +1,13 @@
 import { Router } from "express";
 import type { File } from "@google-cloud/storage";
 import { ObjectStorageService } from "../objectStorage";
-import { MIXED_SKIN_ORDER } from "../shared/skin-config";
+import { LEGACY_SKIN_ORDER, MIXED_SKIN_ORDER } from "../shared/skin-config";
 import { logger } from "../lib/logger";
 
 // Only these public illustration assets can be read. Never accept an object path.
 const publicFiles = new Set([
   ...MIXED_SKIN_ORDER.map(id => `${id}.webp`),
+  ...LEGACY_SKIN_ORDER.map(id => `${id}.webp`),
   "banner.webp",
   "intro-scene.webp",
   "card-background.webp",

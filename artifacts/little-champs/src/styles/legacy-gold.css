@@ -1,0 +1,65 @@
+/* Wrap only the loaded Legacy image. Keep the span as wide as the rendered image. */
+.lc-legacy-gold {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  height: var(--legacy-height, 134px);
+  flex: none;
+  line-height: 0;
+  pointer-events: none;
+}
+.lc-legacy-gold > img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+.lc-legacy-gold::after {
+  content: "";
+  position: absolute;
+  top: var(--glint-y);
+  left: var(--glint-x);
+  width: 21%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle,#fff 0 9%,#fffbd9 15%,#ffdc68b8 28%,transparent 67%);
+  opacity: 0;
+  pointer-events: none;
+  animation: lc-gold-sheen 8.4s ease-in-out var(--glint-delay,1.6s) infinite;
+}
+.lc-legacy-gold::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: var(--glint-x);
+  top: var(--glint-y);
+  opacity: 0;
+  pointer-events: none;
+  width: 15%;
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0,56% 40%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 40%);
+  background: #fffef2;
+  animation: lc-gold-sheen 8.4s ease-in-out var(--glint-delay,1.6s) infinite;
+}
+@keyframes lc-gold-sheen {
+  0%, 8%, 100% { opacity:0; transform:translate(-50%,-50%) scale(.12) rotate(-23deg) }
+  3% { opacity:1; transform:translate(-50%,-50%) scale(1.13) rotate(-8deg) }
+  4.5% { opacity:.9; transform:translate(-50%,-50%) scale(.89) rotate(3deg) }
+  7.99% { opacity:0; transform:translate(-50%,-50%) scale(.15) rotate(19deg) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lc-legacy-gold::before, .lc-legacy-gold::after { animation:none; opacity:0 }
+}
+
+.lc-legacy-gold[data-skin="bloom-guardian"] { --glint-x:68.29%; --glint-y:14.27% }
+.lc-legacy-gold[data-skin="breeze-captain"] { --glint-x:72.16%; --glint-y:13.55% }
+.lc-legacy-gold[data-skin="comet-dash"] { --glint-x:72.99%; --glint-y:12.83% }
+.lc-legacy-gold[data-skin="forest-guard"] { --glint-x:71.18%; --glint-y:14.55% }
+.lc-legacy-gold[data-skin="heart-shield"] { --glint-x:73.51%; --glint-y:10.74% }
+.lc-legacy-gold[data-skin="luna-beacon"] { --glint-x:73.74%; --glint-y:17.33% }
+.lc-legacy-gold[data-skin="shield-blaze"] { --glint-x:72.12%; --glint-y:12.21% }
+.lc-legacy-gold[data-skin="star-guardian"] { --glint-x:73.09%; --glint-y:11.15% }
+.lc-legacy-gold[data-skin="storm-runner"] { --glint-x:73.79%; --glint-y:11.27% }
+.lc-legacy-gold[data-skin="sunrise-spark"] { --glint-x:67.99%; --glint-y:16.63% }
+.lc-legacy-gold[data-skin="thunder-bolt"] { --glint-x:72.44%; --glint-y:14.52% }
+.lc-legacy-gold[data-skin="wave-glider"] { --glint-x:73.05%; --glint-y:12.74% }

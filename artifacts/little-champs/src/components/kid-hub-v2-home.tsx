@@ -4,16 +4,17 @@ import { useTranslation } from "react-i18next";
 import { ChevronRight, Coins, Gamepad2, Info, Star } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { TOTAL_HIDDEN_STARS, isStandardSkin } from "@shared/skin-config";
+import { TOTAL_HIDDEN_STARS, isLegacySkin } from "@shared/skin-config";
 import {
   MINIGAMES_CATALOG,
   getSeenUnlockedMinigameCount,
   getUnlockedMinigames,
 } from "@/lib/minigames-config";
-import { getKidStarterHeroUrl } from "@/lib/kid-starter-media";
+import { getKidHubV2HeroUrl } from "@/lib/kid-starter-media";
 import { getAvatarUrl } from "@/lib/skins";
 import familyGoalsIcon from "@assets/family-goals-icon.png";
 import "@/styles/kid-hub-v2.css";
+import "@/styles/legacy-gold.css";
 
 export type KidHubV2SubView = "tasks" | "pinboard" | "leaderboard";
 
@@ -89,9 +90,8 @@ export function KidHubV2Home({
     setCutoutFailed(false);
   }, [activeSkinId, useCustomAvatar]);
 
-  const canUseCutout =
-    !useCustomAvatar && isStandardSkin(activeSkinId) && !cutoutFailed;
-  const cutoutSrc = canUseCutout ? getKidStarterHeroUrl(activeSkinId) : null;
+  const heroUrl = !useCustomAvatar && !cutoutFailed ? getKidHubV2HeroUrl(activeSkinId) : null;
+  const isLegacyHero = Boolean(heroUrl) && isLegacySkin(activeSkinId);
   const fallbackAvatarSrc = getAvatarUrl(
     activeSkinId,
     avatarUrl,
@@ -164,9 +164,22 @@ export function KidHubV2Home({
           data-testid="button-kid-hub-v2-avatar"
           className="relative z-10 -mb-5 ml-1 flex h-[134px] w-[124px] shrink-0 items-end justify-center cursor-pointer active:scale-95 transition-transform focus:outline-none"
         >
-          {cutoutSrc ? (
+          {heroUrl && isLegacyHero ? (
+            <span
+              className="lc-legacy-gold"
+              data-skin={activeSkinId}
+              data-testid="legacy-gold-kid-hub-v2-cutout"
+            >
+              <img
+                src={heroUrl}
+                alt={displayName}
+                onError={() => setCutoutFailed(true)}
+                data-testid="img-kid-hub-v2-cutout"
+              />
+            </span>
+          ) : heroUrl ? (
             <img
-              src={cutoutSrc}
+              src={heroUrl}
               alt={displayName}
               onError={() => setCutoutFailed(true)}
               data-testid="img-kid-hub-v2-cutout"

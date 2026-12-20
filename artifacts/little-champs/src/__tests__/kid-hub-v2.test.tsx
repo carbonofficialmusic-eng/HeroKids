@@ -60,9 +60,26 @@ describe("KidHubV2Home smartphone adventure hub", () => {
     expect(screen.getByTestId("text-kid-hub-v2-name").textContent).toBe("Juri");
   });
 
-  it("falls back cleanly to circular avatar for Legacy skins without cutouts", () => {
-    render(<KidHubV2Home {...baseProps} activeSkinId="shield-blaze" />);
-    expect(screen.queryByTestId("img-kid-hub-v2-cutout")).toBeNull();
+  it("renders Legacy Gold cutout with sheen wrapper, falls back on load error, and resets on skin change", () => {
+    const { rerender } = render(<KidHubV2Home {...baseProps} activeSkinId="shield-blaze" />);
+    const wrapper = screen.getByTestId("legacy-gold-kid-hub-v2-cutout");
+    expect(wrapper.className).toContain("lc-legacy-gold");
+    expect(wrapper.getAttribute("data-skin")).toBe("shield-blaze");
+    const img = screen.getByTestId("img-kid-hub-v2-cutout") as HTMLImageElement;
+    expect(img.src).toContain("/api/kid-starter-media/v1/shield-blaze.webp?v=legacy-gold-1");
+
+    // Simulate image load error -> falls back to circular avatar
+    fireEvent.error(img);
+    expect(screen.queryByTestId("legacy-gold-kid-hub-v2-cutout")).toBeNull();
+    expect(screen.getByTestId("avatar-kid-hub-v2-fallback")).toBeTruthy();
+
+    // Switching to another Legacy skin resets error state
+    rerender(<KidHubV2Home {...baseProps} activeSkinId="luna-beacon" />);
+    expect(screen.getByTestId("legacy-gold-kid-hub-v2-cutout").getAttribute("data-skin")).toBe("luna-beacon");
+
+    // Custom photo avatar keeps priority over Legacy cutout
+    rerender(<KidHubV2Home {...baseProps} activeSkinId="luna-beacon" useCustomAvatar={true} avatarUrl="/uploads/me.png" />);
+    expect(screen.queryByTestId("legacy-gold-kid-hub-v2-cutout")).toBeNull();
     expect(screen.getByTestId("avatar-kid-hub-v2-fallback")).toBeTruthy();
   });
 
