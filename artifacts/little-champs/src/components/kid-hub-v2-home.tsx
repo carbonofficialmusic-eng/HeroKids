@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
-import { ChevronRight, Coins, Gamepad2, Star } from "lucide-react";
+import { ChevronRight, Coins, Gamepad2, Info, Star } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { TOTAL_HIDDEN_STARS, isStandardSkin } from "@shared/skin-config";
 import {
   MINIGAMES_CATALOG,
@@ -19,6 +20,7 @@ export type KidHubV2SubView = "tasks" | "pinboard" | "leaderboard";
 export interface KidHubV2JoinableReward {
   id: string;
   rewardTitle: string;
+  rewardDescription?: string | null;
   initiatorName: string;
   originalPointsSpent: number;
   pointsPerPerson: number;
@@ -80,6 +82,7 @@ export function KidHubV2Home({
 }: KidHubV2HomeProps) {
   const { t } = useTranslation();
   const [cutoutFailed, setCutoutFailed] = useState(false);
+  const [joinInfoItem, setJoinInfoItem] = useState<KidHubV2JoinableReward | null>(null);
 
   // Reset fallback state whenever the child switches skin
   useEffect(() => {
@@ -349,9 +352,20 @@ export function KidHubV2Home({
             <div
               key={item.id}
               data-testid={`kid-hub-v2-join-card-${item.id}`}
-              className="lc-v2-join-card px-3.5 py-3 flex flex-col gap-2.5"
+              className="lc-v2-join-card relative px-3.5 py-3 flex flex-col gap-2.5"
             >
-              <div className="flex items-center gap-3 min-w-0">
+              {item.rewardDescription?.trim() && (
+                <button
+                  type="button"
+                  onClick={() => setJoinInfoItem(item)}
+                  aria-label={t("common.details", "Details")}
+                  data-testid={`button-v2-join-info-${item.id}`}
+                  className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/15 border border-blue-200/40 text-blue-100 hover:bg-white/25 transition-colors cursor-pointer"
+                >
+                  <Info className="h-3.5 w-3.5" />
+                </button>
+              )}
+              <div className={`flex items-center gap-3 min-w-0${item.rewardDescription?.trim() ? " pr-8" : ""}`}>
                 <img
                   src="/nav-icons/join-rewards.png"
                   alt=""
@@ -515,6 +529,27 @@ export function KidHubV2Home({
           </button>
         )}
       </div>
+
+      <Dialog open={!!joinInfoItem} onOpenChange={(open) => { if (!open) setJoinInfoItem(null); }}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle style={{ fontFamily: "Fredoka, sans-serif" }}>
+              {joinInfoItem?.rewardTitle}
+            </DialogTitle>
+          </DialogHeader>
+          {joinInfoItem?.initiatorName && (
+            <p className="text-xs font-semibold text-muted-foreground">
+              {t("kidDashboard.with", "Mit")} {joinInfoItem.initiatorName}
+            </p>
+          )}
+          <p
+            className="text-sm leading-relaxed whitespace-pre-wrap"
+            data-testid="text-v2-join-info-description"
+          >
+            {joinInfoItem?.rewardDescription}
+          </p>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

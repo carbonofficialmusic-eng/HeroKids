@@ -2771,6 +2771,10 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                 return {
                   id: String(shared.id),
                   rewardTitle: shared.reward?.title || t("kidDashboard.reward"),
+                  rewardDescription:
+                    shared.reward?.description ||
+                    rewards.find(r => r.id === shared.rewardId)?.description ||
+                    null,
                   initiatorName: initiatorMember?.displayName || "",
                   originalPointsSpent: (shared as any).originalPointsSpent ?? shared.reward.pointThreshold,
                   pointsPerPerson,

@@ -127,6 +127,7 @@ describe("KidHubV2Home smartphone adventure hub", () => {
           {
             id: "shared-1",
             rewardTitle: "Kinoabend",
+            rewardDescription: "Mit Popcorn und freier Filmauswahl",
             initiatorName: "Liv",
             originalPointsSpent: 500,
             pointsPerPerson: 250,
@@ -144,6 +145,12 @@ describe("KidHubV2Home smartphone adventure hub", () => {
     expect(
       Boolean(joinSection.compareDocumentPosition(treasureTile) & Node.DOCUMENT_POSITION_FOLLOWING),
     ).toBe(true);
+
+    // Info button appears when description exists and opens description dialog
+    fireEvent.click(screen.getByTestId("button-v2-join-info-shared-1"));
+    expect(screen.getByTestId("text-v2-join-info-description").textContent).toBe(
+      "Mit Popcorn und freier Filmauswahl",
+    );
 
     fireEvent.click(screen.getByTestId("button-v2-join-shared-1"));
     expect(onJoinReward).toHaveBeenCalledWith("shared-1");
