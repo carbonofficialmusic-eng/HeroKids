@@ -2716,7 +2716,17 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
         )}
 
         {kidHubActive && hubView !== "home" && (
-          <KidHubBackBar onBack={() => selectHubView("home")} />
+          <KidHubBackBar
+            onBack={() => selectHubView("home")}
+            rightSlot={
+              <KidDashboardViewToggle
+                view={kidDashboardView}
+                onChange={setKidDashboardView}
+                gridLabel={t("kidDashboard.gridView")}
+                listLabel={t("kidDashboard.listView")}
+              />
+            }
+          />
         )}
 
         {/* Active Shared Rewards Section - From other family members */}
@@ -3171,24 +3181,24 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
         {/* Tasks Section */}
         <div className={fv("tasks") && showHubSection("tasks") ? "space-y-6" : "hidden"}>
           {/* Layout toggle is shared by the whole board, beside the star counter. */}
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
-                <img src="/nav-icons/clipboard.png" alt="" className="w-full h-full object-contain drop-shadow-sm" />
+          {kidHubActive ? (
+            <div className="flex items-center justify-center mb-2">
+              <div className="h-32 w-32 flex items-center justify-center flex-shrink-0 -my-3">
+                <img src="/nav-icons/clipboard.png" alt="" className="w-full h-full object-contain drop-shadow-lg" />
               </div>
-              <h2 className="text-2xl font-bold text-white" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 2px 4px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6), 0 0 20px rgba(0,0,0,0.4)" }}>
-                {t("kidDashboard.tasks")}
-              </h2>
             </div>
-            {kidHubActive && (
-              <KidDashboardViewToggle
-                view={kidDashboardView}
-                onChange={setKidDashboardView}
-                gridLabel={t("kidDashboard.gridView")}
-                listLabel={t("kidDashboard.listView")}
-              />
-            )}
-          </div>
+          ) : (
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
+                  <img src="/nav-icons/clipboard.png" alt="" className="w-full h-full object-contain drop-shadow-sm" />
+                </div>
+                <h2 className="text-2xl font-bold text-white" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 2px 4px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6), 0 0 20px rgba(0,0,0,0.4)" }}>
+                  {t("kidDashboard.tasks")}
+                </h2>
+              </div>
+            </div>
+          )}
 
           {/* Filter tabs row */}
            <div className="lc-kid-filter-row flex items-center gap-2">

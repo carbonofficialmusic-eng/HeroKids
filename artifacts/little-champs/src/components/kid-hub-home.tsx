@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, Star } from "lucide-react";
+import { Home, Star } from "lucide-react";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { TOTAL_HIDDEN_STARS } from "@shared/skin-config";
 import { MinigamesHeaderPill } from "@/components/minigames/MinigamesDashboardBox";
@@ -186,16 +187,16 @@ export function KidHubHome({
 }
 
 export function KidHubBackBar({
-  title,
   onBack,
+  rightSlot,
 }: {
-  title?: string;
   onBack: () => void;
+  rightSlot?: ReactNode;
 }) {
   const { t } = useTranslation();
   return (
     <div
-      className="mb-2 flex items-center gap-3"
+      className="mb-2 flex items-center justify-between gap-3"
       data-testid="kid-hub-subview-header"
     >
       <Button
@@ -203,22 +204,12 @@ export function KidHubBackBar({
         size="sm"
         onClick={onBack}
         data-testid="button-kid-hub-back"
-        className="lc-hub-surface gap-1.5 rounded-xl px-3 h-9 text-foreground"
+        className="gap-2 rounded-full bg-background/30 backdrop-blur-sm border-border/40"
       >
-        <ArrowLeft className="h-4 w-4" />
-        {t("common.back", "Zurück")}
+        <Home className="h-4 w-4" />
+        {t("rewardsBoard.backToDashboard", "Zurück zum Dashboard")}
       </Button>
-      {title && (
-        <h2
-          className="text-xl font-bold text-white truncate"
-          style={{
-            fontFamily: "Fredoka, sans-serif",
-            textShadow: "0 2px 6px rgba(0,0,0,0.75)",
-          }}
-        >
-          {title}
-        </h2>
-      )}
+      {rightSlot && <div className="shrink-0">{rightSlot}</div>}
     </div>
   );
 }
