@@ -2549,7 +2549,13 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
   const kidHubActive = !fokusOn && !showKidStarter && isPhoneViewport && Boolean(kidHubFeatureFlags?.kid_hub_enabled);
   const showHubSection = (
     sec: "join" | "rewards" | "treasure" | "minigames" | "tasks" | "goals" | "pinboard" | "bonuses" | "leaderboard",
-  ) => !kidHubActive || hubView === sec;
+  ) => {
+    if (!kidHubActive) return true;
+    if (hubView === "tasks") return sec === "tasks";
+    // On Kid Hub home: hide only the two long sections replaced by the hero buttons (Tasks & Shop Rewards);
+    // everything else renders below in the classic dashboard look (Mitmachen, Minispiele box, Schatztruhe, Familienziele, Pinnwand, Bonus-Belohnungen, Bestenliste).
+    return sec !== "tasks" && sec !== "rewards";
+  };
   const kidHubPendingTasksCount = member
     ? myTasks.filter(t => getKidTaskState(t, member.id).isPending).length
     : 0;
@@ -2692,58 +2698,25 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
         )}
         </>)}
 
-        <ParentStartContentGate locked={showKidStarter} className={kidHubActive ? "space-y-4 pt-2" : "space-y-8"} data-testid="kid-start-lower-content">
+        <ParentStartContentGate locked={showKidStarter} className={kidHubActive ? "space-y-6 pt-2" : "space-y-8"} data-testid="kid-start-lower-content">
 
         {kidHubActive && hubView === "home" && (
-          <>
-            <KidHubHome
-              memberId={member.id}
-              starsFound={member.starsFound ?? 0}
-              totalPoints={member.totalPoints}
-              totalEarned={member.totalEarned}
-              showMinigames={showMinigames}
-              openTasksCount={kidHubOpenTasksCount}
-              pendingTasksCount={kidHubPendingTasksCount}
-              totalRewardsCount={activeRewards.length}
-              redeemableRewardsCount={activeRewards.filter(r => currentPoints >= r.pointThreshold).length}
-              activeTreasureCount={dashboardLastTwo.length}
-              joinableRewardsCount={joinableRewards.length}
-              openPollsCount={kidPolls.polls.filter(p => !p.closedAt).length}
-              onSelectView={(v) => selectHubView(v)}
-            />
-            {kidPolls.polls.some(p => !p.closedAt) && (
-              <FamilyPollsSection key={member.id} member={member} polls={kidPolls.polls.filter(p => !p.closedAt)} variant="kid" isError={kidPolls.isError} onRetry={() => kidPolls.refetch()} />
-            )}
-          </>
-        )}
-
-        {kidHubActive && hubView !== "home" && (
-          <KidHubBackBar
-            title={
-              hubView === "join" && joinableRewards.length === 0
-                ? t("kidDashboard.joinableRewards")
-                : hubView === "bonuses" && specialRewards.length === 0
-                  ? t("kidDashboard.bonusRewards", "Bonus-Belohnungen")
-                  : undefined
-            }
-            onBack={() => selectHubView("home")}
+          <KidHubHome
+            memberId={member.id}
+            starsFound={member.starsFound ?? 0}
+            totalPoints={member.totalPoints}
+            totalEarned={member.totalEarned}
+            showMinigames={showMinigames}
+            openTasksCount={kidHubOpenTasksCount}
+            pendingTasksCount={kidHubPendingTasksCount}
+            totalRewardsCount={activeRewards.length}
+            redeemableRewardsCount={activeRewards.filter(r => currentPoints >= r.pointThreshold).length}
+            onSelectView={(v) => selectHubView(v)}
           />
         )}
 
-        {kidHubActive && hubView === "join" && joinableRewards.length === 0 && (
-          <Card className="lc-empty-state rounded-2xl bg-card/85 p-8 text-center" data-testid="kid-hub-join-empty">
-            <p className="text-base text-muted-foreground">
-              {t("kidHub.noJoinableRewards", "Aktuell teilt niemand eine Belohnung.")}
-            </p>
-          </Card>
-        )}
-
-        {kidHubActive && hubView === "bonuses" && specialRewards.length === 0 && (
-          <Card className="lc-empty-state rounded-2xl bg-card/85 p-8 text-center" data-testid="kid-hub-bonuses-empty">
-            <p className="text-base text-muted-foreground">
-              {t("kidHub.noBonusRewards", "Aktuell gibt es noch keine Bonus-Belohnungen.")}
-            </p>
-          </Card>
+        {kidHubActive && hubView !== "home" && (
+          <KidHubBackBar onBack={() => selectHubView("home")} />
         )}
 
         {/* Active Shared Rewards Section - From other family members */}

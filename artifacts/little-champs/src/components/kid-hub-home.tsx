@@ -1,35 +1,17 @@
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ChevronRight, Star } from "lucide-react";
+import { ArrowLeft, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TOTAL_HIDDEN_STARS } from "@shared/skin-config";
-import {
-  MINIGAMES_CATALOG,
-  getUnlockedMinigames,
-} from "@/lib/minigames-config";
 import { MinigamesHeaderPill } from "@/components/minigames/MinigamesDashboardBox";
-import familyGoalsIcon from "@assets/family-goals-icon.png";
 
-export type KidHubView =
-  | "home"
-  | "tasks"
-  | "join"
-  | "pinboard"
-  | "bonuses"
-  | "leaderboard";
+export type KidHubView = "home" | "tasks";
 
 export function parseKidHubView(search: string): KidHubView {
   try {
     const params = new URLSearchParams(search);
-    const v = params.get("view");
-    if (
-      v === "tasks" ||
-      v === "join" ||
-      v === "pinboard" ||
-      v === "bonuses" ||
-      v === "leaderboard"
-    ) {
-      return v;
+    if (params.get("view") === "tasks") {
+      return "tasks";
     }
   } catch {
     // Ignore malformed search params
@@ -47,9 +29,6 @@ export interface KidHubHomeProps {
   pendingTasksCount: number;
   totalRewardsCount: number;
   redeemableRewardsCount: number;
-  activeTreasureCount: number;
-  joinableRewardsCount: number;
-  openPollsCount: number;
   onSelectView: (view: Exclude<KidHubView, "home">) => void;
 }
 
@@ -63,19 +42,9 @@ export function KidHubHome({
   pendingTasksCount,
   totalRewardsCount,
   redeemableRewardsCount,
-  activeTreasureCount,
-  joinableRewardsCount,
-  openPollsCount,
   onSelectView,
 }: KidHubHomeProps) {
   const { t } = useTranslation();
-
-  const unlockedGamesCount = getUnlockedMinigames(
-    MINIGAMES_CATALOG,
-    starsFound,
-  ).length;
-  // Exact same show/hide rule as MinigamesHeaderPill: only visible when feature is enabled AND >= 1 game is unlocked.
-  const canShowGames = showMinigames && unlockedGamesCount > 0;
 
   const availableLabel = t("kidDashboard.available").replace(/:$/, "").trim();
   const totalEarnedLabel = t("kidDashboard.totalEarned").replace(/:$/, "").trim();
@@ -108,7 +77,7 @@ export function KidHubHome({
 
   return (
     <div
-      className="lc-hub-root mx-auto w-full max-w-xl pt-1 pb-20"
+      className="lc-hub-root mx-auto w-full max-w-xl pt-1 pb-2"
       data-testid="kid-hub-home"
     >
       {/* Top Status Strip: Classic Stars & Games chips + compact Points chip */}
@@ -209,156 +178,6 @@ export function KidHubHome({
             <span className="rounded-full bg-amber-500/18 border border-amber-400/45 px-3 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-200">
               {rewardSubline}
             </span>
-          </div>
-        </Link>
-      </div>
-
-      {/* Full-Width Bar: Schatztruhe with prominent glowing chest */}
-      <Link href="/my-rewards" className="block" data-testid="kid-hub-tile-treasure">
-        <div className="lc-hub-surface lc-hub-treasure flex items-center justify-between gap-3 px-4 py-2.5 cursor-pointer">
-          <div className="flex items-center gap-3 min-w-0">
-            <img
-              src="/nav-icons/chest.png"
-              alt=""
-              className="h-16 w-16 -my-3 -ml-1 object-contain drop-shadow-[0_5px_12px_rgba(251,191,36,0.45)] shrink-0"
-            />
-            <span
-              className="text-[19px] font-bold text-foreground truncate"
-              style={{ fontFamily: "Fredoka, sans-serif" }}
-            >
-              {t("kidDashboard.myRewards")}
-            </span>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            {activeTreasureCount > 0 && (
-              <span className="flex h-7 min-w-7 items-center justify-center rounded-full bg-amber-500/25 border border-amber-400/60 px-2 text-xs font-bold text-amber-700 dark:text-amber-200 tabular-nums">
-                {activeTreasureCount}
-              </span>
-            )}
-            <ChevronRight className="h-5 w-5 text-amber-700/70 dark:text-amber-200/80" />
-          </div>
-        </div>
-      </Link>
-
-      {/* Secondary 2-Column Adaptive Glass Buttons — free-standing 3D icons */}
-      <div className="grid grid-cols-2 gap-3">
-        <button
-          type="button"
-          onClick={() => onSelectView("join")}
-          data-testid="kid-hub-tile-join"
-          className="lc-hub-surface lc-hub-nav-btn lc-hub-nav-cool relative flex items-center gap-2.5 text-left cursor-pointer"
-        >
-          <img
-            src="/nav-icons/join-rewards.png"
-            alt=""
-            className="h-12 w-12 -my-1 object-contain drop-shadow-[0_3px_8px_rgba(56,189,248,0.28)] shrink-0"
-          />
-          <span
-            className="text-[15px] font-bold text-foreground leading-snug"
-            style={{ fontFamily: "Fredoka, sans-serif" }}
-          >
-            {t("kidDashboard.joinRewards", "Mitmachen")}
-          </span>
-          {joinableRewardsCount > 0 && (
-            <span className="ml-auto rounded-full bg-blue-500 px-1.5 py-0.5 text-[11px] font-bold text-white shrink-0">
-              {joinableRewardsCount}
-            </span>
-          )}
-        </button>
-
-        {canShowGames && (
-          <Link href="/minigames" className="block" data-testid="kid-hub-tile-minigames">
-            <div className="lc-hub-surface lc-hub-nav-btn lc-hub-nav-cool relative flex h-full items-center gap-2.5 text-left cursor-pointer">
-              <img
-                src="/nav-icons/minigames.png"
-                alt=""
-                className="h-12 w-12 -my-1 object-contain drop-shadow-[0_3px_8px_rgba(34,211,238,0.32)] shrink-0"
-              />
-              <span
-                className="text-[15px] font-bold text-foreground leading-snug"
-                style={{ fontFamily: "Fredoka, sans-serif" }}
-              >
-                {t("minigames.title", "Minispiele")}
-              </span>
-            </div>
-          </Link>
-        )}
-
-        <button
-          type="button"
-          onClick={() => onSelectView("pinboard")}
-          data-testid="kid-hub-tile-pinboard"
-          className="lc-hub-surface lc-hub-nav-btn lc-hub-nav-cool flex items-center gap-2.5 text-left cursor-pointer"
-        >
-          <img
-            src="/nav-icons/pinboard.png"
-            alt=""
-            className="h-12 w-12 -my-1 object-contain drop-shadow-[0_3px_8px_rgba(56,189,248,0.25)] shrink-0"
-          />
-          <span
-            className="text-[15px] font-bold text-foreground leading-snug"
-            style={{ fontFamily: "Fredoka, sans-serif" }}
-          >
-            {t("pinboard.title", "Pinnwand")}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onSelectView("bonuses")}
-          data-testid="kid-hub-tile-bonuses"
-          className="lc-hub-surface lc-hub-nav-btn lc-hub-nav-warm flex items-center gap-2.5 text-left cursor-pointer"
-        >
-          <img
-            src="/nav-icons/bonus.png"
-            alt=""
-            className="h-12 w-12 -my-1 object-contain drop-shadow-[0_3px_8px_rgba(251,191,36,0.35)] shrink-0"
-          />
-          <span
-            className="text-[14px] font-bold text-foreground leading-snug"
-            style={{ fontFamily: "Fredoka, sans-serif" }}
-          >
-            {t("kidDashboard.bonusRewards", "Bonus-Belohnungen")}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onSelectView("leaderboard")}
-          data-testid="kid-hub-tile-leaderboard"
-          className="lc-hub-surface lc-hub-nav-btn lc-hub-nav-warm flex items-center gap-2.5 text-left cursor-pointer"
-        >
-          <img
-            src="/nav-icons/trophy.png"
-            alt=""
-            className="h-12 w-12 -my-1 object-contain drop-shadow-[0_3px_8px_rgba(251,191,36,0.35)] shrink-0"
-          />
-          <span
-            className="text-[15px] font-bold text-foreground leading-snug"
-            style={{ fontFamily: "Fredoka, sans-serif" }}
-          >
-            {t("leaderboard.title", "Bestenliste")}
-          </span>
-        </button>
-
-        <Link href="/family-goals" className="block" data-testid="kid-hub-tile-goals">
-          <div className="lc-hub-surface lc-hub-nav-btn lc-hub-nav-cool relative flex h-full items-center gap-2 text-left cursor-pointer">
-            <img
-              src={familyGoalsIcon}
-              alt=""
-              className="h-14 w-14 -my-2 -ml-1 object-contain drop-shadow-[0_3px_8px_rgba(56,189,248,0.28)] shrink-0"
-            />
-            <span
-              className="text-[15px] font-bold text-foreground leading-snug"
-              style={{ fontFamily: "Fredoka, sans-serif" }}
-            >
-              {t("kidDashboard.familyGoals", "Familienziele")}
-            </span>
-            {openPollsCount > 0 && (
-              <span className="ml-auto rounded-full bg-cyan-500 px-1.5 py-0.5 text-[11px] font-bold text-slate-950 shrink-0">
-                {openPollsCount}
-              </span>
-            )}
           </div>
         </Link>
       </div>

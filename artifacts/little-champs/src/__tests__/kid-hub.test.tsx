@@ -11,7 +11,6 @@ vi.mock("react-i18next", () => ({
       if (key === "kidDashboard.totalEarned") return "total verdient";
       if (key === "kidDashboard.tasks") return "Aufgaben";
       if (key === "kidDashboard.rewards") return "Belohnungen";
-      if (key === "kidDashboard.myRewards") return "Schatztruhe";
       return typeof opts === "string" ? opts : opts?.defaultValue ?? key;
     },
   }),
@@ -32,14 +31,11 @@ const baseProps = {
   pendingTasksCount: 2,
   totalRewardsCount: 4,
   redeemableRewardsCount: 1,
-  activeTreasureCount: 1,
-  joinableRewardsCount: 2,
-  openPollsCount: 1,
   onSelectView: vi.fn(),
 };
 
 describe("KidHubHome phone launcher", () => {
-  it("keeps our exact point labels (verfügbar & total verdient) and navigates subviews", () => {
+  it("renders status row + Aufgaben and Belohnungen hero buttons only", () => {
     const onSelectView = vi.fn();
     render(<KidHubHome {...baseProps} onSelectView={onSelectView} />);
 
@@ -50,42 +46,31 @@ describe("KidHubHome phone launcher", () => {
     expect(pointsTile.textContent).toContain("total verdient");
 
     fireEvent.click(screen.getByTestId("kid-hub-tile-tasks"));
-    fireEvent.click(screen.getByTestId("kid-hub-tile-join"));
-    fireEvent.click(screen.getByTestId("kid-hub-tile-pinboard"));
-    fireEvent.click(screen.getByTestId("kid-hub-tile-bonuses"));
-    fireEvent.click(screen.getByTestId("kid-hub-tile-leaderboard"));
+    expect(onSelectView).toHaveBeenCalledWith("tasks");
 
-    expect(onSelectView.mock.calls.map((c) => c[0])).toEqual([
-      "tasks",
-      "join",
-      "pinboard",
-      "bonuses",
-      "leaderboard",
-    ]);
+    expect(screen.getByTestId("kid-hub-tile-rewards")).toBeTruthy();
+    expect(screen.queryByTestId("kid-hub-tile-treasure")).toBeNull();
+    expect(screen.queryByTestId("kid-hub-tile-pinboard")).toBeNull();
   });
 
-  it("hides games pill and minigames tile when minigames are disabled or 0 unlocked", () => {
+  it("hides games pill when minigames are disabled or 0 unlocked", () => {
     const { rerender } = render(<KidHubHome {...baseProps} showMinigames={false} />);
     expect(screen.queryByTestId("link-minigames-header-pill")).toBeNull();
-    expect(screen.queryByTestId("kid-hub-tile-minigames")).toBeNull();
 
     rerender(<KidHubHome {...baseProps} showMinigames={true} starsFound={1} />);
     expect(screen.queryByTestId("link-minigames-header-pill")).toBeNull();
-    expect(screen.queryByTestId("kid-hub-tile-minigames")).toBeNull();
 
     rerender(<KidHubHome {...baseProps} showMinigames={true} starsFound={2} />);
     expect(screen.getByTestId("link-minigames-header-pill").textContent).toContain("1/12");
-    expect(screen.getByTestId("kid-hub-tile-minigames")).toBeTruthy();
   });
 
   it("parses URL query views safely and renders the back bar", () => {
     expect(parseKidHubView("?view=tasks")).toBe("tasks");
-    expect(parseKidHubView("?view=leaderboard")).toBe("leaderboard");
     expect(parseKidHubView("?view=unknown")).toBe("home");
     expect(parseKidHubView("")).toBe("home");
 
     const onBack = vi.fn();
-    render(<KidHubBackBar title="Aufgaben" onBack={onBack} />);
+    render(<KidHubBackBar onBack={onBack} />);
     fireEvent.click(screen.getByTestId("button-kid-hub-back"));
     expect(onBack).toHaveBeenCalledTimes(1);
   });
