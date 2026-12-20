@@ -1498,3 +1498,17 @@ mtime_ms = 1797084107042
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/e9d9a4ee-bec4-4ec3-a0cd-866252559cfb/361b87a6-fc8c-437e-9d5b-44d14878c8a5"
 storage_version_token = "1797084158484981"
 content_type = "image/png"
+
+[[outputs]]
+id = "6EM7oe-72x6l_8tuQ0i55"
+uri = "file://generated-artifacts/little-champs-transparent-avatars-114.zip"
+type = "unspecified"
+title = "Little Champs – 114 Transparente Avatare (WebP)"
+description = "Alle 114 freigestellten Standard-Skin-Avatare mit echtem Alphakanal (RGBA WebP, 512 px, 4,92 MB)."
+logical_id = "757ff712-1efc-469a-ba1d-4d1d918b7c64"
+content_hash = "sha256:7f202ed51c53d480dc577ab5daa651c52a5302f309db1ad54ec71c61010aa9a9"
+size = 5162755
+mtime_ms = 1797798587668
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/757ff712-1efc-469a-ba1d-4d1d918b7c64/f5201820-64a3-4634-be9b-2f473fba55fe"
+storage_version_token = "1797798593712174"
+content_type = "application/octet-stream"
