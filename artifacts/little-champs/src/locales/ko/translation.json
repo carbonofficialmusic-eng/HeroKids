@@ -2530,5 +2530,16 @@
     "requiredDescription": "원활한 사용을 위해 App Store에서 Little Champs를 업데이트해 주세요.",
     "updateButton": "App Store에서 업데이트",
     "laterButton": "나중에"
+  },
+  "kidHubV2": {
+    "legacyStars": "레거시 별",
+    "yourPoints": "내 포인트",
+    "totalLabel": "총합",
+    "oneTaskOpen": "할 일 1개",
+    "tasksOpen": "할 일 {{count}}개",
+    "earnPoints": "포인트 모으기",
+    "rewardsAvailable": "{{count}}개 가능",
+    "redeemPoints": "포인트 사용하기",
+    "collectedTreasures": "모은 보물들"
   }
 }

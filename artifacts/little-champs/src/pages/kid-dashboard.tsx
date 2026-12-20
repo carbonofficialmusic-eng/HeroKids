@@ -112,7 +112,7 @@ import { Leaderboard } from "@/components/leaderboard";
 import { Pinboard } from "@/components/pinboard";
 import { getAvatarUrl } from "@/lib/skins";
 import { hasFeature, canUseSharedRewards, type SubscriptionTier } from "@shared/tier-config";
-import { TOTAL_HIDDEN_STARS, isLegacySkin } from "@shared/skin-config";
+import { STARTER_SKIN_ID, TOTAL_HIDDEN_STARS, isLegacySkin } from "@shared/skin-config";
 import { getDueDateWindow, getLocalDateKey, isFixedAppointment, sortFixedAppointments } from "@shared/due-date-policy";
 import { isTaskAssignedToMember } from "@shared/task-assignment-visibility";
 import { shouldCelebrateTaskSubmission } from "@shared/task-mode";
@@ -137,6 +137,8 @@ import { useMemberDashboardView } from "@/hooks/use-member-dashboard-view";
 import { useFeatureFlags, useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
 import { MinigamesDashboardBox, MinigamesHeaderPill } from "@/components/minigames/MinigamesDashboardBox";
 import { KidHubBackBar, KidHubHome, parseKidHubView, type KidHubView } from "@/components/kid-hub-home";
+import { KidHubV2Home } from "@/components/kid-hub-v2-home";
+import { TREASURE_SEEN_EVENT, countUnseenTreasureRedemptions } from "@/lib/treasure-seen";
 
 // Extended Task type with metadata from API
 interface TaskWithMeta extends Task {
@@ -2546,16 +2548,38 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
   // ---------- Fokus member board (web, Family Pro, active only) ----------
   const fokusOn = fokusState.active && !showKidStarter;
   const fv = (view: "tasks" | "rewards" | "community") => !fokusOn || fokusView === view;
-  const kidHubActive = !fokusOn && !showKidStarter && isPhoneViewport && Boolean(kidHubFeatureFlags?.kid_hub_enabled);
+  const kidHubV2Active = !fokusOn && !showKidStarter && isPhoneViewport && Boolean(kidHubFeatureFlags?.kid_hub_v2_enabled);
+  const kidHubActive = !kidHubV2Active && !fokusOn && !showKidStarter && isPhoneViewport && Boolean(kidHubFeatureFlags?.kid_hub_enabled);
+  const anyPhoneHubActive = kidHubV2Active || kidHubActive;
   const showHubSection = (
     sec: "join" | "rewards" | "treasure" | "minigames" | "tasks" | "goals" | "pinboard" | "bonuses" | "leaderboard",
   ) => {
-    if (!kidHubActive) return true;
-    if (hubView === "tasks") return sec === "tasks";
-    // On Kid Hub home: hide only the two long sections replaced by the hero buttons (Tasks & Shop Rewards);
-    // everything else renders below in the classic dashboard look (Mitmachen, Minispiele box, Schatztruhe, Familienziele, Pinnwand, Bonus-Belohnungen, Bestenliste).
+    if (!anyPhoneHubActive) return true;
+    if (hubView !== "home") return sec === hubView;
+    if (kidHubV2Active) {
+      // On Kid Hub V2 home: keep screen clean like the reference design;
+      // Mitmachen renders conditionally below ONLY when shared rewards exist (original logic).
+      return sec === "join";
+    }
+    // On Kid Hub V1 home: hide only the two long sections replaced by the hero buttons (Tasks & Shop Rewards);
+    // everything else renders below in the classic dashboard look.
     return sec !== "tasks" && sec !== "rewards";
   };
+  const [treasureSeenTick, setTreasureSeenTick] = useState(0);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onSeen = () => setTreasureSeenTick(n => n + 1);
+    window.addEventListener(TREASURE_SEEN_EVENT, onSeen);
+    return () => window.removeEventListener(TREASURE_SEEN_EVENT, onSeen);
+  }, []);
+  const unseenTreasureCount = (() => {
+    void treasureSeenTick;
+    if (!member) return 0;
+    return countUnseenTreasureRedemptions(member.id, [
+      ...myRedemptions,
+      ...joinedSharedRewards,
+    ]);
+  })();
   const kidHubPendingTasksCount = member
     ? myTasks.filter(t => getKidTaskState(t, member.id).isPending).length
     : 0;
@@ -2597,7 +2621,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
             </div>
           </div>
         )}
-        {!kidHubActive && (
+        {!anyPhoneHubActive && (
         <>
         <div className={fokusActive ? "hidden" : "flex justify-center"}>
           <img 
@@ -2698,7 +2722,40 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
         )}
         </>)}
 
-        <ParentStartContentGate locked={showKidStarter} className={kidHubActive ? "space-y-6 pt-2" : "space-y-8"} data-testid="kid-start-lower-content">
+        <ParentStartContentGate locked={showKidStarter} className={anyPhoneHubActive ? "space-y-6 pt-1" : "space-y-8"} data-testid="kid-start-lower-content">
+
+        {kidHubV2Active && hubView === "home" && (
+          <>
+            <KidHubV2Home
+              memberId={member.id}
+              displayName={member.displayName}
+              memberColor={member.color}
+              activeSkinId={member.activeSkinId || STARTER_SKIN_ID}
+              avatarUrl={member.avatarUrl}
+              useCustomAvatar={(member as any).useCustomAvatar}
+              updatedAt={(member as any).updatedAt}
+              starsFound={member.starsFound ?? 0}
+              totalPoints={member.totalPoints}
+              totalEarned={member.totalEarned}
+              showMinigames={showMinigames}
+              showLeaderboard={Boolean(familyData?.showLeaderboard)}
+              openTasksCount={kidHubOpenTasksCount}
+              pendingTasksCount={kidHubPendingTasksCount}
+              totalRewardsCount={activeRewards.length}
+              redeemableRewardsCount={activeRewards.filter(r => currentPoints >= r.pointThreshold).length}
+              unseenTreasureCount={unseenTreasureCount}
+              openPollsCount={kidPolls.polls.filter(p => !p.closedAt).length}
+              onEditProfile={() => {
+                setMemberToEdit(member);
+                setEditMemberDialogOpen(true);
+              }}
+              onSelectView={(v) => selectHubView(v)}
+            />
+            {kidPolls.polls.some(p => !p.closedAt) && (
+              <FamilyPollsSection key={member.id} member={member} polls={kidPolls.polls.filter(p => !p.closedAt)} variant="kid" isError={kidPolls.isError} onRetry={() => kidPolls.refetch()} />
+            )}
+          </>
+        )}
 
         {kidHubActive && hubView === "home" && (
           <KidHubHome
@@ -2715,16 +2772,18 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
           />
         )}
 
-        {kidHubActive && hubView !== "home" && (
+        {anyPhoneHubActive && hubView !== "home" && (
           <KidHubBackBar
             onBack={() => selectHubView("home")}
             rightSlot={
-              <KidDashboardViewToggle
-                view={kidDashboardView}
-                onChange={setKidDashboardView}
-                gridLabel={t("kidDashboard.gridView")}
-                listLabel={t("kidDashboard.listView")}
-              />
+              hubView === "tasks" ? (
+                <KidDashboardViewToggle
+                  view={kidDashboardView}
+                  onChange={setKidDashboardView}
+                  gridLabel={t("kidDashboard.gridView")}
+                  listLabel={t("kidDashboard.listView")}
+                />
+              ) : undefined
             }
           />
         )}
@@ -3181,7 +3240,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
         {/* Tasks Section */}
         <div className={fv("tasks") && showHubSection("tasks") ? "space-y-6" : "hidden"}>
           {/* Layout toggle is shared by the whole board, beside the star counter. */}
-          {kidHubActive ? (
+          {anyPhoneHubActive ? (
             <div className="flex items-center justify-center mb-2">
               <div className="h-32 w-32 flex items-center justify-center flex-shrink-0 -my-3">
                 <img src="/nav-icons/clipboard.png" alt="" className="w-full h-full object-contain drop-shadow-lg" />

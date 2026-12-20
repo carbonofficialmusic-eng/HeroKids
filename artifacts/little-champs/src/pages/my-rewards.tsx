@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { markTreasureRedemptionsSeen } from "@/lib/treasure-seen";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
@@ -293,6 +294,17 @@ export default function MyRewards() {
           };
         })
     : [];
+
+  // Mark current member's purchased/joined rewards as seen when opening Schatztruhe
+  useEffect(() => {
+    if (!member) return;
+    const seenIds = [
+      ...myRedemptions.map(r => r.id),
+      ...joinedFromShared.map((r: any) => r.id),
+      ...joinedFromRedemptions.map((r: any) => r.id),
+    ];
+    markTreasureRedemptionsSeen(member.id, seenIds);
+  }, [member?.id, myRedemptions.length, joinedFromShared.length, joinedFromRedemptions.length]);
   const joinedShared: any[] = [...joinedFromShared, ...joinedFromRedemptions]
     .filter((item, idx, arr) => arr.findIndex(x => String(x.id) === String(item.id)) === idx)
     .sort((a, b) => {

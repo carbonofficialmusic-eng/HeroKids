@@ -2487,5 +2487,16 @@
     "requiredDescription": "快適に使い続けるため、App StoreからLittle Champsをアップデートしてください。",
     "updateButton": "App Storeでアップデート",
     "laterButton": "あとで"
+  },
+  "kidHubV2": {
+    "legacyStars": "レガシースター",
+    "yourPoints": "ポイント",
+    "totalLabel": "合計",
+    "oneTaskOpen": "残り1件",
+    "tasksOpen": "残り{{count}}件",
+    "earnPoints": "ポイントをためよう",
+    "rewardsAvailable": "{{count}}件交換OK",
+    "redeemPoints": "ポイントを使おう",
+    "collectedTreasures": "集めた宝物"
   }
 }

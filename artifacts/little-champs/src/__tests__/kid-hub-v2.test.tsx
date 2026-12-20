@@ -1,0 +1,116 @@
+// @vitest-environment jsdom
+import React from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { KidHubV2Home } from "../components/kid-hub-v2-home";
+import {
+  countUnseenTreasureRedemptions,
+  markTreasureRedemptionsSeen,
+} from "../lib/treasure-seen";
+
+vi.mock("react-i18next", () => ({
+  useTranslation: () => ({
+    t: (key: string, opts?: string | { count?: number; defaultValue?: string }) => {
+      if (key === "kidDashboard.tasks") return "Aufgaben";
+      if (key === "kidDashboard.rewards") return "Belohnungen";
+      if (key === "kidDashboard.myRewards") return "Schatztruhe";
+      if (typeof opts === "string") return opts;
+      return opts?.defaultValue ?? key;
+    },
+  }),
+}));
+
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+});
+
+const baseProps = {
+  memberId: "kid-juri",
+  displayName: "Juri",
+  memberColor: "#38bdf8",
+  activeSkinId: "fox-girl",
+  avatarUrl: null,
+  useCustomAvatar: false,
+  starsFound: 2,
+  totalPoints: 1020,
+  totalEarned: 1020,
+  showMinigames: true,
+  showLeaderboard: true,
+  openTasksCount: 5,
+  pendingTasksCount: 0,
+  totalRewardsCount: 4,
+  redeemableRewardsCount: 3,
+  unseenTreasureCount: 1,
+  openPollsCount: 0,
+  onEditProfile: vi.fn(),
+  onSelectView: vi.fn(),
+};
+
+describe("KidHubV2Home smartphone adventure hub", () => {
+  it("uses transparent starter cutout for standard skins and opens profile edit on avatar tap", () => {
+    const onEditProfile = vi.fn();
+    render(<KidHubV2Home {...baseProps} onEditProfile={onEditProfile} />);
+
+    const img = screen.getByTestId("img-kid-hub-v2-cutout") as HTMLImageElement;
+    expect(img.src).toContain("/api/kid-starter-media/v1/fox-girl.webp");
+
+    fireEvent.click(screen.getByTestId("button-kid-hub-v2-avatar"));
+    expect(onEditProfile).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId("text-kid-hub-v2-name").textContent).toBe("Juri");
+  });
+
+  it("falls back cleanly to circular avatar for Legacy skins without cutouts", () => {
+    render(<KidHubV2Home {...baseProps} activeSkinId="shield-blaze" />);
+    expect(screen.queryByTestId("img-kid-hub-v2-cutout")).toBeNull();
+    expect(screen.getByTestId("avatar-kid-hub-v2-fallback")).toBeTruthy();
+  });
+
+  it("hides minigames counter and switches to 2 columns when disabled or 0 games unlocked", () => {
+    const { rerender } = render(<KidHubV2Home {...baseProps} showMinigames={false} />);
+    expect(screen.queryByTestId("kid-hub-v2-stat-games")).toBeNull();
+    expect(screen.getByTestId("kid-hub-v2-counters").className).toContain("grid-cols-2");
+
+    rerender(<KidHubV2Home {...baseProps} showMinigames={true} starsFound={1} />);
+    expect(screen.queryByTestId("kid-hub-v2-stat-games")).toBeNull();
+
+    rerender(<KidHubV2Home {...baseProps} showMinigames={true} starsFound={2} />);
+    expect(screen.getByTestId("kid-hub-v2-stat-games").textContent).toContain("1/12");
+    expect(screen.getByTestId("kid-hub-v2-counters").className).toContain("grid-cols-3");
+  });
+
+  it("shows Schatztruhe badge only when unseen purchases exist and routes bottom row + Tasks", () => {
+    const onSelectView = vi.fn();
+    const { rerender } = render(<KidHubV2Home {...baseProps} onSelectView={onSelectView} unseenTreasureCount={2} />);
+
+    expect(screen.getByTestId("kid-hub-v2-treasure-badge").textContent).toBe("2");
+
+    fireEvent.click(screen.getByTestId("kid-hub-v2-tile-tasks"));
+    fireEvent.click(screen.getByTestId("kid-hub-v2-tile-pinboard"));
+    fireEvent.click(screen.getByTestId("kid-hub-v2-tile-leaderboard"));
+    expect(onSelectView.mock.calls.map(c => c[0])).toEqual(["tasks", "pinboard", "leaderboard"]);
+
+    rerender(<KidHubV2Home {...baseProps} onSelectView={onSelectView} unseenTreasureCount={0} />);
+    expect(screen.queryByTestId("kid-hub-v2-treasure-badge")).toBeNull();
+  });
+
+  it("counts newly purchased unfulfilled rewards and clears badge after marking seen", () => {
+    const redemptions = [
+      { id: "r1", status: "pending" },
+      { id: "r2", status: "approved" },
+      { id: "r3", status: "completed" },
+    ];
+    expect(countUnseenTreasureRedemptions("kid-juri", redemptions)).toBe(2);
+
+    markTreasureRedemptionsSeen("kid-juri", ["r1", "r2", "r3"]);
+    expect(countUnseenTreasureRedemptions("kid-juri", redemptions)).toBe(0);
+
+    // Buying a 3rd new reward increments count to 1
+    expect(
+      countUnseenTreasureRedemptions("kid-juri", [
+        ...redemptions,
+        { id: "r4", status: "pending" },
+      ]),
+    ).toBe(1);
+  });
+});

@@ -7,13 +7,14 @@ import { TOTAL_HIDDEN_STARS } from "@shared/skin-config";
 import { MinigamesHeaderPill } from "@/components/minigames/MinigamesDashboardBox";
 import "@/styles/kid-hub.css";
 
-export type KidHubView = "home" | "tasks";
+export type KidHubView = "home" | "tasks" | "pinboard" | "leaderboard";
 
 export function parseKidHubView(search: string): KidHubView {
   try {
     const params = new URLSearchParams(search);
-    if (params.get("view") === "tasks") {
-      return "tasks";
+    const v = params.get("view");
+    if (v === "tasks" || v === "pinboard" || v === "leaderboard") {
+      return v;
     }
   } catch {
     // Ignore malformed search params

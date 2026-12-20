@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Little Champs – Kinder-Dashboard V2 (Smartphone Adventure Hub)
+   Isolated stylesheet used ONLY when kid_hub_v2_enabled is active on phones.
+   ========================================================================== */
+
+#root .lc-v2-root {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* Subtle readability scrim behind content on bright skin worlds */
+#root .lc-v2-hero-name {
+  font-family: "Fredoka", sans-serif;
+  color: #ffffff;
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.82),
+    0 0 2px rgba(0, 0, 0, 0.92),
+    0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* Base translucent glass card — lets the personal skin world shine through */
+#root .lc-v2-glass {
+  background: rgba(18, 28, 44, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 8px 22px rgba(6, 12, 24, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 150ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+html:not(.dark) #root .lc-v2-glass {
+  background: rgba(24, 36, 54, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 8px 22px rgba(15, 28, 46, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+#root .lc-v2-glass:active {
+  transform: scale(0.98);
+}
+
+/* Top 3-card counter strip */
+#root .lc-v2-counter {
+  border-radius: 18px;
+  min-height: 112px;
+}
+
+#root .lc-v2-progress-track {
+  height: 4px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+/* Primary Hero Cards: Aufgaben (cyan-blue) & Belohnungen (warm gold-orange) */
+#root .lc-v2-hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  min-height: 224px;
+}
+
+#root .lc-v2-hero-tasks {
+  background:
+    radial-gradient(circle at 50% 26%, rgba(56, 189, 248, 0.42) 0%, rgba(16, 76, 108, 0.58) 54%, rgba(12, 46, 72, 0.70) 100%);
+  border: 1.5px solid rgba(103, 232, 249, 0.58);
+  box-shadow:
+    0 10px 26px rgba(6, 18, 34, 0.38),
+    0 0 18px rgba(34, 211, 238, 0.16),
+    inset 0 1px 0 rgba(207, 250, 254, 0.42);
+}
+
+#root .lc-v2-hero-rewards {
+  background:
+    radial-gradient(circle at 50% 26%, rgba(251, 191, 36, 0.44) 0%, rgba(138, 86, 26, 0.56) 54%, rgba(78, 46, 18, 0.68) 100%);
+  border: 1.5px solid rgba(253, 224, 71, 0.58);
+  box-shadow:
+    0 10px 26px rgba(6, 18, 34, 0.38),
+    0 0 18px rgba(251, 191, 36, 0.16),
+    inset 0 1px 0 rgba(254, 249, 195, 0.42);
+}
+
+/* Light Mode preserves the characteristic Little Champs Orange accent on Rewards */
+html:not(.dark) #root .lc-v2-hero-rewards {
+  background:
+    radial-gradient(circle at 50% 26%, rgba(255, 138, 36, 0.48) 0%, rgba(176, 94, 22, 0.58) 56%, rgba(104, 52, 16, 0.68) 100%);
+  border-color: rgba(255, 186, 92, 0.72);
+}
+
+/* Schatztruhe full-width bar */
+#root .lc-v2-treasure {
+  border-radius: 18px;
+  min-height: 70px;
+}
+
+#root .lc-v2-treasure-badge {
+  min-width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: rgba(168, 118, 28, 0.38);
+  border: 1.5px solid rgba(250, 204, 21, 0.85);
+  color: #fef08a;
+  box-shadow: 0 2px 10px rgba(250, 204, 21, 0.28);
+}
+
+/* Bottom 3-card navigation row */
+#root .lc-v2-bottom-card {
+  border-radius: 18px;
+  min-height: 86px;
+}
+
+/* Text shadow for crisp readability over any skin background */
+#root .lc-v2-text-shadow {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}

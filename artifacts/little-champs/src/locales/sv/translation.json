@@ -2517,5 +2517,16 @@
     "requiredDescription": "Uppdatera Little Champs i App Store så att allt fortsätter fungera smidigt.",
     "updateButton": "Uppdatera i App Store",
     "laterButton": "Senare"
+  },
+  "kidHubV2": {
+    "legacyStars": "Legacy-stjärnor",
+    "yourPoints": "Dina poäng",
+    "totalLabel": "totalt",
+    "oneTaskOpen": "1 uppgift öppen",
+    "tasksOpen": "{{count}} uppgifter öppna",
+    "earnPoints": "Tjäna poäng",
+    "rewardsAvailable": "{{count}} tillgängliga",
+    "redeemPoints": "Lös in dina poäng",
+    "collectedTreasures": "Dina samlade skatter"
   }
 }

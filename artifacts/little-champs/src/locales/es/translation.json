@@ -2487,5 +2487,16 @@
     "requiredDescription": "Actualiza Little Champs en el App Store para que todo siga funcionando correctamente.",
     "updateButton": "Actualizar en el App Store",
     "laterButton": "Más tarde"
+  },
+  "kidHubV2": {
+    "legacyStars": "Estrellas Legacy",
+    "yourPoints": "Tus puntos",
+    "totalLabel": "en total",
+    "oneTaskOpen": "1 tarea abierta",
+    "tasksOpen": "{{count}} tareas abiertas",
+    "earnPoints": "Gana puntos",
+    "rewardsAvailable": "{{count}} disponibles",
+    "redeemPoints": "Canjea tus puntos",
+    "collectedTreasures": "Tus tesoros reunidos"
   }
 }

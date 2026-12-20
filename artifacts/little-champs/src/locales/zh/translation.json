@@ -2487,5 +2487,16 @@
     "requiredDescription": "请前往 App Store 更新 Little Champs，以确保一切正常运行。",
     "updateButton": "前往 App Store 更新",
     "laterButton": "稍后"
+  },
+  "kidHubV2": {
+    "legacyStars": "传奇星星",
+    "yourPoints": "你的积分",
+    "totalLabel": "总计",
+    "oneTaskOpen": "1项待完成",
+    "tasksOpen": "{{count}}项待完成",
+    "earnPoints": "赚取积分",
+    "rewardsAvailable": "{{count}}项可兑换",
+    "redeemPoints": "兑换你的积分",
+    "collectedTreasures": "你收集的宝藏"
   }
 }

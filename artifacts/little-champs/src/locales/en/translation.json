@@ -2543,5 +2543,16 @@
     "requiredDescription": "Please update Little Champs in the App Store so everything keeps running smoothly.",
     "updateButton": "Update in App Store",
     "laterButton": "Later"
+  },
+  "kidHubV2": {
+    "legacyStars": "Legacy Stars",
+    "yourPoints": "Your Points",
+    "totalLabel": "total",
+    "oneTaskOpen": "1 task open",
+    "tasksOpen": "{{count}} tasks open",
+    "earnPoints": "Earn points",
+    "rewardsAvailable": "{{count}} available",
+    "redeemPoints": "Redeem your points",
+    "collectedTreasures": "Your collected treasures"
   }
 }
