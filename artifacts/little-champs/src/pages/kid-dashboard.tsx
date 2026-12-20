@@ -1921,6 +1921,13 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
+  const [treasureSeenTick, setTreasureSeenTick] = useState(0);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onSeen = () => setTreasureSeenTick(n => n + 1);
+    window.addEventListener(TREASURE_SEEN_EVENT, onSeen);
+    return () => window.removeEventListener(TREASURE_SEEN_EVENT, onSeen);
+  }, []);
   const selectHubView = (nextView: KidHubView) => {
     setHubView(nextView);
     try {
@@ -2565,13 +2572,6 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
     // everything else renders below in the classic dashboard look.
     return sec !== "tasks" && sec !== "rewards";
   };
-  const [treasureSeenTick, setTreasureSeenTick] = useState(0);
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const onSeen = () => setTreasureSeenTick(n => n + 1);
-    window.addEventListener(TREASURE_SEEN_EVENT, onSeen);
-    return () => window.removeEventListener(TREASURE_SEEN_EVENT, onSeen);
-  }, []);
   const unseenTreasureCount = (() => {
     void treasureSeenTick;
     if (!member) return 0;
