@@ -544,6 +544,7 @@ export default function AdminPageImpl() {
   const [minigamesTestFamiliesInput, setMinigamesTestFamiliesInput] = useState("");
   const [adaptiveGlassTestFamiliesInput, setAdaptiveGlassTestFamiliesInput] = useState("");
   const [kidHubTestFamiliesInput, setKidHubTestFamiliesInput] = useState("");
+  const [kidHubV2TestFamiliesInput, setKidHubV2TestFamiliesInput] = useState("");
   const [minIosVersionInput, setMinIosVersionInput] = useState("");
 
   const { data: featureFlags, refetch: refetchFeatureFlags } = useQuery<{
@@ -554,6 +555,8 @@ export default function AdminPageImpl() {
     adaptive_glass_test_families: string;
     kid_hub_enabled: boolean;
     kid_hub_test_families: string;
+    kid_hub_v2_enabled: boolean;
+    kid_hub_v2_test_families: string;
     min_ios_version: string;
     ios_update_required: boolean;
   }>({
@@ -593,6 +596,12 @@ export default function AdminPageImpl() {
     }
   }, [featureFlags?.kid_hub_test_families]);
 
+  useEffect(() => {
+    if (featureFlags?.kid_hub_v2_test_families !== undefined) {
+      setKidHubV2TestFamiliesInput(featureFlags.kid_hub_v2_test_families);
+    }
+  }, [featureFlags?.kid_hub_v2_test_families]);
+
   const featureFlagMutation = useMutation({
     mutationFn: async (flags: {
       review_prompt_enabled?: boolean;
@@ -602,6 +611,8 @@ export default function AdminPageImpl() {
       adaptive_glass_test_families?: string;
       kid_hub_enabled?: boolean;
       kid_hub_test_families?: string;
+      kid_hub_v2_enabled?: boolean;
+      kid_hub_v2_test_families?: string;
       min_ios_version?: string;
       ios_update_required?: boolean;
     }) => {
@@ -1589,7 +1600,56 @@ export default function AdminPageImpl() {
                       </Button>
                     </div>
                     <p className="text-[11px] text-muted-foreground">
-                      Diese Familien sehen den neuen Kinder-Hub auch dann, wenn der globale Schalter AUS ist.
+                      Diese Familien sehen den bisherigen Kinder-Hub (Entwurf V1) auch dann, wenn der globale Schalter AUS ist.
+                    </p>
+                  </div>
+                </div>
+                <div className="pt-4 border-t space-y-3">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <p className="font-medium text-sm">Kinder-Dashboard V2 (global)</p>
+                      <p className="text-xs text-muted-foreground">
+                        Neue Dashboard-Idee als eigene, isolierte Feature Flag (Standard: AUS).
+                      </p>
+                    </div>
+                    <Switch
+                      checked={featureFlags?.kid_hub_v2_enabled ?? false}
+                      disabled={featureFlagMutation.isPending}
+                      onCheckedChange={(checked) =>
+                        featureFlagMutation.mutate({ kid_hub_v2_enabled: checked })
+                      }
+                      data-testid="switch-kid-hub-v2-global"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label htmlFor="kid-hub-v2-test-families" className="block text-xs font-medium">
+                      Test-Familien für Kinder-Dashboard V2 (kommagetrennt, z. B. Test)
+                    </label>
+                    <div className="flex gap-2">
+                      <Input
+                        id="kid-hub-v2-test-families"
+                        value={kidHubV2TestFamiliesInput}
+                        onChange={(e) => setKidHubV2TestFamiliesInput(e.target.value)}
+                        placeholder="Familienname1, Familienname2"
+                        className="h-9 text-sm"
+                        data-testid="input-kid-hub-v2-test-families"
+                      />
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={featureFlagMutation.isPending}
+                        onClick={() =>
+                          featureFlagMutation.mutate({
+                            kid_hub_v2_test_families: kidHubV2TestFamiliesInput,
+                          })
+                        }
+                        data-testid="button-save-kid-hub-v2-test-families"
+                      >
+                        Speichern
+                      </Button>
+                    </div>
+                    <p className="text-[11px] text-muted-foreground">
+                      Diese Familien sehen die neue Dashboard-Idee (V2) auch dann, wenn der globale Schalter AUS ist.
                     </p>
                   </div>
                 </div>

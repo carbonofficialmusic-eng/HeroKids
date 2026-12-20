@@ -6,6 +6,7 @@ export interface PublicFeatureFlags {
   minigames_enabled: boolean;
   adaptive_glass_enabled: boolean;
   kid_hub_enabled: boolean;
+  kid_hub_v2_enabled: boolean;
 }
 
 export function useFeatureFlags() {
@@ -22,6 +23,7 @@ export function useFeatureFlags() {
           minigames_enabled: false,
           adaptive_glass_enabled: false,
           kid_hub_enabled: false,
+          kid_hub_v2_enabled: false,
         };
       }
       const data = await res.json();
@@ -30,6 +32,7 @@ export function useFeatureFlags() {
         minigames_enabled: data?.minigames_enabled === true,
         adaptive_glass_enabled: data?.adaptive_glass_enabled === true,
         kid_hub_enabled: data?.kid_hub_enabled === true,
+        kid_hub_v2_enabled: data?.kid_hub_v2_enabled === true,
       };
     },
     staleTime: 60 * 1000,
