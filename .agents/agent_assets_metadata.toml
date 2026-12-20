@@ -1512,3 +1512,17 @@ mtime_ms = 1797798587668
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/757ff712-1efc-469a-ba1d-4d1d918b7c64/f5201820-64a3-4634-be9b-2f473fba55fe"
 storage_version_token = "1797798593712174"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "mWzISgJagQkwQW7x48s-6"
+uri = "file://generated-artifacts/v2-winner-medal-preview.png"
+type = "image"
+title = "Vorschau: Gewinner-Medaille rechts im V2-Avatarbereich"
+description = "Maßstabsgetreue Vorschau mit echtem Shield-Blaze-Hintergrund, Legacy-Gold-Freisteller links, Name mittig und der echten Legacy-Gewinner-Medaille rechts."
+logical_id = "bc95891f-864d-4790-bd8f-cc806a0f5f93"
+content_hash = "sha256:0393f8776156342f096ac8c8fb16626ec37360fb0019463b8dd9274651cb510b"
+size = 589756
+mtime_ms = 1797809049921
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/bc95891f-864d-4790-bd8f-cc806a0f5f93/57460f97-00df-4274-ad38-b4e1510d53fd"
+storage_version_token = "1797809055208025"
+content_type = "image/png"
