@@ -177,6 +177,8 @@ export function KidHubV2Home({
               <img
                 src={heroUrl}
                 alt={displayName}
+                fetchPriority="high"
+                decoding="async"
                 onError={() => setCutoutFailed(true)}
                 data-testid="img-kid-hub-v2-cutout"
               />
@@ -185,6 +187,8 @@ export function KidHubV2Home({
             <img
               src={heroUrl}
               alt={displayName}
+              fetchPriority="high"
+              decoding="async"
               onError={() => setCutoutFailed(true)}
               data-testid="img-kid-hub-v2-cutout"
               className="max-h-[134px] max-w-[124px] w-auto h-auto object-contain object-bottom drop-shadow-[0_6px_14px_rgba(0,0,0,0.48)]"
