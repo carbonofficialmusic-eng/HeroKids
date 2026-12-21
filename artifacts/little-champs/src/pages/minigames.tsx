@@ -230,9 +230,9 @@ export default function MinigamesPage() {
               whileTap={reducedMotion ? undefined : { scale: 0.94 }}
               onClick={() => setLocation(member?.role === "parent" ? "/dashboard" : "/kid-dashboard")}
               data-testid="button-minigames-hub-back"
-              className="inline-flex items-center gap-1 sm:gap-1.5 min-h-[38px] sm:min-h-[40px] rounded-full bg-[#0B2944]/85 hover:bg-[#0B2944] border border-[#00D9F5]/40 px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white backdrop-blur-md shadow-sm cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 sm:gap-1.5 min-h-[38px] sm:min-h-[40px] rounded-full bg-[#FFFDF9]/90 hover:bg-white border border-white/90 text-[#18324D] shadow-[0_4px_12px_rgba(24,50,77,0.12)] dark:bg-[#0B2944]/85 dark:hover:bg-[#0B2944] dark:border-[#00D9F5]/40 dark:text-white dark:shadow-sm px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold backdrop-blur-md cursor-pointer transition-colors"
             >
-              <ArrowLeft className="h-4 w-4 text-[#00D9F5] shrink-0" />
+              <ArrowLeft className="h-4 w-4 text-[#18324D] dark:text-[#00D9F5] shrink-0" />
               <span className="hidden xs:inline sm:inline">{t("minigames.backToBoard", "Zurück")}</span>
             </motion.button>
 
@@ -241,17 +241,17 @@ export default function MinigamesPage() {
                 <Gamepad2 className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
               </span>
               <h1
-                className="text-[16px] sm:text-2xl font-bold text-white truncate drop-shadow-[0_2px_8px_rgba(6,27,50,0.75)]"
+                className="text-[16px] sm:text-2xl font-bold text-[#18324D] drop-shadow-[0_0_6px_rgba(255,255,255,0.95)] dark:text-white dark:drop-shadow-[0_2px_8px_rgba(6,27,50,0.75)] truncate"
                 style={{ fontFamily: "Fredoka, sans-serif" }}
               >
                 {t("minigames.hubTitle", "Deine Minispiele")}
               </h1>
             </div>
 
-            <div className="inline-flex items-center gap-1 sm:gap-1.5 min-h-[38px] sm:min-h-[40px] rounded-full bg-[#0B2944]/85 border border-[#FFC94A]/75 px-2.5 sm:px-3.5 py-1.5 backdrop-blur-md shadow-[0_2px_14px_-4px_rgba(255,201,74,0.45)]">
-              <Star className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-[#FFC94A] text-[#FFC94A] shrink-0" />
+            <div className="inline-flex items-center gap-1 sm:gap-1.5 min-h-[38px] sm:min-h-[40px] rounded-full bg-[#FFFBF0]/90 border border-[#FFBE24] shadow-[0_4px_14px_rgba(217,154,0,0.16)] dark:bg-[#0B2944]/85 dark:border-[#FFC94A]/75 dark:shadow-[0_2px_14px_-4px_rgba(255,201,74,0.45)] px-2.5 sm:px-3.5 py-1.5 backdrop-blur-md">
+              <Star className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-[#FFBE24] text-[#F59E0B] dark:fill-[#FFC94A] dark:text-[#FFC94A] shrink-0" />
               <span
-                className="text-xs sm:text-sm font-bold text-[#FFE28A] tabular-nums whitespace-nowrap"
+                className="text-xs sm:text-sm font-bold text-[#18324D] dark:text-[#FFE28A] tabular-nums whitespace-nowrap"
                 style={{ fontFamily: "Fredoka, sans-serif" }}
               >
                 {t("minigames.starsCount", {
@@ -263,15 +263,15 @@ export default function MinigamesPage() {
           </div>
 
           {/* Slim Translucent Unlock Progress Bar */}
-          <div className="rounded-full bg-[#061B32]/80 border border-[#00D9F5]/25 px-3.5 py-2 backdrop-blur-md flex items-center gap-3 shadow-sm">
-            <span className="text-xs sm:text-sm font-bold text-white/95 whitespace-nowrap">
+          <div className="rounded-full bg-[#FFFDF9]/88 border border-white/90 shadow-[0_5px_16px_rgba(24,50,77,0.10)] dark:bg-[#061B32]/80 dark:border-[#00D9F5]/25 dark:shadow-sm px-3.5 py-2 backdrop-blur-md flex items-center gap-3">
+            <span className="text-xs sm:text-sm font-bold text-[#18324D] dark:text-white/95 whitespace-nowrap">
               {t("minigames.hubProgress", {
                 unlocked: unlockedCount,
                 total: totalCount,
                 defaultValue: `${unlockedCount} von ${totalCount} freigeschaltet`,
               })}
             </span>
-            <div className="flex-1 h-2.5 rounded-full bg-[#0B2944] overflow-hidden">
+            <div className="flex-1 h-2.5 rounded-full bg-[#18324D]/10 dark:bg-[#0B2944] overflow-hidden">
               <motion.div
                 initial={reducedMotion ? { width: `${unlockPct}%` } : { width: "0%" }}
                 animate={{ width: `${unlockPct}%` }}
@@ -338,21 +338,21 @@ export default function MinigamesPage() {
             aria-label="Minispiele Seitennavigation"
             className="mt-5 flex items-center justify-center"
           >
-            <div className="inline-flex items-center gap-3 rounded-full bg-[#061B32]/80 border border-[#00D9F5]/30 px-2 py-1.5 backdrop-blur-md shadow-md">
+            <div className="inline-flex items-center gap-3 rounded-full bg-[#FFFDF9]/88 border border-white/90 shadow-[0_5px_16px_rgba(24,50,77,0.12)] dark:bg-[#061B32]/80 dark:border-[#00D9F5]/30 dark:shadow-md px-2 py-1.5 backdrop-blur-md">
               <button
                 type="button"
                 disabled={page === 0}
                 onClick={() => goToPage(page - 1)}
                 data-testid="button-minigames-page-prev"
                 aria-label="Vorherige Seite"
-                className="h-9 w-9 rounded-full bg-[#0B2944]/90 hover:bg-[#0B2944] border border-[#00D9F5]/45 flex items-center justify-center text-[#00D9F5] cursor-pointer transition-all disabled:opacity-35 disabled:cursor-not-allowed active:scale-95"
+                className="h-9 w-9 rounded-full bg-white hover:bg-[#FFF8EF] border border-[#18324D]/12 text-[#18324D] shadow-sm dark:bg-[#0B2944]/90 dark:hover:bg-[#0B2944] dark:border-[#00D9F5]/45 dark:text-[#00D9F5] flex items-center justify-center cursor-pointer transition-all disabled:opacity-35 disabled:cursor-not-allowed active:scale-95"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
 
               <span
                 data-testid="text-minigames-page-indicator"
-                className="min-w-[48px] text-center text-sm font-bold text-white tabular-nums"
+                className="min-w-[48px] text-center text-sm font-bold text-[#18324D] dark:text-white tabular-nums"
                 style={{ fontFamily: "Fredoka, sans-serif" }}
               >
                 {page + 1} / {totalPages}
@@ -364,7 +364,7 @@ export default function MinigamesPage() {
                 onClick={() => goToPage(page + 1)}
                 data-testid="button-minigames-page-next"
                 aria-label="Nächste Seite"
-                className="h-9 w-9 rounded-full bg-[#0B2944]/90 hover:bg-[#0B2944] border border-[#00D9F5]/45 flex items-center justify-center text-[#00D9F5] cursor-pointer transition-all disabled:opacity-35 disabled:cursor-not-allowed active:scale-95"
+                className="h-9 w-9 rounded-full bg-white hover:bg-[#FFF8EF] border border-[#18324D]/12 text-[#18324D] shadow-sm dark:bg-[#0B2944]/90 dark:hover:bg-[#0B2944] dark:border-[#00D9F5]/45 dark:text-[#00D9F5] flex items-center justify-center cursor-pointer transition-all disabled:opacity-35 disabled:cursor-not-allowed active:scale-95"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
