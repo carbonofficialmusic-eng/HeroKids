@@ -844,11 +844,7 @@ export function ParentRewardsCenterV2({
                     <div className={`mt-auto ${isGrid ? "pt-2.5 space-y-2" : "mt-3 space-y-2.5"}`}>
                       <Progress
                         value={progressPct}
-                        className={`${isGrid ? "h-1.5" : "h-2"} bg-white/15 [&>div]:bg-gradient-to-r ${
-                          isReady
-                            ? "[&>div]:from-emerald-400 [&>div]:to-green-500"
-                            : "[&>div]:from-cyan-400 [&>div]:to-sky-400"
-                        }`}
+                        className={`${isGrid ? "h-1.5" : "h-2"} bg-white/15 [&>div]:bg-gradient-to-r [&>div]:from-cyan-400 [&>div]:to-sky-400`}
                       />
 
                       <button
