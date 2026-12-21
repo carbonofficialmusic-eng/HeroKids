@@ -317,6 +317,7 @@ export default function FamilyGoals() {
           </LegacyChrome>
         </div>
 
+        <div className="max-w-xl mx-auto space-y-6">
         {member?.role === "parent" && !hasGoalsFeature && !!familyData && (
           <Card className="lc-feature-card p-6 bg-card" data-testid="card-goals-upgrade-prompt">
             <div className="flex items-start gap-4">
@@ -788,6 +789,7 @@ export default function FamilyGoals() {
             </div>
           </div>
         )}
+        </div>
       </div>
 
       {member && (

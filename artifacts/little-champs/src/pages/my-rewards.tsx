@@ -414,7 +414,7 @@ export default function MyRewards() {
         ) : (
           <div className="space-y-6">
           {activeAcquiredRewards.length > 0 && (
-          <div className="grid grid-cols-1 landscape:grid-cols-2 gap-4">
+          <div className={activeAcquiredRewards.length === 1 ? "grid grid-cols-1 max-w-md mx-auto gap-4" : "grid grid-cols-1 landscape:grid-cols-2 gap-4"}>
           {activeAcquiredRewards.map((redemption: any, index: number) => {
               // Joined shared reward card
               if (redemption._cardType === 'joined') {
@@ -697,7 +697,7 @@ export default function MyRewards() {
           {/* Compact frameless tile grid for fulfilled/completed rewards */}
           {completedAcquiredRewards.length > 0 && (
             <div className="space-y-3 pt-2" data-testid="completed-my-rewards-section">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center justify-center gap-2">
                 <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
                 <h2
                   className="text-lg font-bold text-white"
@@ -710,7 +710,7 @@ export default function MyRewards() {
                 </span>
               </div>
               <div
-                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2"
+                className="flex flex-wrap justify-center gap-3"
                 data-testid="completed-my-rewards-grid"
               >
                 {completedAcquiredRewards.map((item: any) => {
@@ -739,7 +739,7 @@ export default function MyRewards() {
                           setSelectedCompletedReward(item);
                         }
                       }}
-                      className="group relative flex flex-col items-center justify-between gap-2 rounded-xl border-0 bg-card/85 dark:bg-[#132238]/88 backdrop-blur-sm p-3 text-center cursor-pointer transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                      className="group relative flex w-[calc(50%-0.375rem)] sm:w-44 flex-col items-center justify-between gap-2 rounded-xl border-0 bg-card/85 dark:bg-[#132238]/88 backdrop-blur-sm p-3 text-center cursor-pointer transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
                     >
                       <button
                         type="button"
