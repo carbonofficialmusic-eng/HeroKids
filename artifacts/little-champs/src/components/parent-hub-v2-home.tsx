@@ -222,7 +222,7 @@ export function ParentHubV2Home({
         className={`relative z-0 grid gap-2.5 ${canShowGames ? "grid-cols-3" : "grid-cols-2"}`}
         data-testid="parent-hub-v2-counters"
       >
-        <Link href="/skins" className="block" data-testid="parent-hub-v2-stat-stars">
+        <Link href="/skins" className="block" data-testid="parent-hub-v2-stat-stars" data-tour="tour-skins">
           <div className="lc-v2-glass lc-v2-counter flex h-full flex-col items-center justify-between px-2.5 py-2.5 text-center cursor-pointer">
             <Star className="h-7 w-7 fill-amber-400 text-amber-300 drop-shadow-[0_2px_8px_rgba(251,191,36,0.55)]" />
             <div className="leading-tight">
@@ -343,6 +343,7 @@ export function ParentHubV2Home({
             type="button"
             onClick={onCreateTask}
             data-testid="parent-hub-v2-add-task"
+            data-tour="tour-add-task"
             className="lc-v2-create-pill lc-v2-create-pill-cyan mx-auto flex min-h-[34px] w-full items-center justify-center gap-1 rounded-full px-3 py-1 text-[12px] font-bold cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5 shrink-0 stroke-[2.75]" />
@@ -354,6 +355,7 @@ export function ParentHubV2Home({
         <div
           className="lc-v2-glass lc-v2-hero-card lc-v2-hero-rewards flex flex-col justify-between p-3 text-center"
           data-testid="parent-hub-v2-card-rewards"
+          data-tour="tour-rewards-board"
         >
           {pendingRewardsCount > 0 && (
             <span
@@ -386,6 +388,7 @@ export function ParentHubV2Home({
             type="button"
             onClick={onCreateReward}
             data-testid="parent-hub-v2-add-reward"
+            data-tour="tour-add-reward"
             className="lc-v2-create-pill lc-v2-create-pill-gold mx-auto flex min-h-[34px] w-full items-center justify-center gap-1 rounded-full px-3 py-1 text-[12px] font-bold cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5 shrink-0 stroke-[2.75]" />
@@ -477,7 +480,7 @@ export function ParentHubV2Home({
       )}
 
       {/* 4. Full-Width Violet Genehmigungen Bar */}
-      <Link href="/approvals" className="block" data-testid="parent-hub-v2-tile-approvals">
+      <Link href="/approvals" className="block" data-testid="parent-hub-v2-tile-approvals" data-tour="tour-approvals">
         <div
           className={`lc-v2-approvals-bar flex items-center justify-between gap-3 px-3.5 py-2.5 cursor-pointer${
             totalPendingApprovalsCount > 0 ? " lc-v2-approvals-bar--pending" : ""
@@ -521,6 +524,7 @@ export function ParentHubV2Home({
           type="button"
           onClick={onSendPoints}
           data-testid="parent-hub-v2-send-points"
+          data-tour="tour-send-points"
           className="lc-v2-quick-btn lc-v2-quick-orange flex items-center justify-center gap-2 px-3 py-2.5 text-white font-bold cursor-pointer"
           style={{ fontFamily: "Fredoka, sans-serif" }}
         >
@@ -530,7 +534,7 @@ export function ParentHubV2Home({
           </span>
         </button>
 
-        <Link href="/family-goals" className="block min-w-0" data-testid="parent-hub-v2-family-goals">
+        <Link href="/family-goals" className="block min-w-0" data-testid="parent-hub-v2-family-goals" data-tour="tour-family-goals">
           <div
             className="lc-v2-quick-btn lc-v2-quick-cyan flex h-full items-center justify-center gap-2 px-3 py-2.5 text-white font-bold cursor-pointer"
             style={{ fontFamily: "Fredoka, sans-serif" }}
@@ -556,6 +560,7 @@ export function ParentHubV2Home({
           type="button"
           onClick={() => onSelectView("pinboard")}
           data-testid="parent-hub-v2-tile-pinboard"
+          data-tour="tour-pinboard"
           className="lc-v2-glass lc-v2-bottom-card flex min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer"
         >
           <img
@@ -592,7 +597,7 @@ export function ParentHubV2Home({
           </button>
         )}
 
-        <Link href="/my-achievements" className="block min-w-0" data-testid="parent-hub-v2-tile-bonus">
+        <Link href="/my-achievements" className="block min-w-0" data-testid="parent-hub-v2-tile-bonus" data-tour="tour-bonus-rewards">
           <div className="lc-v2-glass lc-v2-bottom-card flex h-full flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer">
             <img
               src="/nav-icons/bonus.png"

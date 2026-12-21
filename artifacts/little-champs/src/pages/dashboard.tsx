@@ -549,6 +549,13 @@ export default function Dashboard() {
     isPhoneV2Viewport &&
     Boolean(featureFlags?.kid_hub_v2_enabled);
 
+  // Ensure all V2 tour spotlight targets are visible on Home when the onboarding tour opens
+  useEffect(() => {
+    if (showTour && parentHubV2Active && parentHubView !== "home") {
+      selectParentHubView("home");
+    }
+  }, [showTour, parentHubV2Active, parentHubView]);
+
   const [justJoinedSharedIds, setJustJoinedSharedIds] = useState<Set<string>>(() => new Set());
   const { data: sharedRewards = [] } = useQuery<any[]>({
     queryKey: ["/api/rewards/shared"],

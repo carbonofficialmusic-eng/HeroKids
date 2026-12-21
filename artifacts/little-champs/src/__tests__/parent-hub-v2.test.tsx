@@ -215,4 +215,22 @@ describe("ParentHubV2Home smartphone redesign (Variant 2)", () => {
     fireEvent.click(screen.getByTestId("button-parent-v2-join-shared-p1"));
     expect(onJoinReward).toHaveBeenCalledWith("shared-p1");
   });
+
+  it("exposes all 9 dashboard onboarding tour spotlight targets on ParentHubV2Home", () => {
+    const { container } = render(<ParentHubV2Home {...baseProps} />);
+    const expectedTourKeys = [
+      "tour-add-task",
+      "tour-add-reward",
+      "tour-approvals",
+      "tour-rewards-board",
+      "tour-skins",
+      "tour-pinboard",
+      "tour-bonus-rewards",
+      "tour-family-goals",
+      "tour-send-points",
+    ];
+    for (const key of expectedTourKeys) {
+      expect(container.querySelector(`[data-tour="${key}"]`)).not.toBeNull();
+    }
+  });
 });
