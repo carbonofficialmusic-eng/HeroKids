@@ -142,6 +142,7 @@ export default function Approvals() {
       trackEvent("task_approved", { method: "single" });
       queryClient.invalidateQueries({ queryKey: ["/api/tasks/completions/pending"] });
       queryClient.invalidateQueries({ queryKey: ["/api/tasks/pending-count"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/family-members/current"] });
       queryClient.invalidateQueries({ queryKey: ["/api/family-members"] });
       queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
     },
@@ -236,6 +237,7 @@ export default function Approvals() {
 
     queryClient.invalidateQueries({ queryKey: ["/api/tasks/completions/pending"] });
     queryClient.invalidateQueries({ queryKey: ["/api/tasks/pending-count"] });
+    queryClient.invalidateQueries({ queryKey: ["/api/family-members/current"] });
     queryClient.invalidateQueries({ queryKey: ["/api/family-members"] });
     queryClient.invalidateQueries({ queryKey: ["/api/tasks"] });
 

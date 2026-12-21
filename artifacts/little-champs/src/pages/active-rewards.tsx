@@ -57,7 +57,10 @@ export default function ActiveRewards() {
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["/api/rewards"] });
       queryClient.invalidateQueries({ queryKey: ["/api/family-members/current"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/family-members"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/device-link/session"] });
       queryClient.invalidateQueries({ queryKey: ["/api/reward-redemptions"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/reward-redemptions/pending-count"] });
       const pointsSpent = data?.redemption?.pointsSpent || 0;
       const rewardTitle = data?.redemption?.rewardTitle || t("dashboard.activeRewards");
       confetti({ particleCount: 80, spread: 60, origin: { y: 0.7 } });

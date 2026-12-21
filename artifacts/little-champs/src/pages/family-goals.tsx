@@ -174,6 +174,8 @@ export default function FamilyGoals() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/family-goals"] });
       queryClient.invalidateQueries({ queryKey: ["/api/family-members/current"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/family-members"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/device-link/session"] });
       queryClient.invalidateQueries({ queryKey: ["/api/family-goals/all-contributions"] });
     },
     onError: (error: any) => {
@@ -211,6 +213,7 @@ export default function FamilyGoals() {
       queryClient.invalidateQueries({ queryKey: ["/api/family-goals"] });
       queryClient.invalidateQueries({ queryKey: ["/api/family-members"] });
       queryClient.invalidateQueries({ queryKey: ["/api/family-members/current"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/device-link/session"] });
       setDeleteDialogOpen(false);
       setGoalToDelete(null);
     },
