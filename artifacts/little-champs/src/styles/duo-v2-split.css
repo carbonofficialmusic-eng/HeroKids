@@ -7,7 +7,11 @@
    ========================================================================== */
 
 /* Both boards: span full unfolded width, hide duplicate desktop sidebars,
-   and ensure ancestors do not clip position:sticky */
+   and ensure ancestors do not clip position:sticky in iOS WebKit */
+:is(.lc-dashboard, .lc-kid-dashboard).lc-duo-v2-split {
+  overflow: visible !important;
+}
+
 :is(.lc-dashboard, .lc-kid-dashboard).lc-duo-v2-split .lc-dashboard-responsive-layout {
   grid-template-columns: minmax(0, 1fr) !important;
 }
