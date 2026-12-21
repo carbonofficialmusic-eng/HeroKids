@@ -2543,5 +2543,11 @@
     "redeemPoints": "포인트 사용하기",
     "collectedTreasures": "모은 보물들",
     "bonusShort": "보너스"
+  },
+  "parentHubV2": {
+    "reviewTasks": "할 일 확인",
+    "reviewTasksCount": "{{count}}개 확인 대기",
+    "chatShort": "채팅",
+    "reviewTasksCount_one": "1개 확인 대기"
   }
 }

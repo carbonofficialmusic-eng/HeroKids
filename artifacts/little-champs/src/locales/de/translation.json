@@ -2559,5 +2559,11 @@
     "redeemPoints": "Löse deine Punkte ein",
     "collectedTreasures": "Deine gesammelten Schätze",
     "bonusShort": "Bonus"
+  },
+  "parentHubV2": {
+    "reviewTasks": "Aufgaben prüfen",
+    "reviewTasksCount": "{{count}} Prüfungen offen",
+    "chatShort": "Chat",
+    "reviewTasksCount_one": "1 Prüfung offen"
   }
 }

@@ -2500,5 +2500,11 @@
     "redeemPoints": "Canjea tus puntos",
     "collectedTreasures": "Tus tesoros reunidos",
     "bonusShort": "Bonus"
+  },
+  "parentHubV2": {
+    "reviewTasks": "Revisar tareas",
+    "reviewTasksCount": "{{count}} por revisar",
+    "chatShort": "Chat",
+    "reviewTasksCount_one": "1 por revisar"
   }
 }

@@ -2500,5 +2500,11 @@
     "redeemPoints": "ポイントを使おう",
     "collectedTreasures": "集めた宝物",
     "bonusShort": "ボーナス"
+  },
+  "parentHubV2": {
+    "reviewTasks": "タスクを確認",
+    "reviewTasksCount": "{{count}}件の確認待ち",
+    "chatShort": "チャット",
+    "reviewTasksCount_one": "1件の確認待ち"
   }
 }

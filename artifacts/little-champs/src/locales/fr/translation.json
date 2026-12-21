@@ -2500,5 +2500,11 @@
     "redeemPoints": "Échange tes points",
     "collectedTreasures": "Tes trésors collectés",
     "bonusShort": "Bonus"
+  },
+  "parentHubV2": {
+    "reviewTasks": "Vérifier les tâches",
+    "reviewTasksCount": "{{count}} à vérifier",
+    "chatShort": "Chat",
+    "reviewTasksCount_one": "1 à vérifier"
   }
 }

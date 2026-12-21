@@ -2545,5 +2545,11 @@
     "redeemPoints": "Troque seus pontos",
     "collectedTreasures": "Seus tesouros coletados",
     "bonusShort": "Bônus"
+  },
+  "parentHubV2": {
+    "reviewTasks": "Revisar tarefas",
+    "reviewTasksCount": "{{count}} para revisar",
+    "chatShort": "Chat",
+    "reviewTasksCount_one": "1 para revisar"
   }
 }

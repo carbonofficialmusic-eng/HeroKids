@@ -162,3 +162,91 @@ html:not(.dark) #root .lc-v2-hero-rewards {
 #root .lc-v2-text-shadow {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
 }
+
+/* ==========================================================================
+   Parent Dashboard V2 additions (Variant 2)
+   ========================================================================== */
+
+#root .lc-v2-create-pill {
+  background: rgba(8, 20, 38, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  transition: transform 140ms ease, background-color 150ms ease;
+}
+
+#root .lc-v2-create-pill:active {
+  transform: scale(0.96);
+}
+
+#root .lc-v2-create-pill-cyan {
+  border-color: rgba(103, 232, 249, 0.8);
+  color: #cffafe;
+}
+
+#root .lc-v2-create-pill-gold {
+  border-color: rgba(253, 224, 71, 0.82);
+  color: #fef08a;
+}
+
+/* Full-width Violet-to-Gold Genehmigungen bar */
+#root .lc-v2-approvals-bar {
+  border-radius: 18px;
+  min-height: 70px;
+  background: linear-gradient(
+    120deg,
+    rgba(109, 40, 217, 0.72) 0%,
+    rgba(124, 58, 237, 0.62) 56%,
+    rgba(180, 120, 34, 0.66) 100%
+  );
+  border: 1.5px solid rgba(196, 181, 253, 0.62);
+  box-shadow:
+    0 8px 24px rgba(34, 14, 76, 0.40),
+    inset 0 1px 0 rgba(237, 233, 254, 0.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+#root .lc-v2-approvals-bar--pending {
+  border-color: rgba(216, 180, 254, 0.9);
+  box-shadow:
+    0 8px 24px rgba(88, 28, 135, 0.50),
+    0 0 18px rgba(168, 85, 247, 0.28),
+    inset 0 1px 0 rgba(243, 232, 255, 0.48);
+}
+
+/* Medium Quick-Action Buttons: Punkte senden (orange) & Familienziele (cyan) */
+#root .lc-v2-quick-btn {
+  border-radius: 16px;
+  min-height: 50px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 150ms ease, box-shadow 200ms ease;
+}
+
+#root .lc-v2-quick-btn:active {
+  transform: scale(0.97);
+}
+
+#root .lc-v2-quick-orange {
+  background: linear-gradient(
+    135deg,
+    rgba(249, 115, 22, 0.86) 0%,
+    rgba(234, 88, 12, 0.78) 100%
+  );
+  border: 1.5px solid rgba(253, 186, 116, 0.76);
+  box-shadow:
+    0 6px 18px rgba(154, 52, 18, 0.36),
+    inset 0 1px 0 rgba(255, 237, 213, 0.42);
+}
+
+#root .lc-v2-quick-cyan {
+  background: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.84) 0%,
+    rgba(6, 182, 212, 0.76) 100%
+  );
+  border: 1.5px solid rgba(125, 211, 252, 0.76);
+  box-shadow:
+    0 6px 18px rgba(12, 74, 110, 0.36),
+    inset 0 1px 0 rgba(224, 242, 254, 0.42);
+}

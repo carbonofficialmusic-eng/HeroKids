@@ -2556,5 +2556,11 @@
     "redeemPoints": "Redeem your points",
     "collectedTreasures": "Your collected treasures",
     "bonusShort": "Bonus"
+  },
+  "parentHubV2": {
+    "reviewTasks": "Review tasks",
+    "reviewTasksCount": "{{count}} to review",
+    "chatShort": "Chat",
+    "reviewTasksCount_one": "1 to review"
   }
 }

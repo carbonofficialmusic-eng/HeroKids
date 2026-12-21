@@ -64,7 +64,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Link, useLocation, useSearch } from "wouter";
 import type { Family, FamilyMember, Task, Reward, RewardRequest, FamilyGoal, GoalContribution } from "@shared/schema";
 import { getAvatarUrl } from "@/lib/skins";
-import { TOTAL_HIDDEN_STARS } from "@shared/skin-config";
+import { STARTER_SKIN_ID, TOTAL_HIDDEN_STARS } from "@shared/skin-config";
 import { hasFeature } from "@shared/tier-config";
 import type { SubscriptionTier } from "@shared/tier-config";
 import { celebrateTaskCompletion } from "@/lib/confetti";
@@ -78,8 +78,10 @@ import { ParentStartBackdrop, ParentStartScreen } from "@/components/parent-star
 import { ParentStartContentGate } from "@/components/parent-start-content-gate";
 import { useStartSkin } from "@/hooks/useStartSkin";
 import { useParentStartOcclusion } from "@/hooks/useParentStartOcclusion";
-import { useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
+import { useFeatureFlags, useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
 import { MinigamesDashboardBox, MinigamesHeaderPill } from "@/components/minigames/MinigamesDashboardBox";
+import { KidHubBackBar, parseKidHubView, type KidHubView } from "@/components/kid-hub-home";
+import { ParentHubV2Home } from "@/components/parent-hub-v2-home";
 import { useScrollableStarterLayout } from "@/hooks/useScrollableStarterLayout";
 import { familyGoalPreview } from "@/lib/family-goal-preview";
 import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
@@ -495,6 +497,70 @@ export default function Dashboard() {
     fokusActive,
     familyMinigamesEnabled: familyData?.minigamesEnabled,
   });
+  const { data: featureFlags } = useFeatureFlags();
+
+  const PHONE_ANY_ORIENTATION_MQ =
+    "(max-width: 767px), (max-height: 500px) and (max-width: 1024px) and (orientation: landscape)";
+  const [isPhoneV2Viewport, setIsPhoneV2Viewport] = useState<boolean>(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
+    return window.matchMedia(PHONE_ANY_ORIENTATION_MQ).matches;
+  });
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia(PHONE_ANY_ORIENTATION_MQ);
+    const onChange = (e: MediaQueryListEvent) => setIsPhoneV2Viewport(e.matches);
+    setIsPhoneV2Viewport(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const [parentHubView, setParentHubView] = useState<KidHubView>(() => {
+    if (typeof window === "undefined") return "home";
+    return parseKidHubView(window.location.search);
+  });
+  useEffect(() => {
+    const syncView = () => setParentHubView(parseKidHubView(window.location.search));
+    window.addEventListener("popstate", syncView);
+    return () => window.removeEventListener("popstate", syncView);
+  }, []);
+  const selectParentHubView = (next: KidHubView) => {
+    setParentHubView(next);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (next === "home") url.searchParams.delete("view");
+      else url.searchParams.set("view", next);
+      window.history.pushState({}, "", url.pathname + url.search + url.hash);
+      const root = document.getElementById("root");
+      if (root) root.scrollTop = 0;
+    }
+  };
+  useEffect(() => {
+    if (familyData?.showLeaderboard === false && parentHubView === "leaderboard") {
+      selectParentHubView("home");
+    }
+  }, [familyData?.showLeaderboard, parentHubView]);
+
+  const parentHubV2Active =
+    member?.role === "parent" &&
+    !fokusActive &&
+    !start.visible &&
+    isPhoneV2Viewport &&
+    Boolean(featureFlags?.kid_hub_v2_enabled);
+
+  const { data: allFamilyRedemptions = [] } = useQuery<any[]>({
+    queryKey: ["/api/reward-redemptions"],
+    enabled: !!member && parentHubV2Active,
+    staleTime: 5 * 60 * 1000,
+  });
+  const hasOwnTreasureRedemptions = Boolean(
+    member &&
+      allFamilyRedemptions.some(
+        (r: any) =>
+          r?.memberId === member.id ||
+          (Array.isArray(r?.sharingParticipants) &&
+            r.sharingParticipants.some((p: any) => p?.memberId === member.id)),
+      ),
+  );
 
   // Refresh the member limit as soon as the in-app Family trial expires, even
   // if the dashboard stays open across the boundary.
@@ -1513,9 +1579,184 @@ export default function Dashboard() {
               </div>
             )}
             {/* Main Content */}
-            <div hidden={start.visible && scrollableStarter} className="lg:col-span-2 space-y-6 min-w-0">
-              {/* Logo and Profile Section */}
-              {!start.visible && <div>
+            <div
+              hidden={start.visible && scrollableStarter}
+              className={`${parentHubV2Active ? "lg:col-span-3" : "lg:col-span-2"} space-y-6 min-w-0`}
+            >
+              {/* Parent Hub V2 Home (Smartphone only, behind kid_hub_v2_enabled) */}
+              {parentHubV2Active && parentHubView === "home" && (
+                <>
+                  <ParentHubV2Home
+                    memberId={member.id}
+                    displayName={member.displayName}
+                    memberColor={member.color}
+                    activeSkinId={member.activeSkinId || STARTER_SKIN_ID}
+                    avatarUrl={member.avatarUrl}
+                    useCustomAvatar={member.useCustomAvatar}
+                    updatedAt={member.updatedAt}
+                    starsFound={(starData?.starsFound ?? member.starsFound) ?? 0}
+                    totalPoints={member.totalPoints}
+                    totalEarned={member.totalEarned}
+                    showMinigames={showMinigames}
+                    showLeaderboard={familyData?.showLeaderboard !== false}
+                    showChat={
+                      hasFeature((familyData?.subscriptionTier as SubscriptionTier) || "free", "familyChat") ||
+                      !!(familyData?.trialEndsAt && new Date(familyData.trialEndsAt) > new Date())
+                    }
+                    showTreasure={hasOwnTreasureRedemptions}
+                    unreadChatCount={unreadChatData?.count || 0}
+                    pendingTaskApprovalsCount={pendingApprovalsData?.count || 0}
+                    pendingRewardsCount={pendingRewardsData?.count || 0}
+                    totalPendingApprovalsCount={
+                      (pendingApprovalsData?.count || 0) +
+                      rewardRequests.filter((r: any) => r.status === "pending").length
+                    }
+                    onEditProfile={() => {
+                      setMemberToEdit(member);
+                      setEditMemberDialogOpen(true);
+                    }}
+                    onSelectView={(v) => selectParentHubView(v)}
+                    onCreateTask={() => {
+                      setSelectedTask(null);
+                      setTaskDialogOpen(true);
+                    }}
+                    onCreateReward={() => {
+                      setSelectedReward(null);
+                      setRewardDialogOpen(true);
+                    }}
+                    onSendPoints={() => {
+                      setSelectedPointsRecipients([]);
+                      setPointsAmount("");
+                      setSendPointsOpen(true);
+                    }}
+                  />
+                  {(parentPolls.polls.length > 0 || showPollError) && (
+                    <div id="section-polls" className="scroll-mt-24">
+                      <FamilyPollsSection
+                        key={member.id}
+                        member={member}
+                        polls={parentPolls.polls}
+                        variant="parent"
+                        isError={parentPolls.isError}
+                        onRetry={() => parentPolls.refetch()}
+                      />
+                    </div>
+                  )}
+                </>
+              )}
+
+              {/* Parent Hub V2 Focused Sub-View Header */}
+              {parentHubV2Active && parentHubView !== "home" && (
+                <div className="space-y-3" data-testid={`parent-hub-v2-subview-${parentHubView}`}>
+                  <KidHubBackBar
+                    onBack={() => selectParentHubView("home")}
+                    rightSlot={
+                      parentHubView === "tasks" ? (
+                        <Button
+                          size="sm"
+                          onClick={() => {
+                            setSelectedTask(null);
+                            setTaskDialogOpen(true);
+                          }}
+                          data-testid="button-parent-v2-subview-add-task"
+                          className="gap-1.5 rounded-full"
+                        >
+                          <Plus className="h-4 w-4" />
+                          {t("dashboard.addTask")}
+                        </Button>
+                      ) : parentHubView === "rewards" ? (
+                        <Button
+                          size="sm"
+                          onClick={() => {
+                            setSelectedReward(null);
+                            setRewardDialogOpen(true);
+                          }}
+                          data-testid="button-parent-v2-subview-add-reward"
+                          className="gap-1.5 rounded-full"
+                        >
+                          <Plus className="h-4 w-4" />
+                          {t("dashboard.addReward")}
+                        </Button>
+                      ) : undefined
+                    }
+                  />
+                  {parentHubView === "tasks" && (
+                    <div className="flex flex-col items-center justify-center pt-1 pb-1">
+                      <img
+                        src="/nav-icons/clipboard.png"
+                        alt=""
+                        className="h-24 w-24 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]"
+                      />
+                    </div>
+                  )}
+                  {parentHubView === "rewards" && (
+                    <div className="flex flex-col items-center justify-center gap-2 pt-1 pb-1">
+                      <img
+                        src="/nav-icons/shop.png"
+                        alt=""
+                        className="h-24 w-24 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]"
+                      />
+                      <Link href="/rewards-board" data-testid="link-parent-v2-rewards-board">
+                        <Button variant="outline" size="sm" className="gap-2 rounded-full bg-background/40 backdrop-blur-sm">
+                          <Gift className="h-4 w-4" />
+                          <span>{t("rewardsBoard.title", "Belohnungen verwalten")}</span>
+                          {pendingRewardsData && pendingRewardsData.count > 0 && (
+                            <Badge variant="destructive" className="h-5 min-w-5 px-1.5 text-[10px]">
+                              {pendingRewardsData.count}
+                            </Badge>
+                          )}
+                        </Button>
+                      </Link>
+                    </div>
+                  )}
+                  {parentHubView === "pinboard" && (
+                    <div className="space-y-3">
+                      <div className="flex flex-col items-center justify-center pt-1">
+                        <img
+                          src="/nav-icons/pinboard.png"
+                          alt=""
+                          className="h-20 w-20 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]"
+                        />
+                        <h2 className="lc-parent-section-heading text-lg font-bold font-accent">
+                          {t("pinboard.title")}
+                        </h2>
+                      </div>
+                      <Pinboard currentMemberId={member?.id ?? null} />
+                    </div>
+                  )}
+                  {parentHubView === "leaderboard" && familyData?.showLeaderboard !== false && (
+                    <div className="space-y-4">
+                      <div className="flex flex-col items-center justify-center pt-1">
+                        <img
+                          src="/nav-icons/trophy.png"
+                          alt=""
+                          className="h-20 w-20 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]"
+                        />
+                        <h2 className="lc-parent-section-heading text-lg font-bold font-accent">
+                          {t("leaderboard.title", "Bestenliste")}
+                        </h2>
+                      </div>
+                      {hasFeature(familyData?.subscriptionTier as SubscriptionTier || "free", "weeklyLeaderboard") && (
+                        <Tabs value={leaderboardPeriod} onValueChange={(value) => setLeaderboardPeriod(value as "week" | "month")}>
+                          <TabsList className="lc-leaderboard-tabs grid w-full grid-cols-2">
+                            <TabsTrigger value="week" data-testid="tab-leaderboard-week">{t("dashboard.weekly")}</TabsTrigger>
+                            <TabsTrigger value="month" data-testid="tab-leaderboard-month">{t("dashboard.monthly")}</TabsTrigger>
+                          </TabsList>
+                        </Tabs>
+                      )}
+                      <Leaderboard
+                        members={familyMembers}
+                        period={leaderboardPeriod}
+                        weeklyPrize={familyData?.weeklyPrize}
+                        monthlyPrize={familyData?.monthlyPrize}
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Logo and Profile Section (Classic / iPad / Desktop / Fokus only) */}
+              {!start.visible && !parentHubV2Active && <div>
                 <div className="mb-4 flex justify-center">
                   <img 
                     src={logoUrl} 
@@ -1593,7 +1834,8 @@ export default function Dashboard() {
                 </div>
               </div>}
 
-              {/* Action Buttons */}
+              {/* Action Buttons (Classic / iPad / Desktop / Fokus only) */}
+              {!parentHubV2Active && (
               <fieldset disabled={start.visible} className={`grid min-w-0 grid-cols-2 gap-3 ${start.visible ? "lc-start-actions--locked" : ""}`} data-testid="dashboard-action-buttons">
                 {/* Row 1: Approvals, Rewards Board */}
                 <div className="relative w-full">
@@ -1681,10 +1923,13 @@ export default function Dashboard() {
                   <span className="text-left flex-1 text-sm leading-snug">{t("dashboard.addReward")}</span>
                 </Button>
               </fieldset>
+              )}
 
 
               {/* Task Filter Tabs */}
               <ParentStartContentGate id="section-all-tasks" locked={start.visible} className="space-y-6 scroll-mt-24" data-testid="parent-start-main-content">
+              {(!parentHubV2Active || parentHubView === "tasks") && (
+              <>
               {activeTasks.length > 0 && (
                 <div className="flex items-center gap-2 mb-4 flex-wrap">
                    <div className="lc-segmented flex bg-muted rounded-lg p-1 gap-1 flex-wrap">
@@ -1996,10 +2241,13 @@ export default function Dashboard() {
                   ) : null}
                 </div>
               )}
+              </>
+              )}
 
               {/* Rewards Section */}
-              {activeRewards.length > 0 && (
+              {(!parentHubV2Active || parentHubView === "rewards") && (activeRewards.length > 0 || (parentHubV2Active && parentHubView === "rewards")) && (
                 <div data-tour="tour-rewards" id="section-active-rewards">
+                  {!parentHubV2Active && (
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
                       <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
@@ -2015,11 +2263,28 @@ export default function Dashboard() {
                       </Button>
                     )}
                   </div>
+                  )}
+                  {activeRewards.length === 0 ? (
+                    <Card className="lc-empty-state p-10 text-center">
+                      <Gift className="lc-empty-state-icon h-14 w-14 mx-auto mb-3 text-muted-foreground" />
+                      <h3 className="lc-empty-state-title text-lg font-bold font-accent mb-2">{t("dashboard.noRewardsAvailable")}</h3>
+                      <Button
+                        onClick={() => {
+                          setSelectedReward(null);
+                          setRewardDialogOpen(true);
+                        }}
+                        data-testid="button-create-first-reward-v2"
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        {t("dashboard.addReward")}
+                      </Button>
+                    </Card>
+                  ) : (
                   <div className={`lc-dashboard-rewards-grid ${dashboardView === "grid" ? "grid grid-cols-2 gap-2" : "grid md:grid-cols-2 gap-4"}`}>
-                    {activeRewards.slice(0, 4).map((reward, rewardIndex) => (
+                    {(parentHubV2Active && parentHubView === "rewards" ? activeRewards : activeRewards.slice(0, 4)).map((reward, rewardIndex) => (
                       <Card
                         key={reward.id}
-                        className={`lc-reward-card relative overflow-visible ${dashboardView === "grid" ? "p-2" : "p-6"}${dashboardView !== "grid" && rewardIndex === 3 ? " lc-rewards-mobile-fourth hidden md:block" : ""}`}
+                        className={`lc-reward-card relative overflow-visible ${dashboardView === "grid" ? "p-2" : "p-6"}${!parentHubV2Active && dashboardView !== "grid" && rewardIndex === 3 ? " lc-rewards-mobile-fourth hidden md:block" : ""}`}
                         data-reward-visual-state={member.totalPoints >= reward.pointThreshold ? "ready" : "locked"}
                         data-testid={`card-reward-${reward.id}`}
                       >
@@ -2115,13 +2380,15 @@ export default function Dashboard() {
                       </Card>
                     ))}
                   </div>
+                  )}
                 </div>
               )}
 
               </ParentStartContentGate>
             </div>
 
-            {/* Sidebar - sticky on desktop */}
+            {/* Sidebar - sticky on desktop (hidden when Parent Hub V2 is active on phone) */}
+            {!parentHubV2Active && (
             <ParentStartContentGate locked={start.visible} className="self-start sticky space-y-6" data-testid="parent-start-sidebar-content" style={{ top: 'calc(var(--header-h) + var(--sat, env(safe-area-inset-top)) + 1rem)' }}>
               {/* Family Goals Widget - shown above pinboard like on kid dashboard */}
               {(parentGoalPreview.visible.length > 0 || parentPolls.polls.length > 0 || showPollError) && (
@@ -2339,6 +2606,7 @@ export default function Dashboard() {
                 monthlyPrize={familyData?.monthlyPrize}
               />
             </ParentStartContentGate>
+            )}
           </div>
         ) : (
           /* Child View */

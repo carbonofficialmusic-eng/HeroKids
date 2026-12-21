@@ -2500,5 +2500,11 @@
     "redeemPoints": "兑换你的积分",
     "collectedTreasures": "你收集的宝藏",
     "bonusShort": "奖励"
+  },
+  "parentHubV2": {
+    "reviewTasks": "审核任务",
+    "reviewTasksCount": "{{count}}项待审核",
+    "chatShort": "聊天",
+    "reviewTasksCount_one": "1项待审核"
   }
 }

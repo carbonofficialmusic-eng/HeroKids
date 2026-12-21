@@ -1,0 +1,584 @@
+import { useEffect, useState } from "react";
+import { Link } from "wouter";
+import { useTranslation } from "react-i18next";
+import {
+  ChevronRight,
+  Coins,
+  Gamepad2,
+  MessageCircle,
+  Plus,
+  Star,
+  Zap,
+} from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { TOTAL_HIDDEN_STARS, isLegacySkin } from "@shared/skin-config";
+import {
+  MINIGAMES_CATALOG,
+  getSeenUnlockedMinigameCount,
+  getUnlockedMinigames,
+} from "@/lib/minigames-config";
+import { getKidHubV2HeroUrl } from "@/lib/kid-starter-media";
+import { getAvatarUrl } from "@/lib/skins";
+import { LEGACY_WINNER_MEDAL_URL } from "@/components/legacy-finale/legacy-winner-medal";
+import { isLegacyWinner, useLegacyFinaleStatus } from "@/hooks/useLegacyFinale";
+import type { KidHubV2SubView } from "@/components/kid-hub-v2-home";
+import familyGoalsIcon from "@assets/family-goals-icon.png";
+import "@/styles/kid-hub-v2.css";
+import "@/styles/legacy-gold.css";
+
+export interface ParentHubV2HomeProps {
+  memberId: string;
+  displayName: string;
+  memberColor: string;
+  activeSkinId: string;
+  avatarUrl?: string | null;
+  useCustomAvatar?: boolean | null;
+  updatedAt?: string | Date | null;
+  starsFound: number;
+  totalPoints: number;
+  totalEarned: number;
+  showMinigames: boolean;
+  showLeaderboard: boolean;
+  showChat: boolean;
+  showTreasure: boolean;
+  unreadChatCount: number;
+  pendingTaskApprovalsCount: number;
+  pendingRewardsCount: number;
+  totalPendingApprovalsCount: number;
+  onEditProfile: () => void;
+  onSelectView: (view: KidHubV2SubView) => void;
+  onCreateTask: () => void;
+  onCreateReward: () => void;
+  onSendPoints: () => void;
+}
+
+export function ParentHubV2Home({
+  memberId,
+  displayName,
+  memberColor,
+  activeSkinId,
+  avatarUrl,
+  useCustomAvatar,
+  updatedAt,
+  starsFound,
+  totalPoints,
+  totalEarned,
+  showMinigames,
+  showLeaderboard,
+  showChat,
+  showTreasure,
+  unreadChatCount,
+  pendingTaskApprovalsCount,
+  pendingRewardsCount,
+  totalPendingApprovalsCount,
+  onEditProfile,
+  onSelectView,
+  onCreateTask,
+  onCreateReward,
+  onSendPoints,
+}: ParentHubV2HomeProps) {
+  const { t } = useTranslation();
+  const { data: legacyFinaleStatus } = useLegacyFinaleStatus();
+  const isWinner = isLegacyWinner(legacyFinaleStatus, memberId);
+  const [cutoutFailed, setCutoutFailed] = useState(false);
+
+  useEffect(() => {
+    setCutoutFailed(false);
+  }, [activeSkinId]);
+
+  const heroUrl = !cutoutFailed ? getKidHubV2HeroUrl(activeSkinId) : null;
+  const isLegacyHero = Boolean(heroUrl) && isLegacySkin(activeSkinId);
+  const fallbackAvatarSrc = getAvatarUrl(
+    activeSkinId,
+    avatarUrl,
+    useCustomAvatar ?? undefined,
+    updatedAt ?? undefined,
+  );
+
+  const unlockedGamesCount = getUnlockedMinigames(
+    MINIGAMES_CATALOG,
+    starsFound,
+  ).length;
+  const totalGamesCount = MINIGAMES_CATALOG.length;
+  const canShowGames = showMinigames && unlockedGamesCount > 0;
+  const hasNewGame =
+    canShowGames &&
+    unlockedGamesCount > getSeenUnlockedMinigameCount(memberId);
+
+  const starProgressPct = Math.min(
+    100,
+    Math.max(4, Math.round((starsFound / TOTAL_HIDDEN_STARS) * 100)),
+  );
+  const gamesProgressPct = Math.min(
+    100,
+    Math.max(6, Math.round((unlockedGamesCount / totalGamesCount) * 100)),
+  );
+
+  const secondaryCount =
+    2 + // Pinnwand + Bonus are always available
+    (showLeaderboard ? 1 : 0) +
+    (showChat ? 1 : 0) +
+    (showTreasure ? 1 : 0);
+
+  const secondaryGridClass =
+    secondaryCount >= 5
+      ? "grid-cols-5 gap-1.5"
+      : secondaryCount === 4
+        ? "grid-cols-4 gap-2"
+        : secondaryCount === 3
+          ? "grid-cols-3 gap-2.5"
+          : "grid-cols-2 gap-2.5";
+
+  const approvalsSubtitle =
+    totalPendingApprovalsCount > 0
+      ? t("parentHubV2.reviewTasksCount", {
+          count: totalPendingApprovalsCount,
+          defaultValue:
+            totalPendingApprovalsCount === 1
+              ? "1 Prüfung offen"
+              : `${totalPendingApprovalsCount} Prüfungen offen`,
+        })
+      : t("parentHubV2.reviewTasks", "Aufgaben prüfen");
+
+  return (
+    <div
+      className="lc-v2-root mx-auto w-full max-w-xl pb-4"
+      data-testid="parent-hub-v2-home"
+    >
+      {/* 1. Personal Avatar Area — mirrors Kid Dashboard V2 */}
+      <div
+        className="relative flex items-center justify-between pt-1 pb-0 min-h-[118px]"
+        data-testid="parent-hub-v2-avatar-area"
+      >
+        <button
+          type="button"
+          onClick={onEditProfile}
+          aria-label={t("profile.editProfile", "Profil bearbeiten")}
+          data-testid="button-parent-hub-v2-avatar"
+          className="relative z-10 -mb-5 ml-1 flex h-[134px] w-[124px] shrink-0 items-end justify-center cursor-pointer active:scale-95 transition-transform focus:outline-none"
+        >
+          {heroUrl && isLegacyHero ? (
+            <span
+              className="lc-legacy-gold"
+              data-skin={activeSkinId}
+              data-testid="legacy-gold-parent-hub-v2-cutout"
+            >
+              <img
+                src={heroUrl}
+                alt={displayName}
+                fetchPriority="high"
+                decoding="async"
+                onError={() => setCutoutFailed(true)}
+                data-testid="img-parent-hub-v2-cutout"
+              />
+            </span>
+          ) : heroUrl ? (
+            <img
+              src={heroUrl}
+              alt={displayName}
+              fetchPriority="high"
+              decoding="async"
+              onError={() => setCutoutFailed(true)}
+              data-testid="img-parent-hub-v2-cutout"
+              className="max-h-[134px] max-w-[124px] w-auto h-auto object-contain object-bottom drop-shadow-[0_6px_14px_rgba(0,0,0,0.48)]"
+            />
+          ) : (
+            <Avatar
+              className="mb-4 h-24 w-24 shadow-xl"
+              style={{
+                borderWidth: "4px",
+                borderStyle: "solid",
+                borderColor: memberColor,
+              }}
+              data-testid="avatar-parent-hub-v2-fallback"
+            >
+              <AvatarImage src={fallbackAvatarSrc} alt={displayName} />
+              <AvatarFallback
+                style={{ backgroundColor: memberColor }}
+                className="text-3xl font-bold text-white"
+              >
+                {displayName[0]}
+              </AvatarFallback>
+            </Avatar>
+          )}
+        </button>
+
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center px-28">
+          <h1
+            className="lc-v2-hero-name text-[30px] font-bold leading-none truncate"
+            data-testid="text-parent-hub-v2-name"
+          >
+            {displayName}
+          </h1>
+        </div>
+
+        {isWinner && (
+          <div
+            className="relative z-10 mr-3 flex shrink-0 items-center justify-center"
+            data-testid={`parent-hub-v2-winner-medal-${memberId}`}
+          >
+            <img
+              src={LEGACY_WINNER_MEDAL_URL}
+              alt={t("legacyFinale.medalAlt", "Gewinner-Medaille")}
+              title={t("legacyFinale.medalAlt", "Gewinner-Medaille")}
+              draggable={false}
+              className="h-16 w-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.5)]"
+            />
+          </div>
+        )}
+      </div>
+
+      {/* 2. Top Counter Strip: Legacy-Sterne | Minispiele (conditional) | Deine Punkte */}
+      <div
+        className={`relative z-0 grid gap-2.5 ${canShowGames ? "grid-cols-3" : "grid-cols-2"}`}
+        data-testid="parent-hub-v2-counters"
+      >
+        <Link href="/skins" className="block" data-testid="parent-hub-v2-stat-stars">
+          <div className="lc-v2-glass lc-v2-counter flex h-full flex-col items-center justify-between px-2.5 py-2.5 text-center cursor-pointer">
+            <Star className="h-7 w-7 fill-amber-400 text-amber-300 drop-shadow-[0_2px_8px_rgba(251,191,36,0.55)]" />
+            <div className="leading-tight">
+              <div
+                className="lc-v2-text-shadow text-[22px] font-bold text-amber-200 tabular-nums"
+                style={{ fontFamily: "Fredoka, sans-serif" }}
+                data-testid="text-parent-stars-header"
+              >
+                {starsFound}/{TOTAL_HIDDEN_STARS}
+              </div>
+              <div className="lc-v2-text-shadow text-[11px] font-medium text-white/90 truncate">
+                {t("kidHubV2.legacyStars", "Legacy-Sterne")}
+              </div>
+            </div>
+            <div className="lc-v2-progress-track mt-1">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-amber-300 to-yellow-400"
+                style={{ width: `${starProgressPct}%` }}
+              />
+            </div>
+          </div>
+        </Link>
+
+        {canShowGames && (
+          <Link href="/minigames" className="block" data-testid="parent-hub-v2-stat-games">
+            <div className="lc-v2-glass lc-v2-counter relative flex h-full flex-col items-center justify-between px-2.5 py-2.5 text-center cursor-pointer">
+              <Gamepad2 className="h-7 w-7 text-cyan-300 drop-shadow-[0_2px_8px_rgba(34,211,238,0.55)]" />
+              <div className="leading-tight">
+                <div
+                  className="lc-v2-text-shadow text-[22px] font-bold text-cyan-300 tabular-nums"
+                  style={{ fontFamily: "Fredoka, sans-serif" }}
+                >
+                  {unlockedGamesCount}/{totalGamesCount}
+                </div>
+                <div className="lc-v2-text-shadow text-[11px] font-medium text-white/90 truncate">
+                  {t("minigames.title", "Minispiele")}
+                </div>
+              </div>
+              <div className="lc-v2-progress-track mt-1">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-sky-400"
+                  style={{ width: `${gamesProgressPct}%` }}
+                />
+              </div>
+              {hasNewGame && (
+                <span
+                  data-testid="badge-parent-minigames-new"
+                  className="absolute -top-2 -right-1.5 rounded-full bg-amber-500 px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow"
+                >
+                  {t("minigames.newBadge", "Neu")}
+                </span>
+              )}
+            </div>
+          </Link>
+        )}
+
+        <div
+          className="lc-v2-glass lc-v2-counter flex h-full flex-col items-center justify-between px-2.5 py-2.5 text-center"
+          data-testid="parent-hub-v2-stat-points"
+        >
+          <Coins className="h-7 w-7 text-amber-300 drop-shadow-[0_2px_8px_rgba(251,191,36,0.55)]" />
+          <div className="leading-tight">
+            <div
+              className="lc-v2-text-shadow text-[22px] font-bold text-amber-200 tabular-nums"
+              style={{ fontFamily: "Fredoka, sans-serif" }}
+              data-testid="text-parent-available"
+            >
+              {totalPoints.toLocaleString()}
+            </div>
+            <div className="lc-v2-text-shadow text-[11px] font-medium text-white/90 truncate">
+              {t("kidHubV2.yourPoints", "Deine Punkte")}
+            </div>
+          </div>
+          <div
+            className="lc-v2-text-shadow text-[10px] font-medium text-white/80 truncate tabular-nums"
+            data-testid="text-parent-total-earned"
+          >
+            {totalEarned.toLocaleString()} {t("kidHubV2.totalLabel", "gesamt")}
+          </div>
+        </div>
+      </div>
+
+      {/* 3. Primary Hero Cards: Aufgaben & Belohnungen (each has TWO independent sibling <button> zones, NEVER nested) */}
+      <div className="grid grid-cols-2 gap-3" data-testid="parent-hub-v2-hero-row">
+        {/* Left Hero: Aufgaben */}
+        <div
+          className="lc-v2-glass lc-v2-hero-card lc-v2-hero-tasks flex flex-col justify-between p-3 text-center"
+          data-testid="parent-hub-v2-card-tasks"
+        >
+          {pendingTaskApprovalsCount > 0 && (
+            <span
+              data-testid="parent-hub-v2-badge-tasks"
+              className="pointer-events-none absolute top-2.5 right-2.5 z-10 flex h-6 min-w-6 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-extrabold text-white shadow"
+            >
+              {pendingTaskApprovalsCount}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => onSelectView("tasks")}
+            data-testid="parent-hub-v2-tile-tasks"
+            className="flex flex-1 flex-col items-center justify-center gap-2 pb-2 cursor-pointer focus:outline-none"
+          >
+            <img
+              src="/nav-icons/clipboard.png"
+              alt=""
+              className="h-24 w-24 object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.38)]"
+            />
+            <span
+              className="lc-v2-text-shadow text-[22px] font-bold text-white leading-none"
+              style={{ fontFamily: "Fredoka, sans-serif" }}
+            >
+              {t("kidDashboard.tasks", "Aufgaben")}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onCreateTask}
+            data-testid="parent-hub-v2-add-task"
+            className="lc-v2-create-pill lc-v2-create-pill-cyan mx-auto flex min-h-[34px] w-full items-center justify-center gap-1 rounded-full px-3 py-1 text-[12px] font-bold cursor-pointer"
+          >
+            <Plus className="h-3.5 w-3.5 shrink-0 stroke-[2.75]" />
+            <span className="truncate">{t("dashboard.addTask", "Aufgabe")}</span>
+          </button>
+        </div>
+
+        {/* Right Hero: Belohnungen */}
+        <div
+          className="lc-v2-glass lc-v2-hero-card lc-v2-hero-rewards flex flex-col justify-between p-3 text-center"
+          data-testid="parent-hub-v2-card-rewards"
+        >
+          {pendingRewardsCount > 0 && (
+            <span
+              data-testid="parent-hub-v2-badge-rewards"
+              className="pointer-events-none absolute top-2.5 right-2.5 z-10 flex h-6 min-w-6 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-extrabold text-white shadow"
+            >
+              {pendingRewardsCount}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => onSelectView("rewards")}
+            data-testid="parent-hub-v2-tile-rewards"
+            className="flex flex-1 flex-col items-center justify-center gap-2 pb-2 cursor-pointer focus:outline-none"
+          >
+            <img
+              src="/nav-icons/shop.png"
+              alt=""
+              className="h-24 w-24 object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.38)]"
+            />
+            <span
+              className="lc-v2-text-shadow text-[22px] font-bold text-white leading-none"
+              style={{ fontFamily: "Fredoka, sans-serif" }}
+            >
+              {t("kidDashboard.rewards", "Belohnungen")}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onCreateReward}
+            data-testid="parent-hub-v2-add-reward"
+            className="lc-v2-create-pill lc-v2-create-pill-gold mx-auto flex min-h-[34px] w-full items-center justify-center gap-1 rounded-full px-3 py-1 text-[12px] font-bold cursor-pointer"
+          >
+            <Plus className="h-3.5 w-3.5 shrink-0 stroke-[2.75]" />
+            <span className="truncate">{t("dashboard.addReward", "Belohnung")}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* 4. Full-Width Violet Genehmigungen Bar */}
+      <Link href="/approvals" className="block" data-testid="parent-hub-v2-tile-approvals">
+        <div
+          className={`lc-v2-approvals-bar flex items-center justify-between gap-3 px-3.5 py-2.5 cursor-pointer${
+            totalPendingApprovalsCount > 0 ? " lc-v2-approvals-bar--pending" : ""
+          }`}
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <img
+              src="/nav-icons/clipboard.png"
+              alt=""
+              className="h-12 w-12 -my-1 object-contain drop-shadow-[0_4px_12px_rgba(168,85,247,0.45)] shrink-0"
+            />
+            <div className="min-w-0 leading-tight">
+              <div className="flex items-center gap-2">
+                <span
+                  className="lc-v2-text-shadow text-[19px] font-bold text-white truncate"
+                  style={{ fontFamily: "Fredoka, sans-serif" }}
+                >
+                  {t("dashboard.approvals", "Genehmigungen")}
+                </span>
+                {totalPendingApprovalsCount > 0 && (
+                  <span
+                    data-testid="parent-hub-v2-approvals-badge"
+                    className="flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[11px] font-extrabold text-white shadow"
+                  >
+                    {totalPendingApprovalsCount}
+                  </span>
+                )}
+              </div>
+              <div className="mt-0.5 inline-flex items-center rounded-full bg-slate-950/35 border border-purple-200/35 px-2.5 py-0.5 text-[11px] font-semibold text-purple-100">
+                {approvalsSubtitle}
+              </div>
+            </div>
+          </div>
+          <ChevronRight className="h-5 w-5 text-white/90 shrink-0" />
+        </div>
+      </Link>
+
+      {/* 5. Two Medium Quick-Action Buttons: Punkte senden (orange) & Familienziele (cyan) */}
+      <div className="grid grid-cols-2 gap-2.5" data-testid="parent-hub-v2-quick-row">
+        <button
+          type="button"
+          onClick={onSendPoints}
+          data-testid="parent-hub-v2-send-points"
+          className="lc-v2-quick-btn lc-v2-quick-orange flex items-center justify-center gap-2 px-3 py-2.5 text-white font-bold cursor-pointer"
+          style={{ fontFamily: "Fredoka, sans-serif" }}
+        >
+          <Zap className="h-4 w-4 shrink-0 fill-amber-200 text-amber-100" />
+          <span className="lc-v2-text-shadow text-[14px] truncate">
+            {t("dashboard.sendPoints", "Punkte senden")}
+          </span>
+        </button>
+
+        <Link href="/family-goals" className="block min-w-0" data-testid="parent-hub-v2-family-goals">
+          <div
+            className="lc-v2-quick-btn lc-v2-quick-cyan flex h-full items-center justify-center gap-2 px-3 py-2.5 text-white font-bold cursor-pointer"
+            style={{ fontFamily: "Fredoka, sans-serif" }}
+          >
+            <img
+              src={familyGoalsIcon}
+              alt=""
+              className="h-6 w-6 object-contain shrink-0 drop-shadow-sm"
+            />
+            <span className="lc-v2-text-shadow text-[14px] truncate">
+              {t("dashboard.familyGoals", "Familienziele")}
+            </span>
+          </div>
+        </Link>
+      </div>
+
+      {/* 6. Compact Secondary Navigation Row (auto-reflows without empty gaps) */}
+      <div
+        className={`grid ${secondaryGridClass}`}
+        data-testid="parent-hub-v2-bottom-row"
+      >
+        <button
+          type="button"
+          onClick={() => onSelectView("pinboard")}
+          data-testid="parent-hub-v2-tile-pinboard"
+          className="lc-v2-glass lc-v2-bottom-card flex min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer"
+        >
+          <img
+            src="/nav-icons/pinboard.png"
+            alt=""
+            className="h-9 w-9 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
+          />
+          <span
+            className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
+            style={{ fontFamily: "Fredoka, sans-serif" }}
+          >
+            {t("pinboard.title", "Pinnwand")}
+          </span>
+        </button>
+
+        {showLeaderboard && (
+          <button
+            type="button"
+            onClick={() => onSelectView("leaderboard")}
+            data-testid="parent-hub-v2-tile-leaderboard"
+            className="lc-v2-glass lc-v2-bottom-card flex min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer"
+          >
+            <img
+              src="/nav-icons/trophy.png"
+              alt=""
+              className="h-9 w-9 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
+            />
+            <span
+              className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
+              style={{ fontFamily: "Fredoka, sans-serif" }}
+            >
+              {t("leaderboard.title", "Bestenliste")}
+            </span>
+          </button>
+        )}
+
+        {showChat && (
+          <Link href="/chat" className="block min-w-0" data-testid="parent-hub-v2-tile-chat">
+            <div className="lc-v2-glass lc-v2-bottom-card relative flex h-full flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-500/30 text-indigo-200">
+                <MessageCircle className="h-5 w-5" />
+              </div>
+              <span
+                className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
+                style={{ fontFamily: "Fredoka, sans-serif" }}
+              >
+                {t("parentHubV2.chatShort", "Chat")}
+              </span>
+              {unreadChatCount > 0 && (
+                <span
+                  data-testid="parent-hub-v2-badge-chat"
+                  className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-extrabold text-white"
+                >
+                  {unreadChatCount}
+                </span>
+              )}
+            </div>
+          </Link>
+        )}
+
+        <Link href="/my-achievements" className="block min-w-0" data-testid="parent-hub-v2-tile-bonus">
+          <div className="lc-v2-glass lc-v2-bottom-card flex h-full flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer">
+            <img
+              src="/nav-icons/bonus.png"
+              alt=""
+              className="h-9 w-9 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
+            />
+            <span
+              className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
+              style={{ fontFamily: "Fredoka, sans-serif" }}
+            >
+              {t("kidHubV2.bonusShort", "Bonus")}
+            </span>
+          </div>
+        </Link>
+
+        {showTreasure && (
+          <Link href="/my-rewards" className="block min-w-0" data-testid="parent-hub-v2-tile-treasure">
+            <div className="lc-v2-glass lc-v2-bottom-card flex h-full flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer">
+              <img
+                src="/nav-icons/chest.png"
+                alt=""
+                className="h-9 w-9 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
+              />
+              <span
+                className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
+                style={{ fontFamily: "Fredoka, sans-serif" }}
+              >
+                {t("kidDashboard.myRewards", "Schatztruhe")}
+              </span>
+            </div>
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}

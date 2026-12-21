@@ -2530,5 +2530,11 @@
     "redeemPoints": "Lös in dina poäng",
     "collectedTreasures": "Dina samlade skatter",
     "bonusShort": "Bonus"
+  },
+  "parentHubV2": {
+    "reviewTasks": "Granska uppgifter",
+    "reviewTasksCount": "{{count}} att granska",
+    "chatShort": "Chatt",
+    "reviewTasksCount_one": "1 att granska"
   }
 }
