@@ -2556,6 +2556,7 @@
     "earnPoints": "Verdiene Punkte",
     "rewardsAvailable": "{{count}} verfügbar",
     "redeemPoints": "Löse deine Punkte ein",
-    "collectedTreasures": "Deine gesammelten Schätze"
+    "collectedTreasures": "Deine gesammelten Schätze",
+    "bonusShort": "Bonus"
   }
 }

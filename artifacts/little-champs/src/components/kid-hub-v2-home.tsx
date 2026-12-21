@@ -495,20 +495,20 @@ export function KidHubV2Home({
         </div>
       </Link>
 
-      {/* 5. Single Bottom Navigation Row: Familienziele | Pinnwand | Bestenliste */}
+      {/* 5. Single Bottom Navigation Row: Familienziele | Pinnwand | Bonus | Bestenliste */}
       <div
-        className={`grid gap-2.5 ${showLeaderboard ? "grid-cols-3" : "grid-cols-2"}`}
+        className={`grid gap-2 ${showLeaderboard ? "grid-cols-4" : "grid-cols-3"}`}
         data-testid="kid-hub-v2-bottom-row"
       >
-        <Link href="/family-goals" className="block" data-testid="kid-hub-v2-tile-goals">
-          <div className="lc-v2-glass lc-v2-bottom-card relative flex h-full flex-col items-center justify-center gap-1 px-2 py-2.5 text-center cursor-pointer">
+        <Link href="/family-goals" className="block min-w-0" data-testid="kid-hub-v2-tile-goals">
+          <div className="lc-v2-glass lc-v2-bottom-card relative flex h-full flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer">
             <img
               src={familyGoalsIcon}
               alt=""
-              className="h-12 w-12 -my-1 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
+              className="h-10 w-10 -my-0.5 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
             />
             <span
-              className="lc-v2-text-shadow text-[13px] font-bold text-white leading-tight truncate max-w-full"
+              className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
               style={{ fontFamily: "Fredoka, sans-serif" }}
             >
               {t("kidDashboard.familyGoals", "Familienziele")}
@@ -525,35 +525,51 @@ export function KidHubV2Home({
           type="button"
           onClick={() => onSelectView("pinboard")}
           data-testid="kid-hub-v2-tile-pinboard"
-          className="lc-v2-glass lc-v2-bottom-card flex flex-col items-center justify-center gap-1 px-2 py-2.5 text-center cursor-pointer"
+          className="lc-v2-glass lc-v2-bottom-card flex min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer"
         >
           <img
             src="/nav-icons/pinboard.png"
             alt=""
-            className="h-10 w-10 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
+            className="h-9 w-9 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
           />
           <span
-            className="lc-v2-text-shadow text-[13px] font-bold text-white leading-tight truncate max-w-full"
+            className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
             style={{ fontFamily: "Fredoka, sans-serif" }}
           >
             {t("pinboard.title", "Pinnwand")}
           </span>
         </button>
 
+        <Link href="/my-achievements" className="block min-w-0" data-testid="kid-hub-v2-tile-bonus">
+          <div className="lc-v2-glass lc-v2-bottom-card flex h-full flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer">
+            <img
+              src="/nav-icons/bonus.png"
+              alt=""
+              className="h-9 w-9 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
+            />
+            <span
+              className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
+              style={{ fontFamily: "Fredoka, sans-serif" }}
+            >
+              {t("kidHubV2.bonusShort", "Bonus")}
+            </span>
+          </div>
+        </Link>
+
         {showLeaderboard && (
           <button
             type="button"
             onClick={() => onSelectView("leaderboard")}
             data-testid="kid-hub-v2-tile-leaderboard"
-            className="lc-v2-glass lc-v2-bottom-card flex flex-col items-center justify-center gap-1 px-2 py-2.5 text-center cursor-pointer"
+            className="lc-v2-glass lc-v2-bottom-card flex min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer"
           >
             <img
               src="/nav-icons/trophy.png"
               alt=""
-              className="h-10 w-10 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
+              className="h-9 w-9 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
             />
             <span
-              className="lc-v2-text-shadow text-[13px] font-bold text-white leading-tight truncate max-w-full"
+              className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
               style={{ fontFamily: "Fredoka, sans-serif" }}
             >
               {t("leaderboard.title", "Bestenliste")}

@@ -2527,6 +2527,7 @@
     "earnPoints": "Tjäna poäng",
     "rewardsAvailable": "{{count}} tillgängliga",
     "redeemPoints": "Lös in dina poäng",
-    "collectedTreasures": "Dina samlade skatter"
+    "collectedTreasures": "Dina samlade skatter",
+    "bonusShort": "Bonus"
   }
 }

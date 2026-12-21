@@ -114,14 +114,17 @@ describe("KidHubV2Home smartphone adventure hub", () => {
     const { rerender } = render(<KidHubV2Home {...baseProps} onSelectView={onSelectView} unseenTreasureCount={2} />);
 
     expect(screen.getByTestId("kid-hub-v2-treasure-badge").textContent).toBe("2");
+    expect(screen.getByTestId("kid-hub-v2-bottom-row").className).toContain("grid-cols-4");
+    expect(screen.getByTestId("kid-hub-v2-tile-bonus").getAttribute("href")).toBe("/my-achievements");
 
     fireEvent.click(screen.getByTestId("kid-hub-v2-tile-tasks"));
     fireEvent.click(screen.getByTestId("kid-hub-v2-tile-pinboard"));
     fireEvent.click(screen.getByTestId("kid-hub-v2-tile-leaderboard"));
     expect(onSelectView.mock.calls.map(c => c[0])).toEqual(["tasks", "pinboard", "leaderboard"]);
 
-    rerender(<KidHubV2Home {...baseProps} onSelectView={onSelectView} unseenTreasureCount={0} />);
+    rerender(<KidHubV2Home {...baseProps} onSelectView={onSelectView} unseenTreasureCount={0} showLeaderboard={false} />);
     expect(screen.queryByTestId("kid-hub-v2-treasure-badge")).toBeNull();
+    expect(screen.getByTestId("kid-hub-v2-bottom-row").className).toContain("grid-cols-3");
   });
 
   it("counts newly purchased unfulfilled rewards and clears badge after marking seen", () => {

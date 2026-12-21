@@ -2497,6 +2497,7 @@
     "earnPoints": "Gana puntos",
     "rewardsAvailable": "{{count}} disponibles",
     "redeemPoints": "Canjea tus puntos",
-    "collectedTreasures": "Tus tesoros reunidos"
+    "collectedTreasures": "Tus tesoros reunidos",
+    "bonusShort": "Bonus"
   }
 }

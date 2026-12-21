@@ -2497,6 +2497,7 @@
     "earnPoints": "ポイントをためよう",
     "rewardsAvailable": "{{count}}件交換OK",
     "redeemPoints": "ポイントを使おう",
-    "collectedTreasures": "集めた宝物"
+    "collectedTreasures": "集めた宝物",
+    "bonusShort": "ボーナス"
   }
 }

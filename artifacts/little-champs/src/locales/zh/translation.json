@@ -2497,6 +2497,7 @@
     "earnPoints": "赚取积分",
     "rewardsAvailable": "{{count}}项可兑换",
     "redeemPoints": "兑换你的积分",
-    "collectedTreasures": "你收集的宝藏"
+    "collectedTreasures": "你收集的宝藏",
+    "bonusShort": "奖励"
   }
 }

@@ -2540,6 +2540,7 @@
     "earnPoints": "포인트 모으기",
     "rewardsAvailable": "{{count}}개 가능",
     "redeemPoints": "포인트 사용하기",
-    "collectedTreasures": "모은 보물들"
+    "collectedTreasures": "모은 보물들",
+    "bonusShort": "보너스"
   }
 }
