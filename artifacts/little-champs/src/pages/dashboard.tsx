@@ -1625,7 +1625,6 @@ export default function Dashboard() {
                     totalEarned={member.totalEarned}
                     showMinigames={showMinigames}
                     showLeaderboard={familyData?.showLeaderboard !== false}
-                    pendingTaskApprovalsCount={pendingApprovalsData?.count || 0}
                     pendingRewardsCount={pendingRewardsData?.count || 0}
                     totalPendingApprovalsCount={
                       (pendingApprovalsData?.count || 0) +

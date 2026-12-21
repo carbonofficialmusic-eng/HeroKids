@@ -43,7 +43,6 @@ const baseProps = {
   totalEarned: 260,
   showMinigames: true,
   showLeaderboard: true,
-  pendingTaskApprovalsCount: 3,
   pendingRewardsCount: 1,
   totalPendingApprovalsCount: 3,
   onEditProfile: vi.fn(),
@@ -95,9 +94,9 @@ describe("ParentHubV2Home smartphone redesign (Variant 2)", () => {
     expect(onSelectView.mock.calls.map((c) => c[0])).toEqual(["tasks", "rewards"]);
   });
 
-  it("displays dynamic badges on Tasks, Rewards, and Approvals, and hides them at 0", () => {
+  it("displays dynamic badges on Rewards and Approvals (not Tasks), and hides them at 0", () => {
     const { rerender } = render(<ParentHubV2Home {...baseProps} />);
-    expect(screen.getByTestId("parent-hub-v2-badge-tasks").textContent).toBe("3");
+    expect(screen.queryByTestId("parent-hub-v2-badge-tasks")).toBeNull();
     expect(screen.getByTestId("parent-hub-v2-badge-rewards").textContent).toBe("1");
     expect(screen.getByTestId("parent-hub-v2-approvals-badge").textContent).toBe("3");
     expect(screen.queryByTestId("parent-hub-v2-tile-chat")).toBeNull();
@@ -106,7 +105,6 @@ describe("ParentHubV2Home smartphone redesign (Variant 2)", () => {
     rerender(
       <ParentHubV2Home
         {...baseProps}
-        pendingTaskApprovalsCount={0}
         pendingRewardsCount={0}
         totalPendingApprovalsCount={0}
       />,

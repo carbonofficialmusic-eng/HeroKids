@@ -41,7 +41,6 @@ export interface ParentHubV2HomeProps {
   totalEarned: number;
   showMinigames: boolean;
   showLeaderboard: boolean;
-  pendingTaskApprovalsCount: number;
   pendingRewardsCount: number;
   totalPendingApprovalsCount: number;
   joinableRewards?: KidHubV2JoinableReward[];
@@ -67,7 +66,6 @@ export function ParentHubV2Home({
   totalEarned,
   showMinigames,
   showLeaderboard,
-  pendingTaskApprovalsCount,
   pendingRewardsCount,
   totalPendingApprovalsCount,
   joinableRewards = [],
@@ -313,14 +311,6 @@ export function ParentHubV2Home({
           className="lc-v2-glass lc-v2-hero-card lc-v2-hero-tasks flex flex-col justify-between p-3 text-center"
           data-testid="parent-hub-v2-card-tasks"
         >
-          {pendingTaskApprovalsCount > 0 && (
-            <span
-              data-testid="parent-hub-v2-badge-tasks"
-              className="pointer-events-none absolute top-2.5 right-2.5 z-10 flex h-6 min-w-6 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-extrabold text-white shadow"
-            >
-              {pendingTaskApprovalsCount}
-            </span>
-          )}
           <button
             type="button"
             onClick={() => onSelectView("tasks")}
