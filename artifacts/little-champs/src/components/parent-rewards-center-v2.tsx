@@ -2,10 +2,10 @@ import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import {
+  ArrowLeft,
   Check,
   CheckCircle2,
   ChevronDown,
-  ChevronLeft,
   ChevronRight,
   Clock,
   Coins,
@@ -267,10 +267,10 @@ export function ParentRewardsCenterV2({
           type="button"
           onClick={onBack}
           data-testid="button-parent-rewards-v2-back"
-          className="lc-v2-back-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold cursor-pointer active:scale-95 transition-transform"
+          className="lc-back-pill cursor-pointer"
         >
-          <ChevronLeft className="h-4 w-4" />
-          <span>{t("parentRewardsV2.backShort", "Dashboard")}</span>
+          <ArrowLeft className="h-4 w-4 shrink-0" />
+          <span>{t("common.back", "Zurück")}</span>
         </button>
         {onChangeDashboardView && (
           <div className="shrink-0">
