@@ -1905,6 +1905,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
   // V2 also stays active on phones rotated to landscape (short side <= 500px, width <= 1024px)
   const PHONE_ANY_ORIENTATION_MQ = "(max-width: 767px), (max-height: 500px) and (max-width: 1024px) and (orientation: landscape)";
   const { data: kidHubFeatureFlags } = useFeatureFlags();
+  const isDuoUnfolded = useDuoUnfolded();
   const [isPhoneV2Viewport, setIsPhoneV2Viewport] = useState<boolean>(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
     return window.matchMedia(PHONE_ANY_ORIENTATION_MQ).matches;
@@ -2562,7 +2563,6 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
   // ---------- Fokus member board (web, Family Pro, active only) ----------
   const fokusOn = fokusState.active && !showKidStarter;
   const fv = (view: "tasks" | "rewards" | "community") => !fokusOn || fokusView === view;
-  const isDuoUnfolded = useDuoUnfolded();
   const duoV2SplitActive = !fokusOn && !showKidStarter && isDuoUnfolded && Boolean(kidHubFeatureFlags?.kid_hub_v2_enabled);
   const kidHubV2Active = !fokusOn && !showKidStarter && (isPhoneV2Viewport || isDuoUnfolded) && Boolean(kidHubFeatureFlags?.kid_hub_v2_enabled);
   const anyPhoneHubActive = kidHubV2Active;
