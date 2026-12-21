@@ -145,7 +145,7 @@ export function ParentHubV2Home({
           onClick={onEditProfile}
           aria-label={t("profile.editProfile", "Profil bearbeiten")}
           data-testid="button-parent-hub-v2-avatar"
-          className="relative z-10 -mb-5 ml-1 flex h-[134px] min-w-[124px] max-w-[240px] w-auto shrink-0 items-end justify-center overflow-visible cursor-pointer active:scale-95 transition-transform focus:outline-none"
+          className="relative z-10 -mb-5 ml-1 flex h-[134px] w-[124px] shrink-0 items-end justify-center cursor-pointer active:scale-95 transition-transform focus:outline-none"
         >
           {heroUrl && isLegacyHero ? (
             <span
@@ -170,7 +170,7 @@ export function ParentHubV2Home({
               decoding="async"
               onError={() => setCutoutFailed(true)}
               data-testid="img-parent-hub-v2-cutout"
-              className="max-h-[134px] max-w-[240px] w-auto h-auto object-contain object-bottom"
+              className="max-h-[134px] max-w-[124px] w-auto h-auto object-contain object-bottom"
             />
           ) : (
             <Avatar
@@ -193,7 +193,7 @@ export function ParentHubV2Home({
           )}
         </button>
 
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 z-20 flex justify-center px-24">
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center px-24">
           <h1
             className="lc-v2-hero-name px-3 py-2 text-[30px] font-bold leading-tight truncate"
             data-testid="text-parent-hub-v2-name"
