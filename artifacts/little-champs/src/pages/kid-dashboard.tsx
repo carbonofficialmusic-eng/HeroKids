@@ -3849,7 +3849,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
   );
 
   return (
-    <div className={`lc-kid-dashboard min-h-dvh${showKidStarter ? ` lc-kid-start${scrollableStarter ? " lc-web-onboarding" : ""}` : ""}`}>
+    <div className={`lc-kid-dashboard min-h-dvh${kidHubV2Active ? " lc-kid-v2-page" : ""}${showKidStarter ? ` lc-kid-start${scrollableStarter ? " lc-web-onboarding" : ""}` : ""}`}>
       {/* Header — same structure as parent dashboard: fixed, in root stacking context */}
       {!fokusOn && (<header
         data-app-header

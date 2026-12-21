@@ -1462,7 +1462,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className={`lc-dashboard min-h-screen overflow-x-clip ${start.visible ? `lc-dashboard-start${scrollableStarter ? " lc-web-onboarding" : ""}` : ""}`}>
+    <div className={`lc-dashboard min-h-screen overflow-x-clip${parentHubV2Active ? " lc-parent-v2-page" : ""} ${start.visible ? `lc-dashboard-start${scrollableStarter ? " lc-web-onboarding" : ""}` : ""}`}>
       {start.visible && <ParentStartBackdrop />}
       {/* Header — position:fixed so it never scrolls away in WKWebView */}
       <header

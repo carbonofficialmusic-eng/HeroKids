@@ -1,0 +1,386 @@
+/* ==========================================================================
+   Little Champs – Shared Light Mode Redesign (Elternboard V2 + Kinderboard V2)
+   Strictly scoped to Light Mode (html:not(.dark)) AND V2 phone hubs
+   (.lc-parent-v2-page / .lc-kid-v2-page & .lc-parent-v2-home / .lc-kid-v2-home).
+   Dark Mode, Fokus Mode, Classic/iPad/Desktop, and all other pages are untouched.
+   ========================================================================== */
+
+html:not(.dark) :is(.lc-parent-v2-page, .lc-kid-v2-page) {
+  --lc-v2-orange: #FF5D00;
+  --lc-v2-orange-light: #FF8D20;
+  --lc-v2-orange-pastel: #FFF0E3;
+  --lc-v2-cream: #FFF8EF;
+  --lc-v2-navy: #18324D;
+  --lc-v2-muted: #60758A;
+  --lc-v2-gold: #FFBE24;
+  --lc-v2-lavender: #EDE4FF;
+  --lc-v2-violet: #7035C4;
+  --lc-v2-turquoise: #12B8DA;
+  --lc-v2-turquoise-light: #E0F8FC;
+  position: relative;
+}
+
+/* 1. Subtle warm light overlay over the personal skin background */
+html:not(.dark) :is(.lc-parent-v2-page, .lc-kid-v2-page)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: rgba(255, 249, 239, 0.22);
+}
+
+html:not(.dark) :is(.lc-parent-v2-page, .lc-kid-v2-page) > .container,
+html:not(.dark) :is(.lc-parent-v2-page, .lc-kid-v2-page) > main {
+  position: relative;
+  z-index: 1;
+}
+
+/* 2. Warm cream-white Header (V2 Light Mode only) */
+html:not(.dark) :is(.lc-parent-v2-page, .lc-kid-v2-page) header[data-app-header] {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 250, 243, 0.96) 0%,
+    rgba(255, 245, 233, 0.92) 100%
+  ) !important;
+  border-bottom: 1px solid rgba(255, 141, 32, 0.14);
+  box-shadow: 0 2px 12px rgba(24, 50, 77, 0.06);
+}
+
+html:not(.dark) :is(.lc-parent-v2-page, .lc-kid-v2-page) header[data-app-header] .header-name-text {
+  color: #18324D !important;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+}
+
+html:not(.dark) :is(.lc-parent-v2-page, .lc-kid-v2-page) header[data-app-header] .header-name-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FF5D00 0%, #FF8D20 100%);
+}
+
+html:not(.dark) :is(.lc-parent-v2-page, .lc-kid-v2-page) header[data-app-header] .lc-family-badge {
+  background: linear-gradient(180deg, #FFE285 0%, #F7C948 100%) !important;
+  color: #5C3D00 !important;
+  border: 1px solid rgba(217, 154, 0, 0.55) !important;
+  box-shadow: 0 2px 8px rgba(217, 154, 0, 0.18);
+}
+
+html:not(.dark) :is(.lc-parent-v2-page, .lc-kid-v2-page) header[data-app-header] [data-testid="button-notification-bell"],
+html:not(.dark) :is(.lc-parent-v2-page, .lc-kid-v2-page) header[data-app-header] [data-testid="button-profile-menu"] {
+  background: #FFFFFF !important;
+  color: #18324D !important;
+  border: 1px solid rgba(24, 50, 77, 0.08) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 3px 10px rgba(24, 50, 77, 0.10) !important;
+}
+
+/* 3. Hero Username next to transparent skin avatar */
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-v2-hero-name {
+  color: #18324D;
+  text-shadow:
+    0 0 3px rgba(255, 255, 255, 0.98),
+    0 0 8px rgba(255, 255, 255, 0.95),
+    0 2px 12px rgba(255, 255, 255, 0.85);
+}
+
+/* Remove dark text shadows globally inside Light Mode V2 Home */
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-v2-text-shadow {
+  text-shadow: none;
+}
+
+/* 4. Neutral Warm-White Glassmorphism Cards (Stats + Bottom Nav Row) */
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-v2-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 249, 0.86) 0%,
+    rgba(255, 248, 239, 0.80) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 5px 16px rgba(24, 50, 77, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* 5. Stat Cards: Legacy-Sterne, Minispiele, Deine Punkte */
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-stat-value {
+  color: #18324D;
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-stat-label {
+  color: #18324D;
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-stat-sublabel {
+  color: #60758A;
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-stat-icon-star {
+  color: #F59E0B;
+  fill: #FFBE24;
+  filter: drop-shadow(0 2px 4px rgba(255, 190, 36, 0.35));
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-stat-icon-games {
+  color: #12B8DA;
+  filter: drop-shadow(0 2px 4px rgba(18, 184, 218, 0.28));
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-stat-icon-coins {
+  color: #F59E0B;
+  filter: drop-shadow(0 2px 4px rgba(255, 141, 32, 0.28));
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-v2-progress-track {
+  background: rgba(24, 50, 77, 0.10);
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-progress-stars {
+  background: linear-gradient(90deg, #FFBE24 0%, #F59E0B 100%);
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-progress-games {
+  background: linear-gradient(90deg, #12B8DA 0%, #0EA5E9 100%);
+}
+
+/* 6. Aufgaben Hero Card (Pastel Orange + Landingpage Orange #FF5D00) */
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-v2-hero-tasks {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 240, 227, 0.86) 0%,
+    rgba(255, 248, 239, 0.80) 100%
+  );
+  border: 1.5px solid #FF5D00;
+  box-shadow:
+    0 6px 18px rgba(255, 93, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-hero-title-tasks {
+  color: #18324D;
+}
+
+html:not(.dark) #root .lc-parent-v2-home .lc-v2-create-pill-cyan {
+  background: linear-gradient(180deg, #FF7900 0%, #FF5D00 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+  box-shadow:
+    0 4px 12px rgba(255, 93, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+html:not(.dark) #root .lc-kid-v2-home .lc-k2-task-pill {
+  background: rgba(255, 93, 0, 0.12);
+  border-color: rgba(255, 93, 0, 0.42);
+  color: #C2410C;
+}
+
+html:not(.dark) #root .lc-kid-v2-home .lc-k2-task-sub {
+  color: #60758A;
+}
+
+/* 7. Belohnungen Hero Card (Warm Champagne Gold + #FFBE24) */
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-v2-hero-rewards {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 246, 217, 0.86) 0%,
+    rgba(255, 233, 173, 0.80) 100%
+  );
+  border: 1.5px solid #FFBE24;
+  box-shadow:
+    0 6px 18px rgba(217, 154, 0, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-hero-title-rewards {
+  color: #4A2E08;
+}
+
+html:not(.dark) #root .lc-parent-v2-home .lc-v2-create-pill-gold {
+  background: linear-gradient(180deg, #EFAF15 0%, #D99000 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+  box-shadow:
+    0 4px 12px rgba(217, 144, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+html:not(.dark) #root .lc-kid-v2-home .lc-k2-reward-pill {
+  background: rgba(217, 154, 0, 0.15);
+  border-color: rgba(217, 154, 0, 0.45);
+  color: #854D0E;
+}
+
+html:not(.dark) #root .lc-kid-v2-home .lc-k2-reward-sub {
+  color: #785A28;
+}
+
+/* 8. Genehmigungen Bar — Parent only (Soft Lavender #F3EDFF -> #E8DCFF + #9B6BEE) */
+html:not(.dark) #root .lc-parent-v2-home .lc-v2-approvals-bar {
+  background: linear-gradient(
+    135deg,
+    rgba(243, 237, 255, 0.90) 0%,
+    rgba(232, 220, 255, 0.86) 100%
+  );
+  border: 1.5px solid #9B6BEE;
+  box-shadow:
+    0 5px 16px rgba(112, 53, 196, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+html:not(.dark) #root .lc-parent-v2-home .lc-v2-approvals-bar--pending {
+  border-color: #7035C4;
+  box-shadow:
+    0 6px 18px rgba(112, 53, 196, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+html:not(.dark) #root .lc-parent-v2-home .lc-p2-approvals-title {
+  color: #5B26A8;
+}
+
+html:not(.dark) #root .lc-parent-v2-home .lc-p2-approvals-pill {
+  background: rgba(155, 107, 238, 0.18);
+  border-color: rgba(112, 53, 196, 0.26);
+  color: #5B26A8;
+}
+
+html:not(.dark) #root .lc-parent-v2-home .lc-p2-approvals-chevron {
+  color: #7035C4;
+}
+
+/* 9. Schatztruhe — Kid only (Precious Warm Gold-Cream + Golden Border + Soft Warm Glow) */
+html:not(.dark) #root .lc-kid-v2-home .lc-v2-treasure {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 248, 222, 0.90) 0%,
+    rgba(255, 235, 179, 0.84) 100%
+  );
+  border: 1.5px solid #EFAF15;
+  box-shadow:
+    0 6px 18px rgba(217, 154, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90);
+}
+
+html:not(.dark) #root .lc-kid-v2-home .lc-k2-treasure-icon {
+  filter:
+    drop-shadow(0 0 12px rgba(255, 190, 36, 0.55))
+    drop-shadow(0 4px 10px rgba(217, 144, 0, 0.24));
+}
+
+html:not(.dark) #root .lc-kid-v2-home .lc-k2-treasure-title {
+  color: #18324D;
+}
+
+html:not(.dark) #root .lc-kid-v2-home .lc-k2-treasure-sub {
+  color: #60758A;
+}
+
+html:not(.dark) #root .lc-kid-v2-home .lc-v2-treasure-badge {
+  background: linear-gradient(180deg, #FFBE24 0%, #F59E0B 100%);
+  border-color: #D97706;
+  color: #4A2E08;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.26);
+}
+
+html:not(.dark) #root .lc-kid-v2-home .lc-k2-treasure-chevron {
+  color: #B45309;
+}
+
+/* 10. Quick-Action Buttons — Parent only: Punkte senden (Orange) & Familienziele (Light Turquoise) */
+html:not(.dark) #root .lc-parent-v2-home .lc-v2-quick-orange {
+  background: linear-gradient(180deg, #FF8D20 0%, #FF5D00 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.50);
+  color: #FFFFFF;
+  box-shadow:
+    0 5px 14px rgba(255, 93, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.40);
+}
+
+html:not(.dark) #root .lc-parent-v2-home .lc-p2-quick-orange-icon {
+  color: #FFFBEB;
+  fill: #FEF3C7;
+}
+
+html:not(.dark) #root .lc-parent-v2-home .lc-v2-quick-cyan {
+  background: linear-gradient(
+    180deg,
+    rgba(224, 248, 252, 0.92) 0%,
+    rgba(184, 237, 244, 0.88) 100%
+  );
+  border: 1.5px solid #12B8DA;
+  color: #18324D;
+  box-shadow:
+    0 5px 14px rgba(18, 184, 218, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+html:not(.dark) #root .lc-parent-v2-home .lc-p2-quick-cyan-text {
+  color: #18324D;
+}
+
+/* 11. Familienziele Tile — Kid Bottom Row (Light Turquoise #E0F8FC -> #B8EDF4 + #12B8DA) */
+html:not(.dark) #root .lc-kid-v2-home .lc-k2-goals-card {
+  background: linear-gradient(
+    180deg,
+    rgba(224, 248, 252, 0.92) 0%,
+    rgba(184, 237, 244, 0.86) 100%
+  );
+  border: 1.5px solid #12B8DA;
+  box-shadow:
+    0 5px 14px rgba(18, 184, 218, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+/* 12. Bottom Secondary Cards: Pinnwand, Bestenliste, Bonus (Neutral Warm-White) */
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-bottom-label {
+  color: #18324D;
+}
+
+/* 13. Conditional Mitmachen Card — Parent & Kid (#E0F2FF -> #B6DFFF + #3296E8) */
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-v2-join-card {
+  background: linear-gradient(
+    135deg,
+    rgba(224, 242, 255, 0.92) 0%,
+    rgba(182, 223, 255, 0.88) 100%
+  );
+  border: 1.5px solid #3296E8;
+  box-shadow:
+    0 6px 18px rgba(50, 150, 232, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90);
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-join-title {
+  color: #18324D;
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-join-sub {
+  color: #2A527A;
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-v2-join-pill {
+  background: rgba(50, 150, 232, 0.14);
+  border: 1px solid rgba(50, 150, 232, 0.34);
+  color: #18324D;
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-join-info-btn {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(50, 150, 232, 0.38);
+  color: #1D4ED8;
+}
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-join-joined-badge {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.50);
+  color: #047857;
+}

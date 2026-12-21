@@ -16,6 +16,7 @@ import { LEGACY_WINNER_MEDAL_URL } from "@/components/legacy-finale/legacy-winne
 import { isLegacyWinner, useLegacyFinaleStatus } from "@/hooks/useLegacyFinale";
 import familyGoalsIcon from "@assets/family-goals-icon.png";
 import "@/styles/kid-hub-v2.css";
+import "@/styles/parent-hub-v2-light.css";
 import "@/styles/legacy-gold.css";
 
 export type KidHubV2SubView = "tasks" | "rewards" | "pinboard" | "leaderboard";
@@ -155,7 +156,7 @@ export function KidHubV2Home({
 
   return (
     <div
-      className="lc-v2-root mx-auto w-full max-w-xl pb-4"
+      className="lc-v2-root lc-kid-v2-home mx-auto w-full max-w-xl pb-4"
       data-testid="kid-hub-v2-home"
     >
       {/* 1. Personal Avatar Area — free-standing transparent cutout on left + centered name + winner medal on right */}
@@ -248,22 +249,22 @@ export function KidHubV2Home({
       >
         <Link href="/skins" className="block" data-testid="kid-hub-v2-stat-stars">
           <div className="lc-v2-glass lc-v2-counter flex h-full flex-col items-center justify-between px-2.5 py-2.5 text-center cursor-pointer">
-            <Star className="h-7 w-7 fill-amber-400 text-amber-300 drop-shadow-[0_2px_8px_rgba(251,191,36,0.55)]" />
+            <Star className="lc-p2-stat-icon-star h-7 w-7 fill-amber-400 text-amber-300 drop-shadow-[0_2px_8px_rgba(251,191,36,0.55)]" />
             <div className="leading-tight">
               <div
-                className="lc-v2-text-shadow text-[22px] font-bold text-amber-200 tabular-nums"
+                className="lc-v2-text-shadow lc-p2-stat-value text-[22px] font-bold text-amber-200 tabular-nums"
                 style={{ fontFamily: "Fredoka, sans-serif" }}
                 data-testid="text-stars-found"
               >
                 {starsFound}/{TOTAL_HIDDEN_STARS}
               </div>
-              <div className="lc-v2-text-shadow text-[11px] font-medium text-white/90 truncate">
+              <div className="lc-v2-text-shadow lc-p2-stat-label text-[11px] font-medium text-white/90 truncate">
                 {t("kidHubV2.legacyStars", "Legacy-Sterne")}
               </div>
             </div>
             <div className="lc-v2-progress-track mt-1">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-amber-300 to-yellow-400"
+                className="lc-p2-progress-stars h-full rounded-full bg-gradient-to-r from-amber-300 to-yellow-400"
                 style={{ width: `${starProgressPct}%` }}
               />
             </div>
@@ -273,21 +274,21 @@ export function KidHubV2Home({
         {canShowGames && (
           <Link href="/minigames" className="block" data-testid="kid-hub-v2-stat-games">
             <div className="lc-v2-glass lc-v2-counter relative flex h-full flex-col items-center justify-between px-2.5 py-2.5 text-center cursor-pointer">
-              <Gamepad2 className="h-7 w-7 text-cyan-300 drop-shadow-[0_2px_8px_rgba(34,211,238,0.55)]" />
+              <Gamepad2 className="lc-p2-stat-icon-games h-7 w-7 text-cyan-300 drop-shadow-[0_2px_8px_rgba(34,211,238,0.55)]" />
               <div className="leading-tight">
                 <div
-                  className="lc-v2-text-shadow text-[22px] font-bold text-cyan-300 tabular-nums"
+                  className="lc-v2-text-shadow lc-p2-stat-value text-[22px] font-bold text-cyan-300 tabular-nums"
                   style={{ fontFamily: "Fredoka, sans-serif" }}
                 >
                   {unlockedGamesCount}/{totalGamesCount}
                 </div>
-                <div className="lc-v2-text-shadow text-[11px] font-medium text-white/90 truncate">
+                <div className="lc-v2-text-shadow lc-p2-stat-label text-[11px] font-medium text-white/90 truncate">
                   {t("minigames.title", "Minispiele")}
                 </div>
               </div>
               <div className="lc-v2-progress-track mt-1">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-sky-400"
+                  className="lc-p2-progress-games h-full rounded-full bg-gradient-to-r from-cyan-300 to-sky-400"
                   style={{ width: `${gamesProgressPct}%` }}
                 />
               </div>
@@ -307,21 +308,21 @@ export function KidHubV2Home({
           className="lc-v2-glass lc-v2-counter flex h-full flex-col items-center justify-between px-2.5 py-2.5 text-center"
           data-testid="kid-hub-v2-stat-points"
         >
-          <Coins className="h-7 w-7 text-amber-300 drop-shadow-[0_2px_8px_rgba(251,191,36,0.55)]" />
+          <Coins className="lc-p2-stat-icon-coins h-7 w-7 text-amber-300 drop-shadow-[0_2px_8px_rgba(251,191,36,0.55)]" />
           <div className="leading-tight">
             <div
-              className="lc-v2-text-shadow text-[22px] font-bold text-amber-200 tabular-nums"
+              className="lc-v2-text-shadow lc-p2-stat-value text-[22px] font-bold text-amber-200 tabular-nums"
               style={{ fontFamily: "Fredoka, sans-serif" }}
               data-testid="text-available-points"
             >
               {totalPoints.toLocaleString()}
             </div>
-            <div className="lc-v2-text-shadow text-[11px] font-medium text-white/90 truncate">
+            <div className="lc-v2-text-shadow lc-p2-stat-label text-[11px] font-medium text-white/90 truncate">
               {t("kidHubV2.yourPoints", "Deine Punkte")}
             </div>
           </div>
           <div
-            className="lc-v2-text-shadow text-[10px] font-medium text-white/80 truncate tabular-nums"
+            className="lc-v2-text-shadow lc-p2-stat-sublabel text-[10px] font-medium text-white/80 truncate tabular-nums"
             data-testid="text-total-earned"
           >
             {totalEarned.toLocaleString()} {t("kidHubV2.totalLabel", "gesamt")}
@@ -344,15 +345,15 @@ export function KidHubV2Home({
           />
           <div className="flex flex-col items-center gap-1.5 w-full">
             <span
-              className="lc-v2-text-shadow text-[23px] font-bold text-white leading-none"
+              className="lc-v2-text-shadow lc-p2-hero-title-tasks text-[23px] font-bold text-white leading-none"
               style={{ fontFamily: "Fredoka, sans-serif" }}
             >
               {t("kidDashboard.tasks")}
             </span>
-            <span className="max-w-full truncate rounded-full bg-slate-950/45 border border-cyan-300/75 px-3 py-0.5 text-[11px] font-bold text-cyan-200">
+            <span className="lc-k2-task-pill max-w-full truncate rounded-full bg-slate-950/45 border border-cyan-300/75 px-3 py-0.5 text-[11px] font-bold text-cyan-200">
               {taskBadgeText}
             </span>
-            <span className="lc-v2-text-shadow text-[12px] font-medium text-white/90 leading-tight">
+            <span className="lc-v2-text-shadow lc-k2-task-sub text-[12px] font-medium text-white/90 leading-tight">
               {t("kidHubV2.earnPoints", "Verdiene Punkte")}
             </span>
           </div>
@@ -371,15 +372,15 @@ export function KidHubV2Home({
           />
           <div className="flex flex-col items-center gap-1.5 w-full">
             <span
-              className="lc-v2-text-shadow text-[23px] font-bold text-white leading-none"
+              className="lc-v2-text-shadow lc-p2-hero-title-rewards text-[23px] font-bold text-white leading-none"
               style={{ fontFamily: "Fredoka, sans-serif" }}
             >
               {t("kidDashboard.rewards")}
             </span>
-            <span className="max-w-full truncate rounded-full bg-slate-950/45 border border-amber-300/75 px-3 py-0.5 text-[11px] font-bold text-amber-200">
+            <span className="lc-k2-reward-pill max-w-full truncate rounded-full bg-slate-950/45 border border-amber-300/75 px-3 py-0.5 text-[11px] font-bold text-amber-200">
               {rewardBadgeText}
             </span>
-            <span className="lc-v2-text-shadow text-[12px] font-medium text-white/90 leading-tight">
+            <span className="lc-v2-text-shadow lc-k2-reward-sub text-[12px] font-medium text-white/90 leading-tight">
               {t("kidHubV2.redeemPoints", "Löse deine Punkte ein")}
             </span>
           </div>
@@ -401,7 +402,7 @@ export function KidHubV2Home({
                   onClick={() => setJoinInfoItem(item)}
                   aria-label={t("common.details", "Details")}
                   data-testid={`button-v2-join-info-${item.id}`}
-                  className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/15 border border-blue-200/40 text-blue-100 hover:bg-white/25 transition-colors cursor-pointer"
+                  className="lc-p2-join-info-btn absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/15 border border-blue-200/40 text-blue-100 hover:bg-white/25 transition-colors cursor-pointer"
                 >
                   <Info className="h-3.5 w-3.5" />
                 </button>
@@ -414,12 +415,12 @@ export function KidHubV2Home({
                 />
                 <div className="min-w-0 leading-tight">
                   <div
-                    className="lc-v2-text-shadow text-[19px] font-bold text-white truncate"
+                    className="lc-v2-text-shadow lc-p2-join-title text-[19px] font-bold text-white truncate"
                     style={{ fontFamily: "Fredoka, sans-serif" }}
                   >
                     {t("kidDashboard.joinableRewards", "Mitmachen")}
                   </div>
-                  <div className="lc-v2-text-shadow text-[12px] text-blue-100/95 truncate">
+                  <div className="lc-v2-text-shadow lc-p2-join-sub text-[12px] text-blue-100/95 truncate">
                     {item.initiatorName
                       ? `${item.initiatorName}: ${item.rewardTitle}`
                       : item.rewardTitle}
@@ -441,7 +442,7 @@ export function KidHubV2Home({
                 </div>
 
                 {item.hasJoined ? (
-                  <span className="shrink-0 rounded-full bg-emerald-500/25 border border-emerald-400/70 px-3 py-1 text-[12px] font-bold text-emerald-200">
+                  <span className="lc-p2-join-joined-badge shrink-0 rounded-full bg-emerald-500/25 border border-emerald-400/70 px-3 py-1 text-[12px] font-bold text-emerald-200">
                     {t("kidDashboard.shared", "Dabei!")}
                   </span>
                 ) : (
@@ -475,16 +476,16 @@ export function KidHubV2Home({
             <img
               src="/nav-icons/chest.png"
               alt=""
-              className="h-14 w-14 -my-1.5 object-contain drop-shadow-[0_4px_12px_rgba(251,191,36,0.45)] shrink-0"
+              className="lc-k2-treasure-icon h-14 w-14 -my-1.5 object-contain drop-shadow-[0_4px_12px_rgba(251,191,36,0.45)] shrink-0"
             />
             <div className="min-w-0 leading-tight">
               <div
-                className="lc-v2-text-shadow text-[19px] font-bold text-white truncate"
+                className="lc-v2-text-shadow lc-k2-treasure-title text-[19px] font-bold text-white truncate"
                 style={{ fontFamily: "Fredoka, sans-serif" }}
               >
                 {t("kidDashboard.myRewards")}
               </div>
-              <div className="lc-v2-text-shadow text-[12px] text-white/85 truncate">
+              <div className="lc-v2-text-shadow lc-k2-treasure-sub text-[12px] text-white/85 truncate">
                 {t("kidHubV2.collectedTreasures", "Deine gesammelten Schätze")}
               </div>
             </div>
@@ -499,7 +500,7 @@ export function KidHubV2Home({
                 {unseenTreasureCount}
               </span>
             )}
-            <ChevronRight className="h-5 w-5 text-white/85" />
+            <ChevronRight className="lc-k2-treasure-chevron h-5 w-5 text-white/85" />
           </div>
         </div>
       </Link>
@@ -510,14 +511,14 @@ export function KidHubV2Home({
         data-testid="kid-hub-v2-bottom-row"
       >
         <Link href="/family-goals" className="block min-w-0" data-testid="kid-hub-v2-tile-goals">
-          <div className="lc-v2-glass lc-v2-bottom-card relative flex h-full flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer">
+          <div className="lc-v2-glass lc-v2-bottom-card lc-k2-goals-card relative flex h-full flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer">
             <img
               src={familyGoalsIcon}
               alt=""
               className="h-10 w-10 -my-0.5 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
             />
             <span
-              className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
+              className="lc-v2-text-shadow lc-p2-bottom-label text-[11px] font-bold text-white leading-tight truncate max-w-full"
               style={{ fontFamily: "Fredoka, sans-serif" }}
             >
               {t("kidDashboard.familyGoals", "Familienziele")}
@@ -542,7 +543,7 @@ export function KidHubV2Home({
             className="h-9 w-9 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
           />
           <span
-            className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
+            className="lc-v2-text-shadow lc-p2-bottom-label text-[11px] font-bold text-white leading-tight truncate max-w-full"
             style={{ fontFamily: "Fredoka, sans-serif" }}
           >
             {t("pinboard.title", "Pinnwand")}
@@ -557,7 +558,7 @@ export function KidHubV2Home({
               className="h-9 w-9 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
             />
             <span
-              className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
+              className="lc-v2-text-shadow lc-p2-bottom-label text-[11px] font-bold text-white leading-tight truncate max-w-full"
               style={{ fontFamily: "Fredoka, sans-serif" }}
             >
               {t("kidHubV2.bonusShort", "Bonus")}
@@ -578,7 +579,7 @@ export function KidHubV2Home({
               className="h-9 w-9 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
             />
             <span
-              className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
+              className="lc-v2-text-shadow lc-p2-bottom-label text-[11px] font-bold text-white leading-tight truncate max-w-full"
               style={{ fontFamily: "Fredoka, sans-serif" }}
             >
               {t("leaderboard.title", "Bestenliste")}
