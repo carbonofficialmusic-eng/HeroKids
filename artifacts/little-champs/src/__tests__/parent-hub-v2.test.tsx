@@ -214,6 +214,30 @@ describe("ParentHubV2Home smartphone redesign (Variant 2)", () => {
 
     fireEvent.click(screen.getByTestId("button-parent-v2-join-shared-p1"));
     expect(onJoinReward).toHaveBeenCalledWith("shared-p1");
+
+    // Still shown with "Nicht genug Punkte" disabled notice when member cannot afford it
+    rerender(
+      <ParentHubV2Home
+        {...baseProps}
+        onJoinReward={onJoinReward}
+        joinableRewards={[
+          {
+            id: "shared-p2",
+            rewardTitle: "Freizeitpark",
+            rewardDescription: null,
+            initiatorName: "Juri",
+            originalPointsSpent: 1000,
+            pointsPerPerson: 500,
+            participantCount: 1,
+            hasJoined: false,
+            canAfford: false,
+          },
+        ]}
+      />,
+    );
+    const disabledBtn = screen.getByTestId("button-parent-v2-join-shared-p2") as HTMLButtonElement;
+    expect(disabledBtn.disabled).toBe(true);
+    expect(disabledBtn.textContent).toBe("Nicht genug Punkte");
   });
 
   it("exposes all 9 dashboard onboarding tour spotlight targets on ParentHubV2Home", () => {

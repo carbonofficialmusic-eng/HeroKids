@@ -384,3 +384,9 @@ html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-join-joine
   border-color: rgba(16, 185, 129, 0.50);
   color: #047857;
 }
+
+html:not(.dark) #root :is(.lc-parent-v2-home, .lc-kid-v2-home) .lc-p2-join-disabled-cta {
+  background: rgba(24, 50, 77, 0.10);
+  border-color: rgba(24, 50, 77, 0.22);
+  color: #475569;
+}

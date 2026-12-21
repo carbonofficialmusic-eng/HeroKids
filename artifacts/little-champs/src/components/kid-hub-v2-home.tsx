@@ -451,16 +451,16 @@ export function KidHubV2Home({
                     disabled={isJoiningReward || !item.canAfford}
                     onClick={() => onJoinReward?.(item.id)}
                     data-testid={`button-v2-join-${item.id}`}
-                    className={`shrink-0 rounded-full px-4 py-1 text-[12px] font-bold text-white transition-transform cursor-pointer ${
+                    className={`shrink-0 rounded-full px-3.5 py-1 text-[12px] font-bold transition-transform ${
                       item.canAfford
-                        ? "lc-v2-join-cta"
-                        : "bg-slate-600/60 border border-white/20 text-white/70 cursor-not-allowed"
+                        ? "lc-v2-join-cta text-white cursor-pointer"
+                        : "lc-p2-join-disabled-cta bg-slate-600/60 border border-white/25 text-white/85 cursor-not-allowed"
                     }`}
                     style={{ fontFamily: "Fredoka, sans-serif" }}
                   >
                     {item.canAfford
                       ? `${t("kidDashboard.joinableRewards", "Mitmachen")}!`
-                      : `${item.pointsPerPerson} ${t("common.points", "Punkte")}`}
+                      : t("rewards.notEnoughPoints", "Nicht genug Punkte")}
                   </button>
                 )}
               </div>

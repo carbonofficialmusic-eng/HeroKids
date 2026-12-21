@@ -188,6 +188,30 @@ describe("KidHubV2Home smartphone adventure hub", () => {
 
     fireEvent.click(screen.getByTestId("button-v2-join-shared-1"));
     expect(onJoinReward).toHaveBeenCalledWith("shared-1");
+
+    // Still shown with "Nicht genug Punkte" disabled notice when child cannot afford it
+    rerender(
+      <KidHubV2Home
+        {...baseProps}
+        onJoinReward={onJoinReward}
+        joinableRewards={[
+          {
+            id: "shared-2",
+            rewardTitle: "Freizeitpark",
+            rewardDescription: null,
+            initiatorName: "Liv",
+            originalPointsSpent: 1000,
+            pointsPerPerson: 500,
+            participantCount: 1,
+            hasJoined: false,
+            canAfford: false,
+          },
+        ]}
+      />,
+    );
+    const disabledBtn = screen.getByTestId("button-v2-join-shared-2") as HTMLButtonElement;
+    expect(disabledBtn.disabled).toBe(true);
+    expect(disabledBtn.textContent).toBe("Nicht genug Punkte");
   });
 
   it("renders the Legacy Finale winner medal on the right only for the matching winner memberId", () => {
