@@ -39,7 +39,8 @@ enum DuoChatLayout {
     // chat wrappers; no viewport-size heuristics or global safe-area overrides.
     static let script = """
     (() => {
-      if (location.protocol !== "https:" || location.hostname !== "littlechamps.net") return;
+      const host = location.hostname;
+      if (location.protocol !== "https:" || (host !== "littlechamps.net" && !host.endsWith(".replit.dev"))) return;
       const install = () => {
         if (!document.documentElement || document.getElementById("lc-duo-chat-layout")) return;
         document.documentElement.dataset.lcDevice = "iphone-duo";
@@ -104,14 +105,15 @@ enum DuoChatLayout {
     //   Their lg:hidden copies are shown and the desktop sidebar duplicate hidden.
     static let unfoldedScript = """
     (() => {
-      if (location.protocol !== "https:" || location.hostname !== "littlechamps.net") return;
+      const host = location.hostname;
+      if (location.protocol !== "https:" || (host !== "littlechamps.net" && !host.endsWith(".replit.dev"))) return;
       const install = () => {
         if (!document.documentElement || document.getElementById("lc-duo-unfolded-layout")) return;
         document.documentElement.dataset.lcDevice = "iphone-duo";
         const D = 'html[data-lc-device="iphone-duo"]';
-        const P = D + ' .lc-dashboard:not(.lc-dashboard-start) .lc-dashboard-responsive-layout';
+        const P = D + ' .lc-dashboard:not(.lc-dashboard-start):not(.lc-duo-v2-split) .lc-dashboard-responsive-layout';
         const M = P + ' > div:has(> fieldset[data-testid="dashboard-action-buttons"])';
-        const K = D + ' .lc-kid-dashboard:not(.lc-kid-start):not(.lc-dashboard-start)';
+        const K = D + ' .lc-kid-dashboard:not(.lc-kid-start):not(.lc-dashboard-start):not(.lc-duo-v2-split)';
         const L = K + ' [data-testid="kid-start-lower-content"]';
         const B = D + ' :is(.lc-dashboard:not(.lc-dashboard-start), .lc-kid-dashboard:not(.lc-kid-start):not(.lc-dashboard-start))';
         const style = document.createElement("style");

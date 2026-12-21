@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Little Champs – Unfolded iPhone Duo V2 Master-Detail Split View
+   Strictly scoped to `.lc-duo-v2-split` (active ONLY on unfolded iPhone Duo
+   when kid_hub_v2_enabled is ON, non-Fokus, non-starter).
+   Left pane: V2 Hub (Master). Right pane: Active Subview (Detail).
+   ========================================================================== */
+
+/* Both boards: span full unfolded width and hide duplicate desktop sidebars */
+:is(.lc-dashboard, .lc-kid-dashboard).lc-duo-v2-split .lc-dashboard-responsive-layout {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+:is(.lc-dashboard, .lc-kid-dashboard).lc-duo-v2-split :is(
+  [data-testid="parent-start-sidebar-content"],
+  [data-testid="kid-start-sidebar-content"]
+) {
+  display: none !important;
+}
+
+/* Parent Dashboard V2 Split View */
+.lc-dashboard.lc-duo-v2-split .lc-duo-v2-parent-col {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  column-gap: 1.5rem;
+  row-gap: 1rem;
+  align-items: start;
+}
+
+.lc-dashboard.lc-duo-v2-split .lc-duo-v2-parent-col > [data-testid="duo-v2-master-pane"] {
+  grid-column: 1;
+  grid-row: 1 / span 12;
+  min-width: 0;
+  position: sticky;
+  top: calc(var(--header-h, 4rem) + 0.75rem);
+}
+
+.lc-dashboard.lc-duo-v2-split .lc-duo-v2-parent-col > :not([data-testid="duo-v2-master-pane"]) {
+  grid-column: 2;
+  min-width: 0;
+  margin-top: 0 !important;
+}
+
+/* Prevent viewport md:grid-cols-2 from halving the right detail pane in list mode */
+.lc-dashboard.lc-duo-v2-split .lc-duo-v2-parent-col .grid.gap-4[class~="md:grid-cols-2"]:not(.grid-cols-2) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* Kid Dashboard V2 Split View */
+.lc-kid-dashboard.lc-duo-v2-split [data-testid="kid-start-lower-content"] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  column-gap: 1.5rem;
+  row-gap: 1rem;
+  align-items: start;
+}
+
+.lc-kid-dashboard.lc-duo-v2-split [data-testid="kid-start-lower-content"] > [data-testid="duo-v2-master-pane"] {
+  grid-column: 1;
+  grid-row: 1 / span 12;
+  min-width: 0;
+  position: sticky;
+  top: calc(var(--header-h, 4rem) + 0.75rem);
+}
+
+.lc-kid-dashboard.lc-duo-v2-split [data-testid="kid-start-lower-content"] > :not([data-testid="duo-v2-master-pane"]) {
+  grid-column: 2;
+  min-width: 0;
+  margin-top: 0 !important;
+}
+
+.lc-kid-dashboard.lc-duo-v2-split [data-testid="kid-start-lower-content"] .grid.gap-4[class~="sm:grid-cols-2"]:not(.grid-cols-2) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}

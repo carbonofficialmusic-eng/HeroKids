@@ -84,6 +84,7 @@ export interface ParentRewardsCenterV2Props {
   rewardRequests: RewardRequest[];
   dashboardView?: "list" | "grid";
   onChangeDashboardView?: (view: "list" | "grid") => void;
+  hideBackButton?: boolean;
   onBack: () => void;
   onCreateReward: () => void;
   onEditReward: (reward: Reward) => void;
@@ -122,6 +123,7 @@ export function ParentRewardsCenterV2({
   rewardRequests,
   dashboardView = "list",
   onChangeDashboardView,
+  hideBackButton = false,
   onBack,
   onCreateReward,
   onEditReward,
@@ -262,16 +264,19 @@ export function ParentRewardsCenterV2({
       data-testid="parent-rewards-center-v2"
     >
       {/* 1. Compact Back-to-Dashboard pill + top-right Raster/Liste toggle (mirrors Kid Dashboard V2) */}
-      <div className="flex items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onBack}
-          data-testid="button-parent-rewards-v2-back"
-          className="lc-back-pill cursor-pointer"
-        >
-          <ArrowLeft className="h-4 w-4 shrink-0" />
-          <span>{t("common.back", "Zurück")}</span>
-        </button>
+      {(!hideBackButton || onChangeDashboardView) && (
+      <div className={`flex items-center gap-3 ${hideBackButton ? "justify-end" : "justify-between"}`}>
+        {!hideBackButton && (
+          <button
+            type="button"
+            onClick={onBack}
+            data-testid="button-parent-rewards-v2-back"
+            className="lc-back-pill cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            <span>{t("common.back", "Zurück")}</span>
+          </button>
+        )}
         {onChangeDashboardView && (
           <div className="shrink-0">
             <KidDashboardViewToggle
@@ -283,6 +288,7 @@ export function ParentRewardsCenterV2({
           </div>
         )}
       </div>
+      )}
 
       {/* 2. Shop Graphic beside Title "Belohnungen" */}
       <div

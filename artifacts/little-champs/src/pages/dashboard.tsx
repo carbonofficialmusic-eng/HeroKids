@@ -1,5 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import "@/styles/desktop-warm-light.css";
+import "@/styles/duo-v2-split.css";
+import { useDuoUnfolded } from "@/hooks/useDuoUnfolded";
 import { clearPhotoUsed } from "@/lib/cameraUtils";
 import { isNativePlatform } from "@/lib/platform";
 import { trackEvent } from "@/lib/analytics";
@@ -544,12 +546,21 @@ export default function Dashboard() {
     }
   }, [familyData?.showLeaderboard, parentHubView]);
 
+  const isDuoUnfolded = useDuoUnfolded();
+  const duoV2SplitActive =
+    member?.role === "parent" &&
+    !fokusActive &&
+    !start.visible &&
+    isDuoUnfolded &&
+    Boolean(featureFlags?.kid_hub_v2_enabled);
   const parentHubV2Active =
     member?.role === "parent" &&
     !fokusActive &&
     !start.visible &&
-    isPhoneV2Viewport &&
+    (isPhoneV2Viewport || isDuoUnfolded) &&
     Boolean(featureFlags?.kid_hub_v2_enabled);
+  const effectiveParentHubView: KidHubView =
+    duoV2SplitActive && parentHubView === "home" ? "tasks" : parentHubView;
 
   // Ensure all V2 tour spotlight targets are visible on Home when the onboarding tour opens
   useEffect(() => {
@@ -1463,7 +1474,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className={`lc-dashboard min-h-screen overflow-x-clip${parentHubV2Active ? " lc-parent-v2-page" : ""} ${start.visible ? `lc-dashboard-start${scrollableStarter ? " lc-web-onboarding" : ""}` : ""}`}>
+    <div className={`lc-dashboard min-h-screen overflow-x-clip${parentHubV2Active ? " lc-parent-v2-page" : ""}${duoV2SplitActive ? " lc-duo-v2-split" : ""} ${start.visible ? `lc-dashboard-start${scrollableStarter ? " lc-web-onboarding" : ""}` : ""}`}>
       {start.visible && <ParentStartBackdrop />}
       {/* Header — position:fixed so it never scrolls away in WKWebView */}
       <header
@@ -1608,11 +1619,11 @@ export default function Dashboard() {
             {/* Main Content */}
             <div
               hidden={start.visible && scrollableStarter}
-              className={`${parentHubV2Active ? "lg:col-span-3" : "lg:col-span-2"} space-y-6 min-w-0`}
+              className={`${parentHubV2Active ? "lg:col-span-3" : "lg:col-span-2"}${duoV2SplitActive ? " lc-duo-v2-parent-col" : ""} space-y-6 min-w-0`}
             >
-              {/* Parent Hub V2 Home (Smartphone only, behind kid_hub_v2_enabled) */}
-              {parentHubV2Active && parentHubView === "home" && (
-                <>
+              {/* Parent Hub V2 Home (Smartphone or Unfolded Duo Master Pane, behind kid_hub_v2_enabled) */}
+              {parentHubV2Active && (parentHubView === "home" || duoV2SplitActive) && (
+                <div className="space-y-6 min-w-0" data-testid="duo-v2-master-pane">
                   <ParentHubV2Home
                     memberId={member.id}
                     displayName={member.displayName}
@@ -1691,11 +1702,11 @@ export default function Dashboard() {
                       />
                     </div>
                   )}
-                </>
+                </div>
               )}
 
               {/* Parent Hub V2 Unified Rewards Center */}
-              {parentHubV2Active && parentHubView === "rewards" && (
+              {parentHubV2Active && effectiveParentHubView === "rewards" && (
                 <ParentRewardsCenterV2
                   member={member}
                   isRealParent={isRealParent}
@@ -1706,6 +1717,7 @@ export default function Dashboard() {
                   rewardRequests={rewardRequests}
                   dashboardView={dashboardView}
                   onChangeDashboardView={setDashboardView}
+                  hideBackButton={duoV2SplitActive}
                   onBack={() => selectParentHubView("home")}
                   onCreateReward={() => {
                     setSelectedReward(null);
@@ -1734,12 +1746,13 @@ export default function Dashboard() {
               )}
 
               {/* Parent Hub V2 Focused Sub-View Header (Tasks / Pinboard / Leaderboard) */}
-              {parentHubV2Active && parentHubView !== "home" && parentHubView !== "rewards" && (
-                <div className="space-y-3" data-testid={`parent-hub-v2-subview-${parentHubView}`}>
+              {parentHubV2Active && effectiveParentHubView !== "home" && effectiveParentHubView !== "rewards" && (
+                <div className="space-y-3" data-testid={`parent-hub-v2-subview-${effectiveParentHubView}`}>
                   <KidHubBackBar
                     onBack={() => selectParentHubView("home")}
+                    hideBackButton={duoV2SplitActive}
                     rightSlot={
-                      parentHubView === "tasks" ? (
+                      effectiveParentHubView === "tasks" ? (
                         <KidDashboardViewToggle
                           view={dashboardView}
                           onChange={setDashboardView}
@@ -1749,7 +1762,7 @@ export default function Dashboard() {
                       ) : undefined
                     }
                   />
-                  {parentHubView === "tasks" && (
+                  {effectiveParentHubView === "tasks" && (
                     <div className="space-y-3">
                       <div className="flex items-center justify-center gap-3 py-0.5">
                         <img
@@ -1781,7 +1794,7 @@ export default function Dashboard() {
                       </div>
                     </div>
                   )}
-                  {parentHubView === "pinboard" && (
+                  {effectiveParentHubView === "pinboard" && (
                     <div className="space-y-3">
                       <div className="flex flex-col items-center justify-center pt-1">
                         <img
@@ -1796,7 +1809,7 @@ export default function Dashboard() {
                       <Pinboard currentMemberId={member?.id ?? null} />
                     </div>
                   )}
-                  {parentHubView === "leaderboard" && familyData?.showLeaderboard !== false && (
+                  {effectiveParentHubView === "leaderboard" && familyData?.showLeaderboard !== false && (
                     <div className="space-y-4">
                       <div className="flex flex-col items-center justify-center pt-1">
                         <img
@@ -2000,7 +2013,7 @@ export default function Dashboard() {
 
               {/* Task Filter Tabs */}
               <ParentStartContentGate id="section-all-tasks" locked={start.visible} className="space-y-6 scroll-mt-24" data-testid="parent-start-main-content">
-              {(!parentHubV2Active || parentHubView === "tasks") && (
+              {(!parentHubV2Active || effectiveParentHubView === "tasks") && (
               <>
               {activeTasks.length > 0 && (
                 <div className="flex items-center gap-2 mb-4 flex-wrap">
@@ -2355,7 +2368,7 @@ export default function Dashboard() {
                     </Card>
                   ) : (
                   <div className={`lc-dashboard-rewards-grid ${dashboardView === "grid" ? "grid grid-cols-2 gap-2" : "grid md:grid-cols-2 gap-4"}`}>
-                    {(parentHubV2Active && parentHubView === "rewards" ? activeRewards : activeRewards.slice(0, 4)).map((reward, rewardIndex) => (
+                    {(parentHubV2Active && effectiveParentHubView === "rewards" ? activeRewards : activeRewards.slice(0, 4)).map((reward, rewardIndex) => (
                       <Card
                         key={reward.id}
                         className={`lc-reward-card relative overflow-visible ${dashboardView === "grid" ? "p-2" : "p-6"}${!parentHubV2Active && dashboardView !== "grid" && rewardIndex === 3 ? " lc-rewards-mobile-fourth hidden md:block" : ""}`}

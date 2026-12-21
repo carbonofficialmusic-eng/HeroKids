@@ -21,26 +21,31 @@ export function parseKidHubView(search: string): KidHubView {
 export function KidHubBackBar({
   onBack,
   rightSlot,
+  hideBackButton = false,
 }: {
   onBack: () => void;
   rightSlot?: ReactNode;
+  hideBackButton?: boolean;
 }) {
   const { t } = useTranslation();
+  if (hideBackButton && !rightSlot) return null;
   return (
     <div
-      className="mb-2 flex items-center justify-between gap-3"
+      className={`mb-2 flex items-center gap-3 ${hideBackButton ? "justify-end" : "justify-between"}`}
       data-testid="kid-hub-subview-header"
     >
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={onBack}
-        data-testid="button-kid-hub-back"
-        className="lc-back-pill"
-      >
-        <ArrowLeft className="h-4 w-4 shrink-0" />
-        {t("common.back", "Zurück")}
-      </Button>
+      {!hideBackButton && (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={onBack}
+          data-testid="button-kid-hub-back"
+          className="lc-back-pill"
+        >
+          <ArrowLeft className="h-4 w-4 shrink-0" />
+          {t("common.back", "Zurück")}
+        </Button>
+      )}
       {rightSlot && <div className="shrink-0">{rightSlot}</div>}
     </div>
   );

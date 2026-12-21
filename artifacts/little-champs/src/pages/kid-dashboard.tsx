@@ -1,5 +1,7 @@
 import { AppLoadingScreen } from "@/components/app-loading-screen";
 import "@/styles/desktop-warm-light.css";
+import "@/styles/duo-v2-split.css";
+import { useDuoUnfolded } from "@/hooks/useDuoUnfolded";
 import { FokusParticipants } from "@/components/fokus/fokus-participants";
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { visibleTaskParticipants } from "@/lib/task-participants";
@@ -2560,13 +2562,16 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
   // ---------- Fokus member board (web, Family Pro, active only) ----------
   const fokusOn = fokusState.active && !showKidStarter;
   const fv = (view: "tasks" | "rewards" | "community") => !fokusOn || fokusView === view;
-  const kidHubV2Active = !fokusOn && !showKidStarter && isPhoneV2Viewport && Boolean(kidHubFeatureFlags?.kid_hub_v2_enabled);
+  const isDuoUnfolded = useDuoUnfolded();
+  const duoV2SplitActive = !fokusOn && !showKidStarter && isDuoUnfolded && Boolean(kidHubFeatureFlags?.kid_hub_v2_enabled);
+  const kidHubV2Active = !fokusOn && !showKidStarter && (isPhoneV2Viewport || isDuoUnfolded) && Boolean(kidHubFeatureFlags?.kid_hub_v2_enabled);
   const anyPhoneHubActive = kidHubV2Active;
+  const effectiveHubView: KidHubView = duoV2SplitActive && hubView === "home" ? "tasks" : hubView;
   const showHubSection = (
     sec: "join" | "rewards" | "treasure" | "minigames" | "tasks" | "goals" | "pinboard" | "bonuses" | "leaderboard",
   ) => {
     if (!anyPhoneHubActive) return true;
-    if (hubView !== "home") return sec === hubView;
+    if (effectiveHubView !== "home") return sec === effectiveHubView;
     // On Kid Hub V2 home: Mitmachen renders directly inside KidHubV2Home above Schatztruhe
     // whenever shared rewards exist; all other long sections stay hidden on home.
     return false;
@@ -2723,8 +2728,8 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
 
         <ParentStartContentGate locked={showKidStarter} className={anyPhoneHubActive ? "space-y-6 pt-1" : "space-y-8"} data-testid="kid-start-lower-content">
 
-        {kidHubV2Active && hubView === "home" && (
-          <>
+        {kidHubV2Active && (hubView === "home" || duoV2SplitActive) && (
+          <div className="space-y-6 min-w-0" data-testid="duo-v2-master-pane">
             <KidHubV2Home
               memberId={member.id}
               displayName={member.displayName}
@@ -2782,14 +2787,15 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
             {kidPolls.polls.some(p => !p.closedAt) && (
               <FamilyPollsSection key={member.id} member={member} polls={kidPolls.polls.filter(p => !p.closedAt)} variant="kid" isError={kidPolls.isError} onRetry={() => kidPolls.refetch()} />
             )}
-          </>
+          </div>
         )}
 
-        {anyPhoneHubActive && hubView !== "home" && (
+        {anyPhoneHubActive && effectiveHubView !== "home" && (
           <KidHubBackBar
             onBack={() => selectHubView("home")}
+            hideBackButton={duoV2SplitActive}
             rightSlot={
-              hubView === "tasks" || hubView === "rewards" ? (
+              effectiveHubView === "tasks" || effectiveHubView === "rewards" ? (
                 <KidDashboardViewToggle
                   view={kidDashboardView}
                   onChange={setKidDashboardView}
@@ -3819,7 +3825,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
   );
 
   return (
-    <div className={`lc-kid-dashboard min-h-dvh${kidHubV2Active ? " lc-kid-v2-page" : ""}${showKidStarter ? ` lc-kid-start${scrollableStarter ? " lc-web-onboarding" : ""}` : ""}`}>
+    <div className={`lc-kid-dashboard min-h-dvh${kidHubV2Active ? " lc-kid-v2-page" : ""}${duoV2SplitActive ? " lc-duo-v2-split" : ""}${showKidStarter ? ` lc-kid-start${scrollableStarter ? " lc-web-onboarding" : ""}` : ""}`}>
       {/* Header — same structure as parent dashboard: fixed, in root stacking context */}
       {!fokusOn && (<header
         data-app-header
