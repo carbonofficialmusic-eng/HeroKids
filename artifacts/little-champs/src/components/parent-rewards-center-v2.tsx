@@ -33,6 +33,7 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { canUseSharedRewards } from "@shared/tier-config";
 import type { FamilyMember, Reward, RewardRequest } from "@shared/schema";
+import { KidDashboardViewToggle } from "@/components/kid-dashboard-layout";
 import "@/styles/kid-hub-v2.css";
 
 type SharingParticipant = {
@@ -81,6 +82,8 @@ export interface ParentRewardsCenterV2Props {
   trialEndsAt?: string | null;
   activeRewards: Reward[];
   rewardRequests: RewardRequest[];
+  dashboardView?: "list" | "grid";
+  onChangeDashboardView?: (view: "list" | "grid") => void;
   onBack: () => void;
   onCreateReward: () => void;
   onEditReward: (reward: Reward) => void;
@@ -117,6 +120,8 @@ export function ParentRewardsCenterV2({
   trialEndsAt,
   activeRewards,
   rewardRequests,
+  dashboardView = "list",
+  onChangeDashboardView,
   onBack,
   onCreateReward,
   onEditReward,
@@ -249,13 +254,15 @@ export function ParentRewardsCenterV2({
     );
   };
 
+  const isGrid = dashboardView === "grid";
+
   return (
     <div
       className="lc-v2-root mx-auto w-full max-w-2xl pb-6"
       data-testid="parent-rewards-center-v2"
     >
-      {/* 1. Compact Back-to-Dashboard pill */}
-      <div className="flex items-center">
+      {/* 1. Compact Back-to-Dashboard pill + top-right Raster/Liste toggle (mirrors Kid Dashboard V2) */}
+      <div className="flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={onBack}
@@ -265,6 +272,16 @@ export function ParentRewardsCenterV2({
           <ChevronLeft className="h-4 w-4" />
           <span>{t("parentRewardsV2.backShort", "Dashboard")}</span>
         </button>
+        {onChangeDashboardView && (
+          <div className="shrink-0">
+            <KidDashboardViewToggle
+              view={dashboardView}
+              onChange={onChangeDashboardView}
+              gridLabel={t("kidDashboard.gridView", "Raster")}
+              listLabel={t("kidDashboard.listView", "Liste")}
+            />
+          </div>
+        )}
       </div>
 
       {/* 2. Shop Graphic beside Title "Belohnungen" */}
@@ -285,7 +302,21 @@ export function ParentRewardsCenterV2({
         </h1>
       </div>
 
-      {/* 3. Horizontal 2-Tab Switcher: Verwalten (left, default) | Shop (right) */}
+      {/* 3. Centered Golden "+ Belohnung" Pill Button (directly below heading, visible in BOTH tabs) */}
+      <div className="flex justify-center pt-0.5">
+        <button
+          type="button"
+          onClick={onCreateReward}
+          data-testid="button-parent-rewards-v2-add"
+          className="lc-v2-gold-cta inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-6 py-2 text-[15px] font-bold cursor-pointer"
+          style={{ fontFamily: "Fredoka, sans-serif" }}
+        >
+          <Plus className="h-4 w-4 stroke-[2.75] text-white" />
+          <span className="lc-v2-text-shadow">{t("dashboard.addReward", "Belohnung")}</span>
+        </button>
+      </div>
+
+      {/* 4. Horizontal 2-Tab Switcher: Verwalten (left, default) | Shop (right) */}
       <div
         role="tablist"
         aria-label={t("kidDashboard.rewards", "Belohnungen")}
@@ -328,20 +359,6 @@ export function ParentRewardsCenterV2({
         >
           <ShoppingBag className="h-4 w-4 shrink-0" />
           <span className="truncate">{t("parentRewardsV2.shop", "Shop")}</span>
-        </button>
-      </div>
-
-      {/* 4. Centered Golden "+ Belohnung" Pill Button (visible in BOTH tabs) */}
-      <div className="flex justify-center pt-0.5">
-        <button
-          type="button"
-          onClick={onCreateReward}
-          data-testid="button-parent-rewards-v2-add"
-          className="lc-v2-gold-cta inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-6 py-2 text-[15px] font-bold cursor-pointer"
-          style={{ fontFamily: "Fredoka, sans-serif" }}
-        >
-          <Plus className="h-4 w-4 stroke-[2.75] text-white" />
-          <span className="lc-v2-text-shadow">{t("dashboard.addReward", "Belohnung")}</span>
         </button>
       </div>
 
@@ -443,7 +460,11 @@ export function ParentRewardsCenterV2({
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div
+              className={isGrid ? "grid grid-cols-2 gap-2.5" : "grid grid-cols-1 md:grid-cols-2 gap-3"}
+              data-testid="list-parent-rewards-v2-manage"
+              data-layout={dashboardView}
+            >
               {pendingRedemptions.map((redemption) => {
                 const desc = redemption.reward.description?.trim() || "";
                 const isLongDesc = desc.length > 90;
@@ -453,11 +474,11 @@ export function ParentRewardsCenterV2({
                   <div
                     key={redemption.id}
                     data-testid={`card-v2-redemption-${redemption.id}`}
-                    className="lc-v2-dark-card rounded-2xl p-3.5 text-white flex flex-col gap-3"
+                    className={`lc-v2-dark-card rounded-2xl text-white flex flex-col ${isGrid ? "p-2.5 gap-2" : "p-3.5 gap-3"}`}
                   >
-                    <div className="flex items-start gap-3">
+                    <div className={isGrid ? "flex flex-col items-center gap-1.5 text-center" : "flex items-start gap-3"}>
                       <Avatar
-                        className="h-14 w-14 shrink-0 border-2 shadow-md"
+                        className={`${isGrid ? "h-11 w-11" : "h-14 w-14"} shrink-0 border-2 shadow-md`}
                         style={{ borderColor: redemption.member.color }}
                       >
                         <AvatarImage
@@ -469,28 +490,28 @@ export function ParentRewardsCenterV2({
                           )}
                         />
                         <AvatarFallback
-                          className="text-white font-bold text-lg"
+                          className={`text-white font-bold ${isGrid ? "text-sm" : "text-lg"}`}
                           style={{ backgroundColor: redemption.member.color }}
                         >
                           {redemption.member.displayName[0]}
                         </AvatarFallback>
                       </Avatar>
 
-                      <div className="min-w-0 flex-1 space-y-1">
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-bold text-[16px] leading-snug break-words">
+                      <div className={`min-w-0 flex-1 space-y-1 ${isGrid ? "w-full" : ""}`}>
+                        <div className={isGrid ? "flex flex-col items-center gap-1" : "flex items-start justify-between gap-2"}>
+                          <h3 className={`font-bold leading-snug break-words ${isGrid ? "text-[13px] line-clamp-2" : "text-[16px]"}`}>
                             {redemption.reward.title}
                           </h3>
                           <div className="shrink-0">{renderStatusBadge(redemption.status)}</div>
                         </div>
 
-                        <div className="text-xs text-white/80">
-                          {redemption.member.displayName} ·{" "}
-                          {formatLocalizedDate(redemption.redeemedAt, i18n.language)}
+                        <div className={`text-white/80 ${isGrid ? "text-[11px] truncate" : "text-xs"}`}>
+                          {redemption.member.displayName}
+                          {!isGrid && <> · {formatLocalizedDate(redemption.redeemedAt, i18n.language)}</>}
                         </div>
 
-                        <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
-                          <span className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/10 px-2.5 py-0.5 text-xs font-semibold">
+                        <div className={`flex items-center gap-1.5 flex-wrap pt-0.5 ${isGrid ? "justify-center" : ""}`}>
+                          <span className={`inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/10 font-semibold ${isGrid ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-0.5 text-xs"}`}>
                             <Sparkles className="h-3 w-3 text-amber-300" />
                             {t("rewardsBoard.pointsSpent", {
                               count: redemption.pointsSpent,
@@ -507,7 +528,7 @@ export function ParentRewardsCenterV2({
                       </div>
                     </div>
 
-                    {desc && (
+                    {desc && !isGrid && (
                       <div className="text-xs text-white/80 leading-relaxed">
                         <span>{isLongDesc && !isExpanded ? `${desc.slice(0, 90)}…` : desc}</span>
                         {isLongDesc && (
@@ -595,7 +616,7 @@ export function ParentRewardsCenterV2({
                       )}
 
                     {/* Primary Parent Actions: Mark Fulfilled + Cancel */}
-                    <div className="grid grid-cols-2 gap-2 pt-0.5">
+                    <div className={isGrid ? "mt-auto flex flex-col gap-1.5 pt-0.5" : "grid grid-cols-2 gap-2 pt-0.5"}>
                       {redemption.sharingStatus !== "sharing_active" ? (
                         <button
                           type="button"
@@ -607,24 +628,28 @@ export function ParentRewardsCenterV2({
                             })
                           }
                           data-testid={`button-v2-complete-${redemption.id}`}
-                          className="lc-v2-reward-cta-ready inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-bold cursor-pointer"
+                          className={`lc-v2-reward-cta-ready inline-flex items-center justify-center gap-1.5 rounded-full font-bold cursor-pointer ${
+                            isGrid ? "min-h-[34px] px-2.5 py-1.5 text-[11px]" : "min-h-[40px] px-3 py-2 text-[13px]"
+                          }`}
                         >
                           <span className="truncate">
                             {t("rewardsBoard.markFulfilled", "Als erfüllt markieren")}
                           </span>
                         </button>
-                      ) : (
+                      ) : !isGrid ? (
                         <div />
-                      )}
+                      ) : null}
 
                       <button
                         type="button"
                         disabled={cancelRedemptionMutation.isPending}
                         onClick={() => cancelRedemptionMutation.mutate(redemption.id)}
                         data-testid={`button-v2-cancel-${redemption.id}`}
-                        className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-red-400/45 bg-slate-950/45 px-3 py-2 text-[13px] font-bold text-red-300 cursor-pointer"
+                        className={`inline-flex items-center justify-center gap-1.5 rounded-full border border-red-400/45 bg-slate-950/45 font-bold text-red-300 cursor-pointer ${
+                          isGrid ? "min-h-[34px] px-2.5 py-1.5 text-[11px]" : "min-h-[40px] px-3 py-2 text-[13px]"
+                        }`}
                       >
-                        <X className="h-4 w-4 shrink-0" />
+                        <X className={`${isGrid ? "h-3.5 w-3.5" : "h-4 w-4"} shrink-0`} />
                         <span className="truncate">
                           {t("rewardsBoard.cancelRedemption", "Abbrechen")}
                         </span>
@@ -733,7 +758,11 @@ export function ParentRewardsCenterV2({
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div
+              className={isGrid ? "grid grid-cols-2 gap-2.5" : "grid grid-cols-1 md:grid-cols-2 gap-3"}
+              data-testid="list-parent-rewards-v2-shop"
+              data-layout={dashboardView}
+            >
               {activeRewards.map((reward) => {
                 const isReady = member.totalPoints >= reward.pointThreshold;
                 const remaining = Math.max(reward.pointThreshold - member.totalPoints, 0);
@@ -747,51 +776,51 @@ export function ParentRewardsCenterV2({
                     key={reward.id}
                     data-reward-visual-state={isReady ? "ready" : "locked"}
                     data-testid={`card-v2-shop-reward-${reward.id}`}
-                    className="lc-v2-dark-card relative rounded-2xl p-3.5 text-white"
+                    className={`lc-v2-dark-card relative rounded-2xl text-white flex flex-col ${isGrid ? "p-2.5" : "p-3.5"}`}
                   >
                     {isRealParent && (
-                      <div className="absolute top-2.5 right-2.5 flex items-center gap-1">
+                      <div className={`absolute flex items-center gap-0.5 ${isGrid ? "top-1.5 right-1.5" : "top-2.5 right-2.5 gap-1"}`}>
                         <Button
                           type="button"
                           variant="ghost"
                           size="icon"
-                          className="h-8 w-8 rounded-full text-white/80 hover:bg-white/15 hover:text-white"
+                          className={`${isGrid ? "h-7 w-7" : "h-8 w-8"} rounded-full text-white/80 hover:bg-white/15 hover:text-white`}
                           onClick={() => onEditReward(reward)}
                           aria-label={t("rewards.editReward", "Belohnung bearbeiten")}
                           data-testid={`button-v2-edit-reward-${reward.id}`}
                         >
-                          <Pencil className="h-4 w-4" />
+                          <Pencil className={isGrid ? "h-3.5 w-3.5" : "h-4 w-4"} />
                         </Button>
                         <Button
                           type="button"
                           variant="ghost"
                           size="icon"
-                          className="h-8 w-8 rounded-full text-red-300 hover:bg-red-500/20 hover:text-red-200"
+                          className={`${isGrid ? "h-7 w-7" : "h-8 w-8"} rounded-full text-red-300 hover:bg-red-500/20 hover:text-red-200`}
                           onClick={() => onDeleteReward(reward.id)}
                           disabled={isDeletingReward}
                           aria-label={t("common.delete", "Löschen")}
                           data-testid={`button-v2-delete-reward-${reward.id}`}
                         >
-                          <Trash2 className="h-4 w-4" />
+                          <Trash2 className={isGrid ? "h-3.5 w-3.5" : "h-4 w-4"} />
                         </Button>
                       </div>
                     )}
 
-                    <div className="flex items-start gap-3">
-                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-slate-950/45 p-2">
+                    <div className={isGrid ? `flex flex-col items-center gap-2 text-center ${isRealParent ? "pt-5" : "pt-1"}` : "flex items-start gap-3"}>
+                      <div className={`flex shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-slate-950/45 ${isGrid ? "h-12 w-12 p-1.5" : "h-16 w-16 p-2"}`}>
                         <RewardIconDisplay
                           icon={reward.iconEmoji}
                           imgClassName="w-full h-full object-contain drop-shadow-sm"
-                          textClassName="text-4xl leading-none"
+                          textClassName={isGrid ? "text-2xl leading-none" : "text-4xl leading-none"}
                         />
                       </div>
 
-                      <div className={`min-w-0 flex-1 space-y-2 ${isRealParent ? "pr-16" : ""}`}>
-                        <h3 className="font-bold text-[16px] leading-snug break-words">
+                      <div className={`min-w-0 flex-1 ${isGrid ? "w-full space-y-1.5" : `space-y-2 ${isRealParent ? "pr-16" : ""}`}`}>
+                        <h3 className={`font-bold leading-snug break-words ${isGrid ? "text-[13px] line-clamp-2" : "text-[16px]"}`}>
                           {reward.title}
                         </h3>
 
-                        {reward.description && (
+                        {reward.description && !isGrid && (
                           <p className="text-xs text-white/75 leading-relaxed">
                             {reward.description}
                           </p>
@@ -799,17 +828,17 @@ export function ParentRewardsCenterV2({
 
                         <Badge
                           variant="outline"
-                          className="border-white/25 bg-white/10 text-white font-semibold"
+                          className={`border-white/25 bg-white/10 text-white font-semibold ${isGrid ? "text-[11px] px-2 py-0" : ""}`}
                         >
                           {reward.pointThreshold} {t("dashboard.pointsLabel", "Punkte")}
                         </Badge>
                       </div>
                     </div>
 
-                    <div className="mt-3 space-y-2.5">
+                    <div className={`mt-auto ${isGrid ? "pt-2.5 space-y-2" : "mt-3 space-y-2.5"}`}>
                       <Progress
                         value={progressPct}
-                        className="h-2 bg-white/15 [&>div]:bg-gradient-to-r [&>div]:from-cyan-400 [&>div]:to-sky-400"
+                        className={`${isGrid ? "h-1.5" : "h-2"} bg-white/15 [&>div]:bg-gradient-to-r [&>div]:from-cyan-400 [&>div]:to-sky-400`}
                       />
 
                       <button
@@ -817,7 +846,9 @@ export function ParentRewardsCenterV2({
                         disabled={!isReady || isRedeemingReward}
                         onClick={() => onRedeemReward(reward.id)}
                         data-testid={`button-v2-redeem-${reward.id}`}
-                        className={`flex min-h-[38px] w-full items-center justify-center rounded-full px-4 py-1.5 text-[13px] font-bold transition-transform ${
+                        className={`flex w-full items-center justify-center rounded-full font-bold transition-transform ${
+                          isGrid ? "min-h-[34px] px-2.5 py-1 text-[11px] leading-tight" : "min-h-[38px] px-4 py-1.5 text-[13px]"
+                        } ${
                           isReady
                             ? "lc-v2-reward-cta-ready cursor-pointer active:scale-[0.98]"
                             : "lc-v2-reward-cta-locked cursor-not-allowed"

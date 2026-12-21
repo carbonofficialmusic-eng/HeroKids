@@ -81,6 +81,7 @@ import { useParentStartOcclusion } from "@/hooks/useParentStartOcclusion";
 import { useFeatureFlags, useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
 import { MinigamesDashboardBox, MinigamesHeaderPill } from "@/components/minigames/MinigamesDashboardBox";
 import { KidHubBackBar, parseKidHubView, type KidHubView } from "@/components/kid-hub-home";
+import { KidDashboardViewToggle } from "@/components/kid-dashboard-layout";
 import { ParentHubV2Home } from "@/components/parent-hub-v2-home";
 import { ParentRewardsCenterV2 } from "@/components/parent-rewards-center-v2";
 import { getJoinableRewards } from "@/lib/joinable-rewards";
@@ -1703,6 +1704,8 @@ export default function Dashboard() {
                   trialEndsAt={familyData?.trialEndsAt}
                   activeRewards={activeRewards}
                   rewardRequests={rewardRequests}
+                  dashboardView={dashboardView}
+                  onChangeDashboardView={setDashboardView}
                   onBack={() => selectParentHubView("home")}
                   onCreateReward={() => {
                     setSelectedReward(null);
@@ -1737,28 +1740,45 @@ export default function Dashboard() {
                     onBack={() => selectParentHubView("home")}
                     rightSlot={
                       parentHubView === "tasks" ? (
-                        <Button
-                          size="sm"
+                        <KidDashboardViewToggle
+                          view={dashboardView}
+                          onChange={setDashboardView}
+                          gridLabel={t("kidDashboard.gridView")}
+                          listLabel={t("kidDashboard.listView")}
+                        />
+                      ) : undefined
+                    }
+                  />
+                  {parentHubView === "tasks" && (
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-center gap-3 py-0.5">
+                        <img
+                          src="/nav-icons/clipboard.png"
+                          alt=""
+                          className="h-14 w-14 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)] shrink-0"
+                        />
+                        <h1
+                          className="lc-v2-hero-name text-[28px] font-bold leading-none"
+                          style={{ fontFamily: "Fredoka, sans-serif" }}
+                        >
+                          {t("kidDashboard.tasks", "Aufgaben")}
+                        </h1>
+                      </div>
+                      <div className="flex justify-center pt-0.5">
+                        <button
+                          type="button"
                           onClick={() => {
                             setSelectedTask(null);
                             setTaskDialogOpen(true);
                           }}
                           data-testid="button-parent-v2-subview-add-task"
-                          className="gap-1.5 rounded-full"
+                          className="lc-v2-cyan-cta inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-6 py-2 text-[15px] font-bold cursor-pointer"
+                          style={{ fontFamily: "Fredoka, sans-serif" }}
                         >
-                          <Plus className="h-4 w-4" />
-                          {t("dashboard.addTask")}
-                        </Button>
-                      ) : undefined
-                    }
-                  />
-                  {parentHubView === "tasks" && (
-                    <div className="flex flex-col items-center justify-center pt-1 pb-1">
-                      <img
-                        src="/nav-icons/clipboard.png"
-                        alt=""
-                        className="h-24 w-24 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]"
-                      />
+                          <Plus className="h-4 w-4 stroke-[2.75] text-white" />
+                          <span className="lc-v2-text-shadow">{t("dashboard.addTask", "Aufgabe")}</span>
+                        </button>
+                      </div>
                     </div>
                   )}
                   {parentHubView === "pinboard" && (
@@ -2033,15 +2053,17 @@ export default function Dashboard() {
                       {t("dashboard.filterAll")}
                     </Button>
                   </div>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                     className={`lc-icon-button ml-auto bg-card border-2 border-border shadow-sm toggle-elevate${dashboardView === "grid" ? " toggle-elevated" : ""}`}
-                    onClick={() => setDashboardView(dashboardView === "list" ? "grid" : "list")}
-                    data-testid="button-toggle-dashboard-view"
-                  >
-                    {dashboardView === "grid" ? <LayoutGrid className="h-4 w-4" /> : <LayoutList className="h-4 w-4" />}
-                  </Button>
+                  {!parentHubV2Active && (
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                       className={`lc-icon-button ml-auto bg-card border-2 border-border shadow-sm toggle-elevate${dashboardView === "grid" ? " toggle-elevated" : ""}`}
+                      onClick={() => setDashboardView(dashboardView === "list" ? "grid" : "list")}
+                      data-testid="button-toggle-dashboard-view"
+                    >
+                      {dashboardView === "grid" ? <LayoutGrid className="h-4 w-4" /> : <LayoutList className="h-4 w-4" />}
+                    </Button>
+                  )}
                 </div>
               )}
 

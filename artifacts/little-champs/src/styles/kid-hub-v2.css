@@ -304,6 +304,20 @@ html:not(.dark) #root .lc-v2-gold-cta {
   border-color: rgba(255, 237, 213, 0.82);
 }
 
+#root .lc-v2-cyan-cta {
+  background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 55%, #0284c7 100%);
+  border: 1px solid rgba(186, 230, 253, 0.8);
+  color: #ffffff;
+  box-shadow:
+    0 6px 18px rgba(3, 105, 161, 0.42),
+    inset 0 1px 0 rgba(224, 242, 254, 0.48);
+  transition: transform 140ms ease, filter 150ms ease;
+}
+
+#root .lc-v2-cyan-cta:active {
+  transform: scale(0.97);
+}
+
 #root .lc-v2-dark-card {
   background: rgba(15, 27, 46, 0.78);
   border: 1px solid rgba(148, 197, 255, 0.24);

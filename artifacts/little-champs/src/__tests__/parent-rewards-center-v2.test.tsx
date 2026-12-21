@@ -189,4 +189,33 @@ describe("ParentRewardsCenterV2 unified rewards center", () => {
     fireEvent.click(screen.getByTestId("button-v2-redeem-rew-3"));
     expect(onRedeemReward).toHaveBeenCalledWith("rew-3");
   });
+
+  it("renders the top-right grid/list toggle and switches both Verwalten and Shop to 2-column grid", () => {
+    const onChangeDashboardView = vi.fn();
+    const { rerender, props } = renderCenter({
+      dashboardView: "list",
+      onChangeDashboardView,
+    });
+
+    const toggle = screen.getByTestId("button-kid-view-toggle");
+    expect(toggle.getAttribute("aria-pressed")).toBe("false");
+    expect(screen.getByTestId("list-parent-rewards-v2-manage").getAttribute("data-layout")).toBe("list");
+
+    fireEvent.click(toggle);
+    expect(onChangeDashboardView).toHaveBeenCalledWith("grid");
+
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    qc.setQueryData(["/api/reward-redemptions"], mockRedemptions);
+    rerender(
+      <QueryClientProvider client={qc}>
+        <ParentRewardsCenterV2 {...props} dashboardView="grid" onChangeDashboardView={onChangeDashboardView} />
+      </QueryClientProvider>,
+    );
+
+    expect(screen.getByTestId("button-kid-view-toggle").getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByTestId("list-parent-rewards-v2-manage").getAttribute("data-layout")).toBe("grid");
+
+    fireEvent.click(screen.getByTestId("tab-parent-rewards-v2-shop"));
+    expect(screen.getByTestId("list-parent-rewards-v2-shop").getAttribute("data-layout")).toBe("grid");
+  });
 });
