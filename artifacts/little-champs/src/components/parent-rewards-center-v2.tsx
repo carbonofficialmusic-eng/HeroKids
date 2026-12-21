@@ -844,7 +844,11 @@ export function ParentRewardsCenterV2({
                     <div className={`mt-auto ${isGrid ? "pt-2.5 space-y-2" : "mt-3 space-y-2.5"}`}>
                       <Progress
                         value={progressPct}
-                        className={`${isGrid ? "h-1.5" : "h-2"} bg-white/15 [&>div]:bg-gradient-to-r [&>div]:from-cyan-400 [&>div]:to-sky-400`}
+                        className={`${isGrid ? "h-1.5" : "h-2"} bg-white/15 [&>div]:bg-gradient-to-r ${
+                          isReady
+                            ? "[&>div]:from-emerald-400 [&>div]:to-green-500"
+                            : "[&>div]:from-cyan-400 [&>div]:to-sky-400"
+                        }`}
                       />
 
                       <button
@@ -856,7 +860,7 @@ export function ParentRewardsCenterV2({
                           isGrid ? "min-h-[34px] px-2.5 py-1 text-[11px] leading-tight" : "min-h-[38px] px-4 py-1.5 text-[13px]"
                         } ${
                           isReady
-                            ? "lc-v2-reward-cta-ready cursor-pointer active:scale-[0.98]"
+                            ? "lc-v2-shop-cta-ready cursor-pointer active:scale-[0.98]"
                             : "lc-v2-reward-cta-locked cursor-not-allowed"
                         }`}
                       >

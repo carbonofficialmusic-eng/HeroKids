@@ -286,11 +286,26 @@ function getProgressColor(percentage: number) {
 }
 
 // Reward Card Component
-function RewardCard({ reward, currentPoints, member }: { reward: Reward; currentPoints: number; member: FamilyMember }) {
+function RewardCard({
+  reward,
+  currentPoints,
+  member,
+  v2Mode = false,
+  isGrid = false,
+}: {
+  reward: Reward;
+  currentPoints: number;
+  member: FamilyMember;
+  v2Mode?: boolean;
+  isGrid?: boolean;
+}) {
   const { t, i18n } = useTranslation();
   const [showDetails, setShowDetails] = useState(false);
   const { toast } = useToast();
-  const percentage = Math.min((currentPoints / reward.pointThreshold) * 100, 100);
+  const percentage =
+    reward.pointThreshold > 0
+      ? Math.min((currentPoints / reward.pointThreshold) * 100, 100)
+      : 100;
   const remaining = Math.max(reward.pointThreshold - currentPoints, 0);
   const isReady = currentPoints >= reward.pointThreshold;
   const progressColor = getProgressColor(percentage);
@@ -311,7 +326,10 @@ function RewardCard({ reward, currentPoints, member }: { reward: Reward; current
         origin: { y: 0.6 }
       });
       queryClient.invalidateQueries({ queryKey: ["/api/family-members/current"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/family-members"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/device-link/session"] });
       queryClient.invalidateQueries({ queryKey: ["/api/reward-redemptions"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/reward-redemptions/pending-count"] });
       queryClient.invalidateQueries({ queryKey: ["/api/rewards"] });
     },
     onError: () => {
@@ -328,6 +346,80 @@ function RewardCard({ reward, currentPoints, member }: { reward: Reward; current
       redeemMutation.mutate(crypto.randomUUID());
     }
   };
+
+  if (v2Mode) {
+    return (
+      <div
+        data-reward-visual-state={isReady ? "ready" : "locked"}
+        data-testid={`card-reward-${reward.id}`}
+        className={`lc-v2-dark-card relative rounded-2xl text-white flex flex-col h-full ${isGrid ? "p-2.5" : "p-3.5"}`}
+      >
+        <div className={isGrid ? "flex flex-col items-center gap-2 text-center pt-1" : "flex items-start gap-3"}>
+          <div className={`flex shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-slate-950/45 ${isGrid ? "h-12 w-12 p-1.5" : "h-16 w-16 p-2"}`}>
+            <RewardIconDisplay
+              icon={reward.iconEmoji}
+              imgClassName="w-full h-full object-contain drop-shadow-sm"
+              textClassName={isGrid ? "text-2xl leading-none" : "text-4xl leading-none"}
+            />
+          </div>
+
+          <div className={`min-w-0 flex-1 ${isGrid ? "w-full space-y-1.5" : "space-y-2"}`}>
+            <h3
+              className={`font-bold leading-snug break-words ${isGrid ? "text-[13px] line-clamp-2" : "text-[16px]"}`}
+              data-testid={`text-reward-title-${reward.id}`}
+            >
+              {reward.title}
+            </h3>
+
+            {reward.description && !isGrid && (
+              <p className="text-xs text-white/75 leading-relaxed">
+                {reward.description}
+              </p>
+            )}
+
+            <Badge
+              variant="outline"
+              className={`border-white/25 bg-white/10 text-white font-semibold ${isGrid ? "text-[11px] px-2 py-0" : ""}`}
+              data-testid={`badge-reward-points-${reward.id}`}
+            >
+              {reward.pointThreshold} {t("dashboard.pointsLabel")}
+            </Badge>
+          </div>
+        </div>
+
+        <div className={`mt-auto ${isGrid ? "pt-2.5 space-y-2" : "mt-3 space-y-2.5"}`}>
+          <Progress
+            value={percentage}
+            className={`${isGrid ? "h-1.5" : "h-2"} bg-white/15 [&>div]:bg-gradient-to-r ${
+              isReady
+                ? "[&>div]:from-emerald-400 [&>div]:to-green-500"
+                : "[&>div]:from-cyan-400 [&>div]:to-sky-400"
+            }`}
+          />
+
+          <button
+            type="button"
+            disabled={!isReady || redeemMutation.isPending}
+            onClick={handleRequest}
+            data-testid={`button-request-reward-${reward.id}`}
+            className={`flex w-full items-center justify-center rounded-full font-bold transition-transform ${
+              isGrid ? "min-h-[34px] px-2.5 py-1 text-[11px] leading-tight" : "min-h-[38px] px-4 py-1.5 text-[13px]"
+            } ${
+              isReady
+                ? "lc-v2-shop-cta-ready cursor-pointer active:scale-[0.98]"
+                : "lc-v2-reward-cta-locked cursor-not-allowed"
+            }`}
+          >
+            {redeemMutation.isPending
+              ? t("dashboard.redeeming")
+              : isReady
+                ? t("dashboard.redeemNow")
+                : t("dashboard.needMorePoints", { count: remaining })}
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -2971,10 +3063,27 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
               <p className="lc-empty-state-description text-lg text-muted-foreground">{t("kidDashboard.noRewardsYet")}</p>
               <p className="lc-empty-state-description text-sm text-muted-foreground mt-2">{t("kidDashboard.parentsCanCreate")}</p>
             </Card>
+          ) : anyPhoneHubActive ? (
+            <div
+              className={kidDashboardView === "grid" ? "grid grid-cols-2 gap-2.5" : "grid grid-cols-1 gap-3"}
+              data-testid="list-kid-rewards-v2-shop"
+              data-layout={kidDashboardView}
+            >
+              {activeRewards.map((reward) => (
+                <RewardCard
+                  key={reward.id}
+                  reward={reward}
+                  currentPoints={currentPoints}
+                  member={member}
+                  v2Mode={true}
+                  isGrid={kidDashboardView === "grid"}
+                />
+              ))}
+            </div>
           ) : (
             <KidRewardGrid compact={kidDashboardView === "grid"} section="rewards" listClassName="lc-dashboard-rewards-grid space-y-4">
-              {(anyPhoneHubActive ? activeRewards : activeRewards.slice(0, 4)).map((reward, index) => (
-                <div key={reward.id} className={!anyPhoneHubActive && index === 3 ? "lc-rewards-mobile-fourth" : undefined}>
+              {activeRewards.slice(0, 4).map((reward, index) => (
+                <div key={reward.id} className={index === 3 ? "lc-rewards-mobile-fourth" : undefined}>
                   <RewardCard reward={reward} currentPoints={currentPoints} member={member} />
                 </div>
               ))}
