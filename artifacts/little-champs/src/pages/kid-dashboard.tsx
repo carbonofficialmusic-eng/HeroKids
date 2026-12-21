@@ -1,4 +1,5 @@
 import { AppLoadingScreen } from "@/components/app-loading-screen";
+import "@/styles/desktop-warm-light.css";
 import { FokusParticipants } from "@/components/fokus/fokus-participants";
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { visibleTaskParticipants } from "@/lib/task-participants";

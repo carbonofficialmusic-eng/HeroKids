@@ -1,0 +1,298 @@
+/* ==========================================================================
+   Little Champs – Desktop & iPad Warm-Light Theme Harmonization
+   Strictly scoped to Light Mode (html:not(.dark):not(.lc-fokus)) on classic
+   Desktop/iPad Parent & Kid Dashboards (excluding V2 phone hubs and start screens).
+   Dark Mode, Fokus Mode, V2 Smartphone, and all structural layouts stay untouched.
+   ========================================================================== */
+
+/* 1. Subtle warm light veil over the personal skin background (matches V2 13%) */
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+) {
+  position: relative;
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: rgba(255, 249, 239, 0.13);
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+) > :is(.container, main) {
+  position: relative;
+  z-index: 1;
+}
+
+/* 2. Warm cream-white Header with signature orange name underline */
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+) header[data-app-header] {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 250, 243, 0.96) 0%,
+    rgba(255, 245, 233, 0.92) 100%
+  ) !important;
+  border-bottom: 1px solid rgba(255, 141, 32, 0.16) !important;
+  box-shadow: 0 2px 12px rgba(24, 50, 77, 0.06) !important;
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+) header[data-app-header] .header-secondary-text {
+  color: #60758A !important;
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+) header[data-app-header] .header-name-text {
+  color: #18324D !important;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+) header[data-app-header] .header-name-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FF5D00 0%, #FF8D20 100%);
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+) header[data-app-header] :is(.lc-family-badge, [data-testid="badge-current-tier"]) {
+  background: linear-gradient(180deg, #FFE285 0%, #F7C948 100%) !important;
+  color: #5C3D00 !important;
+  border: 1px solid rgba(217, 154, 0, 0.55) !important;
+  box-shadow: 0 2px 8px rgba(217, 154, 0, 0.18) !important;
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+) header[data-app-header] :is(
+  [data-testid="button-notification-bell"],
+  [data-testid="button-profile-menu"],
+  .lc-profile-trigger
+) {
+  background: #FFFFFF !important;
+  color: #18324D !important;
+  border: 1px solid rgba(24, 50, 77, 0.10) !important;
+  box-shadow: 0 2px 8px rgba(24, 50, 77, 0.08) !important;
+}
+
+/* 3. Top Stat Chips & Points Cards (Warm-White Glass) */
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+) :is(.lc-star-chip, .lc-icon-button) {
+  background: rgba(255, 252, 247, 0.94) !important;
+  color: #18324D !important;
+  border: 1.5px solid rgba(24, 50, 77, 0.10) !important;
+  box-shadow:
+    0 4px 12px rgba(24, 50, 77, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+) .lc-star-chip.lc-star-chip-stars {
+  border-color: rgba(255, 190, 36, 0.72) !important;
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+) .lc-star-chip.lc-star-chip-games {
+  border-color: rgba(18, 184, 218, 0.78) !important;
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-points-card,
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start) .lc-kid-points-card
+) {
+  background: rgba(255, 252, 247, 0.94) !important;
+  border: 1.5px solid rgba(255, 190, 36, 0.48) !important;
+  box-shadow:
+    0 6px 18px rgba(24, 50, 77, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-points-card [data-testid="text-parent-total-earned"],
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start) .lc-kid-points-card [data-testid="text-total-earned"]
+) {
+  color: #18324D !important;
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-points-card [data-testid="text-parent-available"],
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start) .lc-kid-points-card [data-testid="text-total-points"]
+) {
+  color: #D96B00 !important;
+}
+
+/* 4. Parent Dashboard Action Buttons — Harmonized with V2 Warm-Light Palette */
+html:not(.dark):not(.lc-fokus) .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-action-button {
+  box-shadow:
+    0 5px 14px rgba(24, 50, 77, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Genehmigungen: Soft Lavender */
+html:not(.dark):not(.lc-fokus) .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-action-violet {
+  background: linear-gradient(180deg, rgba(240, 232, 255, 0.95) 0%, rgba(226, 212, 255, 0.90) 100%) !important;
+  border: 1.5px solid #9666F2 !important;
+  color: #2E1A59 !important;
+}
+html:not(.dark):not(.lc-fokus) .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-action-violet .lc-icon-bubble {
+  background: #FFFFFF !important;
+  color: #7035C4 !important;
+  box-shadow: 0 2px 6px rgba(112, 53, 196, 0.16) !important;
+}
+
+/* Belohnungen / Rewards Board: Champagne Gold */
+html:not(.dark):not(.lc-fokus) .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-action-green {
+  background: linear-gradient(180deg, rgba(255, 249, 224, 0.95) 0%, rgba(255, 235, 174, 0.90) 100%) !important;
+  border: 1.5px solid #FFBE24 !important;
+  color: #4A3200 !important;
+}
+html:not(.dark):not(.lc-fokus) .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-action-green .lc-icon-bubble {
+  background: #FFFFFF !important;
+  color: #C88200 !important;
+  box-shadow: 0 2px 6px rgba(200, 130, 0, 0.16) !important;
+}
+
+/* Familienziele: Light Turquoise */
+html:not(.dark):not(.lc-fokus) .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-action-cyan:not(.lc-action-primary) {
+  background: linear-gradient(180deg, rgba(224, 248, 252, 0.95) 0%, rgba(184, 237, 244, 0.90) 100%) !important;
+  border: 1.5px solid #12B8DA !important;
+  color: #18324D !important;
+}
+html:not(.dark):not(.lc-fokus) .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-action-cyan:not(.lc-action-primary) .lc-icon-bubble {
+  background: #FFFFFF !important;
+  color: #0D92B0 !important;
+  box-shadow: 0 2px 6px rgba(18, 184, 218, 0.18) !important;
+}
+
+/* Punkte senden: Warm Pastel Orange */
+html:not(.dark):not(.lc-fokus) .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-action-orange {
+  background: linear-gradient(180deg, rgba(255, 240, 224, 0.95) 0%, rgba(255, 216, 176, 0.90) 100%) !important;
+  border: 1.5px solid #FF8D20 !important;
+  color: #5C2600 !important;
+}
+html:not(.dark):not(.lc-fokus) .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-action-orange .lc-icon-bubble {
+  background: #FFFFFF !important;
+  color: #FF5D00 !important;
+  box-shadow: 0 2px 6px rgba(255, 93, 0, 0.18) !important;
+}
+
+/* + Aufgabe (Primary Cyan CTA — matches V2 + Aufgabe pill) */
+html:not(.dark):not(.lc-fokus) .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-action-primary.lc-action-cyan {
+  background: linear-gradient(135deg, #0AA6D1 0%, #2ACFF2 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(10, 166, 209, 0.24) !important;
+}
+html:not(.dark):not(.lc-fokus) .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-action-primary.lc-action-cyan .lc-icon-bubble {
+  background: rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
+}
+
+/* + Belohnung (Primary Gold CTA — matches V2 + Belohnung pill) */
+html:not(.dark):not(.lc-fokus) .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-action-primary.lc-action-gold {
+  background: linear-gradient(135deg, #FFAB10 0%, #FFD23F 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.62) !important;
+  color: #4A2B00 !important;
+  box-shadow: 0 5px 14px rgba(255, 171, 16, 0.26) !important;
+}
+html:not(.dark):not(.lc-fokus) .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-action-primary.lc-action-gold .lc-icon-bubble {
+  background: rgba(255, 255, 255, 0.42) !important;
+  color: #4A2B00 !important;
+}
+
+/* 5. Filter Rails & Leaderboard Tabs (Warm-White Glass + V2 Orange Active State) */
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) :is(.lc-segmented, .lc-leaderboard-tabs),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start) :is(.lc-kid-filter-rail, .lc-kid-leaderboard-tabs)
+) {
+  background: rgba(255, 252, 247, 0.94) !important;
+  border-color: rgba(24, 50, 77, 0.10) !important;
+  box-shadow: 0 3px 12px rgba(24, 50, 77, 0.07) !important;
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-filter-button[data-state="active"],
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-filter-button.bg-primary,
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start) .lc-leaderboard-tabs [data-state="active"],
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start) .lc-filter-button[data-state="active"],
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start) .lc-kid-filter-button.bg-primary,
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start) .lc-kid-leaderboard-tab[data-state="active"]
+) {
+  background: linear-gradient(135deg, #FF5D00 0%, #FF8D20 100%) !important;
+  border-color: transparent !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(255, 93, 0, 0.24) !important;
+}
+
+/* 6. Family Goals & Collapsible Chat Bar (Warm-Light Surfaces) */
+html:not(.dark):not(.lc-fokus) .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start) .lc-kid-goal-card {
+  background: rgba(255, 252, 247, 0.95) !important;
+  border-color: rgba(18, 184, 218, 0.40) !important;
+  box-shadow:
+    0 6px 16px rgba(18, 184, 218, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+) .lc-collapsible-chatbar {
+  background: linear-gradient(180deg, rgba(255, 252, 247, 0.96) 0%, rgba(255, 246, 234, 0.94) 100%) !important;
+  border-color: rgba(255, 141, 32, 0.24) !important;
+  color: #18324D !important;
+  box-shadow: 0 6px 18px rgba(24, 50, 77, 0.10) !important;
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+) .lc-collapsible-chatbar-toggle {
+  background: #FFFFFF !important;
+  border-color: rgba(24, 50, 77, 0.10) !important;
+  color: #18324D !important;
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-dashboard:not(.lc-parent-v2-page):not(.lc-dashboard-start),
+  .lc-kid-dashboard:not(.lc-kid-v2-page):not(.lc-kid-start)
+) .lc-collapsible-chatbar-icon {
+  color: #FF5D00 !important;
+}

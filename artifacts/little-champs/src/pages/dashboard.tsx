@@ -1,4 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import "@/styles/desktop-warm-light.css";
 import { clearPhotoUsed } from "@/lib/cameraUtils";
 import { isNativePlatform } from "@/lib/platform";
 import { trackEvent } from "@/lib/analytics";
