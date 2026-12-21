@@ -461,7 +461,7 @@ export function ParentRewardsCenterV2({
             </div>
           ) : (
             <div
-              className={isGrid ? "grid grid-cols-2 gap-2.5" : "grid grid-cols-1 md:grid-cols-2 gap-3"}
+              className={isGrid ? "grid grid-cols-2 gap-2.5" : "grid grid-cols-1 gap-3"}
               data-testid="list-parent-rewards-v2-manage"
               data-layout={dashboardView}
             >
@@ -759,7 +759,7 @@ export function ParentRewardsCenterV2({
             </div>
           ) : (
             <div
-              className={isGrid ? "grid grid-cols-2 gap-2.5" : "grid grid-cols-1 md:grid-cols-2 gap-3"}
+              className={isGrid ? "grid grid-cols-2 gap-2.5" : "grid grid-cols-1 gap-3"}
               data-testid="list-parent-rewards-v2-shop"
               data-layout={dashboardView}
             >
