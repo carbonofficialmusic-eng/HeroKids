@@ -1323,7 +1323,8 @@
     "sharedPointsPerPerson": "シェア済み (各{{count}}ポイント)",
     "offerToShare": "シェアする",
     "sharingRequiresFamilyTier": "報酬の共有はファミリープラン以上で利用できます",
-    "sharedWith": "シェア相手"
+    "sharedWith": "シェア相手",
+    "completed": "完了済み"
   },
   "analytics": {
     "title": "分析ダッシュボード",
@@ -2506,5 +2507,13 @@
     "reviewTasksCount": "{{count}}件の確認待ち",
     "chatShort": "チャット",
     "reviewTasksCount_one": "1件の確認待ち"
+  },
+  "parentRewardsV2": {
+    "backShort": "ダッシュボード",
+    "manage": "管理",
+    "shop": "ショップ",
+    "availablePoints": "{{count}}ポイント利用可能",
+    "noPendingRedemptions": "未処理の交換はありません",
+    "noPendingRedemptionsDesc": "家族がごほうびを交換するとここに表示されます。"
   }
 }

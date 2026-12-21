@@ -1352,7 +1352,8 @@
     "sharedPointsPerPerson": "Delad ({{count}} poäng var)",
     "offerToShare": "Erbjud att dela",
     "sharingRequiresFamilyTier": "Delning av belöningar kräver Family-prenumerationen",
-    "sharedWith": "Delad med"
+    "sharedWith": "Delad med",
+    "completed": "Uppfylld"
   },
   "analytics": {
     "title": "Statistikpanel",
@@ -2536,5 +2537,13 @@
     "reviewTasksCount": "{{count}} att granska",
     "chatShort": "Chatt",
     "reviewTasksCount_one": "1 att granska"
+  },
+  "parentRewardsV2": {
+    "backShort": "Översikt",
+    "manage": "Hantera",
+    "shop": "Butik",
+    "availablePoints": "{{count}} poäng tillgängliga",
+    "noPendingRedemptions": "Inga väntande inlösen just nu",
+    "noPendingRedemptionsDesc": "När någon i familjen löser in en belöning visas den här."
   }
 }

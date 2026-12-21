@@ -1323,7 +1323,8 @@
     "sharedPointsPerPerson": "Partagé ({{count}} pts chacun)",
     "offerToShare": "Proposer de partager",
     "sharingRequiresFamilyTier": "Le partage de récompenses est disponible à partir du plan Family",
-    "sharedWith": "Partagé avec"
+    "sharedWith": "Partagé avec",
+    "completed": "Réalisé"
   },
   "analytics": {
     "title": "Tableau de Bord Analytique",
@@ -2506,5 +2507,13 @@
     "reviewTasksCount": "{{count}} à vérifier",
     "chatShort": "Chat",
     "reviewTasksCount_one": "1 à vérifier"
+  },
+  "parentRewardsV2": {
+    "backShort": "Tableau",
+    "manage": "Gérer",
+    "shop": "Boutique",
+    "availablePoints": "{{count}} points disponibles",
+    "noPendingRedemptions": "Aucun échange en attente",
+    "noPendingRedemptionsDesc": "Dès qu'un membre échange une récompense, elle apparaît ici."
   }
 }

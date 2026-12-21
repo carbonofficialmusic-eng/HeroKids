@@ -1383,7 +1383,8 @@
     "sharedPointsPerPerson": "Geteilt ({{count}} Punkte pro Person)",
     "offerToShare": "Zum Teilen anbieten",
     "sharingRequiresFamilyTier": "Belohnungen teilen ist ab dem Family-Abo verfügbar",
-    "sharedWith": "Geteilt mit"
+    "sharedWith": "Geteilt mit",
+    "completed": "Erfüllt"
   },
   "analytics": {
     "title": "Analyse-Dashboard",
@@ -2565,5 +2566,13 @@
     "reviewTasksCount": "{{count}} Prüfungen offen",
     "chatShort": "Chat",
     "reviewTasksCount_one": "1 Prüfung offen"
+  },
+  "parentRewardsV2": {
+    "backShort": "Dashboard",
+    "manage": "Verwalten",
+    "shop": "Shop",
+    "availablePoints": "{{count}} Punkte verfügbar",
+    "noPendingRedemptions": "Aktuell keine offenen Einlösungen",
+    "noPendingRedemptionsDesc": "Sobald ein Familienmitglied eine Belohnung einlöst, erscheint sie hier."
   }
 }

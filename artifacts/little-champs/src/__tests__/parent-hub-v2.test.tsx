@@ -43,9 +43,7 @@ const baseProps = {
   totalEarned: 260,
   showMinigames: true,
   showLeaderboard: true,
-  showChat: true,
   showTreasure: false,
-  unreadChatCount: 2,
   pendingTaskApprovalsCount: 3,
   pendingRewardsCount: 1,
   totalPendingApprovalsCount: 3,
@@ -98,12 +96,12 @@ describe("ParentHubV2Home smartphone redesign (Variant 2)", () => {
     expect(onSelectView.mock.calls.map((c) => c[0])).toEqual(["tasks", "rewards"]);
   });
 
-  it("displays dynamic badges on Tasks, Rewards, Approvals, and Chat, and hides them at 0", () => {
+  it("displays dynamic badges on Tasks, Rewards, and Approvals, and hides them at 0", () => {
     const { rerender } = render(<ParentHubV2Home {...baseProps} />);
     expect(screen.getByTestId("parent-hub-v2-badge-tasks").textContent).toBe("3");
     expect(screen.getByTestId("parent-hub-v2-badge-rewards").textContent).toBe("1");
     expect(screen.getByTestId("parent-hub-v2-approvals-badge").textContent).toBe("3");
-    expect(screen.getByTestId("parent-hub-v2-badge-chat").textContent).toBe("2");
+    expect(screen.queryByTestId("parent-hub-v2-tile-chat")).toBeNull();
     expect(screen.getByTestId("parent-hub-v2-tile-approvals").getAttribute("href")).toBe("/approvals");
 
     rerender(
@@ -112,13 +110,11 @@ describe("ParentHubV2Home smartphone redesign (Variant 2)", () => {
         pendingTaskApprovalsCount={0}
         pendingRewardsCount={0}
         totalPendingApprovalsCount={0}
-        unreadChatCount={0}
       />,
     );
     expect(screen.queryByTestId("parent-hub-v2-badge-tasks")).toBeNull();
     expect(screen.queryByTestId("parent-hub-v2-badge-rewards")).toBeNull();
     expect(screen.queryByTestId("parent-hub-v2-approvals-badge")).toBeNull();
-    expect(screen.queryByTestId("parent-hub-v2-badge-chat")).toBeNull();
   });
 
   it("routes quick actions (Punkte senden, Familienziele) and auto-reflows secondary tiles without gaps", () => {
@@ -130,7 +126,6 @@ describe("ParentHubV2Home smartphone redesign (Variant 2)", () => {
         onSendPoints={onSendPoints}
         onSelectView={onSelectView}
         showLeaderboard={true}
-        showChat={true}
         showTreasure={false}
       />,
     );
@@ -139,34 +134,32 @@ describe("ParentHubV2Home smartphone redesign (Variant 2)", () => {
     expect(onSendPoints).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId("parent-hub-v2-family-goals").getAttribute("href")).toBe("/family-goals");
 
-    // 4 visible secondary tiles -> grid-cols-4
-    expect(screen.getByTestId("parent-hub-v2-bottom-row").className).toContain("grid-cols-4");
+    // 3 visible secondary tiles (Pinnwand, Bestenliste, Bonus) -> grid-cols-3
+    expect(screen.getByTestId("parent-hub-v2-bottom-row").className).toContain("grid-cols-3");
 
     fireEvent.click(screen.getByTestId("parent-hub-v2-tile-pinboard"));
     fireEvent.click(screen.getByTestId("parent-hub-v2-tile-leaderboard"));
     expect(onSelectView.mock.calls.map((c) => c[0])).toEqual(["pinboard", "leaderboard"]);
 
-    // Hide leaderboard & chat -> reflows cleanly to grid-cols-2 (Pinnwand + Bonus)
+    // Hide leaderboard -> reflows cleanly to grid-cols-2 (Pinnwand + Bonus)
     rerender(
       <ParentHubV2Home
         {...baseProps}
         showLeaderboard={false}
-        showChat={false}
         showTreasure={false}
       />,
     );
     expect(screen.getByTestId("parent-hub-v2-bottom-row").className).toContain("grid-cols-2");
 
-    // Show all 5 including Schatztruhe -> grid-cols-5
+    // Show all 4 including Schatztruhe -> grid-cols-4
     rerender(
       <ParentHubV2Home
         {...baseProps}
         showLeaderboard={true}
-        showChat={true}
         showTreasure={true}
       />,
     );
-    expect(screen.getByTestId("parent-hub-v2-bottom-row").className).toContain("grid-cols-5");
+    expect(screen.getByTestId("parent-hub-v2-bottom-row").className).toContain("grid-cols-4");
     expect(screen.getByTestId("parent-hub-v2-tile-treasure").getAttribute("href")).toBe("/my-rewards");
   });
 

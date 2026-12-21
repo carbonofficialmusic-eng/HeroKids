@@ -1380,7 +1380,8 @@
     "sharedPointsPerPerson": "Shared ({{count}} pts each)",
     "offerToShare": "Offer to Share",
     "sharingRequiresFamilyTier": "Reward sharing is available from the Family plan",
-    "sharedWith": "Shared with"
+    "sharedWith": "Shared with",
+    "completed": "Fulfilled"
   },
   "analytics": {
     "title": "Analytics Dashboard",
@@ -2562,5 +2563,13 @@
     "reviewTasksCount": "{{count}} to review",
     "chatShort": "Chat",
     "reviewTasksCount_one": "1 to review"
+  },
+  "parentRewardsV2": {
+    "backShort": "Dashboard",
+    "manage": "Manage",
+    "shop": "Shop",
+    "availablePoints": "{{count}} points available",
+    "noPendingRedemptions": "No pending redemptions right now",
+    "noPendingRedemptionsDesc": "When a family member redeems a reward, it will appear here."
   }
 }

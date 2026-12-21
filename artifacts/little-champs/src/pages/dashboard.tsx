@@ -82,6 +82,7 @@ import { useFeatureFlags, useMinigamesVisibility } from "@/hooks/useMinigamesFea
 import { MinigamesDashboardBox, MinigamesHeaderPill } from "@/components/minigames/MinigamesDashboardBox";
 import { KidHubBackBar, parseKidHubView, type KidHubView } from "@/components/kid-hub-home";
 import { ParentHubV2Home } from "@/components/parent-hub-v2-home";
+import { ParentRewardsCenterV2 } from "@/components/parent-rewards-center-v2";
 import { useScrollableStarterLayout } from "@/hooks/useScrollableStarterLayout";
 import { familyGoalPreview } from "@/lib/family-goal-preview";
 import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
@@ -1599,12 +1600,7 @@ export default function Dashboard() {
                     totalEarned={member.totalEarned}
                     showMinigames={showMinigames}
                     showLeaderboard={familyData?.showLeaderboard !== false}
-                    showChat={
-                      hasFeature((familyData?.subscriptionTier as SubscriptionTier) || "free", "familyChat") ||
-                      !!(familyData?.trialEndsAt && new Date(familyData.trialEndsAt) > new Date())
-                    }
                     showTreasure={hasOwnTreasureRedemptions}
-                    unreadChatCount={unreadChatData?.count || 0}
                     pendingTaskApprovalsCount={pendingApprovalsData?.count || 0}
                     pendingRewardsCount={pendingRewardsData?.count || 0}
                     totalPendingApprovalsCount={
@@ -1645,8 +1641,45 @@ export default function Dashboard() {
                 </>
               )}
 
-              {/* Parent Hub V2 Focused Sub-View Header */}
-              {parentHubV2Active && parentHubView !== "home" && (
+              {/* Parent Hub V2 Unified Rewards Center */}
+              {parentHubV2Active && parentHubView === "rewards" && (
+                <ParentRewardsCenterV2
+                  member={member}
+                  isRealParent={isRealParent}
+                  familyMembers={familyMembers}
+                  subscriptionTier={familyData?.subscriptionTier}
+                  trialEndsAt={familyData?.trialEndsAt}
+                  activeRewards={activeRewards}
+                  rewardRequests={rewardRequests}
+                  onBack={() => selectParentHubView("home")}
+                  onCreateReward={() => {
+                    setSelectedReward(null);
+                    setRewardDialogOpen(true);
+                  }}
+                  onEditReward={(reward) => {
+                    setSelectedReward(reward);
+                    setRewardDialogOpen(true);
+                  }}
+                  onDeleteReward={(rewardId) => deleteRewardMutation.mutate(rewardId)}
+                  isDeletingReward={deleteRewardMutation.isPending}
+                  onRedeemReward={(rewardId) =>
+                    redeemRewardMutation.mutate({ rewardId, operationId: crypto.randomUUID() })
+                  }
+                  isRedeemingReward={redeemRewardMutation.isPending}
+                  onApproveRewardRequest={(requestId) => approveRewardRequestMutation.mutate(requestId)}
+                  onDeclineRewardRequest={(requestId) => declineRewardRequestMutation.mutate(requestId)}
+                  onEditRewardRequest={(req) => {
+                    setRequestToEdit(req);
+                    setRequestRewardDialogOpen(true);
+                  }}
+                  isReviewingRequest={
+                    approveRewardRequestMutation.isPending || declineRewardRequestMutation.isPending
+                  }
+                />
+              )}
+
+              {/* Parent Hub V2 Focused Sub-View Header (Tasks / Pinboard / Leaderboard) */}
+              {parentHubV2Active && parentHubView !== "home" && parentHubView !== "rewards" && (
                 <div className="space-y-3" data-testid={`parent-hub-v2-subview-${parentHubView}`}>
                   <KidHubBackBar
                     onBack={() => selectParentHubView("home")}
@@ -1664,19 +1697,6 @@ export default function Dashboard() {
                           <Plus className="h-4 w-4" />
                           {t("dashboard.addTask")}
                         </Button>
-                      ) : parentHubView === "rewards" ? (
-                        <Button
-                          size="sm"
-                          onClick={() => {
-                            setSelectedReward(null);
-                            setRewardDialogOpen(true);
-                          }}
-                          data-testid="button-parent-v2-subview-add-reward"
-                          className="gap-1.5 rounded-full"
-                        >
-                          <Plus className="h-4 w-4" />
-                          {t("dashboard.addReward")}
-                        </Button>
                       ) : undefined
                     }
                   />
@@ -1687,26 +1707,6 @@ export default function Dashboard() {
                         alt=""
                         className="h-24 w-24 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]"
                       />
-                    </div>
-                  )}
-                  {parentHubView === "rewards" && (
-                    <div className="flex flex-col items-center justify-center gap-2 pt-1 pb-1">
-                      <img
-                        src="/nav-icons/shop.png"
-                        alt=""
-                        className="h-24 w-24 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)]"
-                      />
-                      <Link href="/rewards-board" data-testid="link-parent-v2-rewards-board">
-                        <Button variant="outline" size="sm" className="gap-2 rounded-full bg-background/40 backdrop-blur-sm">
-                          <Gift className="h-4 w-4" />
-                          <span>{t("rewardsBoard.title", "Belohnungen verwalten")}</span>
-                          {pendingRewardsData && pendingRewardsData.count > 0 && (
-                            <Badge variant="destructive" className="h-5 min-w-5 px-1.5 text-[10px]">
-                              {pendingRewardsData.count}
-                            </Badge>
-                          )}
-                        </Button>
-                      </Link>
                     </div>
                   )}
                   {parentHubView === "pinboard" && (
@@ -2244,8 +2244,8 @@ export default function Dashboard() {
               </>
               )}
 
-              {/* Rewards Section */}
-              {(!parentHubV2Active || parentHubView === "rewards") && (activeRewards.length > 0 || (parentHubV2Active && parentHubView === "rewards")) && (
+              {/* Rewards Section (Classic / iPad / Desktop / Fokus only — V2 uses ParentRewardsCenterV2) */}
+              {!parentHubV2Active && activeRewards.length > 0 && (
                 <div data-tour="tour-rewards" id="section-active-rewards">
                   {!parentHubV2Active && (
                   <div className="flex items-center justify-between mb-4">

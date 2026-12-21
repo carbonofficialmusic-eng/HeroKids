@@ -5,7 +5,6 @@ import {
   ChevronRight,
   Coins,
   Gamepad2,
-  MessageCircle,
   Plus,
   Star,
   Zap,
@@ -39,9 +38,7 @@ export interface ParentHubV2HomeProps {
   totalEarned: number;
   showMinigames: boolean;
   showLeaderboard: boolean;
-  showChat: boolean;
   showTreasure: boolean;
-  unreadChatCount: number;
   pendingTaskApprovalsCount: number;
   pendingRewardsCount: number;
   totalPendingApprovalsCount: number;
@@ -65,9 +62,7 @@ export function ParentHubV2Home({
   totalEarned,
   showMinigames,
   showLeaderboard,
-  showChat,
   showTreasure,
-  unreadChatCount,
   pendingTaskApprovalsCount,
   pendingRewardsCount,
   totalPendingApprovalsCount,
@@ -117,17 +112,14 @@ export function ParentHubV2Home({
   const secondaryCount =
     2 + // Pinnwand + Bonus are always available
     (showLeaderboard ? 1 : 0) +
-    (showChat ? 1 : 0) +
     (showTreasure ? 1 : 0);
 
   const secondaryGridClass =
-    secondaryCount >= 5
-      ? "grid-cols-5 gap-1.5"
-      : secondaryCount === 4
-        ? "grid-cols-4 gap-2"
-        : secondaryCount === 3
-          ? "grid-cols-3 gap-2.5"
-          : "grid-cols-2 gap-2.5";
+    secondaryCount >= 4
+      ? "grid-cols-4 gap-2"
+      : secondaryCount === 3
+        ? "grid-cols-3 gap-2.5"
+        : "grid-cols-2 gap-2.5";
 
   const approvalsSubtitle =
     totalPendingApprovalsCount > 0
@@ -519,30 +511,6 @@ export function ParentHubV2Home({
               {t("leaderboard.title", "Bestenliste")}
             </span>
           </button>
-        )}
-
-        {showChat && (
-          <Link href="/chat" className="block min-w-0" data-testid="parent-hub-v2-tile-chat">
-            <div className="lc-v2-glass lc-v2-bottom-card relative flex h-full flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-500/30 text-indigo-200">
-                <MessageCircle className="h-5 w-5" />
-              </div>
-              <span
-                className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
-                style={{ fontFamily: "Fredoka, sans-serif" }}
-              >
-                {t("parentHubV2.chatShort", "Chat")}
-              </span>
-              {unreadChatCount > 0 && (
-                <span
-                  data-testid="parent-hub-v2-badge-chat"
-                  className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-extrabold text-white"
-                >
-                  {unreadChatCount}
-                </span>
-              )}
-            </div>
-          </Link>
         )}
 
         <Link href="/my-achievements" className="block min-w-0" data-testid="parent-hub-v2-tile-bonus">

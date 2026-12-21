@@ -1323,7 +1323,8 @@
     "sharedPointsPerPerson": "Compartido ({{count}} pts c/u)",
     "offerToShare": "Ofrecer para compartir",
     "sharingRequiresFamilyTier": "Compartir recompensas está disponible desde el plan Family",
-    "sharedWith": "Compartido con"
+    "sharedWith": "Compartido con",
+    "completed": "Cumplido"
   },
   "analytics": {
     "title": "Panel de Análisis",
@@ -2506,5 +2507,13 @@
     "reviewTasksCount": "{{count}} por revisar",
     "chatShort": "Chat",
     "reviewTasksCount_one": "1 por revisar"
+  },
+  "parentRewardsV2": {
+    "backShort": "Panel",
+    "manage": "Gestionar",
+    "shop": "Tienda",
+    "availablePoints": "{{count}} puntos disponibles",
+    "noPendingRedemptions": "No hay canjes pendientes",
+    "noPendingRedemptionsDesc": "Cuando un miembro de la familia canjee una recompensa, aparecerá aquí."
   }
 }

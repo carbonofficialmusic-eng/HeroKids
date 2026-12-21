@@ -1323,7 +1323,8 @@
     "sharedPointsPerPerson": "已共享 (每人{{count}}积分)",
     "offerToShare": "提供共享",
     "sharingRequiresFamilyTier": "奖励共享功能需要Family订阅计划",
-    "sharedWith": "共享给"
+    "sharedWith": "共享给",
+    "completed": "已完成"
   },
   "analytics": {
     "title": "分析仪表板",
@@ -2506,5 +2507,13 @@
     "reviewTasksCount": "{{count}}项待审核",
     "chatShort": "聊天",
     "reviewTasksCount_one": "1项待审核"
+  },
+  "parentRewardsV2": {
+    "backShort": "仪表板",
+    "manage": "管理",
+    "shop": "商店",
+    "availablePoints": "可用 {{count}} 积分",
+    "noPendingRedemptions": "目前没有待处理的兑换",
+    "noPendingRedemptionsDesc": "家庭成员兑换奖励后会显示在这里。"
   }
 }
