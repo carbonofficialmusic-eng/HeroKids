@@ -2,12 +2,18 @@
    Little Champs – Unfolded iPhone Duo V2 Master-Detail Split View
    Strictly scoped to `.lc-duo-v2-split` (active ONLY on unfolded iPhone Duo
    when kid_hub_v2_enabled is ON, non-Fokus, non-starter).
-   Left pane: V2 Hub (Master). Right pane: Active Subview (Detail).
+   Left pane: V2 Hub (Master) — independent scroll, pinned below header.
+   Right pane: Active Subview (Detail) — independent scroll via #root.
    ========================================================================== */
 
-/* Both boards: span full unfolded width and hide duplicate desktop sidebars */
+/* Both boards: span full unfolded width, hide duplicate desktop sidebars,
+   and ensure ancestors do not clip position:sticky */
 :is(.lc-dashboard, .lc-kid-dashboard).lc-duo-v2-split .lc-dashboard-responsive-layout {
   grid-template-columns: minmax(0, 1fr) !important;
+}
+
+:is(.lc-dashboard, .lc-kid-dashboard).lc-duo-v2-split .lc-dashboard-responsive-layout > div {
+  overflow: visible !important;
 }
 
 :is(.lc-dashboard, .lc-kid-dashboard).lc-duo-v2-split :is(
@@ -17,6 +23,26 @@
   display: none !important;
 }
 
+/* Shared Master Pane independent scroll container */
+:is(.lc-dashboard, .lc-kid-dashboard).lc-duo-v2-split [data-testid="duo-v2-master-pane"] {
+  grid-column: 1;
+  grid-row: 1 / span 12;
+  min-width: 0;
+  position: sticky;
+  top: calc(var(--header-h, 4rem) + var(--sat, env(safe-area-inset-top, 0px)) + 0.75rem);
+  max-height: calc(100dvh - var(--header-h, 4rem) - var(--sat, env(safe-area-inset-top, 0px)) - 1rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  scrollbar-width: none;
+}
+
+:is(.lc-dashboard, .lc-kid-dashboard).lc-duo-v2-split [data-testid="duo-v2-master-pane"]::-webkit-scrollbar {
+  display: none;
+}
+
 /* Parent Dashboard V2 Split View */
 .lc-dashboard.lc-duo-v2-split .lc-duo-v2-parent-col {
   display: grid !important;
@@ -24,14 +50,6 @@
   column-gap: 1.5rem;
   row-gap: 1rem;
   align-items: start;
-}
-
-.lc-dashboard.lc-duo-v2-split .lc-duo-v2-parent-col > [data-testid="duo-v2-master-pane"] {
-  grid-column: 1;
-  grid-row: 1 / span 12;
-  min-width: 0;
-  position: sticky;
-  top: calc(var(--header-h, 4rem) + 0.75rem);
 }
 
 .lc-dashboard.lc-duo-v2-split .lc-duo-v2-parent-col > :not([data-testid="duo-v2-master-pane"]) {
@@ -52,14 +70,6 @@
   column-gap: 1.5rem;
   row-gap: 1rem;
   align-items: start;
-}
-
-.lc-kid-dashboard.lc-duo-v2-split [data-testid="kid-start-lower-content"] > [data-testid="duo-v2-master-pane"] {
-  grid-column: 1;
-  grid-row: 1 / span 12;
-  min-width: 0;
-  position: sticky;
-  top: calc(var(--header-h, 4rem) + 0.75rem);
 }
 
 .lc-kid-dashboard.lc-duo-v2-split [data-testid="kid-start-lower-content"] > :not([data-testid="duo-v2-master-pane"]) {
