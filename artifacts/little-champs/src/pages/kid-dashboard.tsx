@@ -137,7 +137,7 @@ import { getJoinableRewards } from "@/lib/joinable-rewards";
 import { JoinableRewardsGrid, JoinableRewardsIcon } from "@/components/joinable-rewards-grid";
 import { KidDashboardViewToggle, KidRewardGrid } from "@/components/kid-dashboard-layout";
 import { useMemberDashboardView } from "@/hooks/use-member-dashboard-view";
-import { useFeatureFlags, useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
+import { useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
 import { MinigamesDashboardBox, MinigamesHeaderPill } from "@/components/minigames/MinigamesDashboardBox";
 import { KidHubBackBar, parseKidHubView, type KidHubView } from "@/components/kid-hub-home";
 import { KidHubV2Home } from "@/components/kid-hub-v2-home";
@@ -1901,10 +1901,9 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
     familyMinigamesEnabled: familyData?.minigamesEnabled,
   });
 
-  // Phone-only Kid Hub V2 (strictly gated by Admin feature flag; desktop web, iPad & Fokus stay 100% classic)
+  // Phone & unfolded Duo Kid Hub V2 (desktop web, iPad & Fokus stay 100% classic)
   // V2 also stays active on phones rotated to landscape (short side <= 500px, width <= 1024px)
   const PHONE_ANY_ORIENTATION_MQ = "(max-width: 767px), (max-height: 500px) and (max-width: 1024px) and (orientation: landscape)";
-  const { data: kidHubFeatureFlags } = useFeatureFlags();
   const isDuoUnfolded = useDuoUnfolded();
   const [isPhoneV2Viewport, setIsPhoneV2Viewport] = useState<boolean>(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
@@ -2563,8 +2562,8 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
   // ---------- Fokus member board (web, Family Pro, active only) ----------
   const fokusOn = fokusState.active && !showKidStarter;
   const fv = (view: "tasks" | "rewards" | "community") => !fokusOn || fokusView === view;
-  const duoV2SplitActive = !fokusOn && !showKidStarter && isDuoUnfolded && Boolean(kidHubFeatureFlags?.kid_hub_v2_enabled);
-  const kidHubV2Active = !fokusOn && !showKidStarter && (isPhoneV2Viewport || isDuoUnfolded) && Boolean(kidHubFeatureFlags?.kid_hub_v2_enabled);
+  const duoV2SplitActive = !fokusOn && !showKidStarter && isDuoUnfolded;
+  const kidHubV2Active = !fokusOn && !showKidStarter && (isPhoneV2Viewport || isDuoUnfolded);
   const anyPhoneHubActive = kidHubV2Active;
   const effectiveHubView: KidHubView = duoV2SplitActive && hubView === "home" ? "tasks" : hubView;
   const showHubSection = (

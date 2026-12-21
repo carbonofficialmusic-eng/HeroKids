@@ -81,7 +81,7 @@ import { ParentStartBackdrop, ParentStartScreen } from "@/components/parent-star
 import { ParentStartContentGate } from "@/components/parent-start-content-gate";
 import { useStartSkin } from "@/hooks/useStartSkin";
 import { useParentStartOcclusion } from "@/hooks/useParentStartOcclusion";
-import { useFeatureFlags, useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
+import { useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
 import { MinigamesDashboardBox, MinigamesHeaderPill } from "@/components/minigames/MinigamesDashboardBox";
 import { KidHubBackBar, parseKidHubView, type KidHubView } from "@/components/kid-hub-home";
 import { KidDashboardViewToggle } from "@/components/kid-dashboard-layout";
@@ -503,7 +503,6 @@ export default function Dashboard() {
     fokusActive,
     familyMinigamesEnabled: familyData?.minigamesEnabled,
   });
-  const { data: featureFlags } = useFeatureFlags();
 
   const PHONE_ANY_ORIENTATION_MQ =
     "(max-width: 767px), (max-height: 500px) and (max-width: 1024px) and (orientation: landscape)";
@@ -551,14 +550,12 @@ export default function Dashboard() {
     member?.role === "parent" &&
     !fokusActive &&
     !start.visible &&
-    isDuoUnfolded &&
-    Boolean(featureFlags?.kid_hub_v2_enabled);
+    isDuoUnfolded;
   const parentHubV2Active =
     member?.role === "parent" &&
     !fokusActive &&
     !start.visible &&
-    (isPhoneV2Viewport || isDuoUnfolded) &&
-    Boolean(featureFlags?.kid_hub_v2_enabled);
+    (isPhoneV2Viewport || isDuoUnfolded);
   const effectiveParentHubView: KidHubView =
     duoV2SplitActive && parentHubView === "home" ? "tasks" : parentHubView;
 
