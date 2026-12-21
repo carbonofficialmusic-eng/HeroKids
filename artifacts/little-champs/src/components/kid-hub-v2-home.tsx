@@ -92,9 +92,11 @@ export function KidHubV2Home({
   // Reset fallback state whenever the child switches skin
   useEffect(() => {
     setCutoutFailed(false);
-  }, [activeSkinId, useCustomAvatar]);
+  }, [activeSkinId]);
 
-  const heroUrl = !useCustomAvatar && !cutoutFailed ? getKidHubV2HeroUrl(activeSkinId) : null;
+  // On V2 home, a custom uploaded photo stays in the small header only;
+  // the large board hero always displays the active skin's transparent cutout.
+  const heroUrl = !cutoutFailed ? getKidHubV2HeroUrl(activeSkinId) : null;
   const isLegacyHero = Boolean(heroUrl) && isLegacySkin(activeSkinId);
   const fallbackAvatarSrc = getAvatarUrl(
     activeSkinId,

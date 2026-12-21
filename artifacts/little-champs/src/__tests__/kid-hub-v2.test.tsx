@@ -90,10 +90,10 @@ describe("KidHubV2Home smartphone adventure hub", () => {
     rerender(<KidHubV2Home {...baseProps} activeSkinId="luna-beacon" />);
     expect(screen.getByTestId("legacy-gold-kid-hub-v2-cutout").getAttribute("data-skin")).toBe("luna-beacon");
 
-    // Custom photo avatar keeps priority over Legacy cutout
+    // Custom photo avatar stays in header only — large V2 board hero keeps the active skin cutout
     rerender(<KidHubV2Home {...baseProps} activeSkinId="luna-beacon" useCustomAvatar={true} avatarUrl="/uploads/me.png" />);
-    expect(screen.queryByTestId("legacy-gold-kid-hub-v2-cutout")).toBeNull();
-    expect(screen.getByTestId("avatar-kid-hub-v2-fallback")).toBeTruthy();
+    expect(screen.getByTestId("legacy-gold-kid-hub-v2-cutout").getAttribute("data-skin")).toBe("luna-beacon");
+    expect(screen.queryByTestId("avatar-kid-hub-v2-fallback")).toBeNull();
   });
 
   it("hides minigames counter and switches to 2 columns when disabled or 0 games unlocked", () => {
