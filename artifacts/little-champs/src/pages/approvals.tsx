@@ -267,6 +267,7 @@ export default function Approvals() {
             </Button>
           </Link>
           </LegacyChrome>
+          <div className="max-w-xl mx-auto">
           <LegacyChrome>
           <div className="flex items-center gap-2 mb-6">
             <Clock className="w-6 h-6 text-primary" />
@@ -274,6 +275,7 @@ export default function Approvals() {
           </div>
           </LegacyChrome>
           <p className="text-muted-foreground">{t("approvals.loadingPending")}</p>
+          </div>
         </div>
       </div>
     );
@@ -309,6 +311,7 @@ export default function Approvals() {
           </Button>
         </Link>
         </LegacyChrome>
+        <div className="max-w-xl mx-auto">
         <LegacyChrome>
         <div className="flex items-center gap-2 mb-6">
           <Clock className="w-6 h-6 text-primary" />
@@ -525,6 +528,7 @@ export default function Approvals() {
             })}
           </div>
         )}
+        </div>
       </div>
 
       {/* Sticky Bulk Action Bar */}
@@ -533,7 +537,7 @@ export default function Approvals() {
           className="lc-bulk-action-bar fixed bottom-0 left-0 right-0 z-50 p-4 border-t bg-background/95 backdrop-blur-sm"
           data-testid="bulk-action-bar"
         >
-          <div className="max-w-5xl mx-auto flex items-center justify-between gap-4 flex-wrap">
+          <div className="max-w-xl mx-auto flex items-center justify-between gap-4 flex-wrap">
             <span className="text-sm font-medium text-muted-foreground">
               {t("approvals.selectedCount", { count: selectedIds.size, defaultValue: `${selectedIds.size} ausgewählt` })}
             </span>
