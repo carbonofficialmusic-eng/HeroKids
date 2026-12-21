@@ -61,8 +61,8 @@ it("the real board places its classic switch beside the star counter and keeps K
   expect(toolbar).toContain('<div className="ml-auto flex-shrink-0">');
   expect(toolbar).toContain("<KidDashboardViewToggle");
   expect(source).toContain('compact={kidDashboardView === "grid"} section="rewards"');
-  expect(source).toContain('compact={kidHubActive || kidDashboardView === "grid"} section="treasure"');
+  expect(source).toContain('compact={kidDashboardView === "grid"} section="treasure"');
   expect(source).toContain("useMemberDashboardView(member?.id)");
-  expect(source).toContain('<JoinableRewardsGrid count={joinableRewards.length} compact={kidHubActive || kidDashboardView === "grid"}>');
+  expect(source).toContain('<JoinableRewardsGrid count={joinableRewards.length} compact={kidDashboardView === "grid"}>');
   expect(source).toContain('const goalPreview = familyGoalPreview(goals, kidDashboardView)');
 });

@@ -137,7 +137,7 @@ import { KidDashboardViewToggle, KidRewardGrid } from "@/components/kid-dashboar
 import { useMemberDashboardView } from "@/hooks/use-member-dashboard-view";
 import { useFeatureFlags, useMinigamesVisibility } from "@/hooks/useMinigamesFeature";
 import { MinigamesDashboardBox, MinigamesHeaderPill } from "@/components/minigames/MinigamesDashboardBox";
-import { KidHubBackBar, KidHubHome, parseKidHubView, type KidHubView } from "@/components/kid-hub-home";
+import { KidHubBackBar, parseKidHubView, type KidHubView } from "@/components/kid-hub-home";
 import { KidHubV2Home } from "@/components/kid-hub-v2-home";
 import { TREASURE_SEEN_EVENT, countUnseenTreasureRedemptions } from "@/lib/treasure-seen";
 
@@ -1899,31 +1899,21 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
     familyMinigamesEnabled: familyData?.minigamesEnabled,
   });
 
-  // Phone-only Kid Hub (strictly gated by Admin feature flag; desktop web, iPad & Fokus stay 100% classic)
+  // Phone-only Kid Hub V2 (strictly gated by Admin feature flag; desktop web, iPad & Fokus stay 100% classic)
   // V2 also stays active on phones rotated to landscape (short side <= 500px, width <= 1024px)
-  const PHONE_PORTRAIT_MQ = "(max-width: 767px)";
   const PHONE_ANY_ORIENTATION_MQ = "(max-width: 767px), (max-height: 500px) and (max-width: 1024px) and (orientation: landscape)";
   const { data: kidHubFeatureFlags } = useFeatureFlags();
-  const [isPhoneViewport, setIsPhoneViewport] = useState<boolean>(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
-    return window.matchMedia(PHONE_PORTRAIT_MQ).matches;
-  });
   const [isPhoneV2Viewport, setIsPhoneV2Viewport] = useState<boolean>(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
     return window.matchMedia(PHONE_ANY_ORIENTATION_MQ).matches;
   });
   useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
-    const mqPortrait = window.matchMedia(PHONE_PORTRAIT_MQ);
     const mqV2 = window.matchMedia(PHONE_ANY_ORIENTATION_MQ);
-    const onPortraitChange = (e: MediaQueryListEvent) => setIsPhoneViewport(e.matches);
     const onV2Change = (e: MediaQueryListEvent) => setIsPhoneV2Viewport(e.matches);
-    setIsPhoneViewport(mqPortrait.matches);
     setIsPhoneV2Viewport(mqV2.matches);
-    mqPortrait.addEventListener?.("change", onPortraitChange);
     mqV2.addEventListener?.("change", onV2Change);
     return () => {
-      mqPortrait.removeEventListener?.("change", onPortraitChange);
       mqV2.removeEventListener?.("change", onV2Change);
     };
   }, []);
@@ -2571,21 +2561,15 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
   const fokusOn = fokusState.active && !showKidStarter;
   const fv = (view: "tasks" | "rewards" | "community") => !fokusOn || fokusView === view;
   const kidHubV2Active = !fokusOn && !showKidStarter && isPhoneV2Viewport && Boolean(kidHubFeatureFlags?.kid_hub_v2_enabled);
-  const kidHubActive = !kidHubV2Active && !fokusOn && !showKidStarter && isPhoneViewport && Boolean(kidHubFeatureFlags?.kid_hub_enabled);
-  const anyPhoneHubActive = kidHubV2Active || kidHubActive;
+  const anyPhoneHubActive = kidHubV2Active;
   const showHubSection = (
     sec: "join" | "rewards" | "treasure" | "minigames" | "tasks" | "goals" | "pinboard" | "bonuses" | "leaderboard",
   ) => {
     if (!anyPhoneHubActive) return true;
     if (hubView !== "home") return sec === hubView;
-    if (kidHubV2Active) {
-      // On Kid Hub V2 home: Mitmachen renders directly inside KidHubV2Home above Schatztruhe
-      // whenever shared rewards exist; all other long sections stay hidden on home.
-      return false;
-    }
-    // On Kid Hub V1 home: hide only the two long sections replaced by the hero buttons (Tasks & Shop Rewards);
-    // everything else renders below in the classic dashboard look.
-    return sec !== "tasks" && sec !== "rewards";
+    // On Kid Hub V2 home: Mitmachen renders directly inside KidHubV2Home above Schatztruhe
+    // whenever shared rewards exist; all other long sections stay hidden on home.
+    return false;
   };
   const unseenTreasureCount = (() => {
     void treasureSeenTick;
@@ -2801,21 +2785,6 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
           </>
         )}
 
-        {kidHubActive && hubView === "home" && (
-          <KidHubHome
-            memberId={member.id}
-            starsFound={member.starsFound ?? 0}
-            totalPoints={member.totalPoints}
-            totalEarned={member.totalEarned}
-            showMinigames={showMinigames}
-            openTasksCount={kidHubOpenTasksCount}
-            pendingTasksCount={kidHubPendingTasksCount}
-            totalRewardsCount={activeRewards.length}
-            redeemableRewardsCount={activeRewards.filter(r => currentPoints >= r.pointThreshold).length}
-            onSelectView={(v) => selectHubView(v)}
-          />
-        )}
-
         {anyPhoneHubActive && hubView !== "home" && (
           <KidHubBackBar
             onBack={() => selectHubView("home")}
@@ -2841,7 +2810,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                 {t("kidDashboard.joinableRewards")}
               </h2>
             </div>
-            <JoinableRewardsGrid count={joinableRewards.length} compact={kidHubActive || kidDashboardView === "grid"}>
+            <JoinableRewardsGrid count={joinableRewards.length} compact={kidDashboardView === "grid"}>
               {joinableRewards
                 .map((shared, index) => {
                   const hasJoined = shared.participants.some(p => p.memberId === member?.id) || justJoinedIds.has(String(shared.id));
@@ -3027,7 +2996,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
               </Button>
             </div>
             {dashboardLastTwo.length > 0 && (
-            <KidRewardGrid compact={kidHubActive || kidDashboardView === "grid"} section="treasure" listClassName="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <KidRewardGrid compact={kidDashboardView === "grid"} section="treasure" listClassName="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {dashboardLastTwo.filter((r: any) => r._isOwn).map((redemption: any, index: number) => {
                 const typed = redemption as RedemptionWithDetails;
                 const participants: any[] = (typed as any).sharingParticipants || [];
@@ -3544,7 +3513,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
               <FamilyPollsSection key={member.id} member={member} polls={kidPolls.polls} variant="kid" isError={kidPolls.isError} onRetry={() => kidPolls.refetch()} />
             )}
             {goalPreview.visible.length > 0 && (
-            <div className={kidHubActive || kidDashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-3"} data-testid="kid-family-goals-grid">
+            <div className={kidDashboardView === "grid" ? "lc-goals-compact-grid" : "space-y-3"} data-testid="kid-family-goals-grid">
             {goalPreview.visible.map((goal) => {
               const progress = calculateProgress(goal);
               const currentPeriod = getCurrentPeriod(goal.contributionPeriod);

@@ -614,7 +614,6 @@ export default function AdminPageImpl() {
 
   const [minigamesTestFamiliesInput, setMinigamesTestFamiliesInput] = useState("");
   const [adaptiveGlassTestFamiliesInput, setAdaptiveGlassTestFamiliesInput] = useState("");
-  const [kidHubTestFamiliesInput, setKidHubTestFamiliesInput] = useState("");
   const [kidHubV2TestFamiliesInput, setKidHubV2TestFamiliesInput] = useState("");
   const [minIosVersionInput, setMinIosVersionInput] = useState("");
 
@@ -624,8 +623,6 @@ export default function AdminPageImpl() {
     minigames_test_families: string;
     adaptive_glass_enabled: boolean;
     adaptive_glass_test_families: string;
-    kid_hub_enabled: boolean;
-    kid_hub_test_families: string;
     kid_hub_v2_enabled: boolean;
     kid_hub_v2_test_families: string;
     min_ios_version: string;
@@ -666,12 +663,6 @@ export default function AdminPageImpl() {
   }, [featureFlags?.min_ios_version]);
 
   useEffect(() => {
-    if (featureFlags?.kid_hub_test_families !== undefined) {
-      setKidHubTestFamiliesInput(featureFlags.kid_hub_test_families);
-    }
-  }, [featureFlags?.kid_hub_test_families]);
-
-  useEffect(() => {
     if (featureFlags?.kid_hub_v2_test_families !== undefined) {
       setKidHubV2TestFamiliesInput(featureFlags.kid_hub_v2_test_families);
     }
@@ -684,8 +675,6 @@ export default function AdminPageImpl() {
       minigames_test_families?: string;
       adaptive_glass_enabled?: boolean;
       adaptive_glass_test_families?: string;
-      kid_hub_enabled?: boolean;
-      kid_hub_test_families?: string;
       kid_hub_v2_enabled?: boolean;
       kid_hub_v2_test_families?: string;
       min_ios_version?: string;
@@ -1636,55 +1625,6 @@ export default function AdminPageImpl() {
                     </div>
                     <p className="text-[11px] text-muted-foreground">
                       Diese Familien sehen das neue Adaptive-Glass-Design auch dann, wenn der globale Schalter AUS ist.
-                    </p>
-                  </div>
-                </div>
-                <div className="border-t pt-4 space-y-3">
-                  <div className="flex items-center justify-between py-1">
-                    <div>
-                      <p className="font-medium text-sm">Kinder-Hub Startbildschirm (global)</p>
-                      <p className="text-xs text-muted-foreground">
-                        Zeigt Kindern den kompakten Kachel-Startbildschirm mit eigenen Einzelansichten. Wenn AUS, bleibt das klassische Kinderboard komplett unverändert (außer Test-Familien unten).
-                      </p>
-                    </div>
-                    <Switch
-                      checked={featureFlags?.kid_hub_enabled ?? false}
-                      disabled={featureFlagMutation.isPending}
-                      onCheckedChange={(checked) =>
-                        featureFlagMutation.mutate({ kid_hub_enabled: checked })
-                      }
-                      data-testid="switch-kid-hub-global"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label htmlFor="kid-hub-test-families" className="block text-xs font-medium">
-                      Test-Familien für Kinder-Hub (kommagetrennt, z. B. Test)
-                    </label>
-                    <div className="flex gap-2">
-                      <Input
-                        id="kid-hub-test-families"
-                        value={kidHubTestFamiliesInput}
-                        onChange={(e) => setKidHubTestFamiliesInput(e.target.value)}
-                        placeholder="Familienname1, Familienname2"
-                        className="h-9 text-sm"
-                        data-testid="input-kid-hub-test-families"
-                      />
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        disabled={featureFlagMutation.isPending}
-                        onClick={() =>
-                          featureFlagMutation.mutate({
-                            kid_hub_test_families: kidHubTestFamiliesInput,
-                          })
-                        }
-                        data-testid="button-save-kid-hub-test-families"
-                      >
-                        Speichern
-                      </Button>
-                    </div>
-                    <p className="text-[11px] text-muted-foreground">
-                      Diese Familien sehen den bisherigen Kinder-Hub (Entwurf V1) auch dann, wenn der globale Schalter AUS ist.
                     </p>
                   </div>
                 </div>
