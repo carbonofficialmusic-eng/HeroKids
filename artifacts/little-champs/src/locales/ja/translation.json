@@ -2060,7 +2060,8 @@
       "poll_not_found": "この投票はもう存在しません。",
       "unauthorized": "もう一度ログインしてください。"
     },
-    "noOpenPolls": "現在受付中の投票はありません。"
+    "noOpenPolls": "現在受付中の投票はありません。",
+    "closedPollsTitle": "終了した投票"
   },
   "legacyFinale": {
     "sectionTitle": "レガシー・フィナーレ",

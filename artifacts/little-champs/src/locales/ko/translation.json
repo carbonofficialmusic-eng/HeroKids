@@ -2103,7 +2103,8 @@
       "poll_not_found": "이 투표는 더 이상 없어요.",
       "unauthorized": "다시 로그인해 주세요."
     },
-    "noOpenPolls": "지금 진행 중인 투표가 없어요."
+    "noOpenPolls": "지금 진행 중인 투표가 없어요.",
+    "closedPollsTitle": "종료된 투표"
   },
   "legacyFinale": {
     "sectionTitle": "레거시 피날레",

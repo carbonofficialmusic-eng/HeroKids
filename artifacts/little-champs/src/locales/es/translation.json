@@ -2060,7 +2060,8 @@
       "poll_not_found": "Esta votación ya no existe.",
       "unauthorized": "Vuelve a iniciar sesión."
     },
-    "noOpenPolls": "No hay votaciones abiertas ahora."
+    "noOpenPolls": "No hay votaciones abiertas ahora.",
+    "closedPollsTitle": "Votaciones finalizadas"
   },
   "legacyFinale": {
     "sectionTitle": "Final Legacy",

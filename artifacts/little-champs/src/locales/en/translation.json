@@ -2116,7 +2116,8 @@
       "poll_not_found": "This poll no longer exists.",
       "unauthorized": "Please sign in again."
     },
-    "noOpenPolls": "No open polls right now."
+    "noOpenPolls": "No open polls right now.",
+    "closedPollsTitle": "Closed Polls"
   },
   "legacyFinale": {
     "sectionTitle": "Legacy Finale",

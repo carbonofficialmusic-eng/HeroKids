@@ -2060,7 +2060,8 @@
       "poll_not_found": "该投票已不存在。",
       "unauthorized": "请重新登录。"
     },
-    "noOpenPolls": "目前没有进行中的投票。"
+    "noOpenPolls": "目前没有进行中的投票。",
+    "closedPollsTitle": "已结束的投票"
   },
   "legacyFinale": {
     "sectionTitle": "传奇终章",

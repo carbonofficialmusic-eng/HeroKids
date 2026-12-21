@@ -2090,7 +2090,8 @@
       "poll_not_found": "Den här omröstningen finns inte längre.",
       "unauthorized": "Logga in igen."
     },
-    "noOpenPolls": "Inga öppna omröstningar just nu."
+    "noOpenPolls": "Inga öppna omröstningar just nu.",
+    "closedPollsTitle": "Avslutade omröstningar"
   },
   "legacyFinale": {
     "sectionTitle": "Legacy-final",

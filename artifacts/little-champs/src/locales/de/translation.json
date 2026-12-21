@@ -2119,7 +2119,8 @@
       "poll_not_found": "Diese Abstimmung gibt es nicht mehr.",
       "unauthorized": "Bitte melde dich erneut an."
     },
-    "noOpenPolls": "Gerade keine offenen Abstimmungen."
+    "noOpenPolls": "Gerade keine offenen Abstimmungen.",
+    "closedPollsTitle": "Beendete Abstimmungen"
   },
   "legacyFinale": {
     "sectionTitle": "Legacy-Finale",

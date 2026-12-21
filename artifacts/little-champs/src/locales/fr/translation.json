@@ -2060,7 +2060,8 @@
       "poll_not_found": "Ce sondage n'existe plus.",
       "unauthorized": "Reconnecte-toi."
     },
-    "noOpenPolls": "Aucun sondage ouvert pour le moment."
+    "noOpenPolls": "Aucun sondage ouvert pour le moment.",
+    "closedPollsTitle": "Sondages terminés"
   },
   "legacyFinale": {
     "sectionTitle": "Finale Legacy",

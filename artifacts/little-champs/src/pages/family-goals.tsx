@@ -21,6 +21,12 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
@@ -30,8 +36,10 @@ import {
   TrendingUp, 
   Users, 
   Calendar,
+  Check,
   CheckCircle2,
   Coins,
+  Info,
   Trash2,
   Pencil,
   ArrowLeft,
@@ -45,8 +53,11 @@ import { isNativePlatform } from "@/lib/platform";
 import { Link, useSearch } from "wouter";
 import { useFamilyPolls, useFamilyPollMutations } from "@/hooks/use-family-polls";
 import { FamilyPollsSection } from "@/components/family-polls-section";
+import { FamilyPollCard, usePollOptionLabel } from "@/components/family-poll-card";
+import { pollOutcome } from "@/lib/family-polls";
 import { FamilyOverviewSection } from "@/components/family-overview-section";
 import { FamilyPollDialog } from "@/components/family-poll-dialog";
+import type { FamilyPollView } from "@shared/family-polls";
 import familyGoalsIcon from "@assets/family-goals-icon.png";
 import type { FamilyGoal, GoalContribution, FamilyMember, Family } from "@shared/schema";
 import { FamilyGoalDialog } from "@/components/family-goal-dialog";
@@ -100,7 +111,10 @@ export default function FamilyGoals() {
   });
 
   const familyPolls = useFamilyPolls(member);
-  const { create: createPollMutation } = useFamilyPollMutations();
+  const { create: createPollMutation, remove: removePollMutation } = useFamilyPollMutations();
+  const formatPollOptionLabel = usePollOptionLabel();
+  const [selectedCompletedGoal, setSelectedCompletedGoal] = useState<FamilyGoalWithContributions | null>(null);
+  const [selectedClosedPoll, setSelectedClosedPoll] = useState<FamilyPollView | null>(null);
   const [pollDialogOpen, setPollDialogOpen] = useState(false);
   const search = useSearch();
   useEffect(() => {
@@ -283,6 +297,8 @@ export default function FamilyGoals() {
 
   const activeGoals = goals.filter((goal) => goal.isActive);
   const completedGoals = goals.filter((goal) => !goal.isActive && goal.completedAt);
+  const openPolls = familyPolls.polls.filter((poll) => !poll.closedAt);
+  const closedPolls = familyPolls.polls.filter((poll) => Boolean(poll.closedAt));
 
   return (
     <div className="lc-family-goals-page min-h-screen p-6" style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))', paddingLeft: 'max(1.5rem, env(safe-area-inset-left))', paddingRight: 'max(1.5rem, env(safe-area-inset-right))' }}>
@@ -358,13 +374,13 @@ export default function FamilyGoals() {
           </Card>
         )}
 
-        {member && familyPolls.hasAccess && (
+        {member && familyPolls.hasAccess && (openPolls.length > 0 || closedPolls.length === 0) && (
           <div className="mt-10">
-            <FamilyOverviewSection key={member.id} title={t("familyPolls.sectionTitle")} testId="family-polls" count={familyPolls.polls.length}>
+            <FamilyOverviewSection key={member.id} title={t("familyPolls.sectionTitle")} testId="family-polls" count={openPolls.length}>
             <FamilyPollsSection
               key={member.id}
               member={member}
-              polls={familyPolls.polls}
+              polls={openPolls}
               variant="overview"
               hideHeading
               isLoading={familyPolls.isLoading}
@@ -623,33 +639,154 @@ export default function FamilyGoals() {
         </div>
 
         {completedGoals.length > 0 && (
-          <div className="mt-12">
-            <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-              <CheckCircle2 className="h-6 w-6 text-green-500" />
-              {t("familyGoals.achievedGoals")}
-            </h2>
-            <div className="lc-family-goals-grid grid gap-4">
+          <div className="mt-8 space-y-3" data-testid="completed-family-goals-section">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+              <h2
+                className="text-lg font-bold"
+                style={{ fontFamily: "Fredoka, sans-serif" }}
+              >
+                {t("familyGoals.achievedGoals")}
+              </h2>
+              <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs font-bold text-emerald-600 dark:text-emerald-300">
+                {completedGoals.length}
+              </span>
+            </div>
+            <div
+              className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2"
+              data-testid="completed-family-goals-grid"
+            >
               {completedGoals.map((goal) => (
-                  <Card key={goal.id} className="lc-goal-completed p-4 opacity-75" data-testid={`card-completed-goal-${goal.id}`}>
-                  <div className="flex items-center gap-4">
-                    <div className="text-3xl">{goal.iconEmoji}</div>
-                    <div className="flex-1">
-                      <h4 className="font-semibold">{goal.title}</h4>
-                      <p className="text-sm text-muted-foreground">
-                        {t("familyGoals.achievedOn", { date: new Date(goal.completedAt!).toLocaleDateString() })}
-                      </p>
+                <div
+                  key={goal.id}
+                  data-testid={`card-completed-goal-${goal.id}`}
+                  onClick={() => setSelectedCompletedGoal(goal)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedCompletedGoal(goal);
+                    }
+                  }}
+                  className="lc-goal-completed group relative flex flex-col items-center justify-between gap-2 rounded-xl border border-border/40 bg-card/85 dark:bg-[#132238]/88 backdrop-blur-sm p-3 text-center cursor-pointer transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                >
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedCompletedGoal(goal);
+                    }}
+                    aria-label={t("common.details", "Details")}
+                    data-testid={`button-completed-goal-info-${goal.id}`}
+                    className="absolute top-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-muted/70 text-muted-foreground hover:bg-primary/15 hover:text-primary transition-colors"
+                  >
+                    <Info className="h-3.5 w-3.5" />
+                  </button>
+
+                  <div className="relative mt-1">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-amber-500/15 text-2xl leading-none">
+                      {goal.iconEmoji}
                     </div>
-                    <Badge variant="outline" className="gap-1">
-                      <CheckCircle2 className="h-3 w-3" />
-                      {t("familyGoals.pointsAmount", { amount: goal.targetPoints })}
-                    </Badge>
+                    <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm">
+                      <Check className="h-2.5 w-2.5 stroke-[3]" />
+                    </span>
                   </div>
-                </Card>
+
+                  <div className="min-w-0 w-full space-y-0.5">
+                    <p className="text-xs sm:text-sm font-bold leading-snug line-clamp-2 text-foreground">
+                      {goal.title}
+                    </p>
+                    <p className="text-[11px] text-muted-foreground truncate">
+                      {t("familyGoals.pointsAmount", { amount: goal.targetPoints })}
+                    </p>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
         )}
         </FamilyOverviewSection>
+        )}
+
+        {member && familyPolls.hasAccess && closedPolls.length > 0 && (
+          <div className="mt-8 space-y-3" data-testid="closed-family-polls-section">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+              <h2
+                className="text-lg font-bold"
+                style={{ fontFamily: "Fredoka, sans-serif" }}
+              >
+                {t("familyPolls.closedPollsTitle", "Beendete Abstimmungen")}
+              </h2>
+              <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs font-bold text-emerald-600 dark:text-emerald-300">
+                {closedPolls.length}
+              </span>
+            </div>
+            <div
+              className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2"
+              data-testid="closed-family-polls-grid"
+            >
+              {closedPolls.map((poll) => {
+                const outcome = pollOutcome(poll);
+                const winningIds = outcome.state === "winner" || outcome.state === "tie" ? outcome.optionIds : [];
+                const winningText = winningIds
+                  .map((id) => {
+                    const opt = poll.options.find((o) => o.id === id);
+                    return opt ? formatPollOptionLabel(poll, opt) : "";
+                  })
+                  .filter(Boolean)
+                  .join(" / ");
+                return (
+                  <div
+                    key={poll.id}
+                    data-testid={`card-closed-poll-${poll.id}`}
+                    onClick={() => setSelectedClosedPoll(poll)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedClosedPoll(poll);
+                      }
+                    }}
+                    className="group relative flex flex-col items-center justify-between gap-2 rounded-xl border border-border/40 bg-card/85 dark:bg-[#132238]/88 backdrop-blur-sm p-3 text-center cursor-pointer transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                  >
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedClosedPoll(poll);
+                      }}
+                      aria-label={t("common.details", "Details")}
+                      data-testid={`button-closed-poll-info-${poll.id}`}
+                      className="absolute top-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-muted/70 text-muted-foreground hover:bg-primary/15 hover:text-primary transition-colors"
+                    >
+                      <Info className="h-3.5 w-3.5" />
+                    </button>
+
+                    <div className="relative mt-1">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-indigo-500/15 text-indigo-500 dark:text-indigo-300">
+                        <Vote className="h-5 w-5" />
+                      </div>
+                      <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm">
+                        <Check className="h-2.5 w-2.5 stroke-[3]" />
+                      </span>
+                    </div>
+
+                    <div className="min-w-0 w-full space-y-0.5">
+                      <p className="text-xs sm:text-sm font-bold leading-snug line-clamp-2 text-foreground">
+                        {poll.question}
+                      </p>
+                      <p className="text-[11px] text-muted-foreground truncate">
+                        {winningText || (poll.closedAt ? new Date(poll.closedAt).toLocaleDateString() : "")}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         )}
       </div>
 
@@ -672,6 +809,73 @@ export default function FamilyGoals() {
           onSubmit={(input) => createPollMutation.mutate({ memberId: member.id, input }, { onSuccess: () => setPollDialogOpen(false) })}
         />
       )}
+
+      {/* Details dialog for a completed family goal */}
+      <Dialog
+        open={!!selectedCompletedGoal}
+        onOpenChange={(open) => {
+          if (!open) setSelectedCompletedGoal(null);
+        }}
+      >
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2" style={{ fontFamily: "Fredoka, sans-serif" }}>
+              <span className="text-2xl">{selectedCompletedGoal?.iconEmoji}</span>
+              <span>{selectedCompletedGoal?.title}</span>
+            </DialogTitle>
+          </DialogHeader>
+          {selectedCompletedGoal && (
+            <div className="space-y-3 text-sm">
+              {selectedCompletedGoal.description && (
+                <p className="text-muted-foreground whitespace-pre-wrap">
+                  {selectedCompletedGoal.description}
+                </p>
+              )}
+              <div className="flex items-center justify-between rounded-lg bg-muted/50 px-3 py-2">
+                <span className="text-muted-foreground">
+                  {t("familyGoals.achievedOn", {
+                    date: new Date(selectedCompletedGoal.completedAt!).toLocaleDateString(),
+                  })}
+                </span>
+                <Badge variant="outline" className="gap-1">
+                  <CheckCircle2 className="h-3 w-3 text-emerald-500" />
+                  {t("familyGoals.pointsAmount", { amount: selectedCompletedGoal.targetPoints })}
+                </Badge>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Details dialog for a closed family poll */}
+      <Dialog
+        open={!!selectedClosedPoll}
+        onOpenChange={(open) => {
+          if (!open) setSelectedClosedPoll(null);
+        }}
+      >
+        <DialogContent className="max-w-md p-3 sm:p-4">
+          <DialogHeader className="sr-only">
+            <DialogTitle>{selectedClosedPoll?.question}</DialogTitle>
+          </DialogHeader>
+          {selectedClosedPoll && member && (
+            <FamilyPollCard
+              poll={selectedClosedPoll}
+              isParent={member.role === "parent"}
+              busy={removePollMutation.isPending && removePollMutation.variables?.pollId === selectedClosedPoll.id}
+              pendingOptionId={null}
+              onVote={() => {}}
+              onClose={() => {}}
+              onDelete={() => {
+                removePollMutation.mutate(
+                  { memberId: member.id, pollId: selectedClosedPoll.id },
+                  { onSuccess: () => setSelectedClosedPoll(null) },
+                );
+              }}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
 
       {member && goalToEdit && (
         <FamilyGoalDialog
