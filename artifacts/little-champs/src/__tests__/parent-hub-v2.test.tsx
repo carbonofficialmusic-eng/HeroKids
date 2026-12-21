@@ -175,4 +175,44 @@ describe("ParentHubV2Home smartphone redesign (Variant 2)", () => {
     expect(screen.queryByTestId("parent-hub-v2-stat-games")).toBeNull();
     expect(screen.getByTestId("parent-hub-v2-counters").className).toContain("grid-cols-2");
   });
+
+  it("renders Mitmachen glass card directly above Genehmigungen when shared rewards exist", () => {
+    const onJoinReward = vi.fn();
+    const { rerender } = render(<ParentHubV2Home {...baseProps} joinableRewards={[]} />);
+    expect(screen.queryByTestId("parent-hub-v2-join-section")).toBeNull();
+
+    rerender(
+      <ParentHubV2Home
+        {...baseProps}
+        onJoinReward={onJoinReward}
+        joinableRewards={[
+          {
+            id: "shared-p1",
+            rewardTitle: "Kinoabend",
+            rewardDescription: "Gemeinsam ins Kino mit Popcorn",
+            initiatorName: "Juri",
+            originalPointsSpent: 400,
+            pointsPerPerson: 200,
+            participantCount: 1,
+            hasJoined: false,
+            canAfford: true,
+          },
+        ]}
+      />,
+    );
+
+    const joinSection = screen.getByTestId("parent-hub-v2-join-section");
+    const approvalsTile = screen.getByTestId("parent-hub-v2-tile-approvals");
+    expect(
+      Boolean(joinSection.compareDocumentPosition(approvalsTile) & Node.DOCUMENT_POSITION_FOLLOWING),
+    ).toBe(true);
+
+    fireEvent.click(screen.getByTestId("button-parent-v2-join-info-shared-p1"));
+    expect(screen.getByTestId("text-parent-v2-join-info-description").textContent).toBe(
+      "Gemeinsam ins Kino mit Popcorn",
+    );
+
+    fireEvent.click(screen.getByTestId("button-parent-v2-join-shared-p1"));
+    expect(onJoinReward).toHaveBeenCalledWith("shared-p1");
+  });
 });

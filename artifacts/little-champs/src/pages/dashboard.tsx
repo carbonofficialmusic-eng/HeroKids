@@ -83,6 +83,7 @@ import { MinigamesDashboardBox, MinigamesHeaderPill } from "@/components/minigam
 import { KidHubBackBar, parseKidHubView, type KidHubView } from "@/components/kid-hub-home";
 import { ParentHubV2Home } from "@/components/parent-hub-v2-home";
 import { ParentRewardsCenterV2 } from "@/components/parent-rewards-center-v2";
+import { getJoinableRewards } from "@/lib/joinable-rewards";
 import { useScrollableStarterLayout } from "@/hooks/useScrollableStarterLayout";
 import { familyGoalPreview } from "@/lib/family-goal-preview";
 import { FamilyGoalsViewAll } from "@/components/family-goals-view-all";
@@ -547,6 +548,37 @@ export default function Dashboard() {
     !start.visible &&
     isPhoneV2Viewport &&
     Boolean(featureFlags?.kid_hub_v2_enabled);
+
+  const [justJoinedSharedIds, setJustJoinedSharedIds] = useState<Set<string>>(() => new Set());
+  const { data: sharedRewards = [] } = useQuery<any[]>({
+    queryKey: ["/api/rewards/shared"],
+    enabled: !!member && parentHubV2Active,
+    staleTime: 60 * 1000,
+  });
+  const parentJoinableRewards = getJoinableRewards(sharedRewards, member?.id, new Set<string>());
+  const joinSharedRewardMutation = useMutation({
+    mutationFn: async (redemptionId: string) => {
+      return await apiRequest("POST", `/api/rewards/redemptions/${redemptionId}/join`, {});
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/rewards/shared"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/reward-redemptions"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/family-members/current"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/family-members"] });
+    },
+    onError: (error: any, redemptionId: string) => {
+      setJustJoinedSharedIds((prev) => {
+        const next = new Set(prev);
+        next.delete(redemptionId);
+        return next;
+      });
+      toast({
+        title: t("rewardsBoard.toastError", "Fehler"),
+        description: error?.message || t("rewardsBoard.joinError", "Beitritt fehlgeschlagen"),
+        variant: "destructive",
+      });
+    },
+  });
 
   // Refresh the member limit as soon as the in-app Family trial expires, even
   // if the dashboard stays open across the boundary.
@@ -1591,6 +1623,35 @@ export default function Dashboard() {
                       (pendingApprovalsData?.count || 0) +
                       rewardRequests.filter((r: any) => r.status === "pending").length
                     }
+                    joinableRewards={parentJoinableRewards.map((shared: any) => {
+                      const participants = Array.isArray(shared.participants) ? shared.participants : [];
+                      const hasJoined =
+                        participants.some((p: any) => p.memberId === member.id) ||
+                        justJoinedSharedIds.has(String(shared.id));
+                      const initiatorMember = familyMembers.find((m) => m.id === shared.memberId);
+                      const totalParticipants = participants.length + 2;
+                      const originalPts = shared.originalPointsSpent ?? shared.reward?.pointThreshold ?? 0;
+                      const pointsPerPerson = Math.ceil(originalPts / totalParticipants);
+                      return {
+                        id: String(shared.id),
+                        rewardTitle: shared.reward?.title || t("kidDashboard.reward", "Belohnung"),
+                        rewardDescription:
+                          shared.reward?.description ||
+                          rewards.find((r) => r.id === shared.rewardId)?.description ||
+                          null,
+                        initiatorName: initiatorMember?.displayName || "",
+                        originalPointsSpent: originalPts,
+                        pointsPerPerson,
+                        participantCount: participants.length + 1,
+                        hasJoined,
+                        canAfford: (member.totalPoints ?? 0) >= pointsPerPerson,
+                      };
+                    })}
+                    isJoiningReward={joinSharedRewardMutation.isPending}
+                    onJoinReward={(sharedId) => {
+                      setJustJoinedSharedIds((prev) => new Set([...prev, sharedId]));
+                      joinSharedRewardMutation.mutate(sharedId);
+                    }}
                     onEditProfile={() => {
                       setMemberToEdit(member);
                       setEditMemberDialogOpen(true);

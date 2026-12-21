@@ -5,11 +5,13 @@ import {
   ChevronRight,
   Coins,
   Gamepad2,
+  Info,
   Plus,
   Star,
   Zap,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { TOTAL_HIDDEN_STARS, isLegacySkin } from "@shared/skin-config";
 import {
   MINIGAMES_CATALOG,
@@ -20,7 +22,7 @@ import { getKidHubV2HeroUrl } from "@/lib/kid-starter-media";
 import { getAvatarUrl } from "@/lib/skins";
 import { LEGACY_WINNER_MEDAL_URL } from "@/components/legacy-finale/legacy-winner-medal";
 import { isLegacyWinner, useLegacyFinaleStatus } from "@/hooks/useLegacyFinale";
-import type { KidHubV2SubView } from "@/components/kid-hub-v2-home";
+import type { KidHubV2JoinableReward, KidHubV2SubView } from "@/components/kid-hub-v2-home";
 import familyGoalsIcon from "@assets/family-goals-icon.png";
 import "@/styles/kid-hub-v2.css";
 import "@/styles/legacy-gold.css";
@@ -41,6 +43,9 @@ export interface ParentHubV2HomeProps {
   pendingTaskApprovalsCount: number;
   pendingRewardsCount: number;
   totalPendingApprovalsCount: number;
+  joinableRewards?: KidHubV2JoinableReward[];
+  onJoinReward?: (sharedId: string) => void;
+  isJoiningReward?: boolean;
   onEditProfile: () => void;
   onSelectView: (view: KidHubV2SubView) => void;
   onCreateTask: () => void;
@@ -64,6 +69,9 @@ export function ParentHubV2Home({
   pendingTaskApprovalsCount,
   pendingRewardsCount,
   totalPendingApprovalsCount,
+  joinableRewards = [],
+  onJoinReward,
+  isJoiningReward = false,
   onEditProfile,
   onSelectView,
   onCreateTask,
@@ -74,6 +82,7 @@ export function ParentHubV2Home({
   const { data: legacyFinaleStatus } = useLegacyFinaleStatus();
   const isWinner = isLegacyWinner(legacyFinaleStatus, memberId);
   const [cutoutFailed, setCutoutFailed] = useState(false);
+  const [joinInfoItem, setJoinInfoItem] = useState<KidHubV2JoinableReward | null>(null);
 
   useEffect(() => {
     setCutoutFailed(false);
@@ -385,6 +394,88 @@ export function ParentHubV2Home({
         </div>
       </div>
 
+      {/* 3b. Conditional Mitmachen Card(s) — shown directly above Genehmigungen ONLY when shared rewards exist */}
+      {joinableRewards.length > 0 && (
+        <div className="space-y-2.5" data-testid="parent-hub-v2-join-section">
+          {joinableRewards.map((item) => (
+            <div
+              key={item.id}
+              data-testid={`parent-hub-v2-join-card-${item.id}`}
+              className="lc-v2-join-card relative px-3.5 py-3 flex flex-col gap-2.5"
+            >
+              {item.rewardDescription?.trim() && (
+                <button
+                  type="button"
+                  onClick={() => setJoinInfoItem(item)}
+                  aria-label={t("common.details", "Details")}
+                  data-testid={`button-parent-v2-join-info-${item.id}`}
+                  className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/15 border border-blue-200/40 text-blue-100 hover:bg-white/25 transition-colors cursor-pointer"
+                >
+                  <Info className="h-3.5 w-3.5" />
+                </button>
+              )}
+              <div className={`flex items-center gap-3 min-w-0${item.rewardDescription?.trim() ? " pr-8" : ""}`}>
+                <img
+                  src="/nav-icons/join-rewards.png"
+                  alt=""
+                  className="h-12 w-12 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)] shrink-0"
+                />
+                <div className="min-w-0 leading-tight">
+                  <div
+                    className="lc-v2-text-shadow text-[19px] font-bold text-white truncate"
+                    style={{ fontFamily: "Fredoka, sans-serif" }}
+                  >
+                    {t("kidDashboard.joinableRewards", "Mitmachen")}
+                  </div>
+                  <div className="lc-v2-text-shadow text-[12px] text-blue-100/95 truncate">
+                    {item.initiatorName
+                      ? `${item.initiatorName}: ${item.rewardTitle}`
+                      : item.rewardTitle}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+                  <span className="lc-v2-join-pill rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums whitespace-nowrap">
+                    {item.originalPointsSpent} {t("common.points", "Punkte")}
+                  </span>
+                  <span className="lc-v2-join-pill rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap">
+                    {t("kidDashboard.participants", {
+                      count: item.participantCount,
+                      defaultValue: `${item.participantCount} Teilnehmer`,
+                    })}
+                  </span>
+                </div>
+
+                {item.hasJoined ? (
+                  <span className="shrink-0 rounded-full bg-emerald-500/25 border border-emerald-400/70 px-3 py-1 text-[12px] font-bold text-emerald-200">
+                    {t("kidDashboard.shared", "Dabei!")}
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={isJoiningReward || !item.canAfford}
+                    onClick={() => onJoinReward?.(item.id)}
+                    data-testid={`button-parent-v2-join-${item.id}`}
+                    className={`shrink-0 rounded-full px-4 py-1 text-[12px] font-bold text-white transition-transform cursor-pointer ${
+                      item.canAfford
+                        ? "lc-v2-join-cta"
+                        : "bg-slate-600/60 border border-white/20 text-white/70 cursor-not-allowed"
+                    }`}
+                    style={{ fontFamily: "Fredoka, sans-serif" }}
+                  >
+                    {item.canAfford
+                      ? `${t("kidDashboard.joinableRewards", "Mitmachen")}!`
+                      : `${item.pointsPerPerson} ${t("common.points", "Punkte")}`}
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* 4. Full-Width Violet Genehmigungen Bar */}
       <Link href="/approvals" className="block" data-testid="parent-hub-v2-tile-approvals">
         <div
@@ -517,6 +608,27 @@ export function ParentHubV2Home({
           </div>
         </Link>
       </div>
+
+      <Dialog open={!!joinInfoItem} onOpenChange={(open) => { if (!open) setJoinInfoItem(null); }}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle style={{ fontFamily: "Fredoka, sans-serif" }}>
+              {joinInfoItem?.rewardTitle}
+            </DialogTitle>
+          </DialogHeader>
+          {joinInfoItem?.initiatorName && (
+            <p className="text-xs font-semibold text-muted-foreground">
+              {t("kidDashboard.with", "Mit")} {joinInfoItem.initiatorName}
+            </p>
+          )}
+          <p
+            className="text-sm leading-relaxed whitespace-pre-wrap"
+            data-testid="text-parent-v2-join-info-description"
+          >
+            {joinInfoItem?.rewardDescription}
+          </p>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
