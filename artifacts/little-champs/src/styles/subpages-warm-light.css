@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Little Champs – Subpages Warm-Light Theme Harmonization
+   Covers: Genehmigungen (.lc-approvals-page), Familienziele (.lc-family-goals-page),
+   Belohnungen-Verwaltung (.lc-rewards-board-page, .lc-active-rewards-page),
+   Skins (.lc-skins-gallery), and Einstellungen (.lc-settings-page).
+   Strictly scoped to Light Mode (html:not(.dark):not(.lc-fokus)).
+   Dark Mode, Fokus Mode, and all layouts/interactions remain untouched.
+   ========================================================================== */
+
+/* 1. Shared Warm-Cream Backdrop & Typography */
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-approvals-page,
+  .lc-family-goals-page,
+  .lc-rewards-board-page,
+  .lc-active-rewards-page,
+  .lc-settings-page,
+  .lc-settings-background
+) {
+  color: #18324D;
+  background:
+    radial-gradient(circle at 10% 4%, rgba(255, 190, 36, 0.11), transparent 28rem),
+    radial-gradient(circle at 90% 18%, rgba(255, 141, 32, 0.08), transparent 26rem),
+    #FFFBF5;
+}
+
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-approvals-page,
+  .lc-family-goals-page,
+  .lc-rewards-board-page,
+  .lc-active-rewards-page,
+  .lc-settings-page
+) :is(h1, h2) {
+  color: #18324D;
+}
+
+/* Unified Warm-White Back Buttons */
+html:not(.dark):not(.lc-fokus) :is(
+  .lc-approvals-page > div > a button,
+  .lc-family-goals-page > div > div:first-child button,
+  .lc-rewards-board-page [data-testid="button-back-dashboard"],
+  .lc-active-rewards-page [data-testid="button-back-dashboard"],
+  .lc-skins-gallery .lc-skin-back,
+  .lc-settings-header button,
+  .lc-settings-mobile-back
+) {
+  color: #18324D !important;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(24, 50, 77, 0.12) !important;
+  box-shadow: 0 3px 10px rgba(24, 50, 77, 0.08) !important;
+}
+
+/* 2. Genehmigungen (.lc-approvals-page) — Soft Lavender Accent (matches V2) */
+html:not(.dark):not(.lc-fokus) .lc-approvals-page .lc-approval-card {
+  background: rgba(255, 253, 249, 0.96) !important;
+  border-color: rgba(150, 102, 242, 0.32) !important;
+  box-shadow:
+    0 6px 18px rgba(112, 53, 196, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+}
+
+html:not(.dark):not(.lc-fokus) .lc-approvals-page [data-testid^="badge-"] {
+  color: #5B2FA8 !important;
+  border-color: rgba(150, 102, 242, 0.35) !important;
+  background: #F3ECFF !important;
+}
+
+html:not(.dark):not(.lc-fokus) .lc-approvals-page .lc-proof-area {
+  background: #FFF8EE !important;
+  border-color: rgba(255, 141, 32, 0.22) !important;
+}
+
+html:not(.dark):not(.lc-fokus) .lc-approvals-page .lc-bulk-action-bar {
+  background: linear-gradient(180deg, rgba(255, 252, 247, 0.97) 0%, rgba(255, 246, 234, 0.96) 100%) !important;
+  border-color: rgba(255, 141, 32, 0.24) !important;
+  box-shadow: 0 -6px 18px rgba(24, 50, 77, 0.09) !important;
+}
+
+/* 3. Familienziele (.lc-family-goals-page) — Light Turquoise Accent (matches V2) */
+html:not(.dark):not(.lc-fokus) .lc-family-goals-page :is(.lc-goal-management-card, .lc-goal-completed) {
+  background: rgba(255, 253, 249, 0.96) !important;
+  border-color: rgba(18, 184, 218, 0.38) !important;
+  box-shadow:
+    0 6px 18px rgba(18, 184, 218, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+}
+
+html:not(.dark):not(.lc-fokus) .lc-family-goals-page :is(.lc-goal-management-icon, .lc-goal-illustration) {
+  background: #E6F9FC !important;
+  border-color: #B8EDF4 !important;
+}
+
+html:not(.dark):not(.lc-fokus) .lc-family-goals-page :is([role="progressbar"], .lc-goal-progress) {
+  background: #EAF4F7 !important;
+  border-color: rgba(18, 184, 218, 0.24) !important;
+}
+
+/* 4. Belohnungen-Verwaltung (.lc-rewards-board-page, .lc-active-rewards-page) — Champagne Gold */
+html:not(.dark):not(.lc-fokus) .lc-rewards-board-page .lc-rewards-board-card,
+html:not(.dark):not(.lc-fokus) .lc-active-rewards-page .lc-feature-card {
+  background: rgba(255, 253, 249, 0.96) !important;
+  border-color: rgba(255, 190, 36, 0.44) !important;
+  box-shadow:
+    0 6px 18px rgba(200, 130, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+}
+
+/* 5. Skins-Galerie (.lc-skins-gallery) — Warm Cream + Gold & Lavender */
+html:not(.dark):not(.lc-fokus) .lc-skins-gallery {
+  --lc-ink: #18324D;
+  --lc-muted: #60758A;
+  color: #18324D;
+  background:
+    radial-gradient(circle at 12% 5%, rgba(255, 190, 36, 0.14), transparent 28rem),
+    radial-gradient(circle at 88% 24%, rgba(150, 102, 242, 0.10), transparent 26rem),
+    #FFFBF5;
+}
+
+html:not(.dark):not(.lc-fokus) .lc-skins-gallery .lc-skins-tagline {
+  color: #4A5F75;
+  background: rgba(255, 252, 247, 0.94);
+  border-color: rgba(255, 141, 32, 0.20);
+  box-shadow: 0 4px 12px rgba(24, 50, 77, 0.06);
+}
+
+html:not(.dark):not(.lc-fokus) .lc-skins-gallery :is(.lc-preview-card, .lc-regular-card) {
+  background: rgba(255, 253, 249, 0.96);
+  border-color: rgba(24, 50, 77, 0.10);
+  box-shadow:
+    0 8px 22px rgba(24, 50, 77, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+html:not(.dark):not(.lc-fokus) .lc-skins-gallery .lc-preview-card {
+  border-color: rgba(255, 190, 36, 0.42);
+}
+
+html:not(.dark):not(.lc-fokus) .lc-skins-gallery .lc-preview-art {
+  border-color: rgba(255, 190, 36, 0.28);
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 190, 36, 0.16), transparent 52%),
+    linear-gradient(145deg, #FFF8EC, #FFFDF9) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -18px 30px rgba(200, 130, 0, 0.05);
+}
+
+html:not(.dark):not(.lc-fokus) .lc-skins-gallery .lc-legacy-card {
+  background: linear-gradient(145deg, #FCF9FF, #F2E9FF);
+  border-color: rgba(150, 102, 242, 0.36);
+  box-shadow:
+    0 8px 22px rgba(112, 53, 196, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+html:not(.dark):not(.lc-fokus) .lc-skins-gallery .lc-legacy-card h3 {
+  color: #5B2FA8;
+}
+
+html:not(.dark):not(.lc-fokus) .lc-skins-gallery .lc-mini-skin {
+  background: #FFF9F0;
+}
+
+html:not(.dark):not(.lc-fokus) .lc-skins-gallery .lc-mini-skin.border-primary {
+  border-color: #FF5D00;
+  box-shadow: 0 0 0 3px rgba(255, 93, 0, 0.18), 0 7px 15px rgba(24, 50, 77, 0.10);
+}
+
+/* 6. Einstellungen (.lc-settings-page) — Warm-Cream Glass */
+html:not(.dark):not(.lc-fokus) .lc-settings-page .lc-settings-sections > * {
+  background: rgba(255, 253, 249, 0.97) !important;
+  border-color: rgba(24, 50, 77, 0.09) !important;
+  box-shadow:
+    0 6px 18px rgba(24, 50, 77, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+}
+
+html:not(.dark):not(.lc-fokus) .lc-settings-page :is(.bg-card, .bg-card\/50, .bg-muted\/50) {
+  background: #FFF8F0 !important;
+  border-color: rgba(24, 50, 77, 0.08) !important;
+}
+
+html:not(.dark):not(.lc-fokus) .lc-settings-page :is(input, [role="combobox"]) {
+  background: #FFFFFF !important;
+  border-color: rgba(24, 50, 77, 0.14) !important;
+  color: #18324D !important;
+}
+
+html:not(.dark):not(.lc-fokus) .lc-settings-page .text-primary {
+  color: #E05500 !important;
+}
