@@ -43,7 +43,6 @@ const baseProps = {
   totalEarned: 260,
   showMinigames: true,
   showLeaderboard: true,
-  showTreasure: false,
   pendingTaskApprovalsCount: 3,
   pendingRewardsCount: 1,
   totalPendingApprovalsCount: 3,
@@ -126,7 +125,6 @@ describe("ParentHubV2Home smartphone redesign (Variant 2)", () => {
         onSendPoints={onSendPoints}
         onSelectView={onSelectView}
         showLeaderboard={true}
-        showTreasure={false}
       />,
     );
 
@@ -134,8 +132,9 @@ describe("ParentHubV2Home smartphone redesign (Variant 2)", () => {
     expect(onSendPoints).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId("parent-hub-v2-family-goals").getAttribute("href")).toBe("/family-goals");
 
-    // 3 visible secondary tiles (Pinnwand, Bestenliste, Bonus) -> grid-cols-3
+    // 3 visible secondary tiles (Pinnwand, Bestenliste, Bonus) -> grid-cols-3; no chat or treasure tiles
     expect(screen.getByTestId("parent-hub-v2-bottom-row").className).toContain("grid-cols-3");
+    expect(screen.queryByTestId("parent-hub-v2-tile-treasure")).toBeNull();
 
     fireEvent.click(screen.getByTestId("parent-hub-v2-tile-pinboard"));
     fireEvent.click(screen.getByTestId("parent-hub-v2-tile-leaderboard"));
@@ -146,21 +145,9 @@ describe("ParentHubV2Home smartphone redesign (Variant 2)", () => {
       <ParentHubV2Home
         {...baseProps}
         showLeaderboard={false}
-        showTreasure={false}
       />,
     );
     expect(screen.getByTestId("parent-hub-v2-bottom-row").className).toContain("grid-cols-2");
-
-    // Show all 4 including Schatztruhe -> grid-cols-4
-    rerender(
-      <ParentHubV2Home
-        {...baseProps}
-        showLeaderboard={true}
-        showTreasure={true}
-      />,
-    );
-    expect(screen.getByTestId("parent-hub-v2-bottom-row").className).toContain("grid-cols-4");
-    expect(screen.getByTestId("parent-hub-v2-tile-treasure").getAttribute("href")).toBe("/my-rewards");
   });
 
   it("supports Legacy Gold cutout, winner medal, and conditional minigames counter", () => {

@@ -548,21 +548,6 @@ export default function Dashboard() {
     isPhoneV2Viewport &&
     Boolean(featureFlags?.kid_hub_v2_enabled);
 
-  const { data: allFamilyRedemptions = [] } = useQuery<any[]>({
-    queryKey: ["/api/reward-redemptions"],
-    enabled: !!member && parentHubV2Active,
-    staleTime: 5 * 60 * 1000,
-  });
-  const hasOwnTreasureRedemptions = Boolean(
-    member &&
-      allFamilyRedemptions.some(
-        (r: any) =>
-          r?.memberId === member.id ||
-          (Array.isArray(r?.sharingParticipants) &&
-            r.sharingParticipants.some((p: any) => p?.memberId === member.id)),
-      ),
-  );
-
   // Refresh the member limit as soon as the in-app Family trial expires, even
   // if the dashboard stays open across the boundary.
   useEffect(() => {
@@ -1600,7 +1585,6 @@ export default function Dashboard() {
                     totalEarned={member.totalEarned}
                     showMinigames={showMinigames}
                     showLeaderboard={familyData?.showLeaderboard !== false}
-                    showTreasure={hasOwnTreasureRedemptions}
                     pendingTaskApprovalsCount={pendingApprovalsData?.count || 0}
                     pendingRewardsCount={pendingRewardsData?.count || 0}
                     totalPendingApprovalsCount={

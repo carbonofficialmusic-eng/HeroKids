@@ -38,7 +38,6 @@ export interface ParentHubV2HomeProps {
   totalEarned: number;
   showMinigames: boolean;
   showLeaderboard: boolean;
-  showTreasure: boolean;
   pendingTaskApprovalsCount: number;
   pendingRewardsCount: number;
   totalPendingApprovalsCount: number;
@@ -62,7 +61,6 @@ export function ParentHubV2Home({
   totalEarned,
   showMinigames,
   showLeaderboard,
-  showTreasure,
   pendingTaskApprovalsCount,
   pendingRewardsCount,
   totalPendingApprovalsCount,
@@ -109,17 +107,7 @@ export function ParentHubV2Home({
     Math.max(6, Math.round((unlockedGamesCount / totalGamesCount) * 100)),
   );
 
-  const secondaryCount =
-    2 + // Pinnwand + Bonus are always available
-    (showLeaderboard ? 1 : 0) +
-    (showTreasure ? 1 : 0);
-
-  const secondaryGridClass =
-    secondaryCount >= 4
-      ? "grid-cols-4 gap-2"
-      : secondaryCount === 3
-        ? "grid-cols-3 gap-2.5"
-        : "grid-cols-2 gap-2.5";
+  const secondaryGridClass = showLeaderboard ? "grid-cols-3 gap-2.5" : "grid-cols-2 gap-2.5";
 
   const approvalsSubtitle =
     totalPendingApprovalsCount > 0
@@ -528,24 +516,6 @@ export function ParentHubV2Home({
             </span>
           </div>
         </Link>
-
-        {showTreasure && (
-          <Link href="/my-rewards" className="block min-w-0" data-testid="parent-hub-v2-tile-treasure">
-            <div className="lc-v2-glass lc-v2-bottom-card flex h-full flex-col items-center justify-center gap-1 px-1 py-2 text-center cursor-pointer">
-              <img
-                src="/nav-icons/chest.png"
-                alt=""
-                className="h-9 w-9 object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.4)]"
-              />
-              <span
-                className="lc-v2-text-shadow text-[11px] font-bold text-white leading-tight truncate max-w-full"
-                style={{ fontFamily: "Fredoka, sans-serif" }}
-              >
-                {t("kidDashboard.myRewards", "Schatztruhe")}
-              </span>
-            </div>
-          </Link>
-        )}
       </div>
     </div>
   );
