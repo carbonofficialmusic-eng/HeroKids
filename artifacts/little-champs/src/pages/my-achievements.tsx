@@ -145,8 +145,9 @@ export default function MyAchievements() {
         <LegacyChrome>
         <div className="relative flex min-h-16 items-center justify-center" data-testid="bonus-rewards-header">
           <Link href={member?.role === "parent" ? "/" : "/kid-dashboard"} className="absolute left-0">
-            <button className="p-2 rounded-full bg-card/80 backdrop-blur-md" data-testid="button-back">
-              <ArrowLeft className="h-6 w-6" />
+            <button type="button" className="lc-back-pill" data-testid="button-back">
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              {t("common.back", "Zurück")}
             </button>
           </Link>
           <div className="h-16 w-16 flex items-center justify-center flex-shrink-0">

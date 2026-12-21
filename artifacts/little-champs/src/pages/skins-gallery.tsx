@@ -622,10 +622,10 @@ export default function SkinsGallery() {
               <Button 
                 variant="outline" 
                 size="sm"
-                className="lc-skin-back bg-card/80 backdrop-blur-sm"
+                className="lc-skin-back lc-back-pill"
                 data-testid="button-back-to-dashboard"
               >
-                <ArrowLeft className="h-4 w-4 mr-2" />
+                <ArrowLeft className="h-4 w-4 shrink-0" />
                 {t('common.back')}
               </Button>
             </Link>

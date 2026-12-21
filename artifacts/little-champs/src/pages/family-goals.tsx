@@ -305,10 +305,10 @@ export default function FamilyGoals() {
       <div className="lc-family-goals-container max-w-4xl mx-auto space-y-6">
         <div className="lc-family-goals-overview-header">
           <LegacyChrome>
-          <Button variant="outline" size="sm" asChild className="gap-2 bg-background/30 backdrop-blur-sm border-border/40" data-testid="button-back-family-goals">
+          <Button variant="outline" size="sm" asChild className="lc-back-pill" data-testid="button-back-family-goals">
             <Link href={member?.role === "parent" ? "/dashboard" : "/kid-dashboard"}>
-              <ArrowLeft className="h-4 w-4" />
-              {t("common.back")}
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              {t("common.back", "Zurück")}
             </Link>
           </Button>
           <img src={familyGoalsIcon} alt="" />

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { CalendarDays, ChevronLeft, Clock, Pencil, Users } from "lucide-react";
+import { ArrowLeft, CalendarDays, ChevronLeft, Clock, Pencil, Users } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -81,7 +81,7 @@ export default function CalendarPage() {
     <div className="mx-auto max-w-3xl space-y-5">
       <LegacyChrome>
       <div className="lc-calendar-heading flex items-center gap-3">
-        <Link href={member?.role === "child" ? "/kid-dashboard" : "/dashboard"} className="lc-calendar-back flex h-10 w-10 items-center justify-center rounded-md border" aria-label={t("common.back", "Zurück")}><ChevronLeft className="h-5 w-5" /></Link>
+        <Link href={member?.role === "child" ? "/kid-dashboard" : "/dashboard"} className="lc-calendar-back lc-back-pill shrink-0" aria-label={t("common.back", "Zurück")}><ArrowLeft className="h-4 w-4 shrink-0" />{t("common.back", "Zurück")}</Link>
         <div><p className="lc-calendar-eyebrow">{t("calendar.upcoming", "Kommende Termine")}</p><h1 className="text-3xl font-bold tracking-tight">{t("calendar.title", "Termine")}</h1><p className="text-muted-foreground">{t("calendar.subtitle", "Alle kommenden Termine deiner Familie")}</p></div>
       </div>
       </LegacyChrome>

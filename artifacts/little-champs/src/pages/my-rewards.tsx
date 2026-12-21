@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import {
   Check,
   CheckCircle2,
+  ArrowLeft,
   Home,
   Clock,
   Coins,
@@ -373,11 +374,11 @@ export default function MyRewards() {
           <Button
             variant="outline"
             size="sm"
-            className="mb-4 gap-2 bg-background/30 backdrop-blur-sm border-border/40 hover:bg-background/60"
+            className="lc-back-pill mb-4"
             data-testid="button-back"
           >
-            <Home className="h-4 w-4" />
-            {t("rewardsBoard.backToDashboard")}
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            {t("common.back", "Zurück")}
           </Button>
         </Link>
         </LegacyChrome>

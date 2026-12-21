@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
-import { TrendingUp, Users, Trophy, CheckCircle2, Lock, ChevronLeft, BarChart3 } from "lucide-react";
+import { ArrowLeft, TrendingUp, Users, Trophy, CheckCircle2, Lock, ChevronLeft, BarChart3 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
@@ -44,10 +44,10 @@ function AnalyticsSettingsLayout({ children }: { children?: ReactNode }) {
     >
       <div className="lc-settings-header">
         <LegacyChrome>
-        <Button asChild variant="ghost" className="lc-settings-mobile-back -ml-2 mb-4 gap-1" data-testid="button-back-settings">
+        <Button asChild variant="outline" size="sm" className="lc-settings-mobile-back lc-back-pill mb-4" data-testid="button-back-settings">
           <Link href="/settings">
-            <ChevronLeft className="h-4 w-4" />
-            {t("settings.v2.pageTitle")}
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            {t("common.back", "Zurück")}
           </Link>
         </Button>
         </LegacyChrome>

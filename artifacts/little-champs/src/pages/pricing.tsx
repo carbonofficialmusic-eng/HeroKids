@@ -6,7 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Check, Trophy, Users, Crown, Loader2, Infinity, RefreshCw } from "lucide-react";
+import { ArrowLeft, Check, Trophy, Users, Crown, Loader2, Infinity, RefreshCw } from "lucide-react";
 import { Link } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -437,10 +437,12 @@ export default function Pricing() {
           <Link href="/">
             <Button
               variant="outline"
-              className="bg-background/30 backdrop-blur-sm border-border/40 hover:bg-background/60"
+              size="sm"
+              className="lc-back-pill"
               data-testid="button-back-home"
             >
-              {t("pricing.backToDashboard")}
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              {t("common.back", "Zurück")}
             </Button>
           </Link>
         </div>

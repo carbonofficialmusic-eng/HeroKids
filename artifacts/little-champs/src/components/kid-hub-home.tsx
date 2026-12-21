@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Home } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
@@ -36,10 +36,10 @@ export function KidHubBackBar({
         size="sm"
         onClick={onBack}
         data-testid="button-kid-hub-back"
-        className="gap-2 rounded-full bg-background/30 backdrop-blur-sm border-border/40"
+        className="lc-back-pill"
       >
-        <Home className="h-4 w-4" />
-        {t("rewardsBoard.backToDashboard", "Zurück zum Dashboard")}
+        <ArrowLeft className="h-4 w-4 shrink-0" />
+        {t("common.back", "Zurück")}
       </Button>
       {rightSlot && <div className="shrink-0">{rightSlot}</div>}
     </div>

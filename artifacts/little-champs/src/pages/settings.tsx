@@ -17,7 +17,7 @@ import { EditMemberDialog } from "@/components/edit-member-dialog";
 import { MemberPauseDialog } from "@/components/member-pause-dialog";
 import { DeviceLinkDialog } from "@/components/device-link-dialog";
 import { TvApproveDialog } from "@/components/tv-approve-dialog";
-import { ChevronLeft, ChevronRight, Trophy, UserPlus, Trash2, RotateCcw, Pencil, Key, Copy, Check, Languages, Smartphone, Tv, BarChart3, Users, Sparkles, CreditCard, ExternalLink, AlertTriangle, UserX, Tag, MapPin, Infinity, HelpCircle, Bell, BellOff, Mail, Globe2, Instagram, Lock, Link2, Gamepad2 } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Trophy, UserPlus, Trash2, RotateCcw, Pencil, Key, Copy, Check, Languages, Smartphone, Tv, BarChart3, Users, Sparkles, CreditCard, ExternalLink, AlertTriangle, UserX, Tag, MapPin, Infinity, HelpCircle, Bell, BellOff, Mail, Globe2, Instagram, Lock, Link2, Gamepad2 } from "lucide-react";
 import { useFeatureFlags } from "@/hooks/useMinigamesFeature";
 import { useLocation, Link } from "wouter";
 import { apiRequest, queryClient, ApiError, clearDevToken } from "@/lib/queryClient";
@@ -626,16 +626,17 @@ export default function Settings() {
       <div className="lc-settings-shell container max-w-5xl mx-auto p-4 sm:p-6 lg:p-8" style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top))', paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}>
         {/* Header */}
         <LegacyChrome>
-        <div className="lc-settings-header flex items-center gap-3 mb-6">
+        <div className="lc-settings-header flex flex-wrap items-center gap-3 mb-6">
           <Button
             variant="outline"
-            size="icon"
+            size="sm"
             onClick={() => setLocation("/dashboard")}
             data-testid="button-back"
-            className="bg-card/90 backdrop-blur-sm border-border"
-            aria-label={t('settings.backToDashboard')}
+            className="lc-back-pill"
+            aria-label={t('common.back', 'Zurück')}
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            {t('common.back', 'Zurück')}
           </Button>
           <div className="min-w-0">
             <h1 className="text-3xl font-bold" data-testid="text-settings-title">{t('settings.v2.pageTitle')}</h1>
@@ -702,13 +703,14 @@ export default function Settings() {
             <div className="mb-3 md:hidden">
               <Button
                 type="button"
-                variant="ghost"
-                className="lc-settings-mobile-back -ml-2 gap-1"
+                variant="outline"
+                size="sm"
+                className="lc-settings-mobile-back lc-back-pill"
                 onClick={() => setMobileSectionOpen(false)}
                 data-testid="button-settings-overview"
               >
-                <ChevronLeft className="h-4 w-4" />
-                {t("settings.v2.pageTitle")}
+                <ArrowLeft className="h-4 w-4 shrink-0" />
+                {t("common.back", "Zurück")}
               </Button>
             </div>
             <div className="mb-5 flex items-center gap-3">

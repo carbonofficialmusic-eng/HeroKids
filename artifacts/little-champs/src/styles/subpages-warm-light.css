@@ -7,6 +7,60 @@
    Dark Mode, Fokus Mode, and all layouts/interactions remain untouched.
    ========================================================================== */
 
+/* ==========================================================================
+   0. Unified Back Pill (.lc-back-pill) — Light Mode & Dark Mode
+   ========================================================================== */
+html:not(.lc-fokus) .lc-back-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.35rem;
+  padding: 0.45rem 1.05rem !important;
+  border-radius: 9999px !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+html:not(.lc-fokus) .lc-back-pill:active {
+  transform: scale(0.97);
+}
+
+/* Dark Mode: translucent deep navy pill matching screenshot */
+html.dark:not(.lc-fokus) .lc-back-pill {
+  color: #E6F0FF !important;
+  background: rgba(16, 36, 67, 0.84) !important;
+  border: 1.5px solid rgba(125, 170, 226, 0.36) !important;
+  box-shadow:
+    0 4px 12px rgba(2, 9, 22, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark:not(.lc-fokus) .lc-back-pill:hover {
+  background: rgba(22, 48, 88, 0.92) !important;
+  border-color: rgba(147, 192, 246, 0.52) !important;
+}
+
+/* Light Mode: warm-white translucent pill */
+html:not(.dark):not(.lc-fokus) .lc-back-pill {
+  color: #18324D !important;
+  background: rgba(255, 253, 249, 0.96) !important;
+  border: 1.5px solid rgba(24, 50, 77, 0.14) !important;
+  box-shadow:
+    0 4px 12px rgba(24, 50, 77, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+html:not(.dark):not(.lc-fokus) .lc-back-pill:hover {
+  background: #FFFFFF !important;
+  border-color: rgba(24, 50, 77, 0.22) !important;
+}
+
 /* 1. Shared Warm-Cream Backdrop & Typography */
 html:not(.dark):not(.lc-fokus) :is(
   .lc-approvals-page,
@@ -31,22 +85,6 @@ html:not(.dark):not(.lc-fokus) :is(
   .lc-settings-page
 ) :is(h1, h2) {
   color: #18324D;
-}
-
-/* Unified Warm-White Back Buttons */
-html:not(.dark):not(.lc-fokus) :is(
-  .lc-approvals-page > div > a button,
-  .lc-family-goals-page > div > div:first-child button,
-  .lc-rewards-board-page [data-testid="button-back-dashboard"],
-  .lc-active-rewards-page [data-testid="button-back-dashboard"],
-  .lc-skins-gallery .lc-skin-back,
-  .lc-settings-header button,
-  .lc-settings-mobile-back
-) {
-  color: #18324D !important;
-  background: #FFFFFF !important;
-  border: 1px solid rgba(24, 50, 77, 0.12) !important;
-  box-shadow: 0 3px 10px rgba(24, 50, 77, 0.08) !important;
 }
 
 /* 2. Genehmigungen (.lc-approvals-page) — Soft Lavender Accent (matches V2) */

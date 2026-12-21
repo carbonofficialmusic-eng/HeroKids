@@ -162,7 +162,7 @@ export default function Chat() {
   };
   const embedded = useFokusEmbedded();
   const fokusChatRef = useFokusChatHeight(embedded, !isLoading && !memberLoading && !error, isKeyboardOpen);
-  const backBtn = embedded ? null : <Link href={dashboardUrl}><Button variant="outline" size="sm" className="bg-background/30 backdrop-blur-sm border-border/40" data-testid="button-back-to-dashboard"><ArrowLeft className="w-4 h-4 mr-2" />{t("settings.backToDashboard")}</Button></Link>;
+  const backBtn = embedded ? null : <Link href={dashboardUrl}><Button variant="outline" size="sm" className="lc-back-pill" data-testid="button-back-to-dashboard"><ArrowLeft className="h-4 w-4 shrink-0" />{t("common.back", "Zurück")}</Button></Link>;
 
   if (isLoading || memberLoading) return <div className="p-4 flex flex-col items-center" style={embedded ? undefined : safeTopStyle}><div className="w-full lg:max-w-3xl flex items-center gap-3 mb-4">{backBtn}{!embedded && <h1 className="text-2xl font-bold">{t("chat.title")}</h1>}</div><div className="flex-1 flex items-center" data-testid="loading-chat"><div className="animate-pulse">{t("chat.loadingChat")}</div></div></div>;
   if (error) {

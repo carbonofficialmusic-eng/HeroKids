@@ -230,10 +230,10 @@ export default function MinigamesPage() {
               whileTap={reducedMotion ? undefined : { scale: 0.94 }}
               onClick={() => setLocation(member?.role === "parent" ? "/dashboard" : "/kid-dashboard")}
               data-testid="button-minigames-hub-back"
-              className="inline-flex items-center gap-1 sm:gap-1.5 min-h-[38px] sm:min-h-[40px] rounded-full bg-[#FFFDF9]/90 hover:bg-white border border-white/90 text-[#18324D] shadow-[0_4px_12px_rgba(24,50,77,0.12)] dark:bg-[#0B2944]/85 dark:hover:bg-[#0B2944] dark:border-[#00D9F5]/40 dark:text-white dark:shadow-sm px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold backdrop-blur-md cursor-pointer transition-colors"
+              className="lc-back-pill cursor-pointer"
             >
-              <ArrowLeft className="h-4 w-4 text-[#18324D] dark:text-[#00D9F5] shrink-0" />
-              <span className="hidden xs:inline sm:inline">{t("minigames.backToBoard", "Zurück")}</span>
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              <span>{t("common.back", "Zurück")}</span>
             </motion.button>
 
             <div className="flex items-center justify-center gap-1.5 sm:gap-2 min-w-0">

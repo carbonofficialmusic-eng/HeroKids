@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
-import { CheckCircle2, Clock, Gift, Sparkles, Home, Users, UserPlus, Share2, X, Check, Pencil, MessageSquarePlus, Lock, Trophy, Star, Zap, Info, Loader2, LogOut } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Clock, Gift, Sparkles, Home, Users, UserPlus, Share2, X, Check, Pencil, MessageSquarePlus, Lock, Trophy, Star, Zap, Info, Loader2, LogOut } from "lucide-react";
 import { RewardIconDisplay } from "@/lib/reward-icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
@@ -637,11 +637,11 @@ export default function RewardsBoard() {
           <Button
             variant="outline"
             size="sm"
-            className="mb-6 gap-2 bg-background/30 backdrop-blur-sm border-border/40"
+            className="lc-back-pill mb-6"
             data-testid="button-back-dashboard"
           >
-            <Home className="h-4 w-4" />
-            {t("rewardsBoard.backToDashboard")}
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            {t("common.back", "Zurück")}
           </Button>
         </Link>
         </LegacyChrome>

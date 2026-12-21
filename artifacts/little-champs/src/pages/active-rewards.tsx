@@ -113,10 +113,10 @@ export default function ActiveRewards() {
         {/* Header */}
         <LegacyChrome>
         <div className="grid min-h-28 grid-cols-[1fr_auto_1fr] items-center">
-          <Button variant="outline" size="sm" asChild data-testid="button-back-active-rewards" className="justify-self-start gap-2 shrink-0 bg-background/30 backdrop-blur-sm border-border/40">
+          <Button variant="outline" size="sm" asChild data-testid="button-back-active-rewards" className="lc-back-pill justify-self-start shrink-0">
             <Link href="/">
-              <ArrowLeft className="h-4 w-4" />
-              {t("common.back") || "Zurück"}
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              {t("common.back", "Zurück")}
             </Link>
           </Button>
           <div className="h-32 w-32 flex items-center justify-center shrink-0 -my-3">

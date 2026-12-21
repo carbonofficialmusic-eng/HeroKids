@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { ChevronLeft, Trophy, Star, Award, TrendingUp, Flame, History, Sparkles, Gift, Coins, Shield, Lock } from "lucide-react";
+import { ArrowLeft, ChevronLeft, Trophy, Star, Award, TrendingUp, Flame, History, Sparkles, Gift, Coins, Shield, Lock } from "lucide-react";
 import { useLocation, Link } from "wouter";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -327,12 +327,13 @@ export default function Achievements() {
           <LegacyChrome>
           <Button
             variant="outline"
-            size="icon"
+            size="sm"
             onClick={() => setLocation("/")}
             data-testid="button-back"
-            className="mt-0.5 shrink-0 bg-card/90 backdrop-blur-sm border-border md:mt-0"
+            className="lc-back-pill mt-0.5 shrink-0 md:mt-0"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            {t("common.back", "Zurück")}
           </Button>
           </LegacyChrome>
           <div className="min-w-0 flex-1">

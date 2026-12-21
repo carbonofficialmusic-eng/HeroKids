@@ -259,11 +259,11 @@ export default function Approvals() {
             <Button
               variant="outline"
               size="sm"
-              className="mb-4 bg-background/30 backdrop-blur-sm border-border/40 hover:bg-background/60"
+              className="lc-back-pill mb-4"
               data-testid="button-back-to-dashboard"
             >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              {t("approvals.backToDashboard")}
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              {t("common.back", "Zurück")}
             </Button>
           </Link>
           </LegacyChrome>
@@ -301,11 +301,11 @@ export default function Approvals() {
           <Button
             variant="outline"
             size="sm"
-            className="mb-4 bg-background/30 backdrop-blur-sm border-border/40 hover:bg-background/60"
+            className="lc-back-pill mb-4"
             data-testid="button-back-to-dashboard"
           >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            {t("approvals.backToDashboard")}
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            {t("common.back", "Zurück")}
           </Button>
         </Link>
         </LegacyChrome>

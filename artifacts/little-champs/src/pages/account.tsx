@@ -135,11 +135,11 @@ export default function AccountPage() {
           <Button
             variant="outline"
             size="sm"
-            className="lc-account-back mb-4 gap-2 bg-background/30 backdrop-blur-sm border-border/40 hover:bg-background/60"
+            className="lc-account-back lc-back-pill mb-4"
             data-testid="button-back-account"
           >
-            <ArrowLeft className="h-4 w-4" />
-            {backLabel}
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            {t("common.back", "Zurück")}
           </Button>
         </Link>
         </LegacyChrome>
