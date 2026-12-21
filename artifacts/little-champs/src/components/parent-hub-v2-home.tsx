@@ -170,7 +170,7 @@ export function ParentHubV2Home({
               decoding="async"
               onError={() => setCutoutFailed(true)}
               data-testid="img-parent-hub-v2-cutout"
-              className="max-h-[134px] max-w-[124px] w-auto h-auto object-contain object-bottom drop-shadow-[0_6px_14px_rgba(0,0,0,0.48)]"
+              className="max-h-[134px] max-w-[124px] w-auto h-auto object-contain object-bottom"
             />
           ) : (
             <Avatar
@@ -193,9 +193,9 @@ export function ParentHubV2Home({
           )}
         </button>
 
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center px-28">
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center px-24">
           <h1
-            className="lc-v2-hero-name text-[30px] font-bold leading-none truncate"
+            className="lc-v2-hero-name px-3 py-2 text-[30px] font-bold leading-tight truncate"
             data-testid="text-parent-hub-v2-name"
           >
             {displayName}
