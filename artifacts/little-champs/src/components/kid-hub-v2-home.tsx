@@ -18,7 +18,7 @@ import familyGoalsIcon from "@assets/family-goals-icon.png";
 import "@/styles/kid-hub-v2.css";
 import "@/styles/legacy-gold.css";
 
-export type KidHubV2SubView = "tasks" | "pinboard" | "leaderboard";
+export type KidHubV2SubView = "tasks" | "rewards" | "pinboard" | "leaderboard";
 
 export interface KidHubV2JoinableReward {
   id: string;
@@ -356,29 +356,32 @@ export function KidHubV2Home({
           </div>
         </button>
 
-        <Link href="/rewards-board" className="block" data-testid="kid-hub-v2-tile-rewards">
-          <div className="lc-v2-glass lc-v2-hero-card lc-v2-hero-rewards flex h-full flex-col items-center justify-between px-3 py-4 text-center cursor-pointer">
-            <img
-              src="/nav-icons/shop.png"
-              alt=""
-              className="h-28 w-28 object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.38)]"
-            />
-            <div className="flex flex-col items-center gap-1.5 w-full">
-              <span
-                className="lc-v2-text-shadow text-[23px] font-bold text-white leading-none"
-                style={{ fontFamily: "Fredoka, sans-serif" }}
-              >
-                {t("kidDashboard.rewards")}
-              </span>
-              <span className="max-w-full truncate rounded-full bg-slate-950/45 border border-amber-300/75 px-3 py-0.5 text-[11px] font-bold text-amber-200">
-                {rewardBadgeText}
-              </span>
-              <span className="lc-v2-text-shadow text-[12px] font-medium text-white/90 leading-tight">
-                {t("kidHubV2.redeemPoints", "Löse deine Punkte ein")}
-              </span>
-            </div>
+        <button
+          type="button"
+          onClick={() => onSelectView("rewards")}
+          data-testid="kid-hub-v2-tile-rewards"
+          className="lc-v2-glass lc-v2-hero-card lc-v2-hero-rewards flex h-full flex-col items-center justify-between px-3 py-4 text-center cursor-pointer"
+        >
+          <img
+            src="/nav-icons/shop.png"
+            alt=""
+            className="h-28 w-28 object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.38)]"
+          />
+          <div className="flex flex-col items-center gap-1.5 w-full">
+            <span
+              className="lc-v2-text-shadow text-[23px] font-bold text-white leading-none"
+              style={{ fontFamily: "Fredoka, sans-serif" }}
+            >
+              {t("kidDashboard.rewards")}
+            </span>
+            <span className="max-w-full truncate rounded-full bg-slate-950/45 border border-amber-300/75 px-3 py-0.5 text-[11px] font-bold text-amber-200">
+              {rewardBadgeText}
+            </span>
+            <span className="lc-v2-text-shadow text-[12px] font-medium text-white/90 leading-tight">
+              {t("kidHubV2.redeemPoints", "Löse deine Punkte ein")}
+            </span>
           </div>
-        </Link>
+        </button>
       </div>
 
       {/* 3b. Conditional Mitmachen Card(s) — shown directly above Schatztruhe ONLY when shared rewards exist */}

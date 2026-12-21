@@ -2819,7 +2819,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
           <KidHubBackBar
             onBack={() => selectHubView("home")}
             rightSlot={
-              hubView === "tasks" ? (
+              hubView === "tasks" || hubView === "rewards" ? (
                 <KidDashboardViewToggle
                   view={kidDashboardView}
                   onChange={setKidDashboardView}
@@ -2964,23 +2964,31 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
 
         {/* Rewards Section */}
         <div className={`space-y-4 mb-4${fv("rewards") && showHubSection("rewards") ? "" : " hidden"}`} id="section-rewards">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
-                <img src="/nav-icons/shop.png" alt="" className="w-full h-full object-contain drop-shadow-sm" />
+          {anyPhoneHubActive ? (
+            <div className="flex items-center justify-center mb-4">
+              <div className="h-32 w-32 flex items-center justify-center flex-shrink-0 -my-3">
+                <img src="/nav-icons/shop.png" alt="" className="w-full h-full object-contain drop-shadow-lg" />
               </div>
-              <h2 className="text-2xl font-bold text-white" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 2px 4px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6), 0 0 20px rgba(0,0,0,0.4)" }}>
-                {t("kidDashboard.rewards")}
-              </h2>
             </div>
-            {activeRewards.length > (kidDashboardView === "grid" ? 4 : 3) && (
-              <Button variant="ghost" size="icon" asChild className={`bg-card border-2 border-border shadow-sm text-foreground flex-shrink-0${activeRewards.length === 4 ? " lc-rewards-four-only-link" : ""}`} data-testid="button-view-all-rewards-board">
-                <Link href="/rewards-board" onClick={() => sessionStorage.setItem("dashboardScrollTarget", "section-rewards")}>
-                  <ChevronRight className="h-5 w-5" />
-                </Link>
-              </Button>
-            )}
-          </div>
+          ) : (
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
+                  <img src="/nav-icons/shop.png" alt="" className="w-full h-full object-contain drop-shadow-sm" />
+                </div>
+                <h2 className="text-2xl font-bold text-white" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 2px 4px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6), 0 0 20px rgba(0,0,0,0.4)" }}>
+                  {t("kidDashboard.rewards")}
+                </h2>
+              </div>
+              {activeRewards.length > (kidDashboardView === "grid" ? 4 : 3) && (
+                <Button variant="ghost" size="icon" asChild className={`bg-card border-2 border-border shadow-sm text-foreground flex-shrink-0${activeRewards.length === 4 ? " lc-rewards-four-only-link" : ""}`} data-testid="button-view-all-rewards-board">
+                  <Link href="/rewards-board" onClick={() => sessionStorage.setItem("dashboardScrollTarget", "section-rewards")}>
+                    <ChevronRight className="h-5 w-5" />
+                  </Link>
+                </Button>
+              )}
+            </div>
+          )}
 
           {activeRewards.length === 0 ? (
             <Card className="lc-empty-state p-8 text-center bg-card rounded-2xl">
@@ -2990,8 +2998,8 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
             </Card>
           ) : (
             <KidRewardGrid compact={kidDashboardView === "grid"} section="rewards" listClassName="lc-dashboard-rewards-grid space-y-4">
-              {activeRewards.slice(0, 4).map((reward, index) => (
-                <div key={reward.id} className={index === 3 ? "lc-rewards-mobile-fourth" : undefined}>
+              {(anyPhoneHubActive ? activeRewards : activeRewards.slice(0, 4)).map((reward, index) => (
+                <div key={reward.id} className={!anyPhoneHubActive && index === 3 ? "lc-rewards-mobile-fourth" : undefined}>
                   <RewardCard reward={reward} currentPoints={currentPoints} member={member} />
                 </div>
               ))}

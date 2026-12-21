@@ -118,9 +118,10 @@ describe("KidHubV2Home smartphone adventure hub", () => {
     expect(screen.getByTestId("kid-hub-v2-tile-bonus").getAttribute("href")).toBe("/my-achievements");
 
     fireEvent.click(screen.getByTestId("kid-hub-v2-tile-tasks"));
+    fireEvent.click(screen.getByTestId("kid-hub-v2-tile-rewards"));
     fireEvent.click(screen.getByTestId("kid-hub-v2-tile-pinboard"));
     fireEvent.click(screen.getByTestId("kid-hub-v2-tile-leaderboard"));
-    expect(onSelectView.mock.calls.map(c => c[0])).toEqual(["tasks", "pinboard", "leaderboard"]);
+    expect(onSelectView.mock.calls.map(c => c[0])).toEqual(["tasks", "rewards", "pinboard", "leaderboard"]);
 
     rerender(<KidHubV2Home {...baseProps} onSelectView={onSelectView} unseenTreasureCount={0} showLeaderboard={false} />);
     expect(screen.queryByTestId("kid-hub-v2-treasure-badge")).toBeNull();
