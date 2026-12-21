@@ -13,6 +13,7 @@ const CUTOUT_V2_SKIN_IDS = new Set([
   "brachiosaurus",
   "brave-knight",
   "cat-girl",
+  "crystal-mage",
   "fire-hero",
   "galaxy-scout",
   "ice-hero",
