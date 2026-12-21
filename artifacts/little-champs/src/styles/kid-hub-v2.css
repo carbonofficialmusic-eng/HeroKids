@@ -29,7 +29,7 @@
 
 /* Base translucent glass card — lets the personal skin world shine through */
 #root .lc-v2-glass {
-  background: rgba(18, 28, 44, 0.56);
+  background: rgba(18, 28, 44, 0.66);
   border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow:
     0 8px 22px rgba(6, 12, 24, 0.34),
@@ -75,7 +75,7 @@ html:not(.dark) #root .lc-v2-glass {
 
 #root .lc-v2-hero-tasks {
   background:
-    radial-gradient(circle at 50% 26%, rgba(56, 189, 248, 0.42) 0%, rgba(16, 76, 108, 0.58) 54%, rgba(12, 46, 72, 0.70) 100%);
+    radial-gradient(circle at 50% 26%, rgba(56, 189, 248, 0.52) 0%, rgba(16, 76, 108, 0.68) 54%, rgba(12, 46, 72, 0.80) 100%);
   border: 1.5px solid rgba(103, 232, 249, 0.58);
   box-shadow:
     0 10px 26px rgba(6, 18, 34, 0.38),
@@ -85,7 +85,7 @@ html:not(.dark) #root .lc-v2-glass {
 
 #root .lc-v2-hero-rewards {
   background:
-    radial-gradient(circle at 50% 26%, rgba(251, 191, 36, 0.44) 0%, rgba(138, 86, 26, 0.56) 54%, rgba(78, 46, 18, 0.68) 100%);
+    radial-gradient(circle at 50% 26%, rgba(251, 191, 36, 0.54) 0%, rgba(138, 86, 26, 0.66) 54%, rgba(78, 46, 18, 0.78) 100%);
   border: 1.5px solid rgba(253, 224, 71, 0.58);
   box-shadow:
     0 10px 26px rgba(6, 18, 34, 0.38),
@@ -319,7 +319,7 @@ html:not(.dark) #root .lc-v2-gold-cta {
 }
 
 #root .lc-v2-dark-card {
-  background: rgba(15, 27, 46, 0.78);
+  background: rgba(15, 27, 46, 0.84);
   border: 1px solid rgba(148, 197, 255, 0.24);
   box-shadow:
     0 10px 26px rgba(5, 11, 24, 0.42),
