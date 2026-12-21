@@ -308,8 +308,10 @@ export default function SkinsGallery() {
       // A winning unlock is queued behind the star/skin celebration (blocker below).
       if (result.winnerEventId) queryClient.invalidateQueries({ queryKey: ["/api/legacy-finale"] });
       queryClient.invalidateQueries({ queryKey: ["/api/skins"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stars"] });
       queryClient.invalidateQueries({ queryKey: ["/api/family-members/current"] });
       queryClient.invalidateQueries({ queryKey: ["/api/family-members"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/device-link/session"] });
     },
     onError: (error: any) => {
       if (error instanceof ApiError && error.data?.code === "SKIN_LIMIT_REACHED") {
