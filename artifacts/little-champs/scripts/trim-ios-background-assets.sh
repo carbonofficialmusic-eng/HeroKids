@@ -9,10 +9,10 @@ if [ ! -d "$IOS_PUBLIC_DIR" ]; then
   echo "ERROR: iOS web asset directory not found: $IOS_PUBLIC_DIR"
   exit 1
 fi
-for category in avatars backgrounds; do
+for category in avatars backgrounds minigames; do
   directory="$IOS_PUBLIC_DIR/skins/$category"
   rm -rf "$directory"
   mkdir -p "$directory"
   test "$(find "$directory" -type f | wc -l | tr -d ' ')" -eq 0
 done
-echo "Removed all bundled skin avatars and backgrounds; skin media loads online."
+echo "Removed all bundled skin avatars, backgrounds, and minigames media; skin media loads online."

@@ -210,17 +210,20 @@ test("macOS build dependencies are not disabled in workspace overrides", () => {
 test("skin trimming uses current artifact paths from any working directory", (t) => {
   const { directory, write } = fixture(t);
   const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-  for (const category of ["avatars", "backgrounds"]) {
-    write(`ios/App/App/public/skins/${category}/old-skin.png`, "old bundled asset");
+  for (const category of ["avatars", "backgrounds", "minigames"]) {
+    write(`ios/App/App/public/skins/${category}/old-skin.webp`, "old bundled asset");
   }
   execFileSync("bash", [
     path.join(app, "scripts/trim-ios-background-assets.sh"),
     path.join(directory, "ios/App/App/public"),
   ], { cwd: os.tmpdir() });
-  for (const category of ["avatars", "backgrounds"]) {
+  for (const category of ["avatars", "backgrounds", "minigames"]) {
     const bundled = path.join(directory, "ios/App/App/public/skins", category);
     assert.deepEqual(fs.readdirSync(bundled), []);
+  }
+  for (const category of ["avatars", "backgrounds"]) {
     assert.ok(fs.existsSync(path.join(app, "public/skins", category, "junior-champion.png")),
       "The server must still provide the historic starter");
   }
+  assert.doesNotThrow(() => validateIosBuild(directory));
 });
