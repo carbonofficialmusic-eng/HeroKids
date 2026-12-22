@@ -25,7 +25,7 @@ describe("skin asset URLs", () => {
       "/skins/avatars/junior-champion.png?v=10",
     );
     expect(getSkinBackgroundUrl("junior-champion")).toBe(
-      "/skins/backgrounds/junior-champion.png?v=22",
+      "/skins/backgrounds/junior-champion.png?v=23",
     );
   });
 
@@ -39,10 +39,10 @@ describe("skin asset URLs", () => {
       "https://littlechamps.net/skins/avatars/brave-explorer.png?v=10",
     );
     expect(getSkinBackgroundUrl("junior-champion")).toBe(
-      "https://littlechamps.net/skins/backgrounds/junior-champion.png?v=22",
+      "https://littlechamps.net/skins/backgrounds/junior-champion.png?v=23",
     );
     expect(getSkinBackgroundUrl("brave-explorer")).toBe(
-      "https://littlechamps.net/skins/backgrounds/brave-explorer.png?v=22",
+      "https://littlechamps.net/skins/backgrounds/brave-explorer.png?v=23",
     );
   });
 
@@ -69,9 +69,9 @@ describe("skin asset URLs", () => {
 
     expect(requestedUrls).toEqual([
       "https://littlechamps.net/skins/avatars/brave-explorer.png?v=10",
-      "https://littlechamps.net/skins/backgrounds/brave-explorer.png?v=22",
+      "https://littlechamps.net/skins/backgrounds/brave-explorer.png?v=23",
       "https://littlechamps.net/skins/avatars/star-cadet.png?v=10",
-      "https://littlechamps.net/skins/backgrounds/star-cadet.png?v=22",
+      "https://littlechamps.net/skins/backgrounds/star-cadet.png?v=23",
     ]);
   });
 });

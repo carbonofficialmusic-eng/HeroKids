@@ -59,6 +59,7 @@ const CUTOUT_V3_SKIN_IDS = new Set([
   "fox-girl",
   "ice-princess",
   "pteranodon",
+  "raccoon-girl",
   "rainbow-ballerina",
   "rocket-pilot",
   "samurai-hero",
