@@ -1540,3 +1540,17 @@ mtime_ms = 1797949453584
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/b2bb847e-fe91-43e1-a8b7-1fa8cfa63e68/bf17109f-d825-4cc2-91e2-288017b34d85"
 storage_version_token = "1797949464768036"
 content_type = "image/png"
+
+[[outputs]]
+id = "3H25Xz40N03QYgjAIvtI_"
+uri = "file://generated-artifacts/Little-Champs-Transparente-Avatare-126.zip"
+type = "unspecified"
+title = "Little Champs – Alle 126 transparenten Avatare (aktuellster Stand)"
+description = "Alle 126 aktuell in der App aktiven transparenten WebP-Avatare direkt aus dem Object Storage: 114 Standard-Avatare (inkl. aller nachbearbeiteten v2-Freistellungen) + 12 Legacy-Gold-Avatare."
+logical_id = "804ed743-70d0-47f3-8d48-9ff51e7764fb"
+content_hash = "sha256:f916c5a5b01f22d7ea876216e717ad8e4a795ab5e82b3319a2328fa03e1bc116"
+size = 5960067
+mtime_ms = 1797967272353
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/804ed743-70d0-47f3-8d48-9ff51e7764fb/2476c2ab-52f6-40fa-b513-d7e00b507ae7"
+storage_version_token = "1797967280092965"
+content_type = "application/octet-stream"
