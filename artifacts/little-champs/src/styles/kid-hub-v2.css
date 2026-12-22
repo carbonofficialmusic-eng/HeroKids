@@ -11,7 +11,8 @@
 
 /* On phones rotated to landscape: keep the V2 adventure hub centered so more of the skin background shows left & right */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 1024px) {
-  #root .lc-v2-root {
+  #root .lc-v2-root,
+  #root .lc-v2-polls-wrap {
     max-width: 440px;
     margin-inline: auto;
   }

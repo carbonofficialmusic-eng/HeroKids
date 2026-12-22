@@ -1688,7 +1688,7 @@ export default function Dashboard() {
                     }}
                   />
                   {(parentPolls.polls.length > 0 || showPollError) && (
-                    <div id="section-polls" className="scroll-mt-24">
+                    <div id="section-polls" className="lc-v2-polls-wrap mx-auto w-full max-w-xl scroll-mt-24">
                       <FamilyPollsSection
                         key={member.id}
                         member={member}

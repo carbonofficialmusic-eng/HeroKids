@@ -40,6 +40,7 @@ import {
   CheckCircle2,
   Coins,
   Info,
+  Trophy,
   Trash2,
   Pencil,
   ArrowLeft,
@@ -300,8 +301,19 @@ export default function FamilyGoals() {
 
   const activeGoals = goals.filter((goal) => goal.isActive);
   const completedGoals = goals.filter((goal) => !goal.isActive && goal.completedAt);
+  const RECENT_CLOSED_POLL_WINDOW_MS = 24 * 60 * 60 * 1000;
+  const nowMs = Date.now();
+  const isRecentlyClosedPoll = (poll: FamilyPollView) => {
+    if (!poll.closedAt) return false;
+    const closedMs = Date.parse(poll.closedAt);
+    return Number.isFinite(closedMs) && nowMs - closedMs < RECENT_CLOSED_POLL_WINDOW_MS;
+  };
   const openPolls = familyPolls.polls.filter((poll) => !poll.closedAt);
-  const closedPolls = familyPolls.polls.filter((poll) => Boolean(poll.closedAt));
+  const recentlyClosedPolls = familyPolls.polls.filter(isRecentlyClosedPoll);
+  const featuredPolls = [...openPolls, ...recentlyClosedPolls];
+  const archivedClosedPolls = familyPolls.polls.filter(
+    (poll) => Boolean(poll.closedAt) && !isRecentlyClosedPoll(poll),
+  );
 
   return (
     <div className="lc-family-goals-page min-h-screen p-6" style={{ paddingTop: 'calc(1.5rem + env(safe-area-inset-top))', paddingLeft: 'max(1.5rem, env(safe-area-inset-left))', paddingRight: 'max(1.5rem, env(safe-area-inset-right))' }}>
@@ -378,13 +390,13 @@ export default function FamilyGoals() {
           </Card>
         )}
 
-        {member && familyPolls.hasAccess && (openPolls.length > 0 || closedPolls.length === 0) && (
+        {member && familyPolls.hasAccess && (featuredPolls.length > 0 || archivedClosedPolls.length === 0) && (
           <div className="mt-10">
-            <FamilyOverviewSection key={member.id} title={t("familyPolls.sectionTitle")} testId="family-polls" count={openPolls.length}>
+            <FamilyOverviewSection key={member.id} title={t("familyPolls.sectionTitle")} testId="family-polls" count={featuredPolls.length}>
             <FamilyPollsSection
               key={member.id}
               member={member}
-              polls={openPolls}
+              polls={featuredPolls}
               variant="overview"
               hideHeading
               isLoading={familyPolls.isLoading}
@@ -713,7 +725,7 @@ export default function FamilyGoals() {
         </FamilyOverviewSection>
         )}
 
-        {member && familyPolls.hasAccess && closedPolls.length > 0 && (
+        {member && familyPolls.hasAccess && archivedClosedPolls.length > 0 && (
           <div className="mt-8 space-y-3" data-testid="closed-family-polls-section">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
@@ -724,14 +736,14 @@ export default function FamilyGoals() {
                 {t("familyPolls.closedPollsTitle", "Beendete Abstimmungen")}
               </h2>
               <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs font-bold text-emerald-600 dark:text-emerald-300">
-                {closedPolls.length}
+                {archivedClosedPolls.length}
               </span>
             </div>
             <div
               className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2"
               data-testid="closed-family-polls-grid"
             >
-              {closedPolls.map((poll) => {
+              {archivedClosedPolls.map((poll) => {
                 const outcome = pollOutcome(poll);
                 const winningIds = outcome.state === "winner" || outcome.state === "tie" ? outcome.optionIds : [];
                 const winningText = winningIds
@@ -778,13 +790,20 @@ export default function FamilyGoals() {
                       </span>
                     </div>
 
-                    <div className="min-w-0 w-full space-y-0.5">
+                    <div className="min-w-0 w-full space-y-1.5">
                       <p className="text-xs sm:text-sm font-bold leading-snug line-clamp-2 text-foreground">
                         {poll.question}
                       </p>
-                      <p className="text-[11px] text-muted-foreground truncate">
-                        {winningText || (poll.closedAt ? new Date(poll.closedAt).toLocaleDateString() : "")}
-                      </p>
+                      {winningText ? (
+                        <div className="inline-flex max-w-full items-center gap-1 rounded-full bg-emerald-500/18 border border-emerald-400/40 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-200">
+                          <Trophy className="h-3 w-3 shrink-0 text-amber-500 dark:text-amber-300" />
+                          <span className="truncate">{winningText}</span>
+                        </div>
+                      ) : (
+                        <p className="text-[11px] text-muted-foreground truncate">
+                          {poll.closedAt ? new Date(poll.closedAt).toLocaleDateString() : ""}
+                        </p>
+                      )}
                     </div>
                   </div>
                 );

@@ -2872,7 +2872,9 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
               onSelectView={(v) => selectHubView(v)}
             />
             {kidPolls.polls.some(p => !p.closedAt) && (
-              <FamilyPollsSection key={member.id} member={member} polls={kidPolls.polls.filter(p => !p.closedAt)} variant="kid" isError={kidPolls.isError} onRetry={() => kidPolls.refetch()} />
+              <div className="lc-v2-polls-wrap mx-auto w-full max-w-xl">
+                <FamilyPollsSection key={member.id} member={member} polls={kidPolls.polls.filter(p => !p.closedAt)} variant="kid" isError={kidPolls.isError} onRetry={() => kidPolls.refetch()} />
+              </div>
             )}
           </div>
         )}
