@@ -1624,3 +1624,17 @@ mtime_ms = 1797970806637
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/7a54b80e-461b-484e-99f7-b36c2b4770c2/16f2e078-8dd7-44e5-a067-12d28cb856a6"
 storage_version_token = "1797970822824513"
 content_type = "image/png"
+
+[[outputs]]
+id = "QAl6ScR6G8I1azurLTsr0"
+uri = "file://artifacts/little-champs/public/skins/backgrounds/raccoon-girl.png"
+type = "image"
+title = "Raccoon Girl – Hintergrund"
+description = "Aktueller Raccoon-Girl-Hintergrund (Mondschein-Waldlichtung mit Bach, Glühwürmchen und Waschbären)."
+logical_id = "97f0e45a-1695-4ba5-87d3-6a3b4e892734"
+content_hash = "sha256:271ccf764c361963a9b2b8d2dd033c816e0716cc2559675d3137f1b1122cc1d7"
+size = 1481060
+mtime_ms = 1797084468782
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/97f0e45a-1695-4ba5-87d3-6a3b4e892734/6fa75d3b-137c-48e7-8e96-07cc72f57ad0"
+storage_version_token = "1797971632935749"
+content_type = "image/png"
