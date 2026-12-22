@@ -1554,3 +1554,17 @@ mtime_ms = 1797967272353
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/804ed743-70d0-47f3-8d48-9ff51e7764fb/2476c2ab-52f6-40fa-b513-d7e00b507ae7"
 storage_version_token = "1797967280092965"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "Ef_1N2H6GKDAU0I27uSmM"
+uri = "file://artifacts/little-champs/public/skins/backgrounds/thunder-champion.png"
+type = "image"
+title = "Thunder Champion – Hintergrund"
+description = "Dunkler lila-blauer Gewitterwolken-Wirbel mit leuchtenden blau-weißen Blitzen (skins/backgrounds/thunder-champion.png)."
+logical_id = "71d31436-7605-49cb-8a35-ab0a620014e1"
+content_hash = "sha256:c11cabe9422050155bd8432f8321c50ec25818d1d3f7ab42af2405e1e116406b"
+size = 1377996
+mtime_ms = 1790716040114
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/71d31436-7605-49cb-8a35-ab0a620014e1/fe6a2c2c-6df5-4496-9038-ba49b746db0e"
+storage_version_token = "1797969249420541"
+content_type = "image/png"
