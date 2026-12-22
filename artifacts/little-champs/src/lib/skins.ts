@@ -17,7 +17,7 @@ export function getSkinImageUrl(skinId: string): string {
 const AVATAR_VERSION = 10;
 
 // Bump this version when background images are updated to bust the immutable cache
-const BACKGROUND_VERSION = 23;
+const BACKGROUND_VERSION = 24;
 
 export function getSkinBackgroundUrl(skinId: string): string {
   const path = `/skins/backgrounds/${skinId}.png?v=${BACKGROUND_VERSION}`;
