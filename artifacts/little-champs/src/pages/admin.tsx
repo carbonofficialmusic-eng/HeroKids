@@ -613,15 +613,12 @@ export default function AdminPageImpl() {
   });
 
   const [minigamesTestFamiliesInput, setMinigamesTestFamiliesInput] = useState("");
-  const [adaptiveGlassTestFamiliesInput, setAdaptiveGlassTestFamiliesInput] = useState("");
   const [minIosVersionInput, setMinIosVersionInput] = useState("");
 
   const { data: featureFlags, refetch: refetchFeatureFlags } = useQuery<{
     review_prompt_enabled: boolean;
     minigames_enabled: boolean;
     minigames_test_families: string;
-    adaptive_glass_enabled: boolean;
-    adaptive_glass_test_families: string;
     min_ios_version: string;
     ios_update_required: boolean;
   }>({
@@ -648,12 +645,6 @@ export default function AdminPageImpl() {
   }, [featureFlags?.minigames_test_families]);
 
   useEffect(() => {
-    if (featureFlags?.adaptive_glass_test_families !== undefined) {
-      setAdaptiveGlassTestFamiliesInput(featureFlags.adaptive_glass_test_families);
-    }
-  }, [featureFlags?.adaptive_glass_test_families]);
-
-  useEffect(() => {
     if (featureFlags?.min_ios_version !== undefined) {
       setMinIosVersionInput(featureFlags.min_ios_version);
     }
@@ -664,8 +655,6 @@ export default function AdminPageImpl() {
       review_prompt_enabled?: boolean;
       minigames_enabled?: boolean;
       minigames_test_families?: string;
-      adaptive_glass_enabled?: boolean;
-      adaptive_glass_test_families?: string;
       min_ios_version?: string;
       ios_update_required?: boolean;
     }) => {
@@ -1564,56 +1553,6 @@ export default function AdminPageImpl() {
                     </div>
                     <p className="text-[11px] text-muted-foreground">
                       Diese Familien sehen Minispiele auch dann, wenn der globale Schalter AUS ist.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="border-t pt-4 space-y-3">
-                  <div className="flex items-center justify-between py-1">
-                    <div>
-                      <p className="font-medium text-sm">Adaptive Glass Kartendesign (global)</p>
-                      <p className="text-xs text-muted-foreground">
-                        Aktiviert das neue globale Kartendesign (Light &amp; Dark Mode, Fokus-Modus unberührt). Wenn AUS, bleibt das klassische Design aktiv (außer Test-Familien unten).
-                      </p>
-                    </div>
-                    <Switch
-                      checked={featureFlags?.adaptive_glass_enabled ?? false}
-                      disabled={featureFlagMutation.isPending}
-                      onCheckedChange={(checked) =>
-                        featureFlagMutation.mutate({ adaptive_glass_enabled: checked })
-                      }
-                      data-testid="switch-adaptive-glass-global"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label htmlFor="adaptive-glass-test-families" className="block text-xs font-medium">
-                      Test-Familien für Adaptive Glass (kommagetrennt, z. B. Test)
-                    </label>
-                    <div className="flex gap-2">
-                      <Input
-                        id="adaptive-glass-test-families"
-                        value={adaptiveGlassTestFamiliesInput}
-                        onChange={(e) => setAdaptiveGlassTestFamiliesInput(e.target.value)}
-                        placeholder="Familienname1, Familienname2"
-                        className="h-9 text-sm"
-                        data-testid="input-adaptive-glass-test-families"
-                      />
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        disabled={featureFlagMutation.isPending}
-                        onClick={() =>
-                          featureFlagMutation.mutate({
-                            adaptive_glass_test_families: adaptiveGlassTestFamiliesInput,
-                          })
-                        }
-                        data-testid="button-save-adaptive-glass-test-families"
-                      >
-                        Speichern
-                      </Button>
-                    </div>
-                    <p className="text-[11px] text-muted-foreground">
-                      Diese Familien sehen das neue Adaptive-Glass-Design auch dann, wenn der globale Schalter AUS ist.
                     </p>
                   </div>
                 </div>

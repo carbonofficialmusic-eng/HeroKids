@@ -4,12 +4,7 @@ import path from "node:path";
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render } from "@testing-library/react";
 
-const mockUseFeatureFlags = vi.fn();
 const mockUseFokus = vi.fn();
-
-vi.mock("@/hooks/useMinigamesFeature", () => ({
-  useFeatureFlags: () => mockUseFeatureFlags(),
-}));
 
 vi.mock("@/hooks/use-fokus", () => ({
   useFokus: () => mockUseFokus(),
@@ -22,26 +17,16 @@ const css = readFileSync(path.resolve(__dirname, "../styles/adaptive-glass.css")
 describe("Adaptive Glass Design System isolation", () => {
   beforeEach(() => {
     document.documentElement.classList.remove("lc-glass", "lc-fokus");
-    mockUseFeatureFlags.mockReset();
     mockUseFokus.mockReset();
   });
 
-  it("does not add lc-glass when feature flag is off", () => {
-    mockUseFeatureFlags.mockReturnValue({ data: { adaptive_glass_enabled: false } });
-    mockUseFokus.mockReturnValue({ active: false });
-    render(<AdaptiveGlassProvider><div /></AdaptiveGlassProvider>);
-    expect(document.documentElement.classList.contains("lc-glass")).toBe(false);
-  });
-
-  it("adds lc-glass when feature flag is on and Fokus is off", () => {
-    mockUseFeatureFlags.mockReturnValue({ data: { adaptive_glass_enabled: true } });
+  it("permanently adds lc-glass when Fokus is off", () => {
     mockUseFokus.mockReturnValue({ active: false });
     render(<AdaptiveGlassProvider><div /></AdaptiveGlassProvider>);
     expect(document.documentElement.classList.contains("lc-glass")).toBe(true);
   });
 
   it("never activates lc-glass while Fokus Mode is active", () => {
-    mockUseFeatureFlags.mockReturnValue({ data: { adaptive_glass_enabled: true } });
     mockUseFokus.mockReturnValue({ active: true });
     render(<AdaptiveGlassProvider><div /></AdaptiveGlassProvider>);
     expect(document.documentElement.classList.contains("lc-glass")).toBe(false);
