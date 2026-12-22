@@ -554,7 +554,6 @@ export default function Dashboard() {
   const parentHubV2Active =
     member?.role === "parent" &&
     !fokusActive &&
-    !start.visible &&
     (isPhoneV2Viewport || isDuoUnfolded);
   const effectiveParentHubView: KidHubView =
     duoV2SplitActive && parentHubView === "home" ? "tasks" : parentHubView;
@@ -1618,9 +1617,9 @@ export default function Dashboard() {
               hidden={start.visible && scrollableStarter}
               className={`${parentHubV2Active ? "lg:col-span-3" : "lg:col-span-2"}${duoV2SplitActive ? " lc-duo-v2-parent-col" : ""} space-y-6 min-w-0`}
             >
-              {/* Parent Hub V2 Home (Smartphone or Unfolded Duo Master Pane, behind kid_hub_v2_enabled) */}
+              {/* Parent Hub V2 Home (Smartphone or Unfolded Duo Master Pane) */}
               {parentHubV2Active && (parentHubView === "home" || duoV2SplitActive) && (
-                <div className="space-y-6 min-w-0" data-testid="duo-v2-master-pane">
+                <ParentStartContentGate locked={start.visible} className="space-y-6 min-w-0" data-testid="duo-v2-master-pane">
                   <ParentHubV2Home
                     memberId={member.id}
                     displayName={member.displayName}
@@ -1699,7 +1698,7 @@ export default function Dashboard() {
                       />
                     </div>
                   )}
-                </div>
+                </ParentStartContentGate>
               )}
 
               {/* Parent Hub V2 Unified Rewards Center */}

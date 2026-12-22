@@ -2651,7 +2651,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
   const fokusOn = fokusState.active && !showKidStarter;
   const fv = (view: "tasks" | "rewards" | "community") => !fokusOn || fokusView === view;
   const duoV2SplitActive = !fokusOn && !showKidStarter && isDuoUnfolded;
-  const kidHubV2Active = !fokusOn && !showKidStarter && (isPhoneV2Viewport || isDuoUnfolded);
+  const kidHubV2Active = !fokusOn && (isPhoneV2Viewport || isDuoUnfolded);
   const anyPhoneHubActive = kidHubV2Active;
   const effectiveHubView: KidHubView = duoV2SplitActive && hubView === "home" ? "tasks" : hubView;
   const showHubSection = (
