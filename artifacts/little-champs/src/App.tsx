@@ -35,6 +35,7 @@ import { FokusPollsPage } from "@/components/fokus/fokus-polls-page";
 // Only secondary routes load on demand; the first dashboard must not suspend.
 const NotFound = lazy(() => import("@/pages/not-found"));
 const Landing = lazy(() => import("@/pages/landing"));
+const LandingV2 = lazy(() => import("@/pages/landing-v2"));
 const NativeLoginScreen = lazy(() => import("@/pages/native-login"));
 const KidDashboard = lazy(() => import("@/pages/kid-dashboard"));
 const KidDashboardOld = lazy(() => import("@/pages/kid-dashboard-old"));
@@ -602,6 +603,7 @@ function Router() {
       <BackgroundWrapper>
         <Switch>
           <Route path="/">{isNativePlatform() ? <NativeLoginScreen /> : <Landing />}</Route>
+          <Route path="/landing-v2" component={LandingV2} />
           <Route path="/setup">
             <RedirectToLanding />
           </Route>
@@ -630,6 +632,7 @@ function Router() {
     <BackgroundWrapper>
       <Switch>
         <Route path="/" component={AutoRedirect} />
+        <Route path="/landing-v2" component={LandingV2} />
         <Route path="/setup" component={AutoRedirect} />
         <Route path="/dashboard">
           <DashboardRoute routeKey={dashboardKey} />
