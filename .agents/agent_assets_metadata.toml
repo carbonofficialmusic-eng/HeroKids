@@ -1568,3 +1568,17 @@ mtime_ms = 1790716040114
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/71d31436-7605-49cb-8a35-ab0a620014e1/fe6a2c2c-6df5-4496-9038-ba49b746db0e"
 storage_version_token = "1797969249420541"
 content_type = "image/png"
+
+[[outputs]]
+id = "XUYbGpPYP4XihYjAJiJNI"
+uri = "file://artifacts/little-champs/public/skins/backgrounds/green-alien.png"
+type = "image"
+title = "Grüner Alien – Neuer Hintergrund"
+description = "Neuer kosmischer Alien-Planeten-Hintergrund (1408×768) mit Sternenhimmel, Polarlicht, Ringplanet, Monden, Kratern und kleinem UFO — ohne Textfehler."
+logical_id = "9098f8f3-d4ac-476e-b2bd-f9c46c1818eb"
+content_hash = "sha256:e090e37c0f83a8a0b17a9ffdc4a8149853a2e514abc97e9a65eb1b6ef91c9c2f"
+size = 1302264
+mtime_ms = 1797970470185
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/9098f8f3-d4ac-476e-b2bd-f9c46c1818eb/e0533507-c93a-45d1-bbf5-63c8170ee026"
+storage_version_token = "1797970485868084"
+content_type = "image/png"
