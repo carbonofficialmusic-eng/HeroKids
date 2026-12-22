@@ -1638,3 +1638,17 @@ mtime_ms = 1797972114545
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/97f0e45a-1695-4ba5-87d3-6a3b4e892734/31a6a42c-1eff-4622-b28a-8bc970152313"
 storage_version_token = "1797972134557914"
 content_type = "image/png"
+
+[[outputs]]
+id = "gTHUY2Cq4uTUJJGzQMdp1"
+uri = "file://artifacts/little-champs/public/skins/backgrounds/puppy-girl.png"
+type = "image"
+title = "Hundemädchen – Neuer 16:9 Hintergrund"
+description = "Sonnige Goldene-Stunde-Wiesenlichtung mit Bäumen, Schmetterlingen, gemütlicher Hundehütte, Spielball und drei süßen Welpen (1408×768) — passend zur Tier-Hoodie-Reihe."
+logical_id = "28d99dfa-6810-474d-998c-956344a2ca6d"
+content_hash = "sha256:f41b34a2a0019bf1db5c98221e6818f3c05aeb458237a0b13d2c489a62571601"
+size = 1840330
+mtime_ms = 1797973236549
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/28d99dfa-6810-474d-998c-956344a2ca6d/cebacc0f-f9de-4f7e-843a-5ff9edba5c30"
+storage_version_token = "1797973256617768"
+content_type = "image/png"
