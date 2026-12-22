@@ -42,9 +42,42 @@ const CUTOUT_V2_SKIN_IDS = new Set([
   "triceratops",
 ]);
 
+// Skins whose transparent WebP cutouts were refined in v3 (final white-spot removal); cache-busted so browsers/iOS bypass 1y immutable cache.
+const CUTOUT_V3_SKIN_IDS = new Set([
+  "arcade-master",
+  "art-master",
+  "ballerina-pink",
+  "brave-explorer",
+  "cat-girl",
+  "classic-vampire",
+  "console-hero",
+  "controller-king",
+  "detective-kid",
+  "dragon-slayer",
+  "elemental-master",
+  "fire-phoenix",
+  "fox-girl",
+  "ice-princess",
+  "pteranodon",
+  "rainbow-ballerina",
+  "rocket-pilot",
+  "samurai-hero",
+  "shadow-vampire",
+  "sky-spark",
+  "squirrel-girl",
+  "sun-princess",
+  "thunder-champion",
+  "thunder-mech",
+  "turbo-trail",
+]);
+
 export function getKidStarterHeroUrl(id: string): string {
   if (!isStandardSkin(id)) throw new Error("Only standard heroes belong in the starter selection");
-  const versionSuffix = CUTOUT_V2_SKIN_IDS.has(id) ? "?v=2" : "";
+  const versionSuffix = CUTOUT_V3_SKIN_IDS.has(id)
+    ? "?v=3"
+    : CUTOUT_V2_SKIN_IDS.has(id)
+      ? "?v=2"
+      : "";
   return `${mediaBase}${encodeURIComponent(id)}.webp${versionSuffix}`;
 }
 
