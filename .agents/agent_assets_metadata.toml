@@ -1582,3 +1582,45 @@ mtime_ms = 1797970470185
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/9098f8f3-d4ac-476e-b2bd-f9c46c1818eb/e0533507-c93a-45d1-bbf5-63c8170ee026"
 storage_version_token = "1797970485868084"
 content_type = "image/png"
+
+[[outputs]]
+id = "8IQl_EEhwZcGg16gqyfKm"
+uri = "file://artifacts/little-champs/public/skins/backgrounds/star-cadet.png"
+type = "image"
+title = "Star Cadet – Neuer Hintergrund"
+description = "Blauer Erdaufgang über einer freundlichen Mondstation mit Sternschnuppen (1408×768)."
+logical_id = "8adcf8cf-b78e-4199-a28e-76553897cf38"
+content_hash = "sha256:d91749a8d4811b5324b6832231af7d33f86911cb1cc051a123f00263a5274b7b"
+size = 1383253
+mtime_ms = 1797970801445
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/8adcf8cf-b78e-4199-a28e-76553897cf38/a5a7ce35-6d47-4211-8976-42890851ea79"
+storage_version_token = "1797970821836346"
+content_type = "image/png"
+
+[[outputs]]
+id = "2gFzG8XKcA9GMBzxxjp0S"
+uri = "file://artifacts/little-champs/public/skins/backgrounds/galaxy-scout.png"
+type = "image"
+title = "Galaxy Scout – Neuer Hintergrund"
+description = "Leuchtende Spiralgalaxie mit pink-türkisen Nebelwolken und Komet (1408×768)."
+logical_id = "ab0a1f35-97a6-423d-93c2-fda2a56c0ad1"
+content_hash = "sha256:32502453ebaeaa684c553a52c30dcb88e3927ee5a16116cab1b40f3ca5bb5426"
+size = 1447739
+mtime_ms = 1797970805573
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/ab0a1f35-97a6-423d-93c2-fda2a56c0ad1/63478ac4-cc31-4b37-a09a-845d9c1c6dab"
+storage_version_token = "1797970822331821"
+content_type = "image/png"
+
+[[outputs]]
+id = "tQSKEGoguIKUdENKnB87b"
+uri = "file://artifacts/little-champs/public/skins/backgrounds/star-captain.png"
+type = "image"
+title = "Star Captain – Neuer Hintergrund"
+description = "Weiß-goldenes Raumschiff-Panoramadeck mit Blick in einen goldenen Sternennebel und Flottenschiffe (1408×768)."
+logical_id = "7a54b80e-461b-484e-99f7-b36c2b4770c2"
+content_hash = "sha256:31f73fc8e1bd87aafcfc3f783a6a27a936e3f2fa97b123635ab68c6ea6760fd1"
+size = 1602235
+mtime_ms = 1797970806637
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/7a54b80e-461b-484e-99f7-b36c2b4770c2/16f2e078-8dd7-44e5-a067-12d28cb856a6"
+storage_version_token = "1797970822824513"
+content_type = "image/png"
