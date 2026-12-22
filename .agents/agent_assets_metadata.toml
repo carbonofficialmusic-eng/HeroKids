@@ -1526,3 +1526,17 @@ mtime_ms = 1797809049921
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/bc95891f-864d-4790-bd8f-cc806a0f5f93/57460f97-00df-4274-ad38-b4e1510d53fd"
 storage_version_token = "1797809055208025"
 content_type = "image/png"
+
+[[outputs]]
+id = "2YalQzmjse5AeGX5bo5E7"
+uri = "file://generated-artifacts/stripe-little-champs-logo-white.png"
+type = "image"
+title = "Little Champs Logo für Stripe (weißer Hintergrund)"
+description = "1024×1024 RGB-PNG ohne Transparenzkanal auf reinweißem Hintergrund — direkt für Stripe-Produkte (Family, Family Pro, Lifetime) geeignet."
+logical_id = "b2bb847e-fe91-43e1-a8b7-1fa8cfa63e68"
+content_hash = "sha256:2178c3850d820dba2e253e81adfba91854b97ce51c7b6272f784d66e769ad363"
+size = 625582
+mtime_ms = 1797949453584
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/b2bb847e-fe91-43e1-a8b7-1fa8cfa63e68/bf17109f-d825-4cc2-91e2-288017b34d85"
+storage_version_token = "1797949464768036"
+content_type = "image/png"
