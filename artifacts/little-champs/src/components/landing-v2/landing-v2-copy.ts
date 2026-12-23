@@ -171,8 +171,8 @@ const DE: LandingV2Copy = {
     body: "Kinder sammeln Punkte, entdecken neue Welten, schalten Helden frei und erleben ihre eigenen Fortschritte.",
   },
   integratedRewards: {
-    title: "Jede Aufgabe öffnet eine neue Welt.",
-    subtitle: "Auch ohne selbst erstellte Belohnungen wartet ein Abenteuer.",
+    title: "Punkte sammeln. Neue Welten entdecken.",
+    subtitle: "Über 120 Helden und Welten zum Freischalten.",
     cards: [
       { title: "Magische Welten", desc: "Original-Hintergründe aus fantasievollen Little-Champs-Themenwelten." },
       { title: "Neue Helden", desc: "Eine bunte Auswahl einzigartiger Original-Avatare zum Freischalten." },
@@ -318,8 +318,8 @@ const EN: LandingV2Copy = {
     body: "Kids earn points, explore new worlds, unlock heroes, and celebrate their own progress.",
   },
   integratedRewards: {
-    title: "Every task opens a new world.",
-    subtitle: "Adventure awaits – even without creating custom rewards.",
+    title: "Earn points. Discover new worlds.",
+    subtitle: "Over 120 heroes and worlds to unlock.",
     cards: [
       { title: "Magical Worlds", desc: "Original illustrated backdrops from imaginative Little Champs worlds." },
       { title: "New Heroes", desc: "A colorful collection of original character avatars ready to unlock." },
@@ -448,8 +448,8 @@ const ES: LandingV2Copy = {
   },
   adventureHero: { titleLine1: "Pequeñas tareas.", titleLine2: "Grandes aventuras.", subtitle: "Incluso sin recompensas propias, hay muchísimo por descubrir.", body: "Los niños acumulan puntos, descubren nuevos mundos, desbloquean héroes y ven su propio progreso." },
   integratedRewards: {
-    title: "Cada tarea abre un nuevo mundo.",
-    subtitle: "Incluso sin crear recompensas propias, les espera una gran aventura.",
+    title: "Sumar puntos. Descubrir nuevos mundos.",
+    subtitle: "Más de 120 héroes y mundos por desbloquear.",
     cards: [
       { title: "Mundos mágicos", desc: "Fondos originales de los fantásticos universos de Little Champs." },
       { title: "Nuevos héroes", desc: "Una selección variada de avatares originales para desbloquear." },
@@ -477,8 +477,8 @@ const FR: LandingV2Copy = {
   },
   adventureHero: { titleLine1: "Petites tâches.", titleLine2: "Grandes aventures.", subtitle: "Même sans récompenses personnalisées, il y a tant à découvrir.", body: "Les enfants gagnent des points, explorent de nouveaux mondes, débloquent des héros et suivent leurs progrès." },
   integratedRewards: {
-    title: "Chaque tâche ouvre un nouveau monde.",
-    subtitle: "Même sans créer de récompenses, une aventure vous attend.",
+    title: "Gagner des points. Découvrir de nouveaux mondes.",
+    subtitle: "Plus de 120 héros et mondes à débloquer.",
     cards: [
       { title: "Mondes magiques", desc: "Décors originaux issus des univers féeriques de Little Champs." },
       { title: "Nouveaux héros", desc: "Une collection colorée d’avatars originaux à débloquer." },
@@ -498,7 +498,7 @@ const PT: LandingV2Copy = {
   nav: { features: "Recursos", howItWorks: "Como funciona", adventure: "Mundo de Aventuras", pricing: "Preços", login: "Entrar", startFree: "Começar grátis" },
   hero: { titleLine1: "Menos cobranças.", titleLine2: "Mais motivação.", subtitle: "Tarefas, rotinas e recompensas para o dia a dia da sua família.", ctaPrimary: "Começar grátis", ctaSecondary: "Conhecer o app" },
   adventureHero: { titleLine1: "Pequenas tarefas.", titleLine2: "Grandes aventuras.", subtitle: "Mesmo sem recompensas próprias, há muito o que descobrir.", body: "As crianças ganham pontos, exploram novos mundos, desbloqueiam heróis e acompanham o próprio progresso." },
-  integratedRewards: { ...EN.integratedRewards, title: "Cada tarefa abre um novo mundo.", counter: "Mais de 120 avatares, skins e cenários" },
+  integratedRewards: { ...EN.integratedRewards, title: "Ganhar pontos. Descobrir novos mundos.", subtitle: "Mais de 120 heróis e mundos para desbloquear.", counter: "Mais de 120 avatares, skins e cenários" },
   skinPreview: { ...EN.skinPreview, title: "Seu herói. Seu mundo. Sua aventura.", chooseHero: "Escolha um herói:" },
   legacy: { ...EN.legacy, title: "48 estrelas. 12 heróis lendários." },
   minigames: { ...EN.minigames, title: "Jogar, aprender e descobrir." },
@@ -511,7 +511,7 @@ const SV: LandingV2Copy = {
   nav: { features: "Funktioner", howItWorks: "Så fungerar det", adventure: "Äventyrsvärlden", pricing: "Priser", login: "Logga in", startFree: "Börja gratis" },
   hero: { titleLine1: "Mindre tjat.", titleLine2: "Mer motivation.", subtitle: "Uppgifter, rutiner och belöningar för familjens vardag.", ctaPrimary: "Börja gratis", ctaSecondary: "Upptäck appen" },
   adventureHero: { titleLine1: "Små uppgifter.", titleLine2: "Stora äventyr.", subtitle: "Även utan egna belöningar finns massor att upptäcka.", body: "Barn samlar poäng, utforskar nya världar, låser upp hjältar och ser sina egna framsteg." },
-  integratedRewards: { ...EN.integratedRewards, title: "Varje uppgift öppnar en ny värld.", counter: "Över 120 avatarer, skins och bakgrunder" },
+  integratedRewards: { ...EN.integratedRewards, title: "Samla poäng. Upptäck nya världar.", subtitle: "Över 120 hjältar och världar att låsa upp.", counter: "Över 120 avatarer, skins och bakgrunder" },
   skinPreview: { ...EN.skinPreview, title: "Din hjälte. Din värld. Ditt äventyr.", chooseHero: "Välj en hjälte:" },
   legacy: { ...EN.legacy, title: "48 stjärnor. 12 legendariska hjältar." },
   minigames: { ...EN.minigames, title: "Spela, lär och upptäck nytt." },
@@ -524,7 +524,7 @@ const JA: LandingV2Copy = {
   nav: { features: "機能", howItWorks: "使い方", adventure: "冒険の世界", pricing: "料金", login: "ログイン", startFree: "無料で始める" },
   hero: { titleLine1: "声かけを減らし、", titleLine2: "やる気を引き出す。", subtitle: "家族の毎日のタスク・習慣・ごほうびを楽しくサポート。", ctaPrimary: "無料で始める", ctaSecondary: "アプリを見る" },
   adventureHero: { titleLine1: "小さなタスクが、", titleLine2: "大きな冒険へ。", subtitle: "特別なごほうびを用意しなくても、発見がいっぱい。", body: "ポイントを貯めて新しい世界やヒーローを解放し、自分の成長を楽しめます。" },
-  integratedRewards: { ...EN.integratedRewards, title: "ひとつのタスクが新しい世界を開く。", counter: "120種類以上のアバター・スキン・背景" },
+  integratedRewards: { ...EN.integratedRewards, title: "ポイントを貯めて、新しい世界を発見しよう。", subtitle: "120以上のヒーローと世界をアンロック。", counter: "120種類以上のアバター・スキン・背景" },
   skinPreview: { ...EN.skinPreview, title: "きみのヒーロー。きみの世界。きみの冒険。", chooseHero: "ヒーローを選ぼう：" },
   legacy: { ...EN.legacy, title: "48個の星。12人のレガシーヒーロー。" },
   minigames: { ...EN.minigames, title: "遊んで、学んで、発見しよう。" },
@@ -537,7 +537,7 @@ const KO: LandingV2Copy = {
   nav: { features: "기능", howItWorks: "이용 방법", adventure: "모험의 세계", pricing: "요금", login: "로그인", startFree: "무료로 시작" },
   hero: { titleLine1: "잔소리는 줄이고,", titleLine2: "동기는 높이고.", subtitle: "우리 가족 일상을 위한 할 일, 루틴, 보상 시스템.", ctaPrimary: "무료로 시작", ctaSecondary: "앱 살펴보기" },
   adventureHero: { titleLine1: "작은 할 일,", titleLine2: "큰 모험.", subtitle: "별도의 보상을 만들지 않아도 탐험할 즐거움이 가득해요.", body: "포인트를 모아 새로운 세계와 영웅을 잠금 해제하며 스스로 성장해요." },
-  integratedRewards: { ...EN.integratedRewards, title: "할 일 하나가 새로운 세계를 열어요.", counter: "120개 이상의 아바타, 스킨 및 배경" },
+  integratedRewards: { ...EN.integratedRewards, title: "포인트를 모으고 새로운 세계를 발견해요.", subtitle: "120개 이상의 영웅과 세계를 잠금 해제해 보세요.", counter: "120개 이상의 아바타, 스킨 및 배경" },
   skinPreview: { ...EN.skinPreview, title: "나의 영웅. 나의 세계. 나의 모험.", chooseHero: "영웅을 선택해보세요:" },
   legacy: { ...EN.legacy, title: "48개의 별. 12명의 레거시 영웅." },
   minigames: { ...EN.minigames, title: "놀면서 배우고 새롭게 발견해요." },
@@ -550,7 +550,7 @@ const ZH: LandingV2Copy = {
   nav: { features: "功能", howItWorks: "如何使用", adventure: "冒险世界", pricing: "价格", login: "登录", startFree: "免费开始" },
   hero: { titleLine1: "少一点催促，", titleLine2: "多一份动力。", subtitle: "专为家庭日常打造的任务、习惯与奖励助手。", ctaPrimary: "免费开始", ctaSecondary: "探索应用" },
   adventureHero: { titleLine1: "小小任务，", titleLine2: "大大冒险。", subtitle: "即使不设置自定义奖励，也有满满的探索乐趣。", body: "孩子收集积分、解锁奇幻世界与英雄角色，亲眼看见自己的成长。" },
-  integratedRewards: { ...EN.integratedRewards, title: "每完成一项任务，开启一个新世界。", counter: "超过 120 种头像、皮肤与主题背景" },
+  integratedRewards: { ...EN.integratedRewards, title: "收集积分，探索全新世界。", subtitle: "超过 120 位英雄与主题世界等你解锁。", counter: "超过 120 种头像、皮肤与主题背景" },
   skinPreview: { ...EN.skinPreview, title: "你的英雄。你的世界。你的冒险。", chooseHero: "选择一位英雄：" },
   legacy: { ...EN.legacy, title: "48 颗星星。12 位传奇英雄。" },
   minigames: { ...EN.minigames, title: "在玩乐中学习与探索。" },
