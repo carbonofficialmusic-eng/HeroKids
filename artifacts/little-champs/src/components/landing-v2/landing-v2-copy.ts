@@ -27,11 +27,11 @@ export interface ShowcaseSkin {
 /** 8 curated real standard skins from MIXED_SKIN_ORDER with distinct worlds & accents */
 export const SHOWCASE_SKINS: ShowcaseSkin[] = [
   { id: "fox-girl", accent: "#ff7b1c", accentSoft: "rgba(255, 123, 28, 0.22)", border: "rgba(255, 165, 80, 0.65)", points: 340, stars: 16, games: 4 },
-  { id: "bright-mind", accent: "#38bdf8", accentSoft: "rgba(56, 189, 248, 0.22)", border: "rgba(56, 189, 248, 0.68)", points: 420, stars: 22, games: 6 },
+  { id: "turbo-trail", accent: "#f97316", accentSoft: "rgba(249, 115, 22, 0.22)", border: "rgba(251, 146, 60, 0.68)", points: 360, stars: 19, games: 5 },
   { id: "neon-droid", accent: "#22d3ee", accentSoft: "rgba(34, 211, 238, 0.22)", border: "rgba(34, 211, 238, 0.68)", points: 290, stars: 14, games: 4 },
   { id: "princess-tiara", accent: "#f472b6", accentSoft: "rgba(244, 114, 182, 0.22)", border: "rgba(244, 114, 182, 0.65)", points: 380, stars: 18, games: 5 },
   { id: "t-rex", accent: "#34d399", accentSoft: "rgba(52, 211, 153, 0.22)", border: "rgba(52, 211, 153, 0.68)", points: 510, stars: 28, games: 7 },
-  { id: "turbo-trail", accent: "#f97316", accentSoft: "rgba(249, 115, 22, 0.22)", border: "rgba(251, 146, 60, 0.68)", points: 360, stars: 19, games: 5 },
+  { id: "bright-mind", accent: "#38bdf8", accentSoft: "rgba(56, 189, 248, 0.22)", border: "rgba(56, 189, 248, 0.68)", points: 420, stars: 22, games: 6 },
   { id: "magical-girl", accent: "#a855f7", accentSoft: "rgba(168, 85, 247, 0.22)", border: "rgba(192, 132, 252, 0.68)", points: 460, stars: 24, games: 6 },
   { id: "raccoon-girl", accent: "#f59e0b", accentSoft: "rgba(245, 158, 11, 0.22)", border: "rgba(251, 191, 36, 0.68)", points: 310, stars: 15, games: 4 },
 ];
