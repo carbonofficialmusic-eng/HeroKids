@@ -91,15 +91,19 @@ export function AdventureWorldSections({ copy }: Props) {
         scrollMarginTop: "4rem",
       }}
     >
-      {/* Top sweeping S-curve wave matching the Vorlage (distinct & smooth in portrait and landscape) */}
-      <div style={{ lineHeight: 0, overflow: "hidden", background: "#FFFAF5" }} aria-hidden="true">
+      {/* Top pronounced wavy S-curve transition matching the original reference */}
+      <div style={{ lineHeight: 0, overflow: "hidden", background: "#FFF3E6" }} aria-hidden="true">
         <svg
-          viewBox="0 0 1440 120"
+          viewBox="0 0 1440 160"
           preserveAspectRatio="none"
-          style={{ width: "100%", height: "clamp(58px, 7.5vw, 118px)", display: "block" }}
+          style={{ width: "100%", height: "clamp(72px, 9vw, 138px)", display: "block" }}
         >
           <path
-            d="M0,18 C360,118 980,104 1440,6 L1440,120 L0,120 Z"
+            d="M0,62 C230,158 470,136 720,56 C970,-24 1210,118 1440,18 L1440,160 L0,160 Z"
+            fill="rgba(7, 21, 46, 0.14)"
+          />
+          <path
+            d="M0,44 C220,150 450,148 690,66 C930,-16 1170,128 1440,26 L1440,160 L0,160 Z"
             fill="#07152e"
           />
         </svg>
@@ -739,15 +743,15 @@ export function AdventureWorldSections({ copy }: Props) {
         </div>
       </section>
 
-      {/* Bottom sweeping S-curve wave transitioning cleanly back to warm #FFFAF5 */}
+      {/* Bottom pronounced wavy S-curve transitioning back to warm #FFFAF5 */}
       <div style={{ lineHeight: 0, overflow: "hidden" }} aria-hidden="true">
         <svg
-          viewBox="0 0 1440 120"
+          viewBox="0 0 1440 160"
           preserveAspectRatio="none"
-          style={{ width: "100%", height: "clamp(58px, 7.5vw, 118px)", display: "block" }}
+          style={{ width: "100%", height: "clamp(72px, 9vw, 138px)", display: "block" }}
         >
           <path
-            d="M0,18 C360,118 980,104 1440,6 L1440,120 L0,120 Z"
+            d="M0,48 C240,148 480,140 720,62 C960,-16 1200,124 1440,28 L1440,160 L0,160 Z"
             fill="#FFFAF5"
           />
         </svg>

@@ -748,12 +748,26 @@ export default function LandingV2() {
         </div>
       </section>
 
+      {/* Soft peach wave transitioning from Hero into the 3-card benefits band */}
+      <div style={{ lineHeight: 0, overflow: "hidden", background: "#FFFAF5" }} aria-hidden="true">
+        <svg
+          viewBox="0 0 1440 80"
+          preserveAspectRatio="none"
+          style={{ width: "100%", height: "clamp(36px, 4.5vw, 68px)", display: "block" }}
+        >
+          <path
+            d="M0,34 C190,6 400,70 650,40 C900,10 1160,66 1440,24 L1440,80 L0,80 Z"
+            fill="#FFF3E6"
+          />
+        </svg>
+      </div>
+
       {/* ── 5. So funktioniert Little Champs (3 bright horizontal cards) ── */}
       <section
         id="how-it-works"
         style={{
-          padding: "1.5rem 1rem 4.25rem",
-          background: "#FFFAF5",
+          padding: "1.25rem 1rem 3.5rem",
+          background: "#FFF3E6",
           scrollMarginTop: "4.5rem",
         }}
       >
