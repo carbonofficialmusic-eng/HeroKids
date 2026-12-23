@@ -523,30 +523,30 @@ export default function LandingV2() {
             maxWidth: 1260,
           }}
         >
-          {/* Desktop wide family photo scaled down by ~1/3, aligned vertically with the smartphone */}
+          {/* Desktop wide family photo centered cleanly between left headline and right smartphone */}
           <div
             className="hidden lg:block"
             aria-hidden="true"
             style={{
               position: "absolute",
-              bottom: "17%",
+              bottom: "12%",
               left: "26%",
-              width: "54%",
-              height: "68%",
+              width: "52%",
+              height: "76%",
               pointerEvents: "none",
               zIndex: 0,
               overflow: "hidden",
             }}
           >
             <img
-              src="/images/landing-family-hero.webp"
+              src="/images/landing-family-hero.webp?v=3"
               alt=""
               fetchPriority="high"
               style={{
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                objectPosition: "100% 30%",
+                objectPosition: "52% 48%",
               }}
             />
             <div
@@ -554,7 +554,7 @@ export default function LandingV2() {
                 position: "absolute",
                 inset: 0,
                 background:
-                  "linear-gradient(90deg, #FFFAF5 0%, rgba(255,250,245,0.65) 14%, rgba(255,250,245,0) 28%, rgba(255,250,245,0) 86%, #FFFAF5 100%), linear-gradient(180deg, #FFFAF5 0%, rgba(255,250,245,0) 18%, rgba(255,250,245,0) 82%, #FFFAF5 100%)",
+                  "linear-gradient(90deg, #FFFAF5 0%, rgba(255,250,245,0.65) 12%, rgba(255,250,245,0) 24%, rgba(255,250,245,0) 84%, rgba(255,250,245,0.72) 94%, #FFFAF5 100%), linear-gradient(180deg, #FFFAF5 0%, rgba(255,250,245,0) 14%, rgba(255,250,245,0) 84%, #FFFAF5 100%)",
               }}
             />
           </div>
