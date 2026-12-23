@@ -83,6 +83,7 @@ export interface LandingV2Copy {
   };
   integratedRewards: {
     title: string;
+    titleAccent: string;
     subtitle: string;
     cards: { title: string; desc: string }[];
     counter: string;
@@ -196,6 +197,7 @@ const DE: LandingV2Copy = {
   },
   integratedRewards: {
     title: "Punkte sammeln. Neue Welten entdecken.",
+    titleAccent: "Neue Welten entdecken.",
     subtitle: "Über 120 Helden und Welten zum Freischalten.",
     cards: [
       { title: "Magische Welten", desc: "Original-Hintergründe aus fantasievollen Little-Champs-Themenwelten." },
@@ -342,6 +344,7 @@ const EN: LandingV2Copy = {
   },
   integratedRewards: {
     title: "Earn points. Discover new worlds.",
+    titleAccent: "Discover new worlds.",
     subtitle: "Over 120 heroes and worlds to unlock.",
     cards: [
       { title: "Magical Worlds", desc: "Original illustrated backdrops from imaginative Little Champs worlds." },

@@ -264,7 +264,10 @@ export function AdventureWorldSections({ copy }: Props) {
               }}
             >
               <SparkAccent color="#ff8a1f" />
-              <span>{copy.integratedRewards.title}</span>
+              <span>
+                {copy.integratedRewards.title.replace(copy.integratedRewards.titleAccent, "")}
+                <span style={{ color: "#7dd3fc" }}>{copy.integratedRewards.titleAccent}</span>
+              </span>
               <SparkAccent color="#ff8a1f" flip />
             </h2>
             <p style={{ color: "rgba(219, 234, 254, 0.88)", fontSize: "1.08rem" }}>

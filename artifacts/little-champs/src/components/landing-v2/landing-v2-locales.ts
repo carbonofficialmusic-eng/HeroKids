@@ -40,6 +40,7 @@ export const ES: LandingV2Copy = {
   },
   integratedRewards: {
     title: "Sumar puntos. Descubrir nuevos mundos.",
+    titleAccent: "Descubrir nuevos mundos.",
     subtitle: "Más de 120 héroes y mundos por desbloquear.",
     cards: [
       { title: "Mundos mágicos", desc: "Fondos originales de los fantásticos universos de Little Champs." },
@@ -195,6 +196,7 @@ export const FR: LandingV2Copy = {
   },
   integratedRewards: {
     title: "Gagner des points. Découvrir de nouveaux mondes.",
+    titleAccent: "Découvrir de nouveaux mondes.",
     subtitle: "Plus de 120 héros et mondes à débloquer.",
     cards: [
       { title: "Mondes magiques", desc: "Décors originaux issus des univers féeriques de Little Champs." },
@@ -350,6 +352,7 @@ export const PT: LandingV2Copy = {
   },
   integratedRewards: {
     title: "Ganhar pontos. Descobrir novos mundos.",
+    titleAccent: "Descobrir novos mundos.",
     subtitle: "Mais de 120 heróis e mundos para desbloquear.",
     cards: [
       { title: "Mundos mágicos", desc: "Cenários originais dos mundos fantásticos do Little Champs." },
@@ -505,6 +508,7 @@ export const SV: LandingV2Copy = {
   },
   integratedRewards: {
     title: "Samla poäng. Upptäck nya världar.",
+    titleAccent: "Upptäck nya världar.",
     subtitle: "Över 120 hjältar och världar att låsa upp.",
     cards: [
       { title: "Magiska världar", desc: "Originalbakgrunder från Little Champs fantasifulla temavärldar." },
@@ -660,6 +664,7 @@ export const JA: LandingV2Copy = {
   },
   integratedRewards: {
     title: "ポイントを貯めて、新しい世界を発見しよう。",
+    titleAccent: "新しい世界を発見しよう。",
     subtitle: "120以上のヒーローと世界をアンロック。",
     cards: [
       { title: "魔法の世界", desc: "Little Champsオリジナルの幻想的なテーマ背景が満載。" },
@@ -815,6 +820,7 @@ export const KO: LandingV2Copy = {
   },
   integratedRewards: {
     title: "포인트를 모으고 새로운 세계를 발견해요.",
+    titleAccent: "새로운 세계를 발견해요.",
     subtitle: "120개 이상의 영웅과 세계를 잠금 해제해 보세요.",
     cards: [
       { title: "마법의 세계", desc: "Little Champs만의 상상력 가득한 오리지널 테마 배경." },
@@ -970,6 +976,7 @@ export const ZH: LandingV2Copy = {
   },
   integratedRewards: {
     title: "收集积分，探索全新世界。",
+    titleAccent: "探索全新世界。",
     subtitle: "超过 120 位英雄与主题世界等你解锁。",
     cards: [
       { title: "奇幻世界", desc: "源自 Little Champs 原创主题世界的精美场景背景。" },
