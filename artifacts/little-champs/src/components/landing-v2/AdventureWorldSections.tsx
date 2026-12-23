@@ -59,12 +59,12 @@ export function AdventureWorldSections({ copy }: Props) {
     getKidHubV2HeroUrl(selectedSkin.id) || `/skins/minigames/${selectedSkin.id}.webp`;
   const selectedBgUrl = getSkinBackgroundUrl(selectedSkin.id);
 
-  // 3 luminous visual cards ("Magische Welten", "Neue Helden", "Individuelle Designs")
+  // 3 luminous visual cards ("Magische Welten", "Neue Helden", "Individuelle Designs") — each hero paired with its own exact skin background
   const worldCards = [
     {
       ...copy.integratedRewards.cards[0],
       bg: getSkinBackgroundUrl("galaxy-scout"),
-      hero: getKidHubV2HeroUrl("fox-girl") || "/skins/minigames/fox-girl.webp",
+      hero: getKidHubV2HeroUrl("galaxy-scout") || "/skins/minigames/fox-girl.webp",
       accent: "#38bdf8",
     },
     {
@@ -75,7 +75,7 @@ export function AdventureWorldSections({ copy }: Props) {
     },
     {
       ...copy.integratedRewards.cards[2],
-      bg: getSkinBackgroundUrl("triceratops"),
+      bg: getSkinBackgroundUrl("neon-droid"),
       hero: getKidHubV2HeroUrl("neon-droid") || "/skins/minigames/panda-girl.webp",
       accent: "#34d399",
     },
