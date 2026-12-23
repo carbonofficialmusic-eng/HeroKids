@@ -244,7 +244,7 @@ const DE: LandingV2Copy = {
   },
   moreFeatures: {
     title: "Alles für euren Familienalltag.",
-    subtitle: "Durchdachte Helfer, die euren Alltag leichter machen – ohne unnötigen Ballast.",
+    subtitle: "Von Routinen und Belohnungen bis zu Kalender, Chat und Kindersicherheit – alles an einem Ort und flexibel anpassbar.",
     items: [
       { title: "Aufgaben & Routinen", desc: "Individuelle Aufgaben, flexible Wiederholungen, Mehrfachaufgaben wie 3× Zähneputzen, Fälligkeiten und optionale Fotobeweise – einzeln, für mehrere Mitglieder oder gemeinsam im Team." },
       { title: "Kindersicher & geschützt", desc: "Geschlossener, werbefreier Familienraum ohne eigene Kinder-E-Mail – per Profilwechsel oder Device-Link-Code, mit PIN-Schutz für Elternprofile, voller Einsicht im Familienchat und ohne Käufe durch Kinder." },
@@ -390,7 +390,7 @@ const EN: LandingV2Copy = {
   },
   moreFeatures: {
     title: "Everything for everyday family life.",
-    subtitle: "Thoughtful tools that make daily organization easier – without clutter.",
+    subtitle: "From routines and rewards to calendar, chat, and kid safety – everything in one place and flexibly customizable.",
     items: [
       { title: "Tasks & Routines", desc: "Custom chores, flexible schedules, multi-step tasks like brushing teeth 3× a day, due dates, and optional photo proof – individually, for multiple members, or together as a team." },
       { title: "Kid-Safe & Protected", desc: "A closed, ad-free family space with no child email needed – join via profile switching or Device Link code, with PIN-protected parent profiles, full chat visibility for parents, and no purchases by kids." },
