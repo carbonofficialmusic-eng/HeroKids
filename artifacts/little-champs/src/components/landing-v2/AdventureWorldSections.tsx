@@ -113,7 +113,23 @@ export function AdventureWorldSections({ copy }: Props) {
       }}
     >
       {/* ── 7. Adventure Hero — the panorama starts behind the wave, so the wave forms its top edge ── */}
+      {/* Phones: artwork above, text below — so the headline never covers the heroes */}
+      <style>{`
+        @media (max-width: 640px) {
+          .lc2-adv-hero { min-height: 0 !important; padding-top: 44px !important; }
+          .lc2-adv-art {
+            position: relative !important; flex: none; height: auto !important;
+            width: calc(100% + 2rem) !important; max-width: none; margin: 0 -1rem;
+            aspect-ratio: 1.1; object-position: 90% top !important;
+            -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent);
+            mask-image: linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent);
+          }
+          .lc2-adv-shade, .lc2-adv-spacer { display: none; }
+          .lc2-adventure-hero-grid { min-height: 0 !important; margin-top: -8px !important; }
+        }
+      `}</style>
       <section
+        className="lc2-adv-hero"
         style={{
           position: "relative",
           overflow: "hidden",
@@ -147,6 +163,7 @@ export function AdventureWorldSections({ copy }: Props) {
 
         {/* Full-bleed Adventure World panorama (left sky open for headline, vivid castle & heroes on right) */}
         <img
+          className="lc2-adv-art"
           src="/images/landing-adventure-hero.webp"
           alt="Little Champs Abenteuerwelt"
           loading="lazy"
@@ -161,6 +178,7 @@ export function AdventureWorldSections({ copy }: Props) {
           }}
         />
         <div
+          className="lc2-adv-shade"
           style={{
             position: "absolute",
             inset: 0,
@@ -241,7 +259,7 @@ export function AdventureWorldSections({ copy }: Props) {
           </div>
 
           {/* Right column stays open so the Adventure World panorama & heroes shine unobstructed */}
-          <div style={{ minHeight: "clamp(140px, 22vw, 220px)" }} aria-hidden="true" />
+          <div className="lc2-adv-spacer" style={{ minHeight: "clamp(140px, 22vw, 220px)" }} aria-hidden="true" />
         </div>
       </section>
 
