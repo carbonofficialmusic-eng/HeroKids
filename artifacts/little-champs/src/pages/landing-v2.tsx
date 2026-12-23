@@ -18,6 +18,7 @@ import {
   MessageCircle,
   Monitor,
   ShieldCheck,
+  SlidersHorizontal,
   Smartphone,
   Tablet,
   Target,
@@ -639,13 +640,13 @@ export default function LandingV2() {
 
   const featureCardsMeta = [
     { icon: ClipboardList, accent: "#FF5D00" },
-    { icon: Users, accent: "#FF5D00" },
+    { icon: ShieldCheck, accent: "#FF5D00" },
     { icon: Gift, accent: "#0DAAE5" },
     { icon: Target, accent: "#0DAAE5" },
     { icon: CalendarDays, accent: "#8B5CF6" },
     { icon: MessageCircle, accent: "#8B5CF6" },
     { icon: Trophy, accent: "#E59A00" },
-    { icon: ShieldCheck, accent: "#E59A00" },
+    { icon: SlidersHorizontal, accent: "#E59A00" },
   ];
 
   return (
