@@ -62,7 +62,7 @@ export function AdventureWorldSections({ copy }: Props) {
   // Foreground heroes for the Adventure Hero (fox, knight, princess, dino)
   const adventureHeroes = [
     { id: "fox-girl", height: 182, zIndex: 4, offsetY: 0 },
-    { id: "sky-knight", height: 196, zIndex: 5, offsetY: -8 },
+    { id: "neon-droid", height: 196, zIndex: 5, offsetY: -8 },
     { id: "princess-tiara", height: 184, zIndex: 4, offsetY: 2 },
     { id: "t-rex", height: 168, zIndex: 3, offsetY: -16 },
   ];
@@ -84,7 +84,7 @@ export function AdventureWorldSections({ copy }: Props) {
     {
       ...copy.integratedRewards.cards[2],
       bg: getSkinBackgroundUrl("triceratops"),
-      hero: getKidHubV2HeroUrl("sky-knight") || "/skins/minigames/panda-girl.webp",
+      hero: getKidHubV2HeroUrl("neon-droid") || "/skins/minigames/panda-girl.webp",
       accent: "#34d399",
     },
   ];
@@ -117,7 +117,7 @@ export function AdventureWorldSections({ copy }: Props) {
       <section style={{ position: "relative", overflow: "hidden", padding: "3.5rem 1rem 4.75rem" }}>
         {/* Full-bleed original landscape backdrop */}
         <img
-          src={getSkinBackgroundUrl("sky-knight")}
+          src={getSkinBackgroundUrl("neon-droid")}
           alt=""
           loading="lazy"
           style={{

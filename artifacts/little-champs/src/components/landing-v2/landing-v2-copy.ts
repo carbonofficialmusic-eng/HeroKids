@@ -26,7 +26,7 @@ export interface ShowcaseSkin {
 export const SHOWCASE_SKINS: ShowcaseSkin[] = [
   { id: "fox-girl", accent: "#ff7b1c", accentSoft: "rgba(255, 123, 28, 0.22)", border: "rgba(255, 165, 80, 0.65)", points: 340, stars: 16, games: 4 },
   { id: "galaxy-scout", accent: "#38bdf8", accentSoft: "rgba(56, 189, 248, 0.22)", border: "rgba(56, 189, 248, 0.68)", points: 420, stars: 22, games: 6 },
-  { id: "sky-knight", accent: "#22d3ee", accentSoft: "rgba(34, 211, 238, 0.22)", border: "rgba(34, 211, 238, 0.68)", points: 290, stars: 14, games: 4 },
+  { id: "neon-droid", accent: "#22d3ee", accentSoft: "rgba(34, 211, 238, 0.22)", border: "rgba(34, 211, 238, 0.68)", points: 290, stars: 14, games: 4 },
   { id: "princess-tiara", accent: "#f472b6", accentSoft: "rgba(244, 114, 182, 0.22)", border: "rgba(244, 114, 182, 0.65)", points: 380, stars: 18, games: 5 },
   { id: "t-rex", accent: "#34d399", accentSoft: "rgba(52, 211, 153, 0.22)", border: "rgba(52, 211, 153, 0.68)", points: 510, stars: 28, games: 7 },
   { id: "panda-girl", accent: "#10b981", accentSoft: "rgba(16, 185, 129, 0.22)", border: "rgba(52, 211, 153, 0.65)", points: 260, stars: 12, games: 3 },
