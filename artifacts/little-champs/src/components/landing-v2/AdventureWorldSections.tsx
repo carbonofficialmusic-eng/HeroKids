@@ -608,12 +608,13 @@ export function AdventureWorldSections({ copy }: Props) {
                 </span>
               </div>
 
-              {/* Scrollable showcase of all 12 real Legacy Heroes */}
+              {/* Scrollable showcase: first 3 Legacy Heroes revealed, remaining 9 as mystery ? cards */}
               <div
                 className="lc2-scroll-strip"
                 style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 8 }}
               >
                 {LEGACY_SKIN_ORDER.map((legacyId, index) => {
+                  const revealed = index < 3;
                   const url = getKidHubV2HeroUrl(legacyId) || "";
                   const name = getSkinName(legacyId);
                   return (
@@ -624,29 +625,59 @@ export function AdventureWorldSections({ copy }: Props) {
                         width: 96,
                         borderRadius: 18,
                         padding: "10px 6px 8px",
-                        background: "linear-gradient(180deg, #ffffff 0%, #fff8e8 100%)",
-                        border: "1px solid #f2dfb8",
+                        background: revealed
+                          ? "linear-gradient(180deg, #ffffff 0%, #fff8e8 100%)"
+                          : "linear-gradient(180deg, #fffdf7 0%, #fef3d4 100%)",
+                        border: revealed
+                          ? "1px solid #f2dfb8"
+                          : "1.5px dashed #e6be6a",
                         textAlign: "center",
-                        boxShadow: "0 8px 18px -12px rgba(180, 120, 20, 0.35)",
+                        boxShadow: revealed
+                          ? "0 8px 18px -12px rgba(180, 120, 20, 0.35)"
+                          : "0 8px 16px -14px rgba(180, 120, 20, 0.28)",
                       }}
                     >
-                      <img
-                        src={url}
-                        alt={name}
-                        loading="lazy"
-                        style={{ width: 66, height: 66, objectFit: "contain", margin: "0 auto 4px" }}
-                      />
+                      {revealed ? (
+                        <img
+                          src={url}
+                          alt={name}
+                          loading="lazy"
+                          style={{ width: 66, height: 66, objectFit: "contain", margin: "0 auto 4px" }}
+                        />
+                      ) : (
+                        <div
+                          aria-hidden="true"
+                          className="lc2-fredoka"
+                          style={{
+                            width: 66,
+                            height: 66,
+                            margin: "0 auto 4px",
+                            borderRadius: 16,
+                            background: "linear-gradient(145deg, #fde68a 0%, #f59e0b 100%)",
+                            boxShadow: "inset 0 2px 6px rgba(255,255,255,0.55), 0 6px 14px -8px rgba(217, 119, 6, 0.55)",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontSize: "2rem",
+                            fontWeight: 700,
+                            color: "#ffffff",
+                            textShadow: "0 2px 6px rgba(146, 64, 14, 0.45)",
+                          }}
+                        >
+                          ?
+                        </div>
+                      )}
                       <div
                         style={{
                           fontSize: "0.7rem",
                           fontWeight: 800,
-                          color: "#10223E",
+                          color: revealed ? "#10223E" : "#92400e",
                           overflow: "hidden",
                           textOverflow: "ellipsis",
                           whiteSpace: "nowrap",
                         }}
                       >
-                        {name}
+                        {revealed ? name : "???"}
                       </div>
                       <div style={{ fontSize: "0.64rem", fontWeight: 800, color: "#d97706", marginTop: 2 }}>
                         {(index + 1) * 4} ★
@@ -672,12 +703,13 @@ export function AdventureWorldSections({ copy }: Props) {
                 {copy.minigames.subtitle}
               </p>
 
-              {/* Horizontal scrollable carousel with real /minigame-covers/*.webp */}
+              {/* Horizontal scrollable carousel: first 3 revealed, remaining 9 as mystery ? cards */}
               <div
                 className="lc2-scroll-strip"
                 style={{ display: "flex", gap: 12, overflowX: "auto", paddingBottom: 10 }}
               >
-                {MINIGAMES_CATALOG.map((game) => {
+                {MINIGAMES_CATALOG.map((game, index) => {
+                  const revealed = index < 3;
                   const title = t(game.titleKey, { defaultValue: game.defaultTitle });
                   const badge = t(game.badgeKey, { defaultValue: game.defaultBadge });
                   return (
@@ -689,18 +721,53 @@ export function AdventureWorldSections({ copy }: Props) {
                         width: 158,
                         borderRadius: 20,
                         overflow: "hidden",
-                        background: "#ffffff",
-                        border: "1px solid #ecd9c6",
+                        background: revealed ? "#ffffff" : "#f8fafc",
+                        border: revealed ? "1px solid #ecd9c6" : "1.5px dashed #cbd5e1",
                         boxShadow: "0 12px 24px -16px rgba(16, 34, 62, 0.28)",
                       }}
                     >
-                      <div style={{ position: "relative", aspectRatio: "4 / 3", overflow: "hidden", background: "#0d1f3c" }}>
-                        <img
-                          src={`/minigame-covers/${game.id}.webp`}
-                          alt={title}
-                          loading="lazy"
-                          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                        />
+                      <div
+                        style={{
+                          position: "relative",
+                          aspectRatio: "4 / 3",
+                          overflow: "hidden",
+                          background: revealed
+                            ? "#0d1f3c"
+                            : "radial-gradient(circle at 50% 42%, #1d4685 0%, #0d1f3c 78%)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        {revealed ? (
+                          <img
+                            src={`/minigame-covers/${game.id}.webp`}
+                            alt={title}
+                            loading="lazy"
+                            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                          />
+                        ) : (
+                          <div
+                            aria-hidden="true"
+                            className="lc2-fredoka"
+                            style={{
+                              width: 56,
+                              height: 56,
+                              borderRadius: 18,
+                              background: "rgba(56, 189, 248, 0.16)",
+                              border: "1.5px solid rgba(125, 211, 252, 0.45)",
+                              boxShadow: "0 0 24px rgba(56, 189, 248, 0.24)",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              fontSize: "2rem",
+                              fontWeight: 700,
+                              color: "#7dd3fc",
+                            }}
+                          >
+                            ?
+                          </div>
+                        )}
                         <span
                           style={{
                             position: "absolute",
@@ -723,15 +790,15 @@ export function AdventureWorldSections({ copy }: Props) {
                           style={{
                             fontSize: "0.9rem",
                             fontWeight: 700,
-                            color: "#10223E",
+                            color: revealed ? "#10223E" : "#475569",
                             lineHeight: 1.2,
                             marginBottom: 3,
                           }}
                         >
-                          {title}
+                          {revealed ? title : "???"}
                         </div>
-                        <div style={{ fontSize: "0.7rem", fontWeight: 700, color: "#0369a1" }}>
-                          {badge}
+                        <div style={{ fontSize: "0.7rem", fontWeight: 700, color: revealed ? "#0369a1" : "#94a3b8" }}>
+                          {revealed ? badge : "• • •"}
                         </div>
                       </div>
                     </div>
