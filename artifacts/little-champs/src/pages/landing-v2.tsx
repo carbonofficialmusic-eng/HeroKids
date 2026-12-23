@@ -144,7 +144,20 @@ const pageStyles = `
   grid-template-columns: minmax(0, 1fr) !important;
 }
 
+.lc2-root section,
+.lc2-root footer,
+.lc2-nav-inner {
+  padding-left: max(1.25rem, calc(1.25rem + env(safe-area-inset-left))) !important;
+  padding-right: max(1.25rem, calc(1.25rem + env(safe-area-inset-right))) !important;
+}
+
 @media (min-width: 640px) {
+  .lc2-root section,
+  .lc2-root footer,
+  .lc2-nav-inner {
+    padding-left: max(2.25rem, calc(1.5rem + env(safe-area-inset-left))) !important;
+    padding-right: max(2.25rem, calc(1.5rem + env(safe-area-inset-right))) !important;
+  }
   .lc2-adventure-hero-grid {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     gap: 1.5rem;
@@ -310,7 +323,7 @@ export default function LandingV2() {
   ];
 
   return (
-    <div style={{ background: C.bg, color: C.fg, fontFamily: "'Nunito', sans-serif", overflowX: "hidden" }}>
+    <div className="lc2-root" style={{ background: C.bg, color: C.fg, fontFamily: "'Nunito', sans-serif", overflowX: "hidden" }}>
       <style>{pageStyles}</style>
 
       {/* ── 3. Sticky Adaptive Navigation ── */}
@@ -332,6 +345,7 @@ export default function LandingV2() {
         }}
       >
         <div
+          className="lc2-nav-inner"
           style={{
             maxWidth: 1220,
             margin: "0 auto",
