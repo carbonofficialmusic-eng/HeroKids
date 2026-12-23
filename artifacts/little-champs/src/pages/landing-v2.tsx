@@ -520,16 +520,16 @@ export default function LandingV2() {
             maxWidth: 1260,
           }}
         >
-          {/* Desktop wide family photo positioned cleanly in the center behind all 4 family members (zero face overlap with phone on far right!) */}
+          {/* Desktop wide family photo scaled down by ~1/3 and centered cleanly between headline and phone */}
           <div
             className="hidden lg:block"
             aria-hidden="true"
             style={{
               position: "absolute",
-              top: 0,
-              bottom: 0,
-              left: "4%",
-              width: "79%",
+              bottom: "6%",
+              left: "26%",
+              width: "54%",
+              height: "68%",
               pointerEvents: "none",
               zIndex: 0,
               overflow: "hidden",
@@ -543,7 +543,7 @@ export default function LandingV2() {
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                objectPosition: "100% 35%",
+                objectPosition: "100% 30%",
               }}
             />
             <div
@@ -551,7 +551,7 @@ export default function LandingV2() {
                 position: "absolute",
                 inset: 0,
                 background:
-                  "linear-gradient(90deg, #FFFAF5 0%, #FFFAF5 16%, rgba(255,250,245,0.55) 32%, rgba(255,250,245,0) 46%, rgba(255,250,245,0) 88%, #FFFAF5 100%), linear-gradient(180deg, rgba(255,250,245,0.45) 0%, rgba(255,250,245,0) 14%, rgba(255,250,245,0) 84%, #FFFAF5 100%)",
+                  "linear-gradient(90deg, #FFFAF5 0%, rgba(255,250,245,0.65) 14%, rgba(255,250,245,0) 28%, rgba(255,250,245,0) 86%, #FFFAF5 100%), linear-gradient(180deg, #FFFAF5 0%, rgba(255,250,245,0) 18%, rgba(255,250,245,0) 82%, #FFFAF5 100%)",
               }}
             />
           </div>
