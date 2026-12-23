@@ -405,7 +405,7 @@ export function AdventureWorldSections({ copy }: Props) {
           src={selectedBgUrl}
           alt=""
           loading="lazy"
-          className="lc2-crossfade"
+          className="lc2-crossfade lc2-skin-section-bg"
           style={{
             position: "absolute",
             inset: 0,
@@ -540,13 +540,20 @@ export function AdventureWorldSections({ copy }: Props) {
             {/* Right: Large transparent original hero matching selected world */}
             <div className="lc2-skin-hero-col" style={{ textAlign: "center" }}>
               <div
+                className="lc2-skin-hero-stage"
                 style={{
                   position: "relative",
-                  display: "inline-flex",
                   flexDirection: "column",
                   alignItems: "center",
                 }}
               >
+                <img
+                  key={selectedBgUrl}
+                  src={selectedBgUrl}
+                  alt=""
+                  loading="lazy"
+                  className="lc2-skin-stage-bg"
+                />
                 <div
                   style={{
                     position: "absolute",
