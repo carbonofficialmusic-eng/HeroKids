@@ -1,12 +1,7 @@
 import {
-  CheckCircle2,
-  ClipboardCheck,
+  ChevronRight,
   Coins,
   Gamepad2,
-  Gem,
-  Gift,
-  Send,
-  Sparkles,
   Star,
   Target,
   Trophy,
@@ -14,6 +9,8 @@ import {
 } from "lucide-react";
 import { getSkinBackgroundUrl } from "@/lib/skins";
 import { getKidHubV2HeroUrl } from "@/lib/kid-starter-media";
+import logoUrl from "@assets/littlechamps_logo_opt.webp";
+import familyGoalsIcon from "@assets/family-goals-icon.png";
 import type { LandingV2Copy, ShowcaseSkin } from "./landing-v2-copy";
 
 interface PhoneMockupProps {
@@ -26,11 +23,11 @@ interface PhoneMockupProps {
 }
 
 /**
- * Authentic, responsive V2 Smartphone Mockup built strictly with real HTML/CSS
- * and original Little Champs skin assets — translatable & dynamically skin-reactive.
+ * Authentic V2 Smartphone Mockup faithfully mirroring KidHubV2Home
+ * (real translucent glass cards, original /nav-icons/ artwork, progress strips,
+ * free-standing transparent hero cutout, and "Little Champs" in the header).
  */
 export function V2PhoneMockup({
-  mode,
   skin,
   skinName,
   copy,
@@ -41,14 +38,33 @@ export function V2PhoneMockup({
   const heroUrl = getKidHubV2HeroUrl(skin.id) || `/skins/minigames/${skin.id}.webp`;
   const isDark = theme === "dark";
 
+  const starPct = Math.min(100, Math.max(8, Math.round((skin.stars / 48) * 100)));
+  const gamesPct = Math.min(100, Math.max(10, Math.round((skin.games / 12) * 100)));
+
+  const glassStyle = {
+    background: isDark ? "rgba(18, 28, 44, 0.66)" : "rgba(24, 36, 54, 0.54)",
+    border: isDark
+      ? "1px solid rgba(255, 255, 255, 0.28)"
+      : "1px solid rgba(255, 255, 255, 0.44)",
+    boxShadow: isDark
+      ? "0 8px 20px rgba(6, 12, 24, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22)"
+      : "0 8px 20px rgba(15, 28, 46, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.34)",
+    backdropFilter: "blur(10px)",
+    WebkitBackdropFilter: "blur(10px)",
+  } as const;
+
+  const textShadow = "0 1px 4px rgba(0, 0, 0, 0.68)";
+  const heroNameShadow =
+    "0 2px 6px rgba(0, 0, 0, 0.82), 0 0 2px rgba(0, 0, 0, 0.92), 0 4px 14px rgba(0, 0, 0, 0.45)";
+
   return (
     <div
       className="lc2-phone-bezel"
       style={{
         width: "100%",
-        maxWidth: compact ? 278 : 318,
+        maxWidth: compact ? 286 : 326,
         margin: "0 auto",
-        borderRadius: compact ? "2.15rem" : "2.45rem",
+        borderRadius: compact ? "2.25rem" : "2.55rem",
         padding: compact ? 8 : 10,
         background: "linear-gradient(155deg, #273751 0%, #0d1629 100%)",
         boxShadow: isDark
@@ -60,14 +76,14 @@ export function V2PhoneMockup({
         style={{
           position: "relative",
           overflow: "hidden",
-          borderRadius: compact ? "1.65rem" : "1.9rem",
-          background: isDark ? "#0a1730" : "#eef8fd",
-          minHeight: compact ? 452 : 520,
+          borderRadius: compact ? "1.75rem" : "2rem",
+          background: "#0a1730",
+          minHeight: compact ? 488 : 548,
           display: "flex",
           flexDirection: "column",
         }}
       >
-        {/* Crossfading original app landscape background */}
+        {/* Full-bleed original app skin background shining through glass cards */}
         <img
           key={bgUrl}
           src={bgUrl}
@@ -80,7 +96,7 @@ export function V2PhoneMockup({
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            opacity: isDark ? 0.62 : 0.48,
+            opacity: isDark ? 0.82 : 0.88,
             pointerEvents: "none",
           }}
         />
@@ -89,51 +105,116 @@ export function V2PhoneMockup({
             position: "absolute",
             inset: 0,
             background: isDark
-              ? "linear-gradient(180deg, rgba(8, 20, 46, 0.42) 0%, rgba(8, 20, 46, 0.62) 55%, rgba(8, 20, 46, 0.86) 100%)"
-              : "linear-gradient(180deg, rgba(255, 250, 245, 0.45) 0%, rgba(242, 250, 255, 0.72) 58%, rgba(255, 250, 245, 0.9) 100%)",
+              ? "linear-gradient(180deg, rgba(8, 18, 38, 0.34) 0%, rgba(8, 18, 38, 0.24) 48%, rgba(8, 18, 38, 0.56) 100%)"
+              : "linear-gradient(180deg, rgba(12, 24, 44, 0.22) 0%, rgba(12, 24, 44, 0.14) 50%, rgba(12, 24, 44, 0.44) 100%)",
             pointerEvents: "none",
           }}
         />
 
-        {/* Dynamic Island notch */}
+        {/* Top Dynamic Island + Authentic App Header Bar */}
         <div
           style={{
-            width: compact ? 68 : 80,
-            height: compact ? 16 : 19,
-            borderRadius: 999,
-            background: "#09101f",
-            margin: "8px auto 6px",
             position: "relative",
             zIndex: 3,
+            background: "rgba(12, 22, 40, 0.52)",
+            backdropFilter: "blur(10px)",
+            WebkitBackdropFilter: "blur(10px)",
+            borderBottom: "1px solid rgba(255, 255, 255, 0.16)",
+            padding: compact ? "7px 11px 7px" : "8px 13px 8px",
           }}
-        />
+        >
+          <div
+            style={{
+              width: compact ? 64 : 74,
+              height: compact ? 15 : 17,
+              borderRadius: 999,
+              background: "#070c18",
+              margin: "0 auto 6px",
+            }}
+          />
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 6,
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0 }}>
+              <img
+                src={logoUrl}
+                alt="Little Champs"
+                style={{ width: 20, height: 20, borderRadius: 6, objectFit: "contain", flexShrink: 0 }}
+              />
+              <span
+                className="lc2-fredoka"
+                style={{
+                  fontSize: compact ? "0.74rem" : "0.8rem",
+                  fontWeight: 700,
+                  color: "#ffffff",
+                  textShadow,
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                Little Champs
+              </span>
+            </div>
 
-        {/* Dashboard content */}
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 4,
+                padding: "2px 8px",
+                borderRadius: 999,
+                background: "rgba(15, 28, 48, 0.65)",
+                border: "1px solid rgba(255, 255, 255, 0.24)",
+                fontSize: "0.62rem",
+                fontWeight: 800,
+                color: "#fde68a",
+                whiteSpace: "nowrap",
+              }}
+            >
+              <Coins style={{ width: 11, height: 11, color: "#fbbf24" }} />
+              <span>{skin.points}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Authentic KidHubV2Home Content */}
         <div
           style={{
             position: "relative",
             zIndex: 2,
-            padding: compact ? "4px 11px 14px" : "6px 14px 16px",
+            padding: compact ? "4px 10px 12px" : "6px 12px 14px",
             display: "flex",
             flexDirection: "column",
-            gap: compact ? 8 : 10,
+            gap: compact ? 7 : 8,
+            flex: 1,
           }}
         >
-          {/* Hero row */}
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          {/* 1. Free-standing transparent Hero Cutout on left + centered User Name ("Little Champs") */}
+          <div
+            style={{
+              position: "relative",
+              display: "flex",
+              alignItems: "center",
+              minHeight: compact ? 74 : 84,
+            }}
+          >
             <div
               style={{
-                width: compact ? 58 : 68,
-                height: compact ? 58 : 68,
-                borderRadius: 18,
-                background: isDark ? "rgba(15, 29, 58, 0.72)" : "rgba(255, 255, 255, 0.86)",
-                border: `1.5px solid ${skin.border}`,
+                position: "relative",
+                zIndex: 3,
+                marginBottom: -12,
+                width: compact ? 74 : 84,
+                height: compact ? 84 : 96,
                 display: "flex",
-                alignItems: "center",
+                alignItems: "flex-end",
                 justifyContent: "center",
                 flexShrink: 0,
-                boxShadow: `0 8px 18px -8px ${skin.accent}`,
-                overflow: "hidden",
               }}
             >
               <img
@@ -141,280 +222,486 @@ export function V2PhoneMockup({
                 src={heroUrl}
                 alt={skinName}
                 className="lc2-crossfade"
-                style={{ width: "90%", height: "90%", objectFit: "contain" }}
+                style={{
+                  maxHeight: "100%",
+                  maxWidth: "100%",
+                  width: "auto",
+                  height: "auto",
+                  objectFit: "contain",
+                  objectPosition: "bottom",
+                  filter: "drop-shadow(0 6px 12px rgba(0,0,0,0.45))",
+                }}
               />
             </div>
-            <div style={{ minWidth: 0 }}>
+
+            <div
+              style={{
+                flex: 1,
+                minWidth: 0,
+                textAlign: "center",
+                paddingRight: compact ? 10 : 14,
+              }}
+            >
               <div
                 className="lc2-fredoka"
                 style={{
-                  fontSize: compact ? "1.1rem" : "1.28rem",
+                  fontSize: compact ? "1.22rem" : "1.38rem",
                   fontWeight: 700,
-                  color: isDark ? "#ffffff" : "#10223E",
-                  lineHeight: 1.1,
-                  textShadow: isDark ? "0 2px 8px rgba(0,0,0,0.65)" : "none",
+                  color: "#ffffff",
+                  lineHeight: 1.08,
+                  textShadow: heroNameShadow,
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
                 }}
               >
-                {mode === "kid" ? copy.kidGreeting : copy.parentGreeting}
+                Little Champs
               </div>
               <div
                 style={{
-                  marginTop: 4,
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 4,
-                  padding: "2px 9px",
+                  marginTop: 3,
+                  display: "inline-block",
+                  padding: "1px 8px",
                   borderRadius: 999,
-                  background: skin.accentSoft,
+                  background: "rgba(12, 22, 40, 0.56)",
                   border: `1px solid ${skin.border}`,
-                  color: isDark ? "#ffffff" : "#10223E",
-                  fontSize: "0.66rem",
-                  fontWeight: 800,
+                  color: "#f8fafc",
+                  fontSize: "0.6rem",
+                  fontWeight: 700,
                   maxWidth: "100%",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
                 }}
               >
-                <Sparkles style={{ width: 10, height: 10, color: skin.accent, flexShrink: 0 }} />
-                <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                  {skinName}
+                {skinName}
+              </div>
+            </div>
+          </div>
+
+          {/* 2. Top 3-Card Counter Strip: Legacy-Sterne | Minispiele | Deine Punkte */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 6 }}>
+            {/* Stars */}
+            <div
+              style={{
+                ...glassStyle,
+                borderRadius: 14,
+                padding: compact ? "7px 5px" : "8px 6px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 3,
+                textAlign: "center",
+              }}
+            >
+              <Star
+                style={{
+                  width: compact ? 17 : 19,
+                  height: compact ? 17 : 19,
+                  color: "#fcd34d",
+                  fill: "#fbbf24",
+                  filter: "drop-shadow(0 2px 6px rgba(251,191,36,0.55))",
+                }}
+              />
+              <div style={{ lineHeight: 1.08 }}>
+                <div
+                  className="lc2-fredoka"
+                  style={{
+                    fontSize: compact ? "0.86rem" : "0.94rem",
+                    fontWeight: 700,
+                    color: "#fde68a",
+                    textShadow,
+                  }}
+                >
+                  {skin.stars}/48
+                </div>
+                <div style={{ fontSize: "0.56rem", fontWeight: 700, color: "rgba(255,255,255,0.92)", textShadow }}>
+                  {copy.stars}
+                </div>
+              </div>
+              <div
+                style={{
+                  height: 3.5,
+                  width: "100%",
+                  borderRadius: 999,
+                  background: "rgba(255,255,255,0.22)",
+                  overflow: "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    height: "100%",
+                    width: `${starPct}%`,
+                    borderRadius: 999,
+                    background: "linear-gradient(90deg, #fcd34d, #facc15)",
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Minigames */}
+            <div
+              style={{
+                ...glassStyle,
+                borderRadius: 14,
+                padding: compact ? "7px 5px" : "8px 6px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 3,
+                textAlign: "center",
+              }}
+            >
+              <Gamepad2
+                style={{
+                  width: compact ? 17 : 19,
+                  height: compact ? 17 : 19,
+                  color: "#67e8f9",
+                  filter: "drop-shadow(0 2px 6px rgba(34,211,238,0.55))",
+                }}
+              />
+              <div style={{ lineHeight: 1.08 }}>
+                <div
+                  className="lc2-fredoka"
+                  style={{
+                    fontSize: compact ? "0.86rem" : "0.94rem",
+                    fontWeight: 700,
+                    color: "#67e8f9",
+                    textShadow,
+                  }}
+                >
+                  {skin.games}/12
+                </div>
+                <div style={{ fontSize: "0.56rem", fontWeight: 700, color: "rgba(255,255,255,0.92)", textShadow }}>
+                  {copy.games}
+                </div>
+              </div>
+              <div
+                style={{
+                  height: 3.5,
+                  width: "100%",
+                  borderRadius: 999,
+                  background: "rgba(255,255,255,0.22)",
+                  overflow: "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    height: "100%",
+                    width: `${gamesPct}%`,
+                    borderRadius: 999,
+                    background: "linear-gradient(90deg, #67e8f9, #38bdf8)",
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Points */}
+            <div
+              style={{
+                ...glassStyle,
+                borderRadius: 14,
+                padding: compact ? "7px 5px" : "8px 6px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 3,
+                textAlign: "center",
+              }}
+            >
+              <Coins
+                style={{
+                  width: compact ? 17 : 19,
+                  height: compact ? 17 : 19,
+                  color: "#fcd34d",
+                  filter: "drop-shadow(0 2px 6px rgba(251,191,36,0.55))",
+                }}
+              />
+              <div style={{ lineHeight: 1.08 }}>
+                <div
+                  className="lc2-fredoka"
+                  style={{
+                    fontSize: compact ? "0.86rem" : "0.94rem",
+                    fontWeight: 700,
+                    color: "#fde68a",
+                    textShadow,
+                  }}
+                >
+                  {skin.points}
+                </div>
+                <div style={{ fontSize: "0.56rem", fontWeight: 700, color: "rgba(255,255,255,0.92)", textShadow }}>
+                  {copy.points}
+                </div>
+              </div>
+              <div style={{ fontSize: "0.5rem", fontWeight: 600, color: "rgba(255,255,255,0.8)", textShadow }}>
+                {skin.points + 560} ★
+              </div>
+            </div>
+          </div>
+
+          {/* 3. Authentic Primary Hero Tiles: Aufgaben & Belohnungen (real /nav-icons/ artwork + exact V2 gradients) */}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+            {/* Aufgaben tile */}
+            <div
+              style={{
+                borderRadius: 18,
+                padding: compact ? "10px 7px 9px" : "12px 8px 10px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 5,
+                textAlign: "center",
+                background:
+                  "radial-gradient(circle at 50% 26%, rgba(56, 189, 248, 0.54) 0%, rgba(16, 76, 108, 0.72) 54%, rgba(12, 46, 72, 0.84) 100%)",
+                border: "1.5px solid rgba(103, 232, 249, 0.62)",
+                boxShadow:
+                  "0 10px 22px rgba(6, 18, 34, 0.38), 0 0 16px rgba(34, 211, 238, 0.16), inset 0 1px 0 rgba(207, 250, 254, 0.44)",
+                backdropFilter: "blur(10px)",
+                WebkitBackdropFilter: "blur(10px)",
+              }}
+            >
+              <img
+                src="/nav-icons/clipboard.png"
+                alt=""
+                style={{
+                  width: compact ? 54 : 64,
+                  height: compact ? 54 : 64,
+                  objectFit: "contain",
+                  filter: "drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42))",
+                }}
+              />
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, width: "100%" }}>
+                <span
+                  className="lc2-fredoka"
+                  style={{
+                    fontSize: compact ? "0.96rem" : "1.06rem",
+                    fontWeight: 700,
+                    color: "#ffffff",
+                    lineHeight: 1,
+                    textShadow,
+                  }}
+                >
+                  {copy.tasks}
+                </span>
+                <span
+                  style={{
+                    maxWidth: "100%",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                    borderRadius: 999,
+                    background: "rgba(2, 6, 23, 0.48)",
+                    border: "1px solid rgba(103, 232, 249, 0.78)",
+                    padding: "2px 8px",
+                    fontSize: "0.58rem",
+                    fontWeight: 800,
+                    color: "#a5f3fc",
+                  }}
+                >
+                  {copy.tasksOpen}
+                </span>
+              </div>
+            </div>
+
+            {/* Belohnungen tile */}
+            <div
+              style={{
+                borderRadius: 18,
+                padding: compact ? "10px 7px 9px" : "12px 8px 10px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 5,
+                textAlign: "center",
+                background: isDark
+                  ? "radial-gradient(circle at 50% 26%, rgba(251, 191, 36, 0.56) 0%, rgba(138, 86, 26, 0.70) 54%, rgba(78, 46, 18, 0.82) 100%)"
+                  : "radial-gradient(circle at 50% 26%, rgba(255, 138, 36, 0.54) 0%, rgba(176, 94, 22, 0.66) 56%, rgba(104, 52, 16, 0.76) 100%)",
+                border: isDark
+                  ? "1.5px solid rgba(253, 224, 71, 0.62)"
+                  : "1.5px solid rgba(255, 186, 92, 0.74)",
+                boxShadow:
+                  "0 10px 22px rgba(6, 18, 34, 0.38), 0 0 16px rgba(251, 191, 36, 0.16), inset 0 1px 0 rgba(254, 249, 195, 0.44)",
+                backdropFilter: "blur(10px)",
+                WebkitBackdropFilter: "blur(10px)",
+              }}
+            >
+              <img
+                src="/nav-icons/shop.png"
+                alt=""
+                style={{
+                  width: compact ? 54 : 64,
+                  height: compact ? 54 : 64,
+                  objectFit: "contain",
+                  filter: "drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42))",
+                }}
+              />
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, width: "100%" }}>
+                <span
+                  className="lc2-fredoka"
+                  style={{
+                    fontSize: compact ? "0.96rem" : "1.06rem",
+                    fontWeight: 700,
+                    color: "#ffffff",
+                    lineHeight: 1,
+                    textShadow,
+                  }}
+                >
+                  {copy.rewards}
+                </span>
+                <span
+                  style={{
+                    maxWidth: "100%",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                    borderRadius: 999,
+                    background: "rgba(2, 6, 23, 0.48)",
+                    border: "1px solid rgba(252, 211, 77, 0.78)",
+                    padding: "2px 8px",
+                    fontSize: "0.58rem",
+                    fontWeight: 800,
+                    color: "#fde68a",
+                  }}
+                >
+                  {copy.rewardsReady}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* 3-stat V2 glass bar */}
+          {/* 4. Full-Width Authentic Schatztruhe Bar with real /nav-icons/chest.png + Golden Badge */}
           <div
             style={{
+              ...glassStyle,
               borderRadius: 15,
-              padding: compact ? "7px 6px" : "9px 8px",
-              display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              textAlign: "center",
-              background: isDark ? "rgba(13, 28, 56, 0.72)" : "rgba(255, 255, 255, 0.86)",
-              backdropFilter: "blur(12px)",
-              border: isDark ? "1px solid rgba(255,255,255,0.16)" : "1px solid rgba(255,255,255,0.95)",
-            }}
-          >
-            <div>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: 3, fontWeight: 800, fontSize: compact ? "0.74rem" : "0.82rem", color: isDark ? "#fff" : "#10223E" }}>
-                <Star style={{ width: 12, height: 12, color: "#ffb905", fill: "#ffb905" }} /> {skin.stars}/48
-              </div>
-              <div style={{ fontSize: "0.58rem", fontWeight: 700, color: isDark ? "rgba(255,255,255,0.72)" : "#526074" }}>{copy.stars}</div>
-            </div>
-            <div style={{ borderLeft: isDark ? "1px solid rgba(255,255,255,0.12)" : "1px solid rgba(16,34,62,0.08)", borderRight: isDark ? "1px solid rgba(255,255,255,0.12)" : "1px solid rgba(16,34,62,0.08)" }}>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: 3, fontWeight: 800, fontSize: compact ? "0.74rem" : "0.82rem", color: isDark ? "#fff" : "#10223E" }}>
-                <Gamepad2 style={{ width: 12, height: 12, color: "#00d9f5" }} /> {skin.games}/12
-              </div>
-              <div style={{ fontSize: "0.58rem", fontWeight: 700, color: isDark ? "rgba(255,255,255,0.72)" : "#526074" }}>{copy.games}</div>
-            </div>
-            <div>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: 3, fontWeight: 800, fontSize: compact ? "0.74rem" : "0.82rem", color: isDark ? "#fff" : "#10223E" }}>
-                <Coins style={{ width: 12, height: 12, color: "#ff7b1c" }} /> {skin.points}
-              </div>
-              <div style={{ fontSize: "0.58rem", fontWeight: 700, color: isDark ? "rgba(255,255,255,0.72)" : "#526074" }}>{copy.points}</div>
-            </div>
-          </div>
-
-          {/* 2 Hero V2 Cards: Tasks + Rewards */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-            <div
-              style={{
-                borderRadius: 16,
-                padding: compact ? "10px 8px" : "12px 10px",
-                textAlign: "center",
-                background: isDark
-                  ? "linear-gradient(155deg, rgba(14, 58, 94, 0.84), rgba(11, 34, 66, 0.86))"
-                  : "linear-gradient(155deg, rgba(224, 247, 254, 0.94), rgba(242, 251, 255, 0.92))",
-                border: `1.5px solid ${isDark ? "rgba(56, 189, 248, 0.5)" : "rgba(13, 170, 229, 0.45)"}`,
-              }}
-            >
-              <div
-                style={{
-                  width: compact ? 32 : 36,
-                  height: compact ? 32 : 36,
-                  margin: "0 auto 6px",
-                  borderRadius: 11,
-                  background: "rgba(13, 170, 229, 0.2)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <CheckCircle2 style={{ width: 18, height: 18, color: isDark ? "#7dd3fc" : "#0369a1" }} />
-              </div>
-              <div className="lc2-fredoka" style={{ fontSize: compact ? "0.86rem" : "0.94rem", fontWeight: 700, color: isDark ? "#fff" : "#10223E" }}>
-                {copy.tasks}
-              </div>
-              <div
-                style={{
-                  marginTop: 4,
-                  display: "inline-block",
-                  padding: "2px 8px",
-                  borderRadius: 999,
-                  background: isDark ? "rgba(56, 189, 248, 0.22)" : "rgba(13, 170, 229, 0.16)",
-                  color: isDark ? "#bae6fd" : "#0369a1",
-                  fontSize: "0.62rem",
-                  fontWeight: 800,
-                }}
-              >
-                {mode === "kid" ? copy.tasksOpen : copy.newTask}
-              </div>
-            </div>
-
-            <div
-              style={{
-                borderRadius: 16,
-                padding: compact ? "10px 8px" : "12px 10px",
-                textAlign: "center",
-                background: isDark
-                  ? "linear-gradient(155deg, rgba(96, 56, 14, 0.84), rgba(52, 30, 12, 0.86))"
-                  : "linear-gradient(155deg, rgba(255, 246, 220, 0.96), rgba(255, 251, 238, 0.94))",
-                border: `1.5px solid ${isDark ? "rgba(251, 191, 36, 0.5)" : "rgba(245, 158, 11, 0.48)"}`,
-              }}
-            >
-              <div
-                style={{
-                  width: compact ? 32 : 36,
-                  height: compact ? 32 : 36,
-                  margin: "0 auto 6px",
-                  borderRadius: 11,
-                  background: "rgba(245, 158, 11, 0.2)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <Gift style={{ width: 18, height: 18, color: isDark ? "#fde68a" : "#c2410c" }} />
-              </div>
-              <div className="lc2-fredoka" style={{ fontSize: compact ? "0.86rem" : "0.94rem", fontWeight: 700, color: isDark ? "#fff" : "#10223E" }}>
-                {copy.rewards}
-              </div>
-              <div
-                style={{
-                  marginTop: 4,
-                  display: "inline-block",
-                  padding: "2px 8px",
-                  borderRadius: 999,
-                  background: isDark ? "rgba(251, 191, 36, 0.22)" : "rgba(245, 158, 11, 0.2)",
-                  color: isDark ? "#fef08a" : "#c2410c",
-                  fontSize: "0.62rem",
-                  fontWeight: 800,
-                }}
-              >
-                {mode === "kid" ? copy.rewardsReady : copy.newReward}
-              </div>
-            </div>
-          </div>
-
-          {/* Wide accent bar: Treasure Chest (Kid) or Approvals (Parent) */}
-          <div
-            style={{
-              borderRadius: 15,
-              padding: compact ? "9px 10px" : "10px 12px",
+              padding: compact ? "7px 10px" : "8px 11px",
               display: "flex",
               alignItems: "center",
-              gap: 9,
-              background: isDark ? "rgba(13, 28, 56, 0.78)" : "rgba(255, 255, 255, 0.9)",
-              backdropFilter: "blur(12px)",
-              border: `1.5px solid ${skin.border}`,
+              justifyContent: "space-between",
+              gap: 8,
             }}
           >
-            <div
-              style={{
-                width: 32,
-                height: 32,
-                borderRadius: 10,
-                background: skin.accentSoft,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-              }}
-            >
-              {mode === "kid" ? (
-                <Gem style={{ width: 16, height: 16, color: skin.accent }} />
-              ) : (
-                <ClipboardCheck style={{ width: 16, height: 16, color: "#ff5d00" }} />
-              )}
-            </div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: "0.78rem", fontWeight: 800, color: isDark ? "#fff" : "#10223E" }}>
-                {mode === "kid" ? copy.treasure : copy.approvals}
-              </div>
-              <div style={{ fontSize: "0.64rem", fontWeight: 600, color: isDark ? "rgba(255,255,255,0.72)" : "#526074" }}>
-                {mode === "kid" ? copy.treasureSub : copy.approvalsSub}
-              </div>
-            </div>
-            <span
-              style={{
-                padding: "2px 8px",
-                borderRadius: 999,
-                background: mode === "kid" ? "#16a34a" : "#ff5d00",
-                color: "#fff",
-                fontSize: "0.66rem",
-                fontWeight: 800,
-              }}
-            >
-              {mode === "kid" ? "1" : "2"}
-            </span>
-          </div>
-
-          {/* Quick action row */}
-          <div style={{ display: "grid", gridTemplateColumns: mode === "parent" ? "1fr 1fr" : "1fr", gap: 7 }}>
-            {mode === "parent" && (
-              <div
+            <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+              <img
+                src="/nav-icons/chest.png"
+                alt=""
                 style={{
-                  borderRadius: 12,
-                  padding: "7px 8px",
-                  display: "flex",
+                  width: compact ? 34 : 38,
+                  height: compact ? 34 : 38,
+                  objectFit: "contain",
+                  flexShrink: 0,
+                  filter: "drop-shadow(0 3px 8px rgba(251, 191, 36, 0.45))",
+                }}
+              />
+              <div style={{ minWidth: 0, lineHeight: 1.15 }}>
+                <div
+                  className="lc2-fredoka"
+                  style={{
+                    fontSize: compact ? "0.86rem" : "0.94rem",
+                    fontWeight: 700,
+                    color: "#ffffff",
+                    textShadow,
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
+                  {copy.treasure}
+                </div>
+                <div
+                  style={{
+                    fontSize: "0.6rem",
+                    fontWeight: 600,
+                    color: "rgba(255,255,255,0.88)",
+                    textShadow,
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
+                  {copy.treasureSub}
+                </div>
+              </div>
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", gap: 5, flexShrink: 0 }}>
+              <span
+                className="lc2-fredoka"
+                style={{
+                  minWidth: 23,
+                  height: 23,
+                  borderRadius: 8,
+                  background: "rgba(168, 118, 28, 0.42)",
+                  border: "1.5px solid rgba(250, 204, 21, 0.88)",
+                  color: "#fef08a",
+                  boxShadow: "0 2px 8px rgba(250, 204, 21, 0.3)",
+                  display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: 5,
-                  fontSize: "0.68rem",
-                  fontWeight: 800,
-                  background: isDark ? "rgba(13, 28, 56, 0.72)" : "rgba(255, 255, 255, 0.86)",
-                  border: isDark ? "1px solid rgba(255,255,255,0.14)" : "1px solid rgba(255,255,255,0.95)",
-                  color: isDark ? "#fdba74" : "#c2410c",
+                  fontSize: "0.72rem",
+                  fontWeight: 700,
                 }}
               >
-                <Send style={{ width: 12, height: 12 }} /> {copy.sendPoints}
-              </div>
-            )}
-            <div
-              style={{
-                borderRadius: 12,
-                padding: "7px 8px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 5,
-                fontSize: "0.68rem",
-                fontWeight: 800,
-                background: isDark ? "rgba(13, 28, 56, 0.72)" : "rgba(255, 255, 255, 0.86)",
-                border: isDark ? "1px solid rgba(255,255,255,0.14)" : "1px solid rgba(255,255,255,0.95)",
-                color: isDark ? "#7dd3fc" : "#0369a1",
-              }}
-            >
-              <Target style={{ width: 12, height: 12 }} /> {copy.familyGoals}
+                1
+              </span>
+              <ChevronRight style={{ width: 15, height: 15, color: "rgba(255,255,255,0.85)" }} />
             </div>
           </div>
 
-          {/* Bottom 3 pills */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6 }}>
-            {[copy.pinboard, copy.leaderboard, copy.bonus].map((label) => (
+          {/* 5. Authentic Bottom 4-Card Navigation Row: Familienziele | Pinnwand | Bonus | Bestenliste */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 5 }}>
+            {[
+              { icon: familyGoalsIcon, label: copy.familyGoals },
+              { icon: "/nav-icons/pinboard.png", label: copy.pinboard },
+              { icon: "/nav-icons/bonus.png", label: copy.bonus },
+              { icon: "/nav-icons/trophy.png", label: copy.leaderboard },
+            ].map((item) => (
               <div
-                key={label}
+                key={item.label}
                 style={{
-                  borderRadius: 11,
-                  padding: "6px 4px",
+                  ...glassStyle,
+                  borderRadius: 13,
+                  padding: compact ? "6px 2px" : "7px 3px",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 3,
                   textAlign: "center",
-                  fontSize: "0.62rem",
-                  fontWeight: 800,
-                  background: isDark ? "rgba(13, 28, 56, 0.7)" : "rgba(255, 255, 255, 0.85)",
-                  border: isDark ? "1px solid rgba(255,255,255,0.14)" : "1px solid rgba(255,255,255,0.95)",
-                  color: isDark ? "#e2e8f0" : "#10223E",
+                  minWidth: 0,
                 }}
               >
-                {label}
+                <img
+                  src={item.icon}
+                  alt=""
+                  style={{
+                    width: compact ? 24 : 27,
+                    height: compact ? 24 : 27,
+                    objectFit: "contain",
+                    filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.4))",
+                  }}
+                />
+                <span
+                  className="lc2-fredoka"
+                  style={{
+                    fontSize: "0.52rem",
+                    fontWeight: 700,
+                    color: "#ffffff",
+                    lineHeight: 1.08,
+                    textShadow,
+                    maxWidth: "100%",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {item.label}
+                </span>
               </div>
             ))}
           </div>
