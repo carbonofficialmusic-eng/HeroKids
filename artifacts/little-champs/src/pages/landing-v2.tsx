@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  Bell,
   CalendarDays,
   Check,
-  CheckCircle2,
   ChevronDown,
   ClipboardList,
   Coins,
@@ -16,10 +14,7 @@ import {
   Loader2,
   MessageCircle,
   Monitor,
-  Pin,
-  RefreshCw,
-  Share2,
-  ShoppingCart,
+  ShieldCheck,
   Smartphone,
   Tablet,
   Target,
@@ -142,6 +137,17 @@ const pageStyles = `
 }
 .lc2-desktop-mock-grid {
   grid-template-columns: minmax(0, 1fr) !important;
+}
+.lc2-more-features-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+@media (min-width: 720px) {
+  .lc2-more-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
 }
 
 .lc2-root section,
@@ -304,8 +310,6 @@ export default function LandingV2() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   const heroSkin = SHOWCASE_SKINS[0]; // Fox Girl
-  const parentBoardSkin = SHOWCASE_SKINS[1]; // Galaxy Scout
-  const kidBoardSkin = SHOWCASE_SKINS[0]; // Fox Girl
   const foxHeroUrl = getKidHubV2HeroUrl("fox-girl") || "/skins/minigames/fox-girl.webp";
   const pandaHeroUrl = getKidHubV2HeroUrl("panda-girl") || "/skins/minigames/panda-girl.webp";
   const bunnyHeroUrl = getKidHubV2HeroUrl("bunny-girl") || "/skins/minigames/bunny-girl.webp";
@@ -316,16 +320,15 @@ export default function LandingV2() {
     { icon: Gift, color: "#FF5D00", bg: "rgba(255, 93, 0, 0.14)" },
   ];
 
-  const featureIcons = [
-    RefreshCw,
-    Gift,
-    Target,
-    CalendarDays,
-    MessageCircle,
-    Pin,
-    ShoppingCart,
-    Share2,
-    Bell,
+  const featureCardsMeta = [
+    { icon: ClipboardList, accent: "#FF5D00" },
+    { icon: Users, accent: "#FF5D00" },
+    { icon: Gift, accent: "#0DAAE5" },
+    { icon: Target, accent: "#0DAAE5" },
+    { icon: CalendarDays, accent: "#8B5CF6" },
+    { icon: MessageCircle, accent: "#8B5CF6" },
+    { icon: Trophy, accent: "#E59A00" },
+    { icon: ShieldCheck, accent: "#E59A00" },
   ];
 
   return (
@@ -889,156 +892,43 @@ export default function LandingV2() {
           SCREEN 3 — ZURÜCK ZUM FAMILIENALLTAG (Warm #FFFAF5)
          ═══════════════════════════════════════════════════════════════════════ */}
 
-      {/* ── 12. Für Kinder ein Abenteuer. Für Eltern eine Erleichterung. ── */}
-      <section style={{ padding: "4.75rem 1rem", background: C.bg }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
-          <div style={{ textAlign: "center", maxWidth: 720, margin: "0 auto 3.25rem" }}>
-            <h2
-              className="lc2-display"
-              style={{
-                fontSize: "clamp(2rem, 4.4vw, 3.1rem)",
-                fontWeight: 800,
-                lineHeight: 1.1,
-                color: C.fg,
-                marginBottom: "0.85rem",
-              }}
-            >
-              {copy.boards.titleLine1}
-              <br />
-              <span style={{ color: C.orange }}>{copy.boards.titleLine2}</span>
-            </h2>
-            <p style={{ color: C.fgMuted, fontSize: "1.08rem", lineHeight: 1.65 }}>
-              {copy.boards.subtitle}
-            </p>
-          </div>
-
-          {/* Parent Board & Kid Board V2 side-by-side */}
-          <div className="lc2-boards-grid" style={{ marginBottom: "2.5rem" }}>
-            {/* Parent Board card */}
-            <div
-              style={{
-                borderRadius: 28,
-                padding: "2rem 1.65rem",
-                background: "linear-gradient(155deg, #ffffff 0%, #fff6ec 100%)",
-                border: `1px solid ${C.border}`,
-                boxShadow: "0 18px 42px -24px rgba(16, 34, 62, 0.16)",
-                display: "flex",
-                flexDirection: "column",
-                gap: 24,
-              }}
-            >
-              <div>
-                <h3 className="lc2-display" style={{ fontSize: "1.45rem", fontWeight: 800, color: C.fg, marginBottom: 14 }}>
-                  {copy.boards.parentTitle}
-                </h3>
-                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
-                  {copy.boards.parentItems.map((item) => (
-                    <li key={item} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.92rem", fontWeight: 700, color: C.fg }}>
-                      <CheckCircle2 style={{ width: 18, height: 18, color: C.orange, flexShrink: 0 }} />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <V2PhoneMockup
-                mode="parent"
-                skin={parentBoardSkin}
-                skinName={t(`skinNames.${parentBoardSkin.id}`, { defaultValue: "Galaxie-Späher" })}
-                copy={copy.phone}
-                theme="light"
-                compact
-              />
-            </div>
-
-            {/* Kid Board card */}
-            <div
-              style={{
-                borderRadius: 28,
-                padding: "2rem 1.65rem",
-                background: "linear-gradient(155deg, #ffffff 0%, #edfaff 100%)",
-                border: "1px solid rgba(13, 170, 229, 0.28)",
-                boxShadow: "0 18px 42px -24px rgba(13, 170, 229, 0.2)",
-                display: "flex",
-                flexDirection: "column",
-                gap: 24,
-              }}
-            >
-              <div>
-                <h3 className="lc2-display" style={{ fontSize: "1.45rem", fontWeight: 800, color: C.fg, marginBottom: 14 }}>
-                  {copy.boards.kidTitle}
-                </h3>
-                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
-                  {copy.boards.kidItems.map((item) => (
-                    <li key={item} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.92rem", fontWeight: 700, color: C.fg }}>
-                      <CheckCircle2 style={{ width: 18, height: 18, color: C.cyan, flexShrink: 0 }} />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <V2PhoneMockup
-                mode="kid"
-                skin={kidBoardSkin}
-                skinName={t(`skinNames.${kidBoardSkin.id}`, { defaultValue: "Fuchsmädchen" })}
-                copy={copy.phone}
-                theme="light"
-                compact
-              />
-            </div>
-          </div>
-
-          {/* Desktop Web App note */}
-          <div style={{ maxWidth: 680, margin: "0 auto", textAlign: "center" }}>
-            <div className="lc2-display" style={{ fontSize: "1.25rem", fontWeight: 800, color: C.fg }}>
-              {copy.boards.desktopLabel}
-            </div>
-            <p style={{ color: C.fgMuted, fontSize: "0.95rem", marginTop: 4 }}>{copy.boards.desktopDesc}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 13. Weitere Funktionen (9-card clean icon grid) ── */}
+      {/* ── 12. Alles für euren Familienalltag (8-card 2×4 feature grid) ── */}
       <section
         id="more-features"
         style={{
-          padding: "4.5rem 1rem",
-          background: "#ffffff",
-          borderTop: `1px solid ${C.border}`,
+          padding: "4.5rem 1rem 5rem",
+          background: C.bg,
           borderBottom: `1px solid ${C.border}`,
           scrollMarginTop: "4rem",
         }}
       >
-        <div style={{ maxWidth: 1180, margin: "0 auto" }}>
-          <div style={{ textAlign: "center", maxWidth: 640, margin: "0 auto 3rem" }}>
-            <h2 className="lc2-display" style={{ fontSize: "clamp(1.8rem, 3.8vw, 2.65rem)", fontWeight: 800, color: C.fg, marginBottom: "0.6rem" }}>
+        <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", maxWidth: 660, margin: "0 auto 3rem" }}>
+            <h2 className="lc2-display" style={{ fontSize: "clamp(1.9rem, 4vw, 2.85rem)", fontWeight: 800, color: C.fg, marginBottom: "0.65rem" }}>
               {copy.moreFeatures.title}
             </h2>
-            <p style={{ color: C.fgMuted, fontSize: "1.05rem" }}>{copy.moreFeatures.subtitle}</p>
+            <p style={{ color: C.fgMuted, fontSize: "1.06rem", lineHeight: 1.6 }}>{copy.moreFeatures.subtitle}</p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-              gap: "1.15rem",
-            }}
-          >
+          <div className="lc2-more-features-grid">
             {copy.moreFeatures.items.map((feat, idx) => {
-              const Icon = featureIcons[idx % featureIcons.length];
-              const accents = [C.cyan, C.orange, C.yellow];
-              const accent = accents[idx % accents.length];
+              const meta = featureCardsMeta[idx % featureCardsMeta.length];
+              const Icon = meta.icon;
+              const accent = meta.accent;
               return (
                 <div
                   key={feat.title}
                   className="lc2-feature-card"
                   style={{
                     display: "flex",
+                    flexDirection: "column",
                     alignItems: "flex-start",
-                    gap: 14,
-                    padding: "1.3rem",
-                    borderRadius: 20,
-                    background: C.bg,
+                    gap: 12,
+                    padding: "1.55rem 1.6rem",
+                    borderRadius: 22,
+                    background: "#ffffff",
                     border: `1px solid ${C.border}`,
+                    boxShadow: "0 14px 32px -24px rgba(16, 34, 62, 0.16)",
                   }}
                 >
                   <div
@@ -1046,7 +936,7 @@ export default function LandingV2() {
                       width: 44,
                       height: 44,
                       borderRadius: 14,
-                      background: `${accent}1e`,
+                      background: `${accent}18`,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -1056,10 +946,10 @@ export default function LandingV2() {
                     <Icon style={{ width: 22, height: 22, color: accent }} />
                   </div>
                   <div>
-                    <h3 className="lc2-display" style={{ fontSize: "1.02rem", fontWeight: 800, color: C.fg, marginBottom: 3 }}>
+                    <h3 className="lc2-display" style={{ fontSize: "1.12rem", fontWeight: 800, color: C.fg, marginBottom: 6 }}>
                       {feat.title}
                     </h3>
-                    <p style={{ fontSize: "0.88rem", color: C.fgMuted, lineHeight: 1.5 }}>{feat.desc}</p>
+                    <p style={{ fontSize: "0.94rem", color: C.fgMuted, lineHeight: 1.6, margin: 0 }}>{feat.desc}</p>
                   </div>
                 </div>
               );
