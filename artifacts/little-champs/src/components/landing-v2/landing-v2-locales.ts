@@ -55,7 +55,7 @@ export const ES: LandingV2Copy = {
     demoNote: "Vista previa interactiva con skins originales, sin necesidad de registro.",
   },
   legacy: {
-    title: "12 héroes legendarios.",
+    title: "12 héroes legendarios.", titleAccent: "héroes legendarios.",
     subtitle: "Descubre las 48 estrellas y desbloquea paso a paso Little Champs Legacy.",
     perHero: "4 estrellas = 1 héroe Legacy",
     allTwelve: "12 × 4 estrellas = 48 estrellas",
@@ -91,7 +91,7 @@ export const ES: LandingV2Copy = {
     desktopDesc: "Tareas, tablón, metas familiares y clasificación juntos en iPad y ordenador.",
   },
   moreFeatures: {
-    title: "Flexible y pensado para padres.",
+    title: "Flexible y pensado para padres.", titleAccent: "pensado para padres.",
     subtitle: "Desde rutinas y recompensas hasta calendario, chat y seguridad infantil – todo en un solo lugar y adaptable.",
     items: [
       { title: "Tareas y rutinas", desc: "Tareas personalizadas, repeticiones flexibles, metas múltiples como cepillarse los dientes 3× al día, fechas límite y fotos opcionales – individualmente o en equipo." },
@@ -210,7 +210,7 @@ export const FR: LandingV2Copy = {
     demoNote: "Aperçu interactif avec les skins originaux – sans inscription.",
   },
   legacy: {
-    title: "12 héros légendaires.",
+    title: "12 héros légendaires.", titleAccent: "héros légendaires.",
     subtitle: "Découvrez les 48 étoiles et débloquez Little Champs Legacy étape par étape.",
     perHero: "4 étoiles = 1 héros Legacy",
     allTwelve: "12 × 4 étoiles = 48 étoiles",
@@ -246,7 +246,7 @@ export const FR: LandingV2Copy = {
     desktopDesc: "Tâches, panneau d’affichage, objectifs familiaux et classement réunis sur iPad et ordinateur.",
   },
   moreFeatures: {
-    title: "Flexible et pensé pour les parents.",
+    title: "Flexible et pensé pour les parents.", titleAccent: "pensé pour les parents.",
     subtitle: "Des routines et récompenses au calendrier, au chat et à la sécurité enfant – tout au même endroit et adaptable.",
     items: [
       { title: "Tâches et routines", desc: "Tâches personnalisées, répétitions flexibles, actions multiples comme se brosser les dents 3×, échéances et photos facultatives – seul ou en équipe." },
@@ -365,7 +365,7 @@ export const PT: LandingV2Copy = {
     demoNote: "Prévia interativa com skins originais – experimente sem cadastro.",
   },
   legacy: {
-    title: "12 heróis lendários.",
+    title: "12 heróis lendários.", titleAccent: "heróis lendários.",
     subtitle: "Descubra as 48 estrelas e desbloqueie o Little Champs Legacy passo a passo.",
     perHero: "4 estrelas = 1 herói Legacy",
     allTwelve: "12 × 4 estrelas = 48 estrelas",
@@ -401,7 +401,7 @@ export const PT: LandingV2Copy = {
     desktopDesc: "Tarefas, mural, metas familiares e ranking lado a lado no iPad e no computador.",
   },
   moreFeatures: {
-    title: "Flexível e feito para pais.",
+    title: "Flexível e feito para pais.", titleAccent: "feito para pais.",
     subtitle: "De rotinas e recompensas a calendário, chat e segurança infantil – tudo em um só lugar e adaptável.",
     items: [
       { title: "Tarefas e rotinas", desc: "Tarefas personalizadas, repetições flexíveis, metas múltiplas como escovar os dentes 3×, prazos e fotos opcionais – individualmente ou em equipe." },
@@ -520,7 +520,7 @@ export const SV: LandingV2Copy = {
     demoNote: "Interaktiv förhandsvisning med originalskins – testa direkt utan inloggning.",
   },
   legacy: {
-    title: "12 legendariska hjältar.",
+    title: "12 legendariska hjältar.", titleAccent: "legendariska hjältar.",
     subtitle: "Upptäck de 48 stjärnorna och lås upp Little Champs Legacy steg för steg.",
     perHero: "4 stjärnor = 1 Legacy-hjälte",
     allTwelve: "12 × 4 stjärnor = 48 stjärnor",
@@ -556,7 +556,7 @@ export const SV: LandingV2Copy = {
     desktopDesc: "Uppgifter, anslagstavla, familjemål och topplista överskådligt sida vid sida på iPad och dator.",
   },
   moreFeatures: {
-    title: "Flexibel och föräldranära.",
+    title: "Flexibel och föräldranära.", titleAccent: "föräldranära.",
     subtitle: "Från rutiner och belöningar till kalender, chatt och barnsäkerhet – allt på ett ställe och anpassningsbart.",
     items: [
       { title: "Uppgifter och rutiner", desc: "Egna uppgifter, flexibla upprepningar, flerstegsuppgifter som att borsta tänderna 3×, deadlines och valfria fotobevis – individuellt eller i lag." },
@@ -675,7 +675,7 @@ export const JA: LandingV2Copy = {
     demoNote: "登録不要でオリジナルスキンをそのまま試せるライブプレビュー。",
   },
   legacy: {
-    title: "12人のレガシーヒーロー。",
+    title: "12人のレガシーヒーロー。", titleAccent: "レガシーヒーロー。",
     subtitle: "48個の星を集めて、Little Champs Legacyを少しずつ解放しよう。",
     perHero: "星4個 = レガシーヒーロー1人",
     allTwelve: "12 × 4個 = 合計48個の星",
@@ -711,7 +711,7 @@ export const JA: LandingV2Copy = {
     desktopDesc: "タスク・掲示板・家族目標・ランキングをiPadやパソコンで一覧表示。",
   },
   moreFeatures: {
-    title: "柔軟で、保護者に寄り添う設計。",
+    title: "柔軟で、保護者に寄り添う設計。", titleAccent: "保護者に寄り添う設計。",
     subtitle: "習慣やごほうびからカレンダー、チャット、子どもの安全まで – すべてをひとつに、家族に合わせて調整できます。",
     items: [
       { title: "タスクと習慣", desc: "自由なタスク作成、柔軟な繰り返し、1日3回の歯みがきなどの回数タスク、期限設定、任意の写真報告まで。個人にもチームにも割り当て可能。" },
@@ -830,7 +830,7 @@ export const KO: LandingV2Copy = {
     demoNote: "로그인 없이 오리지널 스킨을 바로 체험해 볼 수 있어요.",
   },
   legacy: {
-    title: "12명의 레거시 영웅.",
+    title: "12명의 레거시 영웅.", titleAccent: "레거시 영웅.",
     subtitle: "48개의 별을 찾아 Little Champs Legacy를 차근차근 잠금 해제하세요.",
     perHero: "별 4개 = 레거시 영웅 1명",
     allTwelve: "12 × 4개 = 총 48개의 별",
@@ -866,7 +866,7 @@ export const KO: LandingV2Copy = {
     desktopDesc: "할 일, 게시판, 가족 목표, 순위표를 아이패드와 PC에서 한눈에 볼 수 있어요.",
   },
   moreFeatures: {
-    title: "유연하고 부모 친화적인 설계.",
+    title: "유연하고 부모 친화적인 설계.", titleAccent: "부모 친화적인 설계.",
     subtitle: "루틴과 보상부터 캘린더, 채팅, 어린이 안전까지 – 한곳에서 우리 가족에 맞게 조절하세요.",
     items: [
       { title: "할 일과 루틴", desc: "맞춤 할 일, 유연한 반복, 하루 3번 양치 같은 다회 할 일, 마감일, 선택형 사진 인증까지 개인 또는 팀으로 배정할 수 있어요." },
@@ -985,7 +985,7 @@ export const ZH: LandingV2Copy = {
     demoNote: "无需注册，直接点击体验真实原创皮肤效果。",
   },
   legacy: {
-    title: "12 位传奇英雄。",
+    title: "12 位传奇英雄。", titleAccent: "传奇英雄。",
     subtitle: "集齐 48 颗星星，一步步解锁 Little Champs 传奇英雄。",
     perHero: "4 颗星 = 1 位传奇英雄",
     allTwelve: "12 × 4 颗星 = 48 颗星",
@@ -1021,7 +1021,7 @@ export const ZH: LandingV2Copy = {
     desktopDesc: "在 iPad 与电脑上一览任务、留言板、家庭目标与排行榜。",
   },
   moreFeatures: {
-    title: "灵活贴心，专为家长设计。",
+    title: "灵活贴心，专为家长设计。", titleAccent: "专为家长设计。",
     subtitle: "从习惯与奖励到日历、聊天与儿童安全——一站式管理，按家庭需要自由调整。",
     items: [
       { title: "任务与习惯", desc: "自定义任务、灵活重复、每日刷牙 3 次等多次任务、截止日期与可选照片打卡，支持单人、多人或团队协作。" },

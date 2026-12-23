@@ -1213,7 +1213,8 @@ export default function LandingV2() {
         <div style={{ maxWidth: 1080, margin: "0 auto" }}>
           <div style={{ textAlign: "center", maxWidth: 660, margin: "0 auto 3rem" }}>
             <h2 className="lc2-display" style={{ fontSize: "clamp(1.9rem, 4vw, 2.85rem)", fontWeight: 800, color: C.fg, marginBottom: "0.65rem" }}>
-              {copy.moreFeatures.title}
+              {copy.moreFeatures.title.replace(copy.moreFeatures.titleAccent, "")}
+              <span style={{ color: "#FF6106" }}>{copy.moreFeatures.titleAccent}</span>
             </h2>
             <p style={{ color: C.fgMuted, fontSize: "1.06rem", lineHeight: 1.6 }}>{copy.moreFeatures.subtitle}</p>
           </div>

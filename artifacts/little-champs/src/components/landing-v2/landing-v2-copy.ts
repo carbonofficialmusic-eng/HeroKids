@@ -95,6 +95,7 @@ export interface LandingV2Copy {
   };
   legacy: {
     title: string;
+    titleAccent: string;
     subtitle: string;
     perHero: string;
     allTwelve: string;
@@ -117,6 +118,7 @@ export interface LandingV2Copy {
   };
   moreFeatures: {
     title: string;
+    titleAccent: string;
     subtitle: string;
     items: { title: string; desc: string }[];
   };
@@ -209,7 +211,7 @@ const DE: LandingV2Copy = {
     demoNote: "Interaktive Vorschau mit Original-Skins – direkt ohne Anmeldung ausprobieren.",
   },
   legacy: {
-    title: "12 legendäre Helden.",
+    title: "12 legendäre Helden.", titleAccent: "legendäre Helden.",
     subtitle: "Entdecke die 48 Sterne und schalte Schritt für Schritt die Little Champs Legacy frei.",
     perHero: "4 Sterne = 1 Legacy-Held",
     allTwelve: "12 × 4 Sterne = 48 Sterne",
@@ -245,7 +247,7 @@ const DE: LandingV2Copy = {
     desktopDesc: "Aufgaben, Pinnwand, Familienziele und Bestenliste übersichtlich nebeneinander auf iPad & Computer.",
   },
   moreFeatures: {
-    title: "Flexibel & elternnah.",
+    title: "Flexibel & elternnah.", titleAccent: "elternnah.",
     subtitle: "Von Routinen und Belohnungen bis zu Kalender, Chat und Kindersicherheit – alles an einem Ort und flexibel anpassbar.",
     items: [
       { title: "Aufgaben & Routinen", desc: "Individuelle Aufgaben, flexible Wiederholungen, Mehrfachaufgaben wie 3× Zähneputzen, Fälligkeiten und optionale Fotobeweise – einzeln, für mehrere Mitglieder oder gemeinsam im Team." },
@@ -355,7 +357,7 @@ const EN: LandingV2Copy = {
     demoNote: "Interactive preview using original app skins – try it right here without signing in.",
   },
   legacy: {
-    title: "12 Legendary Heroes.",
+    title: "12 Legendary Heroes.", titleAccent: "Legendary Heroes.",
     subtitle: "Discover all 48 hidden stars and unlock the Little Champs Legacy step by step.",
     perHero: "4 Stars = 1 Legacy Hero",
     allTwelve: "12 × 4 Stars = 48 Stars",
@@ -391,7 +393,7 @@ const EN: LandingV2Copy = {
     desktopDesc: "Tasks, pinboard, family goals, and leaderboard neatly side by side on iPad & desktop.",
   },
   moreFeatures: {
-    title: "Flexible & Parent-Friendly.",
+    title: "Flexible & Parent-Friendly.", titleAccent: "Parent-Friendly.",
     subtitle: "From routines and rewards to calendar, chat, and kid safety – everything in one place and flexibly customizable.",
     items: [
       { title: "Tasks & Routines", desc: "Custom chores, flexible schedules, multi-step tasks like brushing teeth 3× a day, due dates, and optional photo proof – individually, for multiple members, or together as a team." },

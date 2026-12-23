@@ -599,7 +599,8 @@ export function AdventureWorldSections({ copy }: Props) {
                 </span>
               </div>
               <h2 className="lc2-display" style={{ fontSize: "clamp(1.65rem, 3vw, 2.25rem)", fontWeight: 800, lineHeight: 1.15, marginBottom: 8 }}>
-                {copy.legacy.title}
+                {copy.legacy.title.replace(copy.legacy.titleAccent, "")}
+                <span style={{ color: "#FF6106" }}>{copy.legacy.titleAccent}</span>
               </h2>
               <p style={{ color: "#526074", fontSize: "0.98rem", lineHeight: 1.6, marginBottom: 20 }}>
                 {copy.legacy.subtitle}
