@@ -480,12 +480,47 @@ export default function LandingV2() {
         id="top"
         style={{
           position: "relative",
-          padding: "clamp(2.25rem, 5vw, 4rem) 1rem 3rem",
-          background:
-            "radial-gradient(circle at 12% 14%, rgba(255, 185, 5, 0.14) 0%, transparent 45%), radial-gradient(circle at 88% 20%, rgba(13, 170, 229, 0.11) 0%, transparent 42%), #FFFAF5",
+          padding: "clamp(2.25rem, 5vw, 4.25rem) 1rem 3.25rem",
+          background: "#FFFAF5",
+          overflow: "hidden",
         }}
       >
-        <div className="lc2-hero-layout">
+        {/* Full-bleed sunlit family photo on desktop (built-in cream left fade matching Vorlage) */}
+        <div
+          className="hidden lg:block"
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            pointerEvents: "none",
+            zIndex: 0,
+          }}
+        >
+          <img
+            src="/images/landing-family-hero.webp"
+            alt=""
+            fetchPriority="high"
+            style={{
+              position: "absolute",
+              top: 0,
+              right: "11%",
+              width: "76%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "80% 24%",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(90deg, #FFFAF5 0%, #FFFAF5 24%, rgba(255,250,245,0.6) 36%, rgba(255,250,245,0) 50%, rgba(255,250,245,0) 84%, #FFFAF5 98%), linear-gradient(180deg, rgba(255,250,245,0) 70%, #FFFAF5 100%)",
+            }}
+          />
+        </div>
+
+        <div className="lc2-hero-layout" style={{ position: "relative", zIndex: 2 }}>
           {/* Left: Strong Headline + CTA */}
           <div>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
@@ -524,7 +559,7 @@ export default function LandingV2() {
                 fontSize: "clamp(1.05rem, 1.8vw, 1.22rem)",
                 color: C.fgMuted,
                 lineHeight: 1.65,
-                maxWidth: 470,
+                maxWidth: 460,
                 marginBottom: "1.85rem",
               }}
             >
@@ -565,7 +600,8 @@ export default function LandingV2() {
                   padding: "0 1.5rem",
                   height: 54,
                   borderRadius: 999,
-                  background: "#ffffff",
+                  background: "rgba(255, 255, 255, 0.9)",
+                  backdropFilter: "blur(8px)",
                   color: C.fg,
                   fontWeight: 800,
                   fontSize: "0.98rem",
@@ -588,7 +624,7 @@ export default function LandingV2() {
                   gap: 6,
                   padding: "6px 12px",
                   borderRadius: 12,
-                  background: "#ffffff",
+                  background: "rgba(255,255,255,0.92)",
                   border: `1px solid ${C.border}`,
                   fontSize: "0.78rem",
                   fontWeight: 800,
@@ -609,7 +645,7 @@ export default function LandingV2() {
                   gap: 6,
                   padding: "6px 12px",
                   borderRadius: 12,
-                  background: "#ffffff",
+                  background: "rgba(255,255,255,0.92)",
                   border: `1px solid ${C.border}`,
                   fontSize: "0.78rem",
                   fontWeight: 800,
@@ -631,7 +667,7 @@ export default function LandingV2() {
                   gap: 6,
                   padding: "6px 12px",
                   borderRadius: 12,
-                  background: "#ffffff",
+                  background: "rgba(255,255,255,0.92)",
                   border: `1px solid ${C.border}`,
                   fontSize: "0.78rem",
                   fontWeight: 800,
@@ -663,36 +699,36 @@ export default function LandingV2() {
             </div>
           </div>
 
-          {/* Right: Feathered Natural Family Photo + Live V2 Kid Smartphone + Overflowing Fox Girl */}
+          {/* Right: Mobile family photo + Live V2 Kid Smartphone + Overflowing Fox Girl */}
           <div className="lc2-hero-stage">
-            {/* Soft-feathered sunlit family photograph */}
+            {/* Mobile-only feathered family photo behind the phone */}
             <img
               src="/images/landing-family-hero.webp"
               alt="Familie erledigt gemeinsam Aufgaben mit Little Champs"
               fetchPriority="high"
-              className="lc2-hero-family-mask"
+              className="lg:hidden lc2-hero-family-mask"
               style={{
                 position: "absolute",
                 top: 0,
                 left: 0,
-                width: "82%",
-                height: "90%",
+                width: "100%",
+                height: "88%",
                 objectFit: "cover",
-                objectPosition: "center 30%",
-                borderRadius: "2.25rem",
+                objectPosition: "75% 24%",
+                borderRadius: "2rem",
                 pointerEvents: "none",
               }}
             />
 
-            {/* Foreground live V2 Kid Dashboard smartphone */}
+            {/* Foreground live V2 Kid Dashboard smartphone positioned cleanly on the right */}
             <div
               style={{
                 position: "relative",
                 zIndex: 3,
                 marginLeft: "auto",
-                marginRight: "clamp(10px, 3vw, 38px)",
-                marginTop: "clamp(16px, 3vw, 24px)",
-                width: "clamp(235px, 34vw, 286px)",
+                marginRight: "clamp(0px, 1vw, 12px)",
+                marginTop: "clamp(12px, 2.5vw, 18px)",
+                width: "clamp(230px, 28vw, 266px)",
               }}
             >
               <V2PhoneMockup

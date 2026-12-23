@@ -59,14 +59,6 @@ export function AdventureWorldSections({ copy }: Props) {
     getKidHubV2HeroUrl(selectedSkin.id) || `/skins/minigames/${selectedSkin.id}.webp`;
   const selectedBgUrl = getSkinBackgroundUrl(selectedSkin.id);
 
-  // Foreground heroes for the Adventure Hero (fox, knight, princess, dino)
-  const adventureHeroes = [
-    { id: "fox-girl", height: 182, zIndex: 4, offsetY: 0 },
-    { id: "neon-droid", height: 196, zIndex: 5, offsetY: -8 },
-    { id: "princess-tiara", height: 184, zIndex: 4, offsetY: 2 },
-    { id: "t-rex", height: 168, zIndex: 3, offsetY: -16 },
-  ];
-
   // 3 luminous visual cards ("Magische Welten", "Neue Helden", "Individuelle Designs")
   const worldCards = [
     {
@@ -99,26 +91,26 @@ export function AdventureWorldSections({ copy }: Props) {
         scrollMarginTop: "4rem",
       }}
     >
-      {/* Top curved wave transitioning smoothly from warm #FFFAF5 into deep navy */}
+      {/* Top sweeping S-curve wave matching the Vorlage (distinct & smooth in portrait and landscape) */}
       <div style={{ lineHeight: 0, overflow: "hidden", background: "#FFFAF5" }} aria-hidden="true">
         <svg
-          viewBox="0 0 1440 100"
+          viewBox="0 0 1440 120"
           preserveAspectRatio="none"
-          style={{ width: "100%", height: "clamp(46px, 6vw, 96px)", display: "block" }}
+          style={{ width: "100%", height: "clamp(58px, 7.5vw, 118px)", display: "block" }}
         >
           <path
-            d="M0,26 C320,104 680,-12 1040,52 C1220,84 1350,62 1440,34 L1440,100 L0,100 Z"
+            d="M0,18 C360,118 980,104 1440,6 L1440,120 L0,120 Z"
             fill="#07152e"
           />
         </svg>
       </div>
 
       {/* ── 7. Adventure Hero ── */}
-      <section style={{ position: "relative", overflow: "hidden", padding: "3.5rem 1rem 4.75rem" }}>
-        {/* Full-bleed original landscape backdrop */}
+      <section style={{ position: "relative", overflow: "hidden", padding: "clamp(3.25rem, 6vw, 5.5rem) 1rem clamp(4.25rem, 7vw, 6.5rem)" }}>
+        {/* Full-bleed Adventure World panorama (left sky open for headline, vivid castle & heroes on right) */}
         <img
-          src={getSkinBackgroundUrl("neon-droid")}
-          alt=""
+          src="/images/landing-adventure-hero.webp"
+          alt="Little Champs Abenteuerwelt"
           loading="lazy"
           style={{
             position: "absolute",
@@ -126,7 +118,7 @@ export function AdventureWorldSections({ copy }: Props) {
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            opacity: 0.42,
+            objectPosition: "72% center",
             pointerEvents: "none",
           }}
         />
@@ -135,7 +127,7 @@ export function AdventureWorldSections({ copy }: Props) {
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(90deg, rgba(7, 21, 46, 0.92) 0%, rgba(7, 21, 46, 0.72) 52%, rgba(7, 21, 46, 0.35) 100%), linear-gradient(180deg, rgba(7, 21, 46, 0.8) 0%, transparent 25%, rgba(7, 21, 46, 0.96) 100%)",
+              "linear-gradient(90deg, rgba(7, 21, 46, 0.86) 0%, rgba(7, 21, 46, 0.56) 38%, rgba(7, 21, 46, 0.08) 66%, rgba(7, 21, 46, 0) 100%), linear-gradient(180deg, #07152e 0%, rgba(7, 21, 46, 0.15) 14%, rgba(7, 21, 46, 0) 76%, #07152e 100%)",
             pointerEvents: "none",
           }}
         />
@@ -147,6 +139,7 @@ export function AdventureWorldSections({ copy }: Props) {
             zIndex: 2,
             maxWidth: 1180,
             margin: "0 auto",
+            minHeight: "clamp(260px, 34vw, 380px)",
           }}
         >
           {/* Left headline */}
@@ -174,7 +167,7 @@ export function AdventureWorldSections({ copy }: Props) {
                 lineHeight: 1.07,
                 color: "#ffffff",
                 marginBottom: "1rem",
-                textShadow: "0 6px 28px rgba(0, 0, 0, 0.45)",
+                textShadow: "0 6px 28px rgba(0, 0, 0, 0.55)",
               }}
             >
               {copy.adventureHero.titleLine1}
@@ -186,9 +179,10 @@ export function AdventureWorldSections({ copy }: Props) {
               style={{
                 fontSize: "1.16rem",
                 fontWeight: 700,
-                color: "rgba(255, 255, 255, 0.94)",
+                color: "rgba(255, 255, 255, 0.96)",
                 marginBottom: "0.75rem",
                 lineHeight: 1.5,
+                textShadow: "0 2px 12px rgba(0, 0, 0, 0.55)",
               }}
             >
               {copy.adventureHero.subtitle}
@@ -196,55 +190,18 @@ export function AdventureWorldSections({ copy }: Props) {
             <p
               style={{
                 fontSize: "1rem",
-                color: "rgba(219, 234, 254, 0.85)",
+                color: "rgba(226, 232, 240, 0.92)",
                 lineHeight: 1.65,
-                maxWidth: 500,
+                maxWidth: 460,
+                textShadow: "0 2px 10px rgba(0, 0, 0, 0.5)",
               }}
             >
               {copy.adventureHero.body}
             </p>
           </div>
 
-          {/* Right foreground original character parade */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "flex-end",
-              justifyContent: "center",
-              gap: "clamp(0px, 1vw, 10px)",
-              paddingTop: "1rem",
-              minHeight: 220,
-            }}
-          >
-            {adventureHeroes.map((hero, idx) => {
-              const url = getKidHubV2HeroUrl(hero.id) || `/skins/minigames/${hero.id}.webp`;
-              return (
-                <div
-                  key={hero.id}
-                  className={idx % 2 === 0 ? "lc2-float-gentle" : "lc2-float-gentle-alt"}
-                  style={{
-                    position: "relative",
-                    zIndex: hero.zIndex,
-                    marginLeft: idx > 0 ? "-14px" : 0,
-                    transform: `translateY(${hero.offsetY}px)`,
-                    flex: "0 1 auto",
-                  }}
-                >
-                  <img
-                    src={url}
-                    alt={getSkinName(hero.id)}
-                    loading="lazy"
-                    style={{
-                      height: `clamp(112px, 16vw, ${hero.height}px)`,
-                      width: "auto",
-                      objectFit: "contain",
-                      filter: "drop-shadow(0 16px 26px rgba(0, 0, 0, 0.55))",
-                    }}
-                  />
-                </div>
-              );
-            })}
-          </div>
+          {/* Right column stays open so the Adventure World panorama & heroes shine unobstructed */}
+          <div style={{ minHeight: "clamp(140px, 22vw, 220px)" }} aria-hidden="true" />
         </div>
       </section>
 
@@ -781,15 +738,15 @@ export function AdventureWorldSections({ copy }: Props) {
         </div>
       </section>
 
-      {/* Bottom curved wave transitioning smoothly back to warm #FFFAF5 */}
+      {/* Bottom sweeping S-curve wave transitioning cleanly back to warm #FFFAF5 */}
       <div style={{ lineHeight: 0, overflow: "hidden" }} aria-hidden="true">
         <svg
-          viewBox="0 0 1440 96"
+          viewBox="0 0 1440 120"
           preserveAspectRatio="none"
-          style={{ width: "100%", height: "clamp(46px, 6vw, 92px)", display: "block" }}
+          style={{ width: "100%", height: "clamp(58px, 7.5vw, 118px)", display: "block" }}
         >
           <path
-            d="M0,44 C340,104 720,-8 1080,52 C1260,82 1370,66 1440,40 L1440,96 L0,96 Z"
+            d="M0,18 C360,118 980,104 1440,6 L1440,120 L0,120 Z"
             fill="#FFFAF5"
           />
         </svg>
