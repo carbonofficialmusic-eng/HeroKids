@@ -1019,7 +1019,7 @@ export default function LandingV2() {
               <div className="lc-device">
                 <img
                   className="lc-board"
-                  src="/images/hero-kinderboard.webp"
+                  src="/images/hero-kinderboard-max.webp"
                   alt="Little Champs Kinderboard"
                   width={390}
                   height={844}
