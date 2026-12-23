@@ -92,18 +92,18 @@ export function AdventureWorldSections({ copy }: Props) {
       }}
     >
       {/* Top pronounced wavy S-curve transition matching the original reference */}
-      <div style={{ lineHeight: 0, overflow: "hidden", background: "#FFF3E6" }} aria-hidden="true">
+      <div style={{ lineHeight: 0, overflow: "hidden", background: "#FFF3E6", marginTop: -2, marginBottom: -2, position: "relative", zIndex: 1 }} aria-hidden="true">
         <svg
           viewBox="0 0 1440 160"
           preserveAspectRatio="none"
           style={{ width: "100%", height: "clamp(72px, 9vw, 138px)", display: "block" }}
         >
           <path
-            d="M0,62 C230,158 470,136 720,56 C970,-24 1210,118 1440,18 L1440,160 L0,160 Z"
+            d="M0,62 C230,158 470,136 720,56 C970,-24 1210,118 1440,18 L1440,162 L0,162 Z"
             fill="rgba(7, 21, 46, 0.14)"
           />
           <path
-            d="M0,44 C220,150 450,148 690,66 C930,-16 1170,128 1440,26 L1440,160 L0,160 Z"
+            d="M0,44 C220,150 450,148 690,66 C930,-16 1170,128 1440,26 L1440,162 L0,162 Z"
             fill="#07152e"
           />
         </svg>
@@ -744,14 +744,14 @@ export function AdventureWorldSections({ copy }: Props) {
       </section>
 
       {/* Bottom pronounced wavy S-curve transitioning back to warm #FFFAF5 */}
-      <div style={{ lineHeight: 0, overflow: "hidden" }} aria-hidden="true">
+      <div style={{ lineHeight: 0, overflow: "hidden", marginTop: -2, marginBottom: -2, position: "relative", zIndex: 1 }} aria-hidden="true">
         <svg
           viewBox="0 0 1440 160"
           preserveAspectRatio="none"
           style={{ width: "100%", height: "clamp(72px, 9vw, 138px)", display: "block" }}
         >
           <path
-            d="M0,48 C240,148 480,140 720,62 C960,-16 1200,124 1440,28 L1440,160 L0,160 Z"
+            d="M0,48 C240,148 480,140 720,62 C960,-16 1200,124 1440,28 L1440,162 L0,162 Z"
             fill="#FFFAF5"
           />
         </svg>

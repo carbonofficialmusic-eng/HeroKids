@@ -801,14 +801,14 @@ export default function LandingV2() {
       </section>
 
       {/* Soft peach wave transitioning from Hero into the 3-card benefits band */}
-      <div style={{ lineHeight: 0, overflow: "hidden", background: "#FFFAF5" }} aria-hidden="true">
+      <div style={{ lineHeight: 0, overflow: "hidden", background: "#FFFAF5", marginTop: -2, marginBottom: -2, position: "relative", zIndex: 1 }} aria-hidden="true">
         <svg
           viewBox="0 0 1440 80"
           preserveAspectRatio="none"
           style={{ width: "100%", height: "clamp(36px, 4.5vw, 68px)", display: "block" }}
         >
           <path
-            d="M0,34 C190,6 400,70 650,40 C900,10 1160,66 1440,24 L1440,80 L0,80 Z"
+            d="M0,34 C190,6 400,70 650,40 C900,10 1160,66 1440,24 L1440,82 L0,82 Z"
             fill="#FFF3E6"
           />
         </svg>
