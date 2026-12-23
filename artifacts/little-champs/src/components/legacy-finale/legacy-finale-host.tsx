@@ -21,7 +21,11 @@ export function LegacyFinaleHost() {
   const { user } = useAuth();
   const [, navigate] = useLocation();
   const { data: status, liveMemberId, fresh } = useLegacyFinaleStatus();
-  const { data: member } = useQuery<FamilyMember>({ queryKey: ["/api/family-members/current"], enabled: !!user });
+  const { data: member } = useQuery<FamilyMember>({
+    queryKey: ["/api/family-members/current"],
+    enabled: !!user && !!liveMemberId,
+    refetchOnMount: false,
+  });
   const { data: members } = useQuery<FamilyMember[]>({ queryKey: ["/api/family-members"], enabled: !!member });
   const busy = useOverlayBusy();
   const ack = useAcknowledgeLegacyWin();

@@ -74,7 +74,11 @@ export function shouldShowIntro(status: LegacyFinaleStatus | null | undefined, c
 /* ---------- query + mutations ---------- */
 
 function useCurrentMemberId(enabled: boolean): string | undefined {
-  const { data } = useQuery<{ id: string | number }>({ queryKey: ["/api/family-members/current"], enabled });
+  const { data } = useQuery<{ id: string | number }>({
+    queryKey: ["/api/family-members/current"],
+    enabled,
+    refetchOnMount: false,
+  });
   return data?.id !== undefined ? String(data.id) : undefined;
 }
 

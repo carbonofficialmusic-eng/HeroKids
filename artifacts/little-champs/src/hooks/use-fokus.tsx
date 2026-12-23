@@ -25,6 +25,8 @@ type FokusState = {
   active: boolean;
   /** Family data for the current member has resolved (avoid route flashes). */
   ready: boolean;
+  /** True when the signed-in user already belongs to a family member profile. */
+  hasMember: boolean;
   /** Current profile role in the active family. */
   role: "parent" | "child" | null;
   /** Web/iOS + Family Pro — the switch may be turned on. */
@@ -33,7 +35,7 @@ type FokusState = {
   ios: boolean;
 };
 
-const FokusContext = createContext<FokusState>({ active: false, ready: true, role: null, eligible: false, ios: false });
+const FokusContext = createContext<FokusState>({ active: false, ready: true, hasMember: false, role: null, eligible: false, ios: false });
 
 export const FOKUS_TIER = "family_hero";
 
@@ -49,11 +51,12 @@ export function FokusProvider({ children }: { children: ReactNode }) {
   const supported = platform !== "unsupported";
   const { setScopedLight } = useTheme();
 
-  const { data: member, isLoading: memberLoading } = useQuery<FamilyMember>({
+  const { data: member, isLoading: memberLoading, isError: memberError } = useQuery<FamilyMember>({
     queryKey: ["/api/family-members/current"],
     enabled: isAuthenticated && supported,
+    refetchOnMount: false,
   });
-  const { data: family, isLoading: familyLoading } = useQuery<FokusFamily>({
+  const { data: family, isLoading: familyLoading, isError: familyError } = useQuery<FokusFamily>({
     queryKey: ["/api/families/current"],
     enabled: isAuthenticated && supported && !!member,
     // Global defaults never refetch on focus; Fokus must follow plan expiry and
@@ -67,7 +70,8 @@ export function FokusProvider({ children }: { children: ReactNode }) {
   const eligible = supported && isAuthenticated && familyMatches && family?.subscriptionTier === FOKUS_TIER;
   const active = eligible && family?.fokusEnabled === true;
   const ios = active && platform === "ios";
-  const ready = !supported || !isAuthenticated || (!memberLoading && (!member || !familyLoading));
+  const ready = !supported || !isAuthenticated || ((!memberLoading || memberError) && (!member || !familyLoading || familyError));
+  const hasMember = !!member;
   const role = active && member ? (member.role === "parent" ? "parent" : "child") : null;
 
   useEffect(() => {
@@ -85,7 +89,7 @@ export function FokusProvider({ children }: { children: ReactNode }) {
   }, [active, role, ios, setScopedLight]);
 
   return (
-    <FokusContext.Provider value={{ active, ready, role, eligible, ios }}>
+    <FokusContext.Provider value={{ active, ready, hasMember, role, eligible, ios }}>
       {children}
     </FokusContext.Provider>
   );

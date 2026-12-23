@@ -86,6 +86,7 @@ function BackgroundWrapper({ children }: { children: React.ReactNode }) {
   const { data: member } = useQuery<FamilyMember>({
     queryKey: ["/api/family-members/current"],
     enabled: isAuthenticated,
+    refetchOnMount: false,
   });
 
   // Only show background if useThemeBackground is true AND there's an active skin
@@ -206,7 +207,7 @@ function TasksRoute({ routeKey }: { routeKey: string }) {
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
-  const { active: fokusActive, ready: fokusReady } = useFokus();
+  const { active: fokusActive, ready: fokusReady, hasMember } = useFokus();
   usePushNotifications(isAuthenticated);
 
   // Safety valve: if the auth check hasn't resolved after 3 s (slow network,
@@ -707,8 +708,8 @@ function Router() {
         </Route>
         <Route><FokusRoute><NotFound /></FokusRoute></Route>
       </Switch>
-      {/* Collection finale / starter wizard overlays are not shown in Fokus. */}
-      {fokusReady && !fokusActive && <LegacyFinaleHost />}
+      {/* Collection finale / starter wizard overlays are not shown in Fokus or before family setup. */}
+      {fokusReady && !fokusActive && hasMember && <LegacyFinaleHost />}
     </BackgroundWrapper>
     </LegacyFinaleProvider>
   );
