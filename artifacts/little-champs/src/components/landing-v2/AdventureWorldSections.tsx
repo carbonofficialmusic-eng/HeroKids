@@ -331,19 +331,18 @@ export function AdventureWorldSections({ copy }: Props) {
             ))}
           </div>
 
-          {/* Big counter line with cyan spark accents */}
-          <div style={{ textAlign: "center", marginTop: "2.25rem" }}>
+          {/* Subtle closing note with cyan spark accents */}
+          <div style={{ textAlign: "center", marginTop: "2rem" }}>
             <div
-              className="lc2-display"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
                 flexWrap: "wrap",
-                gap: 10,
-                fontSize: "clamp(1.25rem, 2.8vw, 1.85rem)",
-                fontWeight: 800,
-                color: "#ffffff",
+                gap: 8,
+                fontSize: "clamp(0.9rem, 1.3vw, 0.98rem)",
+                fontWeight: 600,
+                color: "rgba(219, 234, 254, 0.9)",
               }}
             >
               <SparkAccent color="#22d3ee" />
