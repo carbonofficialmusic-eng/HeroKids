@@ -35,8 +35,8 @@ import { FokusPollsPage } from "@/components/fokus/fokus-polls-page";
 // Keep the parent dashboard, native login, and initial redirect in the bundled app entry.
 // Only secondary routes load on demand; the first dashboard or iOS login must not suspend.
 const NotFound = lazy(() => import("@/pages/not-found"));
-const Landing = lazy(() => import("@/pages/landing"));
-const LandingV2 = lazy(() => import("@/pages/landing-v2"));
+const Landing = lazy(() => import("@/pages/landing-v2"));
+const LandingV2 = Landing;
 const KidDashboard = lazy(() => import("@/pages/kid-dashboard"));
 const KidDashboardOld = lazy(() => import("@/pages/kid-dashboard-old"));
 const Pricing = lazy(() => import("@/pages/pricing"));
