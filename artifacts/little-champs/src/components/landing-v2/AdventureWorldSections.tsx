@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Sparkles, Star } from "lucide-react";
 import { LEGACY_SKIN_ORDER } from "@shared/skin-config";
-import { getSkinBackgroundUrl } from "@/lib/skins";
 import { getKidHubV2HeroUrl } from "@/lib/kid-starter-media";
 import { MINIGAMES_CATALOG } from "@/lib/minigames-config";
-import { SHOWCASE_SKINS, type LandingV2Copy } from "./landing-v2-copy";
+import {
+  SHOWCASE_SKINS,
+  getLandingV2BackgroundUrl,
+  type LandingV2Copy,
+} from "./landing-v2-copy";
 import { V2PhoneMockup } from "./V2PhoneMockup";
 
 /** Playful signature 3-ray spark burst matching the Little Champs design reference */
@@ -57,25 +60,43 @@ export function AdventureWorldSections({ copy }: Props) {
 
   const selectedHeroUrl =
     getKidHubV2HeroUrl(selectedSkin.id) || `/skins/minigames/${selectedSkin.id}.webp`;
-  const selectedBgUrl = getSkinBackgroundUrl(selectedSkin.id);
+  const selectedBgUrl = getLandingV2BackgroundUrl(selectedSkin.id);
+
+  // Warm browser cache with the tiny landing-v2 WebP backgrounds (~44-84 KB each)
+  // so switching heroes in "Dein Held. Deine Welt. Dein Abenteuer." is instantaneous.
+  useEffect(() => {
+    const imgs: HTMLImageElement[] = [];
+    const timer = window.setTimeout(() => {
+      for (const skin of SHOWCASE_SKINS) {
+        const img = new Image();
+        img.decoding = "async";
+        img.src = getLandingV2BackgroundUrl(skin.id);
+        imgs.push(img);
+      }
+    }, 600);
+    return () => {
+      window.clearTimeout(timer);
+      imgs.length = 0;
+    };
+  }, []);
 
   // 3 luminous visual cards ("Magische Welten", "Neue Helden", "Individuelle Designs") — each hero paired with its own exact skin background
   const worldCards = [
     {
       ...copy.integratedRewards.cards[0],
-      bg: getSkinBackgroundUrl("galaxy-scout"),
+      bg: getLandingV2BackgroundUrl("galaxy-scout"),
       hero: getKidHubV2HeroUrl("galaxy-scout") || "/skins/minigames/fox-girl.webp",
       accent: "#38bdf8",
     },
     {
       ...copy.integratedRewards.cards[1],
-      bg: getSkinBackgroundUrl("magical-girl"),
+      bg: getLandingV2BackgroundUrl("magical-girl"),
       hero: getKidHubV2HeroUrl("magical-girl") || "/skins/minigames/magical-girl.webp",
       accent: "#c084fc",
     },
     {
       ...copy.integratedRewards.cards[2],
-      bg: getSkinBackgroundUrl("neon-droid"),
+      bg: getLandingV2BackgroundUrl("neon-droid"),
       hero: getKidHubV2HeroUrl("neon-droid") || "/skins/minigames/panda-girl.webp",
       accent: "#34d399",
     },

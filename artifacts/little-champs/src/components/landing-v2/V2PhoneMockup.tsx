@@ -7,11 +7,14 @@ import {
   Trophy,
   MessageSquare,
 } from "lucide-react";
-import { getSkinBackgroundUrl } from "@/lib/skins";
 import { getKidHubV2HeroUrl } from "@/lib/kid-starter-media";
 import logoUrl from "@assets/littlechamps_logo_opt.webp";
 import familyGoalsIcon from "@assets/family-goals-icon.png";
-import type { LandingV2Copy, ShowcaseSkin } from "./landing-v2-copy";
+import {
+  getLandingV2BackgroundUrl,
+  type LandingV2Copy,
+  type ShowcaseSkin,
+} from "./landing-v2-copy";
 
 interface PhoneMockupProps {
   mode: "kid" | "parent";
@@ -34,7 +37,7 @@ export function V2PhoneMockup({
   theme = "light",
   compact = false,
 }: PhoneMockupProps) {
-  const bgUrl = getSkinBackgroundUrl(skin.id);
+  const bgUrl = getLandingV2BackgroundUrl(skin.id);
   const heroUrl = getKidHubV2HeroUrl(skin.id) || `/skins/minigames/${skin.id}.webp`;
   const isDark = theme === "dark";
 

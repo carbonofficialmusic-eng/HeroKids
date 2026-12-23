@@ -34,6 +34,26 @@ export const SHOWCASE_SKINS: ShowcaseSkin[] = [
   { id: "raccoon-girl", accent: "#f59e0b", accentSoft: "rgba(245, 158, 11, 0.22)", border: "rgba(251, 191, 36, 0.68)", points: 310, stars: 15, games: 4 },
 ];
 
+const LANDING_V2_BG_IDS = new Set([
+  "fox-girl",
+  "bright-mind",
+  "neon-droid",
+  "princess-tiara",
+  "t-rex",
+  "turbo-trail",
+  "magical-girl",
+  "raccoon-girl",
+  "galaxy-scout",
+]);
+
+/** Dedicated lightweight WebP backgrounds exclusively for /landing-v2 (~24-84 KB vs 1.2-1.8 MB originals). */
+export function getLandingV2BackgroundUrl(skinId: string): string {
+  if (LANDING_V2_BG_IDS.has(skinId)) {
+    return `/images/landing-v2-bg/${skinId}.webp`;
+  }
+  return `/skins/backgrounds/${skinId}.png`;
+}
+
 export interface LandingV2Copy {
   nav: {
     features: string;
