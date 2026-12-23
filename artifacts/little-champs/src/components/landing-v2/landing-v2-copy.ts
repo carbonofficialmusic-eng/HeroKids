@@ -142,7 +142,7 @@ const DE: LandingV2Copy = {
     startFree: "Kostenlos starten",
   },
   hero: {
-    titleLine1: "Weniger Erinnern.",
+    titleLine1: "Weniger erinnern.",
     titleLine2: "Mehr Motivation.",
     subtitle: "Aufgaben, Routinen und Belohnungen für euren Familienalltag.",
     ctaPrimary: "Kostenlos starten",
