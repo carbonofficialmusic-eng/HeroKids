@@ -177,8 +177,14 @@ const pageStyles = `
 @media (min-width: 1024px) {
   .lc2-nav-links { display: flex; }
   .lc2-hero-layout {
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 390px) minmax(0, 1fr) 256px;
+    gap: 1rem;
+    align-items: center;
+    min-height: 490px;
+  }
+  .lc2-hero-stage {
+    min-height: 460px;
+    justify-content: flex-end;
   }
   .lc2-adventure-hero-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -501,14 +507,57 @@ export default function LandingV2() {
         id="top"
         style={{
           position: "relative",
-          padding: "clamp(2.25rem, 5vw, 4rem) 1rem 3rem",
-          background:
-            "radial-gradient(circle at 12% 14%, rgba(255, 185, 5, 0.14) 0%, transparent 45%), radial-gradient(circle at 88% 20%, rgba(13, 170, 229, 0.11) 0%, transparent 42%), #FFFAF5",
+          padding: "clamp(1.75rem, 4vw, 3rem) 1rem 0",
+          background: "#FFFAF5",
+          overflow: "hidden",
         }}
       >
-        <div className="lc2-hero-layout" style={{ position: "relative", zIndex: 2 }}>
+        <div
+          className="lc2-hero-layout"
+          style={{
+            position: "relative",
+            zIndex: 2,
+            maxWidth: 1260,
+          }}
+        >
+          {/* Desktop wide family photo positioned cleanly in the center behind all 4 family members (zero face overlap with phone on far right!) */}
+          <div
+            className="hidden lg:block"
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              left: "4%",
+              width: "79%",
+              pointerEvents: "none",
+              zIndex: 0,
+              overflow: "hidden",
+            }}
+          >
+            <img
+              src="/images/landing-family-hero.webp"
+              alt=""
+              fetchPriority="high"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "100% 35%",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background:
+                  "linear-gradient(90deg, #FFFAF5 0%, #FFFAF5 16%, rgba(255,250,245,0.55) 32%, rgba(255,250,245,0) 46%, rgba(255,250,245,0) 88%, #FFFAF5 100%), linear-gradient(180deg, rgba(255,250,245,0.45) 0%, rgba(255,250,245,0) 14%, rgba(255,250,245,0) 84%, #FFFAF5 100%)",
+              }}
+            />
+          </div>
+
           {/* Left: Strong Headline + CTA */}
-          <div>
+          <div style={{ position: "relative", zIndex: 3, paddingBottom: "2.25rem" }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
               <SparkAccent color={C.orange} />
               <span
@@ -685,36 +734,39 @@ export default function LandingV2() {
             </div>
           </div>
 
-          {/* Right: Feathered Natural Family Photo + Live V2 Kid Smartphone + Overflowing Fox Girl */}
-          <div className="lc2-hero-stage">
-            {/* Soft-feathered sunlit family photograph */}
+          {/* Center spacer on desktop so all 4 family members stay 100% unobstructed */}
+          <div className="hidden lg:block" aria-hidden="true" />
+
+          {/* Right: Live V2 Kid Smartphone + Overflowing Fox Girl (plus clean family photo banner on mobile) */}
+          <div className="lc2-hero-stage" style={{ position: "relative", zIndex: 3, paddingBottom: "1.5rem" }}>
+            {/* Mobile-only clean family photo behind/beside the phone */}
             <img
               src="/images/landing-family-hero.webp"
               alt="Familie erledigt gemeinsam Aufgaben mit Little Champs"
               fetchPriority="high"
-              className="lc2-hero-family-mask"
+              className="lg:hidden lc2-hero-family-mask"
               style={{
                 position: "absolute",
                 top: 0,
                 left: 0,
-                width: "82%",
-                height: "90%",
+                width: "100%",
+                height: "88%",
                 objectFit: "cover",
-                objectPosition: "center 30%",
-                borderRadius: "2.25rem",
+                objectPosition: "86% 28%",
+                borderRadius: "2rem",
                 pointerEvents: "none",
               }}
             />
 
-            {/* Foreground live V2 Kid Dashboard smartphone positioned cleanly on the right */}
+            {/* Foreground live V2 Kid Dashboard smartphone positioned cleanly on the far right */}
             <div
               style={{
                 position: "relative",
                 zIndex: 3,
                 marginLeft: "auto",
-                marginRight: "clamp(10px, 3vw, 38px)",
-                marginTop: "clamp(16px, 3vw, 24px)",
-                width: "clamp(235px, 34vw, 286px)",
+                marginRight: 0,
+                marginTop: "clamp(10px, 2vw, 14px)",
+                width: "clamp(230px, 28vw, 256px)",
               }}
             >
               <V2PhoneMockup
