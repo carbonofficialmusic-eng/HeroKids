@@ -104,7 +104,7 @@ const pageStyles = `
 .lc2-skin-phone-col { order: 1; }
 .lc2-skin-hero-col { order: 3; }
 .lc2-skin-section-bg { display: none; }
-.lc2-skin-hero-stage { display: flex; width: 100%; max-width: 440px; padding: 22px 16px 16px; overflow: hidden; border-radius: 24px; border: 1.5px solid rgba(125, 211, 252, 0.35); }
+.lc2-skin-hero-stage { display: flex; width: 100%; max-width: 440px; margin: 0 auto; padding: 22px 16px 16px; overflow: hidden; border-radius: 24px; border: 1.5px solid rgba(125, 211, 252, 0.35); }
 .lc2-skin-stage-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .lc2-skin-picker-list {
   display: flex;
@@ -524,7 +524,7 @@ const pageStyles = `
   .lc2-skin-phone-col { order: 2; }
   .lc2-skin-hero-col { order: 3; }
   .lc2-skin-section-bg { display: block; }
-  .lc2-skin-hero-stage { display: inline-flex; width: auto; max-width: none; padding: 0; overflow: visible; border: 0; }
+  .lc2-skin-hero-stage { display: inline-flex; width: auto; max-width: none; margin: 0; padding: 0; overflow: visible; border: 0; }
   .lc2-skin-stage-bg { display: none; }
   .lc2-skin-picker-list {
     display: grid;
