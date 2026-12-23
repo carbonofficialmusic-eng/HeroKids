@@ -243,7 +243,7 @@ const DE: LandingV2Copy = {
     desktopDesc: "Aufgaben, Pinnwand, Familienziele und Bestenliste übersichtlich nebeneinander auf iPad & Computer.",
   },
   moreFeatures: {
-    title: "Alles für euren Familienalltag.",
+    title: "Flexibel & elternnah.",
     subtitle: "Von Routinen und Belohnungen bis zu Kalender, Chat und Kindersicherheit – alles an einem Ort und flexibel anpassbar.",
     items: [
       { title: "Aufgaben & Routinen", desc: "Individuelle Aufgaben, flexible Wiederholungen, Mehrfachaufgaben wie 3× Zähneputzen, Fälligkeiten und optionale Fotobeweise – einzeln, für mehrere Mitglieder oder gemeinsam im Team." },
@@ -389,7 +389,7 @@ const EN: LandingV2Copy = {
     desktopDesc: "Tasks, pinboard, family goals, and leaderboard neatly side by side on iPad & desktop.",
   },
   moreFeatures: {
-    title: "Everything for everyday family life.",
+    title: "Flexible & Parent-Friendly.",
     subtitle: "From routines and rewards to calendar, chat, and kid safety – everything in one place and flexibly customizable.",
     items: [
       { title: "Tasks & Routines", desc: "Custom chores, flexible schedules, multi-step tasks like brushing teeth 3× a day, due dates, and optional photo proof – individually, for multiple members, or together as a team." },
