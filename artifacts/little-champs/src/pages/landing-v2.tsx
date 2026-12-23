@@ -520,13 +520,13 @@ export default function LandingV2() {
             maxWidth: 1260,
           }}
         >
-          {/* Desktop wide family photo scaled down by ~1/3 and centered cleanly between headline and phone */}
+          {/* Desktop wide family photo scaled down by ~1/3, aligned vertically with the smartphone */}
           <div
             className="hidden lg:block"
             aria-hidden="true"
             style={{
               position: "absolute",
-              bottom: "6%",
+              bottom: "17%",
               left: "26%",
               width: "54%",
               height: "68%",
