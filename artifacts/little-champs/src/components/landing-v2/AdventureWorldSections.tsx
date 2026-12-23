@@ -142,8 +142,8 @@ export function AdventureWorldSections({ copy }: Props) {
             minHeight: "clamp(260px, 34vw, 380px)",
           }}
         >
-          {/* Left headline */}
-          <div>
+          {/* Left headline — strictly constrained to the open left sky so text never overlaps the characters */}
+          <div style={{ maxWidth: "min(400px, 100%)" }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
               <SparkAccent color="#ff8a1f" />
               <span
@@ -162,11 +162,11 @@ export function AdventureWorldSections({ copy }: Props) {
             <h2
               className="lc2-display"
               style={{
-                fontSize: "clamp(2.35rem, 5vw, 3.85rem)",
+                fontSize: "clamp(2rem, 4.2vw, 3.6rem)",
                 fontWeight: 800,
                 lineHeight: 1.07,
                 color: "#ffffff",
-                marginBottom: "1rem",
+                marginBottom: "0.9rem",
                 textShadow: "0 6px 28px rgba(0, 0, 0, 0.55)",
               }}
             >
@@ -177,11 +177,12 @@ export function AdventureWorldSections({ copy }: Props) {
 
             <p
               style={{
-                fontSize: "1.16rem",
+                fontSize: "clamp(0.98rem, 1.8vw, 1.14rem)",
                 fontWeight: 700,
                 color: "rgba(255, 255, 255, 0.96)",
-                marginBottom: "0.75rem",
-                lineHeight: 1.5,
+                marginBottom: "0.65rem",
+                lineHeight: 1.48,
+                maxWidth: 360,
                 textShadow: "0 2px 12px rgba(0, 0, 0, 0.55)",
               }}
             >
@@ -189,10 +190,10 @@ export function AdventureWorldSections({ copy }: Props) {
             </p>
             <p
               style={{
-                fontSize: "1rem",
+                fontSize: "clamp(0.88rem, 1.5vw, 0.98rem)",
                 color: "rgba(226, 232, 240, 0.92)",
-                lineHeight: 1.65,
-                maxWidth: 460,
+                lineHeight: 1.6,
+                maxWidth: 350,
                 textShadow: "0 2px 10px rgba(0, 0, 0, 0.5)",
               }}
             >

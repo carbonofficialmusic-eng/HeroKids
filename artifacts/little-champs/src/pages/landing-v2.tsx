@@ -39,7 +39,7 @@ import {
   SHOWCASE_SKINS,
   getLandingV2Copy,
 } from "@/components/landing-v2/landing-v2-copy";
-import { DesktopWebPreview, V2PhoneMockup } from "@/components/landing-v2/V2PhoneMockup";
+import { V2PhoneMockup } from "@/components/landing-v2/V2PhoneMockup";
 import {
   AdventureWorldSections,
   SparkAccent,
@@ -142,6 +142,13 @@ const pageStyles = `
 }
 .lc2-desktop-mock-grid {
   grid-template-columns: minmax(0, 1fr) !important;
+}
+
+@media (min-width: 640px) {
+  .lc2-adventure-hero-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 1.5rem;
+  }
 }
 
 @media (min-width: 768px) {
@@ -900,15 +907,12 @@ export default function LandingV2() {
             </div>
           </div>
 
-          {/* Desktop Web App Showcase */}
-          <div style={{ maxWidth: 880, margin: "0 auto" }}>
-            <div style={{ textAlign: "center", marginBottom: "1.25rem" }}>
-              <div className="lc2-display" style={{ fontSize: "1.25rem", fontWeight: 800, color: C.fg }}>
-                {copy.boards.desktopLabel}
-              </div>
-              <p style={{ color: C.fgMuted, fontSize: "0.95rem", marginTop: 4 }}>{copy.boards.desktopDesc}</p>
+          {/* Desktop Web App note */}
+          <div style={{ maxWidth: 680, margin: "0 auto", textAlign: "center" }}>
+            <div className="lc2-display" style={{ fontSize: "1.25rem", fontWeight: 800, color: C.fg }}>
+              {copy.boards.desktopLabel}
             </div>
-            <DesktopWebPreview copy={copy.phone} />
+            <p style={{ color: C.fgMuted, fontSize: "0.95rem", marginTop: 4 }}>{copy.boards.desktopDesc}</p>
           </div>
         </div>
       </section>
