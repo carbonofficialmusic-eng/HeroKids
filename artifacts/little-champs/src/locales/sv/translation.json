@@ -1424,6 +1424,7 @@
     "cancelToSettings": "Avsluta prenumeration → Inställningar",
     "cancelSubscription": "Avsluta prenumeration",
     "cancelSubscriptionHint": "Öppnar Apples prenumerationshantering",
+    "cancelSubscriptionHintAndroid": "Öppnar Google Plays prenumerationshantering",
     "toastPermissionDenied": "Åtkomst nekad",
     "toastOnlyParents": "Endast föräldrar kan hantera prenumerationer",
     "toastCheckoutError": "Utcheckningsfel",

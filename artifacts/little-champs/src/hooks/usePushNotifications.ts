@@ -5,7 +5,7 @@ import { rememberPushDeviceToken } from "@/lib/push-device-token";
 
 async function registerDeviceToken(token: string) {
   try {
-    const res = await apiRequest("POST", "/api/device-tokens/register", { token, platform: "ios" });
+    const res = await apiRequest("POST", "/api/device-tokens/register", { token, platform: Capacitor.getPlatform() });
     console.log("[Push] Device token registered successfully");
   } catch (err: any) {
     console.error("[Push] Failed to register device token:", err?.message ?? err);
@@ -52,6 +52,11 @@ export function usePushNotifications(enabled: boolean) {
         if (permResult.receive !== "granted") {
           console.warn("[Push] Permission not granted — skipping register()");
           return;
+        }
+
+        if (Capacitor.getPlatform() === "android") {
+          // Must match the channel id the server sends to FCM.
+          await PushNotifications.createChannel({ id: "default", name: "Little Champs", importance: 4 });
         }
 
         console.log("[Push] Calling PushNotifications.register()...");

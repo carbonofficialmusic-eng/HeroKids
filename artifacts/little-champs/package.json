@@ -9,11 +9,13 @@
     "build": "vite build --config vite.config.ts",
     "ios:prepare": "node scripts/prepare-ios.mjs",
     "ios:check": "node scripts/check-ios-build.mjs",
+    "android:prepare": "node scripts/prepare-android.mjs",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "NODE_OPTIONS=--max-old-space-size=1024 vitest run --config vitest.config.ts --maxWorkers=1 --no-file-parallelism"
   },
   "devDependencies": {
+    "@capacitor/android": "^8.5.2",
     "@capacitor/app": "^8.1.1",
     "@capacitor/browser": "^8.0.4",
     "@capacitor/camera": "^8.2.4",

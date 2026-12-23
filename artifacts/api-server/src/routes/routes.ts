@@ -55,7 +55,7 @@ import {
 import { excludeOriginDeviceToken, shouldSendTaskPendingPush } from "../task-push-policy";
 import { registerGoogleCalendarRoutes, revokeGoogleCalendarRefreshToken } from "../googleCalendar";
 import {
-  hasActiveAppleSubscription,
+  getActiveStoreSubscriptions,
   hasActiveStripeSubscription,
   resolvePurchaseEligibility,
   type SubscriptionPurchaseProvider,
@@ -8582,7 +8582,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/subscription/purchase-eligibility", isAuthenticated, async (req: any, res) => {
     try {
       const requestedProvider = String(req.query.provider || "") as SubscriptionPurchaseProvider;
-      if (!["apple", "stripe"].includes(requestedProvider)) {
+      if (!["apple", "google", "stripe"].includes(requestedProvider)) {
         return res.status(400).json({ message: "Invalid subscription provider" });
       }
       const userId = req.user.claims.sub;
@@ -8593,12 +8593,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const family = await storage.getFamily(member.familyName);
       if (!family) return res.status(404).json({ message: "Family not found" });
 
-      const [appleActive, stripeActive] = await Promise.all([
-        hasActiveAppleSubscription(family.familyName),
+      const [storeActive, stripeActive] = await Promise.all([
+        getActiveStoreSubscriptions(family.familyName),
         hasActiveStripeSubscription(family, stripe),
       ]);
       res.json(resolvePurchaseEligibility(requestedProvider, {
-        apple: appleActive,
+        ...storeActive,
         stripe: stripeActive,
       }));
     } catch (error: any) {
@@ -8634,12 +8634,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Family not found" });
       }
 
-      const [appleActive, stripeActive] = await Promise.all([
-        hasActiveAppleSubscription(family.familyName),
+      const [storeActive, stripeActive] = await Promise.all([
+        getActiveStoreSubscriptions(family.familyName),
         hasActiveStripeSubscription(family, stripe),
       ]);
       const eligibility = resolvePurchaseEligibility("stripe", {
-        apple: appleActive,
+        ...storeActive,
         stripe: stripeActive,
       });
       if (!eligibility.allowed) {

@@ -1,5 +1,6 @@
 import http2 from "http2";
 import crypto from "crypto";
+import { isFcmToken, sendFcmPush } from "./fcm";
 
 interface ApnsPayload {
   aps: {
@@ -201,7 +202,9 @@ export async function sendPushToMembers(
 ): Promise<void> {
   if (!deviceTokens.length) return;
   const results = await Promise.allSettled(
-    deviceTokens.map((token) => sendApnsPush(token, title, body, extra))
+    deviceTokens.map((token) => isFcmToken(token)
+      ? sendFcmPush(token, title, body, extra)
+      : sendApnsPush(token, title, body, extra))
   );
   const failures = results.filter((result): result is PromiseRejectedResult => result.status === "rejected");
   const notificationType = extra?.notificationType || "unknown";

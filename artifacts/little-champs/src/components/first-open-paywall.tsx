@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Check, Trophy, Users, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { isNativePlatform } from "@/lib/platform";
-import { assertSubscriptionPurchaseAllowed, openStripeSubscriptionManagement } from "@/lib/subscription-provider";
+import { nativeStoreProvider, assertSubscriptionPurchaseAllowed, openStripeSubscriptionManagement } from "@/lib/subscription-provider";
 import { apiRequest } from "@/lib/queryClient";
 import {
   initRevenueCat,
@@ -127,7 +127,7 @@ export function FirstOpenPaywall({ open, onClose, familyName, trialStartedAt }: 
       localStorage.setItem("herokids_seen_paywall", "true");
 
       if (isNativePlatform()) {
-        await assertSubscriptionPurchaseAllowed("apple");
+        await assertSubscriptionPurchaseAllowed(nativeStoreProvider());
         // iOS: purchase via RevenueCat using StoreKit product directly
         const productId = billingCycle === "monthly"
           ? "com.herokids.family.monthly"

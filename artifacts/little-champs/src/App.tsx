@@ -11,7 +11,8 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { useAuth } from "@/hooks/useAuth";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 import { useTranslation } from "react-i18next";
-import { isNativePlatform } from "@/lib/platform";
+import { isNativeAndroid, isNativePlatform } from "@/lib/platform";
+import { useAndroidNavigation } from "@/hooks/useAndroidNavigation";
 import { apiRequest } from "@/lib/queryClient";
 import { getBackgroundUrl } from "@/lib/skins";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
@@ -227,6 +228,8 @@ function Router() {
   useEffect(() => {
     document.getElementById('root')?.scrollTo({ top: 0, behavior: 'instant' });
   }, [location]);
+
+  useAndroidNavigation();
 
   // Subscription cancel-sync: when app comes to foreground on iOS, check if
   // the server's paid tier is still backed by an active RC entitlement.
@@ -455,7 +458,7 @@ function Router() {
   // Guard: only run on native iOS — this rAF loop causes visible flicker in
   // desktop browsers and the Replit preview iframe.
   useEffect(() => {
-    if (!isNativePlatform()) return;
+    if (!isNativePlatform() || isNativeAndroid()) return;
     let rafId: number;
     const snapWindowScroll = () => {
       // Always call scrollTo — WKWebView may report scrollY=0 while the

@@ -11,7 +11,7 @@ import { Loader2, Eye, EyeOff, Smartphone } from "lucide-react";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient, storeDevToken, replaceAuthenticatedSession } from "@/lib/queryClient";
-import { isNativePlatform } from "@/lib/platform";
+import { isNativeAndroid, isNativePlatform } from "@/lib/platform";
 import { classifyAppleSignInError } from "@/lib/apple-sign-in-error";
 import { trackEvent } from "@/lib/analytics";
 import logoUrl from "@assets/littlechamps_logo_opt.webp";
@@ -237,7 +237,7 @@ export default function NativeLoginScreen() {
   };
 
   const handleAppleSignIn = async () => {
-    if (!isNativePlatform() || isSubmitting || appleSignInRunning.current) return;
+    if (!isNativePlatform() || isNativeAndroid() || isSubmitting || appleSignInRunning.current) return;
     appleSignInRunning.current = true;
     setIsSubmitting(true);
     setFormMessage(null);
@@ -367,7 +367,7 @@ export default function NativeLoginScreen() {
           </div>
 
           {/* Sign in with Apple — only on native iOS */}
-          {isNativePlatform() && (
+          {isNativePlatform() && !isNativeAndroid() && (
             <>
               <button
                 type="button"
@@ -400,7 +400,7 @@ export default function NativeLoginScreen() {
           )}
 
           {/* Google button — hidden on native iOS (Guideline 4.8: no Sign in with Apple equivalent) */}
-          {!isNativePlatform() && (
+          {(!isNativePlatform() || isNativeAndroid()) && (
             <>
               <button
                 type="button"

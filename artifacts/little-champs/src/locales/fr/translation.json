@@ -1395,6 +1395,7 @@
     "cancelToSettings": "Résilier l'abonnement → Paramètres",
     "cancelSubscription": "Résilier l'abonnement",
     "cancelSubscriptionHint": "Ouvre la gestion des abonnements Apple",
+    "cancelSubscriptionHintAndroid": "Ouvre la gestion des abonnements Google Play",
     "toastPermissionDenied": "Permission Refusée",
     "toastOnlyParents": "Seuls les parents peuvent gérer les abonnements",
     "toastCheckoutError": "Erreur de Paiement",

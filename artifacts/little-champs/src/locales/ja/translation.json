@@ -1395,6 +1395,7 @@
     "cancelToSettings": "サブスクリプションをキャンセル → 設定",
     "cancelSubscription": "サブスクリプションをキャンセル",
     "cancelSubscriptionHint": "Appleサブスクリプション管理を開く",
+    "cancelSubscriptionHintAndroid": "Google Playの定期購入管理を開く",
     "toastPermissionDenied": "権限が拒否されました",
     "toastOnlyParents": "サブスクリプションの管理は保護者のみ可能です",
     "toastCheckoutError": "チェックアウトエラー",

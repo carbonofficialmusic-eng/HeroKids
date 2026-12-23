@@ -107,3 +107,4 @@
 - [Isolierte Duo-Layouts](duo-layout-isolation.md) — zunächst nur eingeklappter Chat; andere Geräte, Themes und Funktionen unverändert lassen.
 - [Fokus für Einrichtungen](fokus-product-scope.md) — Web und iOS, Family-Pro-exklusiv, standardmäßig OFF; durchgängiges eigenes Design und Wechsel ohne Datenverlust.
 - [Minispiele-Produktplan](minigames-product-plan.md) — 12 Spiele bei 2, 6, 10, …, 46 ⭐ im Wechsel mit Heroes (4, 8, …, 48 ⭐), keine Punkte, Eltern-Schalter, 3-Plätze-Box + Header-Button.
+- [Android-Ziel mit Capacitor](android-capacitor-target.md) — kein eigenes Artefakt; iOS-Workarounds eingrenzen, drei Abo-Anbieter, Skin-Medien nie bündeln.

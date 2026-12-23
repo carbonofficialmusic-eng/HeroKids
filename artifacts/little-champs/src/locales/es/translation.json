@@ -1395,6 +1395,7 @@
     "cancelToSettings": "Cancelar suscripción → Configuración",
     "cancelSubscription": "Cancelar suscripción",
     "cancelSubscriptionHint": "Abre la gestión de suscripciones de Apple",
+    "cancelSubscriptionHintAndroid": "Abre la gestión de suscripciones de Google Play",
     "toastPermissionDenied": "Permiso Denegado",
     "toastOnlyParents": "Solo los padres pueden gestionar suscripciones",
     "toastCheckoutError": "Error de Pago",

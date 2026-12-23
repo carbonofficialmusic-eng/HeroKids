@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Little Champs</string>
+    <string name="title_activity_main">Little Champs</string>
+    <string name="package_name">app.herokids.com</string>
+    <string name="custom_url_scheme">app.herokids.com</string>
+</resources>

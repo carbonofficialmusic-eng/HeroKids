@@ -9,3 +9,13 @@ import { Capacitor } from "@capacitor/core";
 export function isNativePlatform(): boolean {
   return Capacitor.isNativePlatform();
 }
+
+/** True only inside the native iOS app. */
+export function isNativeIos(): boolean {
+  return Capacitor.isNativePlatform() && Capacitor.getPlatform() === "ios";
+}
+
+/** True only inside the native Android app. */
+export function isNativeAndroid(): boolean {
+  return Capacitor.isNativePlatform() && Capacitor.getPlatform() === "android";
+}

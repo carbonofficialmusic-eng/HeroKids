@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { isNativePlatform } from "@/lib/platform";
-import { assertSubscriptionPurchaseAllowed, openStripeSubscriptionManagement } from "@/lib/subscription-provider";
+import { isNativeAndroid, isNativePlatform } from "@/lib/platform";
+import { nativeStoreProvider, GOOGLE_SUBSCRIPTIONS_URL, assertSubscriptionPurchaseAllowed, openStripeSubscriptionManagement } from "@/lib/subscription-provider";
 import { useAuth } from "@/hooks/useAuth";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -221,7 +221,7 @@ export default function Pricing() {
     }
 
     try {
-      await assertSubscriptionPurchaseAllowed("apple");
+      await assertSubscriptionPurchaseAllowed(nativeStoreProvider());
     } catch (error: any) {
       toast({
         title: t("pricing.toastCheckoutError"),
@@ -265,7 +265,7 @@ export default function Pricing() {
     }
 
     setProcessingTier(`${tierId}-${cycle}`);
-    setProcessingStep("Apple Store öffnen…");
+    setProcessingStep(isNativeAndroid() ? "Google Play öffnen…" : "Apple Store öffnen…");
     try {
       console.log('[Pricing] purchaseRCStoreProduct for tier:', tierId, 'cycle:', cycle, 'productId:', productId);
       const customerInfo = await purchaseRCStoreProduct(product);
@@ -295,7 +295,7 @@ export default function Pricing() {
       // Start the 30-day review-prompt timer on first paid purchase
       recordPaidSince();
       trackEvent("subscription_activated", {
-        platform: "ios",
+        platform: isNativeAndroid() ? "android" : "ios",
         plan: tierId,
         billing_cycle: cycle,
       });
@@ -671,6 +671,10 @@ export default function Pricing() {
                     {isCurrentTier && tier.id !== "free" && isParent && !familyData?.isLifetimePurchase && (
                       <button
                         onClick={async () => {
+                          if (isNativeAndroid()) {
+                            window.open(GOOGLE_SUBSCRIPTIONS_URL, "_system");
+                            return;
+                          }
                           try {
                             const { Browser } = await import("@capacitor/browser");
                             await Browser.open({ url: "itms-apps://apps.apple.com/account/subscriptions" });
@@ -684,7 +688,7 @@ export default function Pricing() {
                       >
                         {t("pricing.cancelSubscription")}
                         <span className="block text-xs opacity-60 mt-0.5">
-                          {t("pricing.cancelSubscriptionHint")}
+                          {t(isNativeAndroid() ? "pricing.cancelSubscriptionHintAndroid" : "pricing.cancelSubscriptionHint")}
                         </span>
                       </button>
                     )}
@@ -744,7 +748,7 @@ export default function Pricing() {
                       <button
                         onClick={() => {
                           if (isNativePlatform()) {
-                            window.open("itms-apps://apps.apple.com/account/subscriptions", "_system");
+                            window.open(isNativeAndroid() ? GOOGLE_SUBSCRIPTIONS_URL : "itms-apps://apps.apple.com/account/subscriptions", "_system");
                           } else {
                             manageSubscriptionMutation.mutate();
                           }
@@ -757,7 +761,7 @@ export default function Pricing() {
                         {t("pricing.cancelSubscription")}
                         {isNativePlatform() && (
                           <span className="block text-xs opacity-60 mt-0.5">
-                            {t("pricing.cancelSubscriptionHint")}
+                            {t(isNativeAndroid() ? "pricing.cancelSubscriptionHintAndroid" : "pricing.cancelSubscriptionHint")}
                           </span>
                         )}
                       </button>

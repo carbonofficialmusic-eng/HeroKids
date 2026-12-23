@@ -6,18 +6,21 @@ type BillingFamily = {
   billingSubscriptionId?: string | null;
 };
 
-export type SubscriptionPurchaseProvider = "apple" | "stripe";
+export type SubscriptionPurchaseProvider = "apple" | "google" | "stripe";
 
 export type SubscriptionPurchaseEligibility =
   | { allowed: true }
   | {
       allowed: false;
-      code: "ACTIVE_APPLE_SUBSCRIPTION" | "ACTIVE_STRIPE_SUBSCRIPTION";
+      code: "ACTIVE_APPLE_SUBSCRIPTION" | "ACTIVE_GOOGLE_SUBSCRIPTION" | "ACTIVE_STRIPE_SUBSCRIPTION";
       message: string;
       action?: "manage_stripe";
     };
 
-export async function hasActiveAppleSubscription(familyName: string): Promise<boolean> {
+/** Active paid entitlements in RevenueCat, split by the store that bills them. */
+export async function getActiveStoreSubscriptions(
+  familyName: string,
+): Promise<{ apple: boolean; google: boolean }> {
   const apiKey = process.env.REVENUECAT_API_KEY;
   if (!apiKey) throw new Error("RevenueCat verification is unavailable");
 
@@ -25,18 +28,25 @@ export async function hasActiveAppleSubscription(familyName: string): Promise<bo
     `https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(familyName)}`,
     { headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" } },
   );
-  if (response.status === 404) return false;
+  const result = { apple: false, google: false };
+  if (response.status === 404) return result;
   if (!response.ok) throw new Error(`RevenueCat verification failed (${response.status})`);
 
   const data: any = await response.json();
-  const entitlements: Record<string, { expires_date?: string | null }> =
-    data?.subscriber?.entitlements ?? {};
-  return ["family", "family_pro"].some(id => {
-    const entitlement = entitlements[id];
-    return entitlement !== undefined &&
-      (entitlement.expires_date === null ||
-        (entitlement.expires_date !== undefined && new Date(entitlement.expires_date) > new Date()));
-  });
+  const subscriber = data?.subscriber ?? {};
+  for (const id of ["family", "family_pro"]) {
+    const entitlement = subscriber.entitlements?.[id];
+    if (!entitlement) continue;
+    const active = entitlement.expires_date === null ||
+      (entitlement.expires_date !== undefined && new Date(entitlement.expires_date) > new Date());
+    if (!active) continue;
+    const productId = entitlement.product_identifier;
+    const purchase = subscriber.subscriptions?.[productId]
+      ?? subscriber.non_subscriptions?.[productId]?.[0];
+    // Unknown and promotional grants keep the previous (Apple) handling.
+    result[purchase?.store === "play_store" ? "google" : "apple"] = true;
+  }
+  return result;
 }
 
 export async function hasActiveStripeSubscription(
@@ -68,20 +78,27 @@ export async function hasActiveStripeSubscription(
 
 export function resolvePurchaseEligibility(
   requestedProvider: SubscriptionPurchaseProvider,
-  active: { apple: boolean; stripe: boolean },
+  active: { apple: boolean; google?: boolean; stripe: boolean },
 ): SubscriptionPurchaseEligibility {
-  if (active.apple && requestedProvider === "stripe") {
+  if (active.apple && requestedProvider !== "apple") {
     return {
       allowed: false,
       code: "ACTIVE_APPLE_SUBSCRIPTION",
-      message: "Dein Abonnement wird über den Apple App Store verwaltet. Tarifwechsel sind deshalb nur dort möglich. Kündige das Abonnement zunächst im App Store und warte, bis der bezahlte Zeitraum abgelaufen ist, bevor du ein neues Abonnement über die Web-App abschließt.",
+      message: "Dein Abonnement wird über den Apple App Store verwaltet. Tarifwechsel sind deshalb nur dort möglich. Kündige das Abonnement zunächst im App Store und warte, bis der bezahlte Zeitraum abgelaufen ist, bevor du ein neues Abonnement an anderer Stelle abschließt.",
     };
   }
-  if (active.stripe && requestedProvider === "apple") {
+  if (active.google && requestedProvider !== "google") {
+    return {
+      allowed: false,
+      code: "ACTIVE_GOOGLE_SUBSCRIPTION",
+      message: "Dein Abonnement wird über Google Play verwaltet. Tarifwechsel sind deshalb nur dort möglich. Kündige das Abonnement zunächst in Google Play und warte, bis der bezahlte Zeitraum abgelaufen ist, bevor du ein neues Abonnement an anderer Stelle abschließt.",
+    };
+  }
+  if (active.stripe && requestedProvider !== "stripe") {
     return {
       allowed: false,
       code: "ACTIVE_STRIPE_SUBSCRIPTION",
-      message: "Dein Abonnement wird über Stripe verwaltet. Tarifwechsel sind deshalb nur in der Web-App möglich. Kündige das Abonnement zunächst über Stripe und warte, bis der bezahlte Zeitraum abgelaufen ist, bevor du ein neues Abonnement über den Apple App Store abschließt.",
+      message: "Dein Abonnement wird über Stripe verwaltet. Tarifwechsel sind deshalb nur in der Web-App möglich. Kündige das Abonnement zunächst über Stripe und warte, bis der bezahlte Zeitraum abgelaufen ist, bevor du ein neues Abonnement in der App abschließt.",
     };
   }
   if (active.stripe && requestedProvider === "stripe") {

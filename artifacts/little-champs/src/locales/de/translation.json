@@ -1455,6 +1455,7 @@
     "cancelToSettings": "Abo kündigen → Einstellungen",
     "cancelSubscription": "Abo kündigen",
     "cancelSubscriptionHint": "Öffnet Apple-Aboverwaltung",
+    "cancelSubscriptionHintAndroid": "Öffnet die Google-Play-Aboverwaltung",
     "toastPermissionDenied": "Zugriff verweigert",
     "toastOnlyParents": "Nur Eltern können Abonnements verwalten",
     "toastCheckoutError": "Checkout-Fehler",

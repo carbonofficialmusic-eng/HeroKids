@@ -1,6 +1,14 @@
 import { apiRequest } from "@/lib/queryClient";
+import { isNativeAndroid } from "@/lib/platform";
 
-export async function assertSubscriptionPurchaseAllowed(provider: "apple" | "stripe"): Promise<void> {
+export const GOOGLE_SUBSCRIPTIONS_URL = "https://play.google.com/store/account/subscriptions";
+
+/** The store used by the native app this code runs in. */
+export function nativeStoreProvider(): "apple" | "google" {
+  return isNativeAndroid() ? "google" : "apple";
+}
+
+export async function assertSubscriptionPurchaseAllowed(provider: "apple" | "google" | "stripe"): Promise<void> {
   const response = await apiRequest("GET", `/api/subscription/purchase-eligibility?provider=${provider}`);
   const result = await response.json() as { allowed?: boolean; message?: string };
   if (!result.allowed) {

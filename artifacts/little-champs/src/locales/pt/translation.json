@@ -1437,6 +1437,7 @@
     "cancelToSettings": "Cancelar assinatura → Configurações",
     "cancelSubscription": "Cancelar assinatura",
     "cancelSubscriptionHint": "Abre o gerenciamento de assinaturas da Apple",
+    "cancelSubscriptionHintAndroid": "Abre o gerenciamento de assinaturas do Google Play",
     "toastPermissionDenied": "Permissão Negada",
     "toastOnlyParents": "Apenas pais podem gerenciar assinaturas",
     "toastCheckoutError": "Erro no Checkout",

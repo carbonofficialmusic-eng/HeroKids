@@ -1765,6 +1765,7 @@
     "cancelToSettings": "구독 취소 → 설정",
     "cancelSubscription": "구독 취소",
     "cancelSubscriptionHint": "Apple 구독 관리 열기",
+    "cancelSubscriptionHintAndroid": "Google Play 구독 관리 열기",
     "toastPermissionDenied": "권한 거부됨",
     "toastOnlyParents": "부모만 구독을 관리할 수 있습니다",
     "toastCheckoutError": "결제 오류",

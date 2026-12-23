@@ -20,9 +20,11 @@ export async function initRevenueCat(familyName: string): Promise<void> {
   if (!Capacitor.isNativePlatform()) return;
   if (isInitialized) return;
 
-  const apiKey = import.meta.env.VITE_REVENUECAT_IOS_KEY as string | undefined;
+  const apiKey = (Capacitor.getPlatform() === 'android'
+    ? import.meta.env.VITE_REVENUECAT_ANDROID_KEY
+    : import.meta.env.VITE_REVENUECAT_IOS_KEY) as string | undefined;
   if (!apiKey) {
-    console.warn('[RevenueCat] VITE_REVENUECAT_IOS_KEY not set — skipping init');
+    console.warn('[RevenueCat] public SDK key for this platform not set — skipping init');
     return;
   }
 
@@ -61,7 +63,8 @@ export async function getRCProducts(): Promise<Record<string, any> | null> {
     for (const product of result.products ?? []) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const id = (product as any).identifier ?? (product as any).productIdentifier;
-      if (id) map[id] = product;
+      // Google Play reports subscriptions as "productId:basePlanId".
+      if (id) map[String(id).split(':')[0]] = product;
     }
     console.log('[RevenueCat] getProducts OK:', Object.keys(map).join(', '));
     return Object.keys(map).length > 0 ? map : null;
@@ -84,8 +87,19 @@ export async function purchaseRCStoreProduct(product: any): Promise<any> {
   const timerPromise = new Promise<never>((_, reject) =>
     setTimeout(() => { timedOut = true; reject(new Error('Kauf-Zeitüberschreitung. Bitte versuche es erneut.')); }, 60_000)
   );
+  // Google Play needs the replaced subscription on a tier/cycle change,
+  // otherwise the family would pay for two subscriptions.
+  let googleProductChangeInfo: { oldProductIdentifier: string } | undefined;
+  if (Capacitor.getPlatform() === 'android') {
+    const { customerInfo } = await Purchases.getCustomerInfo();
+    const current = (customerInfo.activeSubscriptions ?? [])
+      .map((value) => value.split(':')[0])
+      .find((value) => KNOWN_PRODUCT_IDS.includes(value) && value !== String(id).split(':')[0]);
+    if (current) googleProductChangeInfo = { oldProductIdentifier: current };
+  }
+
   const result = await Promise.race([
-    Purchases.purchaseStoreProduct({ product }),
+    Purchases.purchaseStoreProduct({ product, ...(googleProductChangeInfo ? { googleProductChangeInfo } : {}) }),
     timerPromise,
   ]);
   if (timedOut) throw new Error('Kauf-Zeitüberschreitung. Bitte versuche es erneut.');

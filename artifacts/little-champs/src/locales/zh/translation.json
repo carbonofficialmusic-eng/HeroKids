@@ -1395,6 +1395,7 @@
     "cancelToSettings": "取消订阅 → 设置",
     "cancelSubscription": "取消订阅",
     "cancelSubscriptionHint": "打开Apple订阅管理",
+    "cancelSubscriptionHintAndroid": "打开 Google Play 订阅管理",
     "toastPermissionDenied": "权限被拒绝",
     "toastOnlyParents": "只有家长可以管理订阅",
     "toastCheckoutError": "结账错误",

@@ -1452,6 +1452,7 @@
     "cancelToSettings": "Cancel subscription → Settings",
     "cancelSubscription": "Cancel subscription",
     "cancelSubscriptionHint": "Opens Apple subscription management",
+    "cancelSubscriptionHintAndroid": "Opens Google Play subscription management",
     "toastPermissionDenied": "Permission Denied",
     "toastOnlyParents": "Only parents can manage subscriptions",
     "toastCheckoutError": "Checkout Error",
