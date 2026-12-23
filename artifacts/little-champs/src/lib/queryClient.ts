@@ -71,16 +71,33 @@ export async function apiRequest(
   return res;
 }
 
+const QUERY_FETCH_TIMEOUT_MS = 15_000;
+
 type UnauthorizedBehavior = "returnNull" | "throw";
 export const getQueryFn: <T>(options: {
   on401: UnauthorizedBehavior;
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
-  async ({ queryKey }) => {
-    const res = await fetch(queryKey.join("/") as string, {
-      credentials: "include",
-      headers: getDevHeaders(),
-    });
+  async ({ queryKey, signal }) => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), QUERY_FETCH_TIMEOUT_MS);
+    const onExternalAbort = () => controller.abort();
+    if (signal) {
+      if (signal.aborted) controller.abort();
+      else signal.addEventListener("abort", onExternalAbort, { once: true });
+    }
+
+    let res: Response;
+    try {
+      res = await fetch(queryKey.join("/") as string, {
+        credentials: "include",
+        headers: getDevHeaders(),
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timeoutId);
+      signal?.removeEventListener("abort", onExternalAbort);
+    }
 
     if (unauthorizedBehavior === "returnNull" && res.status === 401) {
       clearDevToken();

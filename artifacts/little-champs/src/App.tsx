@@ -18,6 +18,7 @@ import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { BackgroundLayerContext } from "@/components/background-layer";
 import Dashboard from "@/pages/dashboard";
 import AutoRedirect from "@/pages/auto-redirect";
+import NativeLoginScreen from "@/pages/native-login";
 import { AppLoadingScreen } from "@/components/app-loading-screen";
 import { LegacyFinaleHost } from "@/components/legacy-finale/legacy-finale-host";
 import { LegacyFinaleProvider } from "@/hooks/useLegacyFinale";
@@ -31,12 +32,11 @@ import { FokusCareTasks } from "@/components/fokus/fokus-care-tasks";
 import { FokusCareOverview } from "@/components/fokus/fokus-care-overview";
 import { FokusPollsPage } from "@/components/fokus/fokus-polls-page";
 
-// Keep the parent dashboard and initial redirect in the bundled app entry.
-// Only secondary routes load on demand; the first dashboard must not suspend.
+// Keep the parent dashboard, native login, and initial redirect in the bundled app entry.
+// Only secondary routes load on demand; the first dashboard or iOS login must not suspend.
 const NotFound = lazy(() => import("@/pages/not-found"));
 const Landing = lazy(() => import("@/pages/landing"));
 const LandingV2 = lazy(() => import("@/pages/landing-v2"));
-const NativeLoginScreen = lazy(() => import("@/pages/native-login"));
 const KidDashboard = lazy(() => import("@/pages/kid-dashboard"));
 const KidDashboardOld = lazy(() => import("@/pages/kid-dashboard-old"));
 const Pricing = lazy(() => import("@/pages/pricing"));

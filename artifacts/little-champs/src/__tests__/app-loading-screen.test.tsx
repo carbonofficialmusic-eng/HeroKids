@@ -1,10 +1,14 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
+import { act, cleanup, render, screen } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { AppLoadingScreen } from "@/components/app-loading-screen";
+import path from "node:path";
+import { APP_LOADING_RECOVERY_MS, AppLoadingScreen } from "@/components/app-loading-screen";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
 
 it("matches the bootstrap logo size, pulse and black background without a spinner", () => {
   render(<AppLoadingScreen />);
@@ -17,6 +21,25 @@ it("matches the bootstrap logo size, pulse and black background without a spinne
   expect(logo.getAttribute("src")).toContain("/images/little-champs-logo.webp");
   expect(loader.textContent).toBe("");
   expect(loader.querySelector(".animate-spin")).toBeNull();
+});
+
+it("reveals a reload recovery button if loading stalls beyond the recovery threshold", () => {
+  vi.useFakeTimers();
+  render(<AppLoadingScreen />);
+  expect(screen.queryByTestId("app-loading-retry-button")).toBeNull();
+
+  act(() => {
+    vi.advanceTimersByTime(APP_LOADING_RECOVERY_MS);
+  });
+
+  expect(screen.getByTestId("app-loading-stalled-message")).toBeTruthy();
+  expect(screen.getByTestId("app-loading-retry-button")).toBeTruthy();
+});
+
+it("keeps NativeLoginScreen eagerly bundled so iOS login never suspends on AppLoadingScreen", () => {
+  const source = readFileSync(path.resolve(__dirname, "../App.tsx"), "utf8");
+  expect(source).toContain('import NativeLoginScreen from "@/pages/native-login";');
+  expect(source).not.toContain('lazy(() => import("@/pages/native-login"))');
 });
 
 it("uses the same loading screen across authentication, redirects and both dashboards", () => {
