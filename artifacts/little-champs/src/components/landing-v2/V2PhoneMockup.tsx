@@ -577,7 +577,7 @@ export function V2PhoneMockup({
             </div>
           </div>
 
-          {/* 4. Full-Width Authentic Schatztruhe Bar with real /nav-icons/chest.png + Golden Badge */}
+          {/* 4. Full-Width Authentic Schatztruhe Bar with real /nav-icons/chest-closed.png + Golden Badge */}
           <div
             style={{
               ...glassStyle,
@@ -591,7 +591,7 @@ export function V2PhoneMockup({
           >
             <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
               <img
-                src="/nav-icons/chest.png"
+                src="/nav-icons/chest-closed.png"
                 alt=""
                 style={{
                   width: compact ? 34 : 38,

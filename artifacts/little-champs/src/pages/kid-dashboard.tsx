@@ -3095,7 +3095,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="h-24 w-24 flex items-center justify-center flex-shrink-0 -my-2">
-                  <img src="/nav-icons/chest.png" alt="" className="w-full h-full object-contain drop-shadow-sm" />
+                  <img src="/nav-icons/chest-closed.png" alt="" className="w-full h-full object-contain drop-shadow-sm" />
                 </div>
                 <h2 className="text-2xl font-bold text-white" style={{ fontFamily: "Fredoka, sans-serif", textShadow: "0 2px 4px rgba(0,0,0,0.8), 0 4px 12px rgba(0,0,0,0.6), 0 0 20px rgba(0,0,0,0.4)" }}>
                   {t("kidDashboard.myRewards")}

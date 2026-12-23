@@ -474,7 +474,7 @@ export function KidHubV2Home({
         <div className="lc-v2-glass lc-v2-treasure flex items-center justify-between gap-3 px-3.5 py-2.5 cursor-pointer">
           <div className="flex items-center gap-3 min-w-0">
             <img
-              src="/nav-icons/chest.png"
+              src="/nav-icons/chest-closed.png"
               alt=""
               className="lc-k2-treasure-icon h-14 w-14 -my-1.5 object-contain drop-shadow-[0_4px_12px_rgba(251,191,36,0.45)] shrink-0"
             />
