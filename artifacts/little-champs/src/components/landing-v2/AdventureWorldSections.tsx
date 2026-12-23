@@ -112,26 +112,39 @@ export function AdventureWorldSections({ copy }: Props) {
         scrollMarginTop: "4rem",
       }}
     >
-      {/* Top pronounced wavy S-curve transition matching the original reference */}
-      <div style={{ lineHeight: 0, overflow: "hidden", background: "#FFF3E6", marginTop: -2, marginBottom: -2, position: "relative", zIndex: 1 }} aria-hidden="true">
+      {/* ── 7. Adventure Hero — the panorama starts behind the wave, so the wave forms its top edge ── */}
+      <section
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          // Follow the panorama's 1600×708 ratio on wide screens so the dragon is not cropped
+          minHeight: "min(44.25vw, 1000px)",
+          marginTop: -2,
+          padding: "calc(clamp(72px, 9vw, 138px) + clamp(3.25rem, 6vw, 5.5rem)) 1rem clamp(4.25rem, 7vw, 6.5rem)",
+        }}
+      >
         <svg
           viewBox="0 0 1440 160"
           preserveAspectRatio="none"
-          style={{ width: "100%", height: "clamp(72px, 9vw, 138px)", display: "block" }}
+          aria-hidden="true"
+          style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "clamp(72px, 9vw, 138px)", display: "block", zIndex: 1, pointerEvents: "none" }}
         >
+          <defs>
+            <clipPath id="lc2-adventure-wave">
+              <path d="M0,0 L1440,0 L1440,26 C1170,128 930,-16 690,66 C450,148 220,150 0,44 Z" />
+            </clipPath>
+          </defs>
+          <path d="M0,0 L1440,0 L1440,26 C1170,128 930,-16 690,66 C450,148 220,150 0,44 Z" fill="#FFF3E6" />
           <path
             d="M0,62 C230,158 470,136 720,56 C970,-24 1210,118 1440,18 L1440,162 L0,162 Z"
             fill="rgba(7, 21, 46, 0.14)"
-          />
-          <path
-            d="M0,44 C220,150 450,148 690,66 C930,-16 1170,128 1440,26 L1440,162 L0,162 Z"
-            fill="#07152e"
+            clipPath="url(#lc2-adventure-wave)"
           />
         </svg>
-      </div>
 
-      {/* ── 7. Adventure Hero ── */}
-      <section style={{ position: "relative", overflow: "hidden", padding: "clamp(3.25rem, 6vw, 5.5rem) 1rem clamp(4.25rem, 7vw, 6.5rem)" }}>
         {/* Full-bleed Adventure World panorama (left sky open for headline, vivid castle & heroes on right) */}
         <img
           src="/images/landing-adventure-hero.webp"
@@ -143,7 +156,7 @@ export function AdventureWorldSections({ copy }: Props) {
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            objectPosition: "72% center",
+            objectPosition: "72% top",
             pointerEvents: "none",
           }}
         />
@@ -152,7 +165,7 @@ export function AdventureWorldSections({ copy }: Props) {
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(90deg, rgba(7, 21, 46, 0.86) 0%, rgba(7, 21, 46, 0.56) 38%, rgba(7, 21, 46, 0.08) 66%, rgba(7, 21, 46, 0) 100%), linear-gradient(180deg, #07152e 0%, rgba(7, 21, 46, 0.15) 14%, rgba(7, 21, 46, 0) 76%, #07152e 100%)",
+              "linear-gradient(90deg, rgba(7, 21, 46, 0.86) 0%, rgba(7, 21, 46, 0.56) 38%, rgba(7, 21, 46, 0.08) 66%, rgba(7, 21, 46, 0) 100%), linear-gradient(180deg, rgba(7, 21, 46, 0.2) 0%, rgba(7, 21, 46, 0) 14%, rgba(7, 21, 46, 0) 76%, #07152e 100%)",
             pointerEvents: "none",
           }}
         />
@@ -162,6 +175,7 @@ export function AdventureWorldSections({ copy }: Props) {
           style={{
             position: "relative",
             zIndex: 2,
+            width: "100%",
             maxWidth: 1180,
             margin: "0 auto",
             minHeight: "clamp(260px, 34vw, 380px)",
