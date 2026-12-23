@@ -396,17 +396,21 @@ export function AdventureWorldSections({ copy }: Props) {
             <h2
               className="lc2-display"
               style={{
-                fontSize: "clamp(1.9rem, 4.2vw, 3rem)",
+                fontSize: "clamp(1.75rem, 3.6vw, 2.55rem)",
                 fontWeight: 800,
                 color: "#ffffff",
-                marginBottom: "0.5rem",
+                maxWidth: 780,
+                margin: "0 auto",
+                lineHeight: 1.18,
               }}
             >
               {copy.skinPreview.title}
             </h2>
-            <p style={{ color: "rgba(219, 234, 254, 0.9)", fontSize: "1.08rem" }}>
-              {copy.skinPreview.subtitle}
-            </p>
+            {copy.skinPreview.subtitle && (
+              <p style={{ color: "rgba(219, 234, 254, 0.9)", fontSize: "1.08rem", marginTop: "0.5rem" }}>
+                {copy.skinPreview.subtitle}
+              </p>
+            )}
           </div>
 
           <div className="lc2-skin-preview-grid">
