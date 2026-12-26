@@ -1666,3 +1666,31 @@ mtime_ms = 1798321650469
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/a25a77f0-2700-405e-98c9-c3856c31867e/938eda96-2ca8-46c1-9103-e508399f050e"
 storage_version_token = "1798321680469428"
 content_type = "image/webp"
+
+[[outputs]]
+id = "AfLZawpUrUoVzE05jO1jl"
+uri = "file://artifacts/mockup-sandbox/public/images/fox-girl-wave-preview.mp4"
+type = "video"
+title = "Fuchsmädchen – Video zum Ansehen"
+description = "Bewegung dreimal hintereinander, mit Wald-Hintergrund"
+logical_id = "aa78e459-da50-4c25-a788-be6868d5231d"
+content_hash = "sha256:649ecdc6ae44636099ac76ae4c353dbc0860f28cb45ad5a2803699d6d444852d"
+size = 467067
+mtime_ms = 1798321816925
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/aa78e459-da50-4c25-a788-be6868d5231d/e4c22e3e-e245-4c80-b4bf-bdb88699b25d"
+storage_version_token = "1798321825271771"
+content_type = "video/mp4"
+
+[[outputs]]
+id = "NdiC2pQVA3mYGGFyZ1uoB"
+uri = "file://artifacts/mockup-sandbox/public/images/fox-girl-wave.gif"
+type = "image"
+title = "Fuchsmädchen – GIF transparent"
+description = "Läuft in Dauerschleife, ohne Hintergrund"
+logical_id = "8bb72b9b-0818-4667-a6be-46dcaf745099"
+content_hash = "sha256:90d99ab9fd1175e4e278eb982096c5a4b7a866b039dc1a63f8a9b6dce9a749fa"
+size = 1665454
+mtime_ms = 1798321820186
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/8bb72b9b-0818-4667-a6be-46dcaf745099/cd35fcb6-726b-4866-b416-ab5c5cd16a37"
+storage_version_token = "1798321825827805"
+content_type = "image/gif"
