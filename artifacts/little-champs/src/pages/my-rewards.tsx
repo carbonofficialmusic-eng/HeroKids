@@ -510,7 +510,7 @@ export default function MyRewards() {
                 })) || [];
               const isSharing = typed.sharingStatus === "sharing_active";
               const isFinalized = typed.sharingStatus === "sharing_finalized";
-              const canShare = typed.status !== "completed" && typed.sharingStatus === "not_shared" && canUseSharedRewardsFeature;
+              const canShare = (typed as any).reward?.shareable !== false && typed.status !== "completed" && typed.sharingStatus === "not_shared" && canUseSharedRewardsFeature;
               const canFinalize = isSharing && participants.length > 0;
               const canCancelSharing = isSharing && participants.length === 0;
               const canCancel = typed.status !== "completed" && typed.sharingStatus === "not_shared";

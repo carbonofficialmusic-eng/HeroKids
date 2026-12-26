@@ -3479,6 +3479,7 @@ export class DatabaseStorage implements IStorage {
           description: rewards.description,
           pointThreshold: rewards.pointThreshold,
           iconEmoji: rewards.iconEmoji,
+          shareable: rewards.shareable,
         },
         member: {
           id: familyMembers.id,

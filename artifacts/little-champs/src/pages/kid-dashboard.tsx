@@ -3115,7 +3115,7 @@ export default function KidDashboard({ fokusViewOverride }: { fokusViewOverride?
                 const isSharing = typed.sharingStatus === "sharing_active";
                 const isFinalized = typed.sharingStatus === "sharing_finalized";
                 const isOnTrialKd = !!(familyData?.trialEndsAt && new Date(familyData.trialEndsAt) > new Date());
-                const canShare = typed.status !== "completed" && typed.sharingStatus === "not_shared" && (canUseSharedRewards(familyData?.subscriptionTier) || isOnTrialKd);
+                const canShare = (typed as any).reward?.shareable !== false && typed.status !== "completed" && typed.sharingStatus === "not_shared" && (canUseSharedRewards(familyData?.subscriptionTier) || isOnTrialKd);
                 const canFinalize = isSharing && participants.length > 0;
                 const canCancelSharing = isSharing; // Can cancel anytime while sharing is active
                 const canCancel = typed.status !== "completed" && typed.sharingStatus === "not_shared";

@@ -5631,6 +5631,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Reward is already being shared or has been finalized" });
       }
       
+      const sharedRewardTemplate = await storage.getRewardById(redemption.rewardId);
+      if (sharedRewardTemplate?.shareable === false) {
+        return res.status(403).json({ message: "This reward cannot be shared", code: "REWARD_NOT_SHAREABLE" });
+      }
+      
       // Start sharing
       await storage.startRewardSharing(redemptionId);
       

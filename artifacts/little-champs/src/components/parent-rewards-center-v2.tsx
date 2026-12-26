@@ -62,6 +62,7 @@ export type ParentRedemptionItem = {
     description: string | null;
     pointThreshold: number;
     iconEmoji?: string;
+    shareable?: boolean;
   };
   member: {
     id: string;
@@ -594,6 +595,7 @@ export function ParentRewardsCenterV2({
                     {/* Offer to share for own non-shared redemptions */}
                     {redemption.memberId === member.id &&
                       redemption.sharingStatus === "not_shared" &&
+                      redemption.reward.shareable !== false &&
                       canShare && (
                         <button
                           type="button"

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from './use-tv-data';
 
-export interface TvReward {id:string;title:string;description:string|null;pointThreshold:number;iconEmoji:string;isActive:boolean;oneTimeOnly?:boolean;familyName:string;createdAt?:string}
+export interface TvReward {shareable?:boolean;id:string;title:string;description:string|null;pointThreshold:number;iconEmoji:string;isActive:boolean;oneTimeOnly?:boolean;familyName:string;createdAt?:string}
 export interface TvParticipant {id:string;memberId:string;displayName?:string;pointsContributed:number;member?:{displayName:string}}
 export interface TvRedemption {id:string;memberId:string;rewardId:string;rewardTitle?:string;rewardIconEmoji?:string;pointsSpent:number;originalPointsSpent?:number;redeemedAt?:string;status:string;sharingStatus:'not_shared'|'sharing_active'|'sharing_finalized';sharingParticipants?:TvParticipant[];participants?:TvParticipant[];reward?:TvReward;member?:{displayName:string}}
 export interface TvRewardRequest {id:string;requester:{id:string;displayName:string};title:string;description:string|null;pointThreshold:number;status:'pending'|'approved'|'declined';createdAt:string}

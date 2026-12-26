@@ -79,6 +79,7 @@ export function RewardDialog({
       pointThreshold: 100,
       isActive: true,
       oneTimeOnly: false,
+      shareable: true,
       iconEmoji: "/reward-icons/gift.png",
     },
   });
@@ -94,6 +95,7 @@ export function RewardDialog({
         pointThreshold: reward.pointThreshold,
         isActive: reward.isActive,
         oneTimeOnly: reward.oneTimeOnly ?? false,
+        shareable: reward.shareable ?? true,
         iconEmoji: reward.iconEmoji || "/reward-icons/gift.png",
       });
     } else {
@@ -104,6 +106,7 @@ export function RewardDialog({
         pointThreshold: 100,
         isActive: true,
         oneTimeOnly: false,
+        shareable: true,
         iconEmoji: "/reward-icons/gift.png",
       });
     }
@@ -294,6 +297,28 @@ export function RewardDialog({
                       checked={field.value}
                       onCheckedChange={field.onChange}
                       data-testid="switch-one-time-only"
+                    />
+                  </FormControl>
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="shareable"
+              render={({ field }) => (
+                <FormItem className="lc-reward-one-time-option flex flex-row items-center justify-between rounded-lg border p-4">
+                  <div className="min-w-0 space-y-0.5">
+                    <FormLabel className="text-base">{t('rewards.shareable')}</FormLabel>
+                    <FormDescription>
+                      {field.value ? t('rewards.shareableOnDesc') : t('rewards.shareableOffDesc')}
+                    </FormDescription>
+                  </div>
+                  <FormControl>
+                    <Switch
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                      data-testid="switch-shareable"
                     />
                   </FormControl>
                 </FormItem>

@@ -958,6 +958,9 @@ async function migrateLegacyMultiTasksToIndividualMode() {
   await db.execute(sql`ALTER TABLE task_completions
     ADD COLUMN IF NOT EXISTS daily_round_id varchar,
     ADD COLUMN IF NOT EXISTS daily_execution_count integer`);
+  // Existing rewards stay shareable.
+  await db.execute(sql`ALTER TABLE rewards
+    ADD COLUMN IF NOT EXISTS shareable boolean NOT NULL DEFAULT true`);
   await ensureFamilyPollTables();
   await ensureLegacyFinaleTable();
   await ensureFokusSetting();

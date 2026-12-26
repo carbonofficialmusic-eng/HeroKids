@@ -1088,6 +1088,7 @@ export default function RewardsBoard() {
 
                 {/* Sharing Button - Only for own redemptions that are not yet shared and not completed */}
                 {redemption.memberId === member?.id && 
+                 (redemption as any).reward?.shareable !== false &&
                  redemption.sharingStatus === "not_shared" && 
                  redemption.status !== "completed" && (
                   <div className="flex gap-2 pt-2 border-t">
