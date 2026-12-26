@@ -131,15 +131,17 @@ function renderCenter(overrides: Partial<React.ComponentProps<typeof ParentRewar
 }
 
 describe("ParentRewardsCenterV2 unified rewards center", () => {
-  it("defaults to Verwalten on the left with red counter and collapsed Erfüllt section", () => {
+  it("defaults to Shop on the left, with the Verwalten counter and collapsed Erfüllt section", () => {
     renderCenter();
 
     const manageTab = screen.getByTestId("tab-parent-rewards-v2-manage");
     const shopTab = screen.getByTestId("tab-parent-rewards-v2-shop");
-    expect(manageTab.getAttribute("aria-selected")).toBe("true");
-    expect(shopTab.getAttribute("aria-selected")).toBe("false");
+    expect(manageTab.getAttribute("aria-selected")).toBe("false");
+    expect(shopTab.getAttribute("aria-selected")).toBe("true");
+    expect(shopTab.compareDocumentPosition(manageTab) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByTestId("badge-parent-rewards-v2-manage-count").textContent).toBe("1");
 
+    fireEvent.click(manageTab);
     // Active redemption card is shown
     expect(screen.getByTestId("card-v2-redemption-red-1")).toBeTruthy();
 
@@ -163,6 +165,7 @@ describe("ParentRewardsCenterV2 unified rewards center", () => {
     renderCenter({ onCreateReward, onEditReward, onDeleteReward, onRedeemReward });
 
     // + Belohnung works in Manage tab
+    fireEvent.click(screen.getByTestId("tab-parent-rewards-v2-manage"));
     fireEvent.click(screen.getByTestId("button-parent-rewards-v2-add"));
     expect(onCreateReward).toHaveBeenCalledTimes(1);
 
@@ -199,6 +202,7 @@ describe("ParentRewardsCenterV2 unified rewards center", () => {
 
     const toggle = screen.getByTestId("button-kid-view-toggle");
     expect(toggle.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(screen.getByTestId("tab-parent-rewards-v2-manage"));
     expect(screen.getByTestId("list-parent-rewards-v2-manage").getAttribute("data-layout")).toBe("list");
 
     fireEvent.click(toggle);

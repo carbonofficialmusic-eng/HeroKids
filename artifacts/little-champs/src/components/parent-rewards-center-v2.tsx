@@ -139,7 +139,7 @@ export function ParentRewardsCenterV2({
 }: ParentRewardsCenterV2Props) {
   const { t, i18n } = useTranslation();
   const { toast } = useToast();
-  const [activeTab, setActiveTab] = useState<"manage" | "shop">("manage");
+  const [activeTab, setActiveTab] = useState<"manage" | "shop">("shop");
   const [fulfilledOpen, setFulfilledOpen] = useState(false);
   const [expandedDescIds, setExpandedDescIds] = useState<Set<string>>(() => new Set());
   const [selectedCompleted, setSelectedCompleted] = useState<ParentRedemptionItem | null>(null);
@@ -323,13 +323,28 @@ export function ParentRewardsCenterV2({
         </button>
       </div>
 
-      {/* 4. Horizontal 2-Tab Switcher: Verwalten (left, default) | Shop (right) */}
+      {/* 4. Horizontal 2-Tab Switcher: Shop (left, default) | Verwalten (right) */}
       <div
         role="tablist"
         aria-label={t("kidDashboard.rewards", "Belohnungen")}
         className="lc-v2-tab-shell grid grid-cols-2 gap-1.5 rounded-full p-1"
         data-testid="parent-rewards-v2-tabs"
       >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "shop"}
+          onClick={() => setActiveTab("shop")}
+          data-testid="tab-parent-rewards-v2-shop"
+          className={`flex min-h-[42px] items-center justify-center gap-2 rounded-full px-3 py-2 text-[14px] font-bold transition-all cursor-pointer ${
+            activeTab === "shop" ? "lc-v2-tab-active" : "lc-v2-tab-inactive"
+          }`}
+          style={{ fontFamily: "Fredoka, sans-serif" }}
+        >
+          <ShoppingBag className="h-4 w-4 shrink-0" />
+          <span className="truncate">{t("parentRewardsV2.shop", "Shop")}</span>
+        </button>
+
         <button
           type="button"
           role="tab"
@@ -351,21 +366,6 @@ export function ParentRewardsCenterV2({
               {manageCounter}
             </span>
           )}
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "shop"}
-          onClick={() => setActiveTab("shop")}
-          data-testid="tab-parent-rewards-v2-shop"
-          className={`flex min-h-[42px] items-center justify-center gap-2 rounded-full px-3 py-2 text-[14px] font-bold transition-all cursor-pointer ${
-            activeTab === "shop" ? "lc-v2-tab-active" : "lc-v2-tab-inactive"
-          }`}
-          style={{ fontFamily: "Fredoka, sans-serif" }}
-        >
-          <ShoppingBag className="h-4 w-4 shrink-0" />
-          <span className="truncate">{t("parentRewardsV2.shop", "Shop")}</span>
         </button>
       </div>
 
