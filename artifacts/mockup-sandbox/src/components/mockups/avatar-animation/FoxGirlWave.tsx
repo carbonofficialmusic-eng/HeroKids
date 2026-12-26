@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 
 // Test: the single transparent avatar is bent on a fine mesh, so no cut-out parts
 // (and therefore no holes) are needed. All coordinates are in the 1024px artwork.
@@ -174,6 +174,8 @@ export function FoxGirlWave() {
   const drawRef = useRef<((t: number) => void) | null>(null);
   const frameRef = useRef(0);
   const [slow, setSlow] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [error, setError] = useState(false);
 
   const play = useCallback((speed: number) => {
     cancelAnimationFrame(frameRef.current);
@@ -190,41 +192,53 @@ export function FoxGirlWave() {
     const image = new Image();
     let cancelled = false;
     let timer = 0;
+    const scrub = (event: Event) => {
+      cancelAnimationFrame(frameRef.current);
+      drawRef.current?.((event as CustomEvent<number>).detail);
+    };
+    window.addEventListener("avatar-export-frame", scrub);
     image.onload = () => {
       if (cancelled || !canvasRef.current) return;
       drawRef.current = createRenderer(canvasRef.current, image);
+      if (!drawRef.current) { setError(true); return; }
+      setReady(true);
+      canvasRef.current.dataset.ready = "true";
       const still = new URLSearchParams(location.search).get("t");
       drawRef.current?.(still ? Number(still) : 0);
       // Play once, after the avatar has finished loading.
-      if (!still) timer = window.setTimeout(() => play(1), 500);
+      if (!still && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) timer = window.setTimeout(() => play(1), 500);
     };
+    image.onerror = () => { if (!cancelled) setError(true); };
     image.src = "/__mockup/images/fox-girl.webp";
     return () => {
       cancelled = true;
       clearTimeout(timer);
       cancelAnimationFrame(frameRef.current);
+      window.removeEventListener("avatar-export-frame", scrub);
     };
   }, [play]);
 
-  const button: React.CSSProperties = {
+  const button: CSSProperties = {
     flex: 1, padding: "13px 0", borderRadius: 14, border: "1px solid rgba(255,255,255,.25)",
     background: "rgba(20,30,50,.85)", color: "#fff", fontWeight: 800, fontSize: 15, cursor: "pointer",
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: "#0f1a2e", display: "flex", justifyContent: "center", fontFamily: "Nunito, system-ui, sans-serif" }}>
+    <div style={{ minHeight: "100dvh", background: "#0f1a2e", display: "flex", justifyContent: "center", fontFamily: "Nunito, system-ui, sans-serif" }}>
       <div style={{ width: "100%", maxWidth: 390, padding: 16 }}>
-        <div style={{ position: "relative", borderRadius: 24, overflow: "hidden", aspectRatio: "4 / 5" }}>
-          <img src={"/__mockup/images/fox-girl-bg.webp"} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "brightness(.72)" }} />
+        <div style={{ color: "#c6d9ed", fontSize: 12, fontWeight: 800, letterSpacing: ".08em", marginBottom: 12 }}>FUCHSMÄDCHEN · TRANSPARENTER EXPORT</div>
+        <div style={{ position: "relative", borderRadius: 24, overflow: "hidden", aspectRatio: "1", backgroundColor: "#d9e2ec", backgroundImage: "conic-gradient(#aebdcd 25%, transparent 0 50%, #aebdcd 0 75%, transparent 0)", backgroundSize: "28px 28px" }}>
           <canvas ref={canvasRef} width={SIZE} height={SIZE} aria-label="Fuchsmädchen winkt" onClick={() => play(slow ? 0.35 : 1)}
-            style={{ position: "absolute", left: "-4%", bottom: "4%", width: "108%", height: "auto", cursor: "pointer" }} />
-          <div style={{ position: "absolute", top: 18, width: "100%", textAlign: "center", color: "#fff", fontSize: 30, fontWeight: 900, textShadow: "0 3px 14px rgba(0,0,0,.6)" }}>Max</div>
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", cursor: "pointer" }} />
+          {!ready && <div role="status" style={{ position: "absolute", inset: 0, display: "grid", placeContent: "center", color: "#24394f" }}>{error ? <button onClick={() => location.reload()}>Erneut laden</button> : "Avatar wird geladen …"}</div>}
         </div>
         <div style={{ display: "flex", gap: 10, marginTop: 14 }}>
-          <button style={button} onClick={() => { setSlow(false); play(1); }}>▶ Nochmal</button>
-          <button style={button} onClick={() => { setSlow(true); play(0.35); }}>🐢 Zeitlupe</button>
+          <button disabled={!ready} style={button} onClick={() => { setSlow(false); play(1); }}>Nochmal abspielen</button>
+          <button disabled={!ready} style={button} onClick={() => { setSlow(true); play(0.35); }}>Zeitlupe</button>
         </div>
-        <p style={{ color: "#9fb0c8", fontSize: 13, textAlign: "center" }}>Testvorschau · 2 Sekunden · {slow ? "Zeitlupe" : "normales Tempo"}</p>
+        <a href="/__mockup/images/fox-girl-wave-transparent.webp" download="fuchsmaedchen-animation-transparent.webp" style={{ ...button, display: "block", textAlign: "center", textDecoration: "none", marginTop: 12, background: "#b9e9ed", color: "#14323f", border: 0 }}>Animation herunterladen</a>
+        <p style={{ color: "#b1c1d5", fontSize: 13, lineHeight: 1.65 }}>Animierte WebP · 512 × 512 px · 2 Sekunden · einmalig<br />Das Schachbrett zeigt die Transparenz und ist nicht in der Datei enthalten. Kein Name, kein Rahmen, kein Hintergrund.</p>
+        <p style={{ color: "#9fb0c8", fontSize: 12 }}>Nur eine Testvorschau – noch nicht im Dashboard eingebaut.</p>
       </div>
     </div>
   );

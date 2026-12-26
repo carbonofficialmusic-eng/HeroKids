@@ -1652,3 +1652,17 @@ mtime_ms = 1797973358685
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/28d99dfa-6810-474d-998c-956344a2ca6d/94531adb-21f8-4f0a-9c5a-71b5882c6d72"
 storage_version_token = "1797973370111084"
 content_type = "image/png"
+
+[[outputs]]
+id = "Rt6Tg-qDMXiSt-_EerN7V"
+uri = "file://artifacts/mockup-sandbox/public/images/fox-girl-wave-transparent.webp"
+type = "image"
+title = "Fuchsmädchen – Animation (transparent)"
+description = "Animiertes WebP, 512 × 512, etwa 2 Sekunden, ohne Hintergrund"
+logical_id = "a25a77f0-2700-405e-98c9-c3856c31867e"
+content_hash = "sha256:3c205bb8b29e7f9258a38501db6e0ce24be05d502eea80e3b11e8a465613ae20"
+size = 1533674
+mtime_ms = 1798321650469
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:64d96e67-20ef-498f-bae9-a996d41f882d/a25a77f0-2700-405e-98c9-c3856c31867e/938eda96-2ca8-46c1-9103-e508399f050e"
+storage_version_token = "1798321680469428"
+content_type = "image/webp"
