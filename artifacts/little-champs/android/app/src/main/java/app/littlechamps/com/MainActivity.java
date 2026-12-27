@@ -1,4 +1,4 @@
-package app.herokids.com;
+package app.littlechamps.com;
 
 import com.getcapacitor.BridgeActivity;
 

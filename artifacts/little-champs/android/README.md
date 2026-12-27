@@ -5,10 +5,10 @@ Die App lädt wie iOS die veröffentlichte Oberfläche von https://littlechamps.
 
 ## Einmalig einrichten
 
-1. **Firebase:** Projekt anlegen, Android-App mit Paketname `app.herokids.com` hinzufügen.
+1. **Firebase:** Projekt anlegen, Android-App mit Paketname `app.littlechamps.com` hinzufügen.
    - `google-services.json` nach `android/app/` legen.
    - Dienstkonto-Schlüssel (JSON) in Replit als Secret `FIREBASE_SERVICE_ACCOUNT_JSON` speichern.
-2. **Play Console:** App mit Paketname `app.herokids.com` anlegen (später nicht änderbar).
+2. **Play Console:** App mit Paketname `app.littlechamps.com` anlegen (später nicht änderbar).
    Vier Abos mit je einem Basistarif anlegen, IDs exakt:
    `com.herokids.family.monthly`, `com.herokids.family.yearly`,
    `com.herokids.familypro.monthly`, `com.herokids.familypro.yearly`.
@@ -36,7 +36,7 @@ SHA-256-Fingerabdruck aus Play Console → App-Signatur in
 `public/.well-known/assetlinks.json` eintragen und veröffentlichen:
 
     [{"relation":["delegate_permission/common.handle_all_urls"],
-      "target":{"namespace":"android_app","package_name":"app.herokids.com",
+      "target":{"namespace":"android_app","package_name":"app.littlechamps.com",
                 "sha256_cert_fingerprints":["AA:BB:…"]}}]
 
 ## Vor der Einreichung am Gerät prüfen

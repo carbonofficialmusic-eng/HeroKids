@@ -8,10 +8,10 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "app.herokids.com"
+    namespace = "app.littlechamps.com"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "app.herokids.com"
+        applicationId "app.littlechamps.com"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
