@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "199913763448",
+    "project_id": "little-champs-9af47",
+    "storage_bucket": "little-champs-9af47.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:199913763448:android:fd44c45ea1bf68f8bc338d",
+        "android_client_info": {
+          "package_name": "app.littlechamps.com"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAra2y7T0nj4F4PxIOZSI6A872iBW3gDZI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
