@@ -33,6 +33,7 @@ ADMIN_EMAIL = "sonoastudio@me.com"
 APNS_KEY_ID = "DQT69WC98R"
 APNS_BUNDLE_ID = "app.herokids.com"
 APNS_TEAM_ID = "L834576FM4"
+VITE_REVENUECAT_ANDROID_KEY = "goog_zHaIlssQXqGENpwMFsHjXJEWEvB"
 
 [userenv.production]
 APP_BASE_URL = "https://littlechamps.net"
