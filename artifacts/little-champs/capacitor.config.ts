@@ -14,6 +14,10 @@ const config: CapacitorConfig = {
     androidScheme: 'https',
     iosScheme: 'https',
   },
+  android: {
+    // Verhindert einen weißen Blitz, bis die Online-Oberfläche geladen ist.
+    backgroundColor: '#011C31',
+  },
   ios: {
     contentInset: 'never',
     preferredContentMode: 'mobile',
