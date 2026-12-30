@@ -84,8 +84,10 @@ export async function purchaseRCStoreProduct(product: any): Promise<any> {
   console.log('[RevenueCat] purchaseStoreProduct start — product:', id);
 
   let timedOut = false;
+  // The store sheet waits for the user (password, payment method), so this only
+  // guards against a purchase call that never returns.
   const timerPromise = new Promise<never>((_, reject) =>
-    setTimeout(() => { timedOut = true; reject(new Error('Kauf-Zeitüberschreitung. Bitte versuche es erneut.')); }, 60_000)
+    setTimeout(() => { timedOut = true; reject(new Error('Kauf-Zeitüberschreitung. Bitte versuche es erneut.')); }, 10 * 60_000)
   );
   // Google Play needs the replaced subscription on a tier/cycle change,
   // otherwise the family would pay for two subscriptions.
